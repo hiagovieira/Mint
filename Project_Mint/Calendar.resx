@@ -1,0 +1,2124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="aiCalendar1.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Bottom, Left, Right</value>
+  </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="aiCalendar1.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="aiCalendar1.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Center</value>
+  </data>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="aiCalendar1.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
+  </data>
+  <data name="aiCalendar1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 3</value>
+  </data>
+  <data name="aiCalendar1.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>0, 0, 0, 0</value>
+  </data>
+  <data name="aiCalendar1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1171, 467</value>
+  </data>
+  <data name="aiCalendar1.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;aiCalendar1.Name" xml:space="preserve">
+    <value>aiCalendar1</value>
+  </data>
+  <data name="&gt;&gt;aiCalendar1.Type" xml:space="preserve">
+    <value>AcceleratedIdeas.AICalendar, AICalendar, Version=5.2.2703.27238, Culture=neutral, PublicKeyToken=ea64015e7f6f0a42</value>
+  </data>
+  <data name="&gt;&gt;aiCalendar1.Parent" xml:space="preserve">
+    <value>Agenda</value>
+  </data>
+  <data name="&gt;&gt;aiCalendar1.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="transponderIDDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>TransponderID</value>
+  </data>
+  <data name="drawingNumberDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>DrawingNumber</value>
+  </data>
+  <data name="nippleRefDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>NippleRef</value>
+  </data>
+  <data name="transponderNameDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>TransponderName</value>
+  </data>
+  <data name="pointTypeDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>PointType</value>
+  </data>
+  <data name="greaseQuantityDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>GreaseQuantity</value>
+  </data>
+  <data name="greaseUnitDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>GreaseUnit</value>
+  </data>
+  <data name="intervalDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Interval</value>
+  </data>
+  <data name="intervalUnitDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>IntervalUnit</value>
+  </data>
+  <data name="intervalToleranceDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>IntervalTolerance</value>
+  </data>
+  <data name="firstFillingDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>FirstFilling</value>
+  </data>
+  <data name="commentDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="statusDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="refPressureDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>RefPressure</value>
+  </data>
+  <data name="realPressureDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>RealPressure</value>
+  </data>
+  <data name="creationDateDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>CreationDate</value>
+  </data>
+  <data name="lubricantsIDDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>LubricantsID</value>
+  </data>
+  <data name="roadsIDDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>RoadsID</value>
+  </data>
+  <data name="rFIDDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>RFID</value>
+  </data>
+  <data name="componentIDDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>ComponentID</value>
+  </data>
+  <data name="machineStatusDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>MachineStatus</value>
+  </data>
+  <data name="lastLubricationDateDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>LastLubricationDate</value>
+  </data>
+  <data name="categorieDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Categorie</value>
+  </data>
+  <metadata name="tRANSPONDERSBindingSource.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>393, 17</value>
+  </metadata>
+  <metadata name="mINTDataSet.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>269, 17</value>
+  </metadata>
+  <data name="dataGridViewNipple.Location" type="System.Drawing.Point, System.Drawing">
+    <value>29, 6</value>
+  </data>
+  <data name="dataGridViewNipple.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1017, 40</value>
+  </data>
+  <data name="dataGridViewNipple.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="dataGridViewNipple.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewNipple.Name" xml:space="preserve">
+    <value>dataGridViewNipple</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewNipple.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridView, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewNipple.Parent" xml:space="preserve">
+    <value>Agenda</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewNipple.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="LNbr.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Bottom, Right</value>
+  </data>
+  <data name="LNbr.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LNbr.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
+  </data>
+  <data name="LNbr.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LNbr.Location" type="System.Drawing.Point, System.Drawing">
+    <value>35, 23</value>
+  </data>
+  <data name="LNbr.Size" type="System.Drawing.Size, System.Drawing">
+    <value>246, 13</value>
+  </data>
+  <data name="LNbr.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="LNbr.Text" xml:space="preserve">
+    <value>Nombre de point(s) à réaliser pour le mois:</value>
+  </data>
+  <data name="&gt;&gt;LNbr.Name" xml:space="preserve">
+    <value>LNbr</value>
+  </data>
+  <data name="&gt;&gt;LNbr.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;LNbr.Parent" xml:space="preserve">
+    <value>groupBox1</value>
+  </data>
+  <data name="&gt;&gt;LNbr.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="txtNbrPoints.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Bottom, Right</value>
+  </data>
+  <data name="txtNbrPoints.Location" type="System.Drawing.Point, System.Drawing">
+    <value>336, 20</value>
+  </data>
+  <data name="txtNbrPoints.Size" type="System.Drawing.Size, System.Drawing">
+    <value>71, 20</value>
+  </data>
+  <data name="txtNbrPoints.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;txtNbrPoints.Name" xml:space="preserve">
+    <value>txtNbrPoints</value>
+  </data>
+  <data name="&gt;&gt;txtNbrPoints.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;txtNbrPoints.Parent" xml:space="preserve">
+    <value>groupBox1</value>
+  </data>
+  <data name="&gt;&gt;txtNbrPoints.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="dataGridViewDetailNipple.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Bottom, Left, Right</value>
+  </data>
+  <metadata name="ColSchedule.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="ColSchedule.HeaderText" xml:space="preserve">
+    <value>Nom planification</value>
+  </data>
+  <data name="ColSchedule.Width" type="System.Int32, mscorlib">
+    <value>130</value>
+  </data>
+  <metadata name="ColGroup.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="ColGroup.HeaderText" xml:space="preserve">
+    <value>Nom groupe</value>
+  </data>
+  <metadata name="ColMach.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="ColMach.HeaderText" xml:space="preserve">
+    <value>Nom ligne/section</value>
+  </data>
+  <data name="ColMach.Width" type="System.Int32, mscorlib">
+    <value>150</value>
+  </data>
+  <metadata name="ColComp.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="ColComp.HeaderText" xml:space="preserve">
+    <value>Nom machine/equipement</value>
+  </data>
+  <data name="ColComp.Width" type="System.Int32, mscorlib">
+    <value>180</value>
+  </data>
+  <metadata name="ColNipple.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="ColNipple.HeaderText" xml:space="preserve">
+    <value>Nom composant/graisseur</value>
+  </data>
+  <data name="ColNipple.Width" type="System.Int32, mscorlib">
+    <value>180</value>
+  </data>
+  <data name="dataGridViewDetailNipple.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 494</value>
+  </data>
+  <data name="dataGridViewDetailNipple.Size" type="System.Drawing.Size, System.Drawing">
+    <value>697, 131</value>
+  </data>
+  <data name="dataGridViewDetailNipple.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewDetailNipple.Name" xml:space="preserve">
+    <value>dataGridViewDetailNipple</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewDetailNipple.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridView, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewDetailNipple.Parent" xml:space="preserve">
+    <value>Agenda</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewDetailNipple.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="lList.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Bottom, Left</value>
+  </data>
+  <data name="lList.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lList.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
+  </data>
+  <data name="lList.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lList.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 478</value>
+  </data>
+  <data name="lList.Size" type="System.Drawing.Size, System.Drawing">
+    <value>153, 13</value>
+  </data>
+  <data name="lList.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="lList.Text" xml:space="preserve">
+    <value>Détails à réaliser pour le :</value>
+  </data>
+  <data name="&gt;&gt;lList.Name" xml:space="preserve">
+    <value>lList</value>
+  </data>
+  <data name="&gt;&gt;lList.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lList.Parent" xml:space="preserve">
+    <value>Agenda</value>
+  </data>
+  <data name="&gt;&gt;lList.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="txtQtyGraisse.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Bottom, Right</value>
+  </data>
+  <data name="txtQtyGraisse.Location" type="System.Drawing.Point, System.Drawing">
+    <value>336, 46</value>
+  </data>
+  <data name="txtQtyGraisse.Size" type="System.Drawing.Size, System.Drawing">
+    <value>71, 20</value>
+  </data>
+  <data name="txtQtyGraisse.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="&gt;&gt;txtQtyGraisse.Name" xml:space="preserve">
+    <value>txtQtyGraisse</value>
+  </data>
+  <data name="&gt;&gt;txtQtyGraisse.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;txtQtyGraisse.Parent" xml:space="preserve">
+    <value>groupBox1</value>
+  </data>
+  <data name="&gt;&gt;txtQtyGraisse.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="lQty.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Bottom, Right</value>
+  </data>
+  <data name="lQty.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lQty.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
+  </data>
+  <data name="lQty.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lQty.Location" type="System.Drawing.Point, System.Drawing">
+    <value>35, 49</value>
+  </data>
+  <data name="lQty.Size" type="System.Drawing.Size, System.Drawing">
+    <value>249, 13</value>
+  </data>
+  <data name="lQty.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
+  <data name="lQty.Text" xml:space="preserve">
+    <value>Quantité de graisse à utiliser pour le mois :</value>
+  </data>
+  <data name="&gt;&gt;lQty.Name" xml:space="preserve">
+    <value>lQty</value>
+  </data>
+  <data name="&gt;&gt;lQty.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lQty.Parent" xml:space="preserve">
+    <value>groupBox1</value>
+  </data>
+  <data name="&gt;&gt;lQty.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="txtDuree.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Bottom, Right</value>
+  </data>
+  <data name="txtDuree.Location" type="System.Drawing.Point, System.Drawing">
+    <value>336, 72</value>
+  </data>
+  <data name="txtDuree.Size" type="System.Drawing.Size, System.Drawing">
+    <value>71, 20</value>
+  </data>
+  <data name="txtDuree.TabIndex" type="System.Int32, mscorlib">
+    <value>9</value>
+  </data>
+  <data name="&gt;&gt;txtDuree.Name" xml:space="preserve">
+    <value>txtDuree</value>
+  </data>
+  <data name="&gt;&gt;txtDuree.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;txtDuree.Parent" xml:space="preserve">
+    <value>groupBox1</value>
+  </data>
+  <data name="&gt;&gt;txtDuree.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="LTempsApp.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Bottom, Right</value>
+  </data>
+  <data name="LTempsApp.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LTempsApp.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
+  </data>
+  <data name="LTempsApp.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LTempsApp.Location" type="System.Drawing.Point, System.Drawing">
+    <value>35, 75</value>
+  </data>
+  <data name="LTempsApp.Size" type="System.Drawing.Size, System.Drawing">
+    <value>200, 13</value>
+  </data>
+  <data name="LTempsApp.TabIndex" type="System.Int32, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="LTempsApp.Text" xml:space="preserve">
+    <value>Temps approximatif de graissage :</value>
+  </data>
+  <data name="&gt;&gt;LTempsApp.Name" xml:space="preserve">
+    <value>LTempsApp</value>
+  </data>
+  <data name="&gt;&gt;LTempsApp.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;LTempsApp.Parent" xml:space="preserve">
+    <value>groupBox1</value>
+  </data>
+  <data name="&gt;&gt;LTempsApp.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="groupBox1.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Bottom, Right</value>
+  </data>
+  <data name="label1.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>410, 50</value>
+  </data>
+  <data name="label1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>26, 13</value>
+  </data>
+  <data name="label1.TabIndex" type="System.Int32, mscorlib">
+    <value>13</value>
+  </data>
+  <data name="label1.Text" xml:space="preserve">
+    <value> Kg</value>
+  </data>
+  <data name="&gt;&gt;label1.Name" xml:space="preserve">
+    <value>label1</value>
+  </data>
+  <data name="&gt;&gt;label1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label1.Parent" xml:space="preserve">
+    <value>groupBox1</value>
+  </data>
+  <data name="&gt;&gt;label1.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="lUnit.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lUnit.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lUnit.Location" type="System.Drawing.Point, System.Drawing">
+    <value>413, 49</value>
+  </data>
+  <data name="lUnit.Size" type="System.Drawing.Size, System.Drawing">
+    <value>18, 13</value>
+  </data>
+  <data name="lUnit.TabIndex" type="System.Int32, mscorlib">
+    <value>12</value>
+  </data>
+  <data name="lUnit.Text" xml:space="preserve">
+    <value>gr</value>
+  </data>
+  <data name="lUnit.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;lUnit.Name" xml:space="preserve">
+    <value>lUnit</value>
+  </data>
+  <data name="&gt;&gt;lUnit.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lUnit.Parent" xml:space="preserve">
+    <value>groupBox1</value>
+  </data>
+  <data name="&gt;&gt;lUnit.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="groupBox1.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
+  </data>
+  <data name="groupBox1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>709, 516</value>
+  </data>
+  <data name="groupBox1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>462, 108</value>
+  </data>
+  <data name="groupBox1.TabIndex" type="System.Int32, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="groupBox1.Text" xml:space="preserve">
+    <value>Informations</value>
+  </data>
+  <data name="&gt;&gt;groupBox1.Name" xml:space="preserve">
+    <value>groupBox1</value>
+  </data>
+  <data name="&gt;&gt;groupBox1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;groupBox1.Parent" xml:space="preserve">
+    <value>Agenda</value>
+  </data>
+  <data name="&gt;&gt;groupBox1.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="tabControl1.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Bottom, Left, Right</value>
+  </data>
+  <data name="Agenda.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 25</value>
+  </data>
+  <data name="Agenda.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 3, 3, 3</value>
+  </data>
+  <data name="Agenda.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1177, 630</value>
+  </data>
+  <data name="Agenda.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="Agenda.Text" xml:space="preserve">
+    <value>Agenda</value>
+  </data>
+  <data name="&gt;&gt;Agenda.Name" xml:space="preserve">
+    <value>Agenda</value>
+  </data>
+  <data name="&gt;&gt;Agenda.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Agenda.Parent" xml:space="preserve">
+    <value>tabControl1</value>
+  </data>
+  <data name="&gt;&gt;Agenda.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="LTitre.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Right</value>
+  </data>
+  <data name="LTitre.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LTitre.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 10pt, style=Bold</value>
+  </data>
+  <data name="LTitre.Location" type="System.Drawing.Point, System.Drawing">
+    <value>814, 450</value>
+  </data>
+  <data name="LTitre.Size" type="System.Drawing.Size, System.Drawing">
+    <value>52, 17</value>
+  </data>
+  <data name="LTitre.TabIndex" type="System.Int32, mscorlib">
+    <value>157</value>
+  </data>
+  <data name="LTitre.Text" xml:space="preserve">
+    <value>label1</value>
+  </data>
+  <data name="LTitre.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;LTitre.Name" xml:space="preserve">
+    <value>LTitre</value>
+  </data>
+  <data name="&gt;&gt;LTitre.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;LTitre.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;LTitre.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="bDeleteEff.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Right</value>
+  </data>
+  <data name="bDeleteEff.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+</value>
+  </data>
+  <data name="bDeleteEff.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="bDeleteEff.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="bDeleteEff.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1097, 400</value>
+  </data>
+  <data name="bDeleteEff.Size" type="System.Drawing.Size, System.Drawing">
+    <value>40, 35</value>
+  </data>
+  <data name="bDeleteEff.TabIndex" type="System.Int32, mscorlib">
+    <value>156</value>
+  </data>
+  <data name="bDeleteEff.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;bDeleteEff.Name" xml:space="preserve">
+    <value>bDeleteEff</value>
+  </data>
+  <data name="&gt;&gt;bDeleteEff.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;bDeleteEff.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;bDeleteEff.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="bDeleteTimeLine.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Right</value>
+  </data>
+  <data name="bDeleteTimeLine.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+</value>
+  </data>
+  <data name="bDeleteTimeLine.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="bDeleteTimeLine.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="bDeleteTimeLine.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1097, 358</value>
+  </data>
+  <data name="bDeleteTimeLine.Size" type="System.Drawing.Size, System.Drawing">
+    <value>40, 35</value>
+  </data>
+  <data name="bDeleteTimeLine.TabIndex" type="System.Int32, mscorlib">
+    <value>155</value>
+  </data>
+  <data name="bDeleteTimeLine.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;bDeleteTimeLine.Name" xml:space="preserve">
+    <value>bDeleteTimeLine</value>
+  </data>
+  <data name="&gt;&gt;bDeleteTimeLine.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;bDeleteTimeLine.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;bDeleteTimeLine.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="bPrint2.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Right</value>
+  </data>
+  <data name="bPrint2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        /9j/4AAQSkZJRgABAQEASABIAAD/4QBeRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAZKG
+        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD//gAU
+        Q3JlYXRlZCB3aXRoIEdJTVAA/9sAQwAFAwQEBAMFBAQEBQUFBgcMCAcHBwcPCwsJDBEPEhIRDxERExYc
+        FxMUGhURERghGBodHR8fHxMXIiQiHiQcHh8e/9sAQwEFBQUHBgcOCAgOHhQRFB4eHh4eHh4eHh4eHh4e
+        Hh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4e/8AAEQgAHAAgAwEiAAIRAQMRAf/EABkA
+        AQACAwAAAAAAAAAAAAAAAAcEBQMGCP/EACgQAAICAQMDAwQDAAAAAAAAAAECAwQRAAUGEiFRBzFhEyIj
+        gTJBkf/EABcBAAMBAAAAAAAAAAAAAAAAAAABBAP/xAAeEQABBQADAQEAAAAAAAAAAAABAAIDBBESUbFB
+        If/aAAwDAQACEQMRAD8A7LHcZ1UT7gyXbMRnZRHIFAAXt9inx8nWHmF2eltdqaC5JVaClPZDIEOTGoIz
+        1KRjvoofku9i1ad7Ne0ZJS6yu6oxUAAZCqB7AD9atq03zglvxQXL8dZwa85qXYb7vcrRCZmEjlSCF7/Y
+        x8fGrcaCl5LvRt1pI7Nap9OUO0qMrsq4IOAykZwSO+lniF2e7tVWee5JZeenBZLOEGDIpJA6QPGi1TfA
+        AXfUqV6Oy4tYdz9VR6i36tS1SiuGL6NitZidZGwrAmIEH9E6Odu49xHcIpJ6XHdymiSV4etNwsdJZSQc
+        fm9u2njA1HejVeRpGjPU5yxDsMnAHnwBrKCw+HeLiN6JConrsmzk0HOwD6g/cOPcR2+KOa7x7c4YnmSE
+        u242MKWOBn83b+/80ieml0W5LiRmBoYIIIozB/AKGm6VGSfZekHue+tsWjVWRZBG3UhypLscdsefk6kg
+        Ae2lPO+Yjk4nOyT6nXgZCDxaBvQA8X//2Q==
+</value>
+  </data>
+  <data name="bPrint2.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="bPrint2.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="bPrint2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1097, 317</value>
+  </data>
+  <data name="bPrint2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>40, 35</value>
+  </data>
+  <data name="bPrint2.TabIndex" type="System.Int32, mscorlib">
+    <value>154</value>
+  </data>
+  <data name="bPrint2.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;bPrint2.Name" xml:space="preserve">
+    <value>bPrint2</value>
+  </data>
+  <data name="&gt;&gt;bPrint2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;bPrint2.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;bPrint2.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="bPrint.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Right</value>
+  </data>
+  <data name="bPrint.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        /9j/4AAQSkZJRgABAQEASABIAAD/4QBeRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAZKG
+        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD//gAU
+        Q3JlYXRlZCB3aXRoIEdJTVAA/9sAQwAFAwQEBAMFBAQEBQUFBgcMCAcHBwcPCwsJDBEPEhIRDxERExYc
+        FxMUGhURERghGBodHR8fHxMXIiQiHiQcHh8e/9sAQwEFBQUHBgcOCAgOHhQRFB4eHh4eHh4eHh4eHh4e
+        Hh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4e/8AAEQgAHAAgAwEiAAIRAQMRAf/EABkA
+        AQACAwAAAAAAAAAAAAAAAAcEBQMGCP/EACgQAAICAQMDAwQDAAAAAAAAAAECAwQRAAUGEiFRBzFhEyIj
+        gTJBkf/EABcBAAMBAAAAAAAAAAAAAAAAAAABBAP/xAAeEQABBQADAQEAAAAAAAAAAAABAAIDBBESUbFB
+        If/aAAwDAQACEQMRAD8A7LHcZ1UT7gyXbMRnZRHIFAAXt9inx8nWHmF2eltdqaC5JVaClPZDIEOTGoIz
+        1KRjvoofku9i1ad7Ne0ZJS6yu6oxUAAZCqB7AD9atq03zglvxQXL8dZwa85qXYb7vcrRCZmEjlSCF7/Y
+        x8fGrcaCl5LvRt1pI7Nap9OUO0qMrsq4IOAykZwSO+lniF2e7tVWee5JZeenBZLOEGDIpJA6QPGi1TfA
+        AXfUqV6Oy4tYdz9VR6i36tS1SiuGL6NitZidZGwrAmIEH9E6Odu49xHcIpJ6XHdymiSV4etNwsdJZSQc
+        fm9u2njA1HejVeRpGjPU5yxDsMnAHnwBrKCw+HeLiN6JConrsmzk0HOwD6g/cOPcR2+KOa7x7c4YnmSE
+        u242MKWOBn83b+/80ieml0W5LiRmBoYIIIozB/AKGm6VGSfZekHue+tsWjVWRZBG3UhypLscdsefk6kg
+        Ae2lPO+Yjk4nOyT6nXgZCDxaBvQA8X//2Q==
+</value>
+  </data>
+  <data name="bPrint.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="bPrint.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="bPrint.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1096, 19</value>
+  </data>
+  <data name="bPrint.Size" type="System.Drawing.Size, System.Drawing">
+    <value>40, 35</value>
+  </data>
+  <data name="bPrint.TabIndex" type="System.Int32, mscorlib">
+    <value>153</value>
+  </data>
+  <data name="bPrint.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;bPrint.Name" xml:space="preserve">
+    <value>bPrint</value>
+  </data>
+  <data name="&gt;&gt;bPrint.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;bPrint.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;bPrint.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="dataGridViewEffectif.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Right</value>
+  </data>
+  <metadata name="ColDateEff.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="ColDateEff.HeaderText" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="ColDateEff.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <metadata name="ColDatetruncedEff.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="ColDatetruncedEff.HeaderText" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="ColDatetruncedEff.Width" type="System.Int32, mscorlib">
+    <value>170</value>
+  </data>
+  <metadata name="ColNbrHeureEff.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="ColNbrHeureEff.HeaderText" xml:space="preserve">
+    <value>Nombre d'heure</value>
+  </data>
+  <data name="dataGridViewEffectif.Location" type="System.Drawing.Point, System.Drawing">
+    <value>814, 470</value>
+  </data>
+  <data name="dataGridViewEffectif.Size" type="System.Drawing.Size, System.Drawing">
+    <value>322, 110</value>
+  </data>
+  <data name="dataGridViewEffectif.TabIndex" type="System.Int32, mscorlib">
+    <value>152</value>
+  </data>
+  <data name="dataGridViewEffectif.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewEffectif.Name" xml:space="preserve">
+    <value>dataGridViewEffectif</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewEffectif.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridView, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewEffectif.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewEffectif.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="bCancel.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Right</value>
+  </data>
+  <data name="bCancel.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+</value>
+  </data>
+  <data name="bCancel.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="bCancel.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="bCancel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1094, 586</value>
+  </data>
+  <data name="bCancel.Size" type="System.Drawing.Size, System.Drawing">
+    <value>43, 38</value>
+  </data>
+  <data name="bCancel.TabIndex" type="System.Int32, mscorlib">
+    <value>150</value>
+  </data>
+  <data name="bCancel.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="bCancel.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="bCancel.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;bCancel.Name" xml:space="preserve">
+    <value>bCancel</value>
+  </data>
+  <data name="&gt;&gt;bCancel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;bCancel.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;bCancel.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="bValid.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Right</value>
+  </data>
+  <data name="bValid.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+</value>
+  </data>
+  <data name="bValid.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="bValid.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="bValid.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1040, 586</value>
+  </data>
+  <data name="bValid.Size" type="System.Drawing.Size, System.Drawing">
+    <value>43, 38</value>
+  </data>
+  <data name="bValid.TabIndex" type="System.Int32, mscorlib">
+    <value>149</value>
+  </data>
+  <data name="bValid.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="bValid.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="bValid.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;bValid.Name" xml:space="preserve">
+    <value>bValid</value>
+  </data>
+  <data name="&gt;&gt;bValid.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;bValid.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;bValid.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="dataGridViewTimeLigne.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Right</value>
+  </data>
+  <metadata name="ColDatetime.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="ColDatetime.HeaderText" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="ColDatetime.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <metadata name="ColDateTrunced.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="ColDateTrunced.HeaderText" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="ColDateTrunced.Width" type="System.Int32, mscorlib">
+    <value>170</value>
+  </data>
+  <metadata name="ColNbrHeure.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="ColNbrHeure.HeaderText" xml:space="preserve">
+    <value>Nombre d'heure</value>
+  </data>
+  <data name="dataGridViewTimeLigne.Location" type="System.Drawing.Point, System.Drawing">
+    <value>814, 470</value>
+  </data>
+  <data name="dataGridViewTimeLigne.Size" type="System.Drawing.Size, System.Drawing">
+    <value>322, 110</value>
+  </data>
+  <data name="dataGridViewTimeLigne.TabIndex" type="System.Int32, mscorlib">
+    <value>148</value>
+  </data>
+  <data name="dataGridViewTimeLigne.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewTimeLigne.Name" xml:space="preserve">
+    <value>dataGridViewTimeLigne</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewTimeLigne.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridView, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewTimeLigne.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewTimeLigne.ZOrder" xml:space="preserve">
+    <value>8</value>
+  </data>
+  <data name="bAddEffDispo.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Right</value>
+  </data>
+  <data name="bAddEffDispo.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 10pt, style=Bold</value>
+  </data>
+  <data name="bAddEffDispo.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+</value>
+  </data>
+  <data name="bAddEffDispo.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="bAddEffDispo.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="bAddEffDispo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>814, 385</value>
+  </data>
+  <data name="bAddEffDispo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>256, 62</value>
+  </data>
+  <data name="bAddEffDispo.TabIndex" type="System.Int32, mscorlib">
+    <value>147</value>
+  </data>
+  <data name="bAddEffDispo.Text" xml:space="preserve">
+    <value>Effectifs disponible</value>
+  </data>
+  <data name="bAddEffDispo.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="bAddEffDispo.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;bAddEffDispo.Name" xml:space="preserve">
+    <value>bAddEffDispo</value>
+  </data>
+  <data name="&gt;&gt;bAddEffDispo.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;bAddEffDispo.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;bAddEffDispo.ZOrder" xml:space="preserve">
+    <value>9</value>
+  </data>
+  <data name="bAddTimeLine.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Right</value>
+  </data>
+  <data name="bAddTimeLine.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 10pt, style=Bold</value>
+  </data>
+  <data name="bAddTimeLine.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        /9j/4AAQSkZJRgABAQEASABIAAD/4QBeRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAZKG
+        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD//gAU
+        Q3JlYXRlZCB3aXRoIEdJTVAA/9sAQwABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+        AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/9sAQwEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+        AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/8AAEQgAHQAdAwEiAAIRAQMRAf/EABkA
+        AQACAwAAAAAAAAAAAAAAAAkICgUGB//EACYQAAEFAQACAQMFAQAAAAAAAAUBAgMEBgcIERIAExUJFBYh
+        IjH/xAAYAQACAwAAAAAAAAAAAAAAAAAGBwQFCP/EAB8RAAIDAQEBAQEBAQAAAAAAAAMEAQIFBgcTEhQA
+        Ff/aAAwDAQACEQMRAD8AuweSfkpi/HAGAImxul22z2pt2Y5nyTA0KhjonStS2hLfnF5gfeuCxVOoNFQz
+        EdPp9KaAZTKBkUodPD2OqQXz7NeVXmekte2f6F4H+Ncl6il2lz3eBeid5O1lVfTZ7HQIO3+Lowmxi/1M
+        4Pz6Wk+R6tqELUEUdizz/wAgNuSKeZ/ajE0cK6LIbHx88POVfmC9igKDVOqguRdD0RcMslYxCJv7vY94
+        yond3hYtpg7l+SZ0XEj0Fo9yK+MfGN5yi7vru7mzE/8AJoMlSF1s5oC2h+z+Bs6+YhMQum85mpvnaU9T
+        iRkUNt0605LEr1klVX5q0ut9D7vv9TleIYNzvNcy+zkbfVjXVYorqhTu2MLITsUZYly9LLL0WhZcFZ+h
+        7sl+UQrY2djo93Qz8ozIUc18yJTqyQIk7Bg1fvoGUimgxZ0ijo01hHABeF/0WzP0mg45Yjzm6LhDeeB+
+        WGKwojE7IjnweZ8m+MGDBTjjNGeu/sQ4/qeP0sNnU8Zp6IlZG0MjrG6jpeDKlHTDtDscNZ/YIXU+FWrE
+        1WuV6f37cqoqq75Kjvl6a1EcjvaOT4oqORUVEVF+g36xyXY8SyuSzPYK3PdPgewG7HFzAmvqTZatpWW+
+        cbPUXaJfPEMWIgdXLgMKbrtjplZCUJWyJdVlWEYxEQH9PvVaHV+JHLf5SUKnzeIvdM4za0h67KTP6qDg
+        fW93xAdrT5OeezOSO6sZz6nojRGeZ814mTtWpUZJK5jbzyTvOt1NXY4fv80qHUYqC+uO5/55O1lOHkID
+        GuoSy5IJWKHBf5LsVHeRtUKaJL/p3J9C+fWa57XqcTy6FHxAcgUvLjmwP0Jk4hChupBn/pVYKMZ4DX5F
+        re0/exN/qf8AHtPzzv7eyUIy8fPeslsHqPzokgVHPyPfcDRyObGW7BEVJUmBEzOc55yojhykdpZrBrBG
+        6DWsvfhPlkfCnz5zHISHV6PlF1vsRqmbp4e1g3Fcv3rt61bMFvdw7Z0BLH5nf1M7A6N2RetS1cG1nN+3
+        O1yR+la9+1yGa3QEjktiCEajM6OJ44uBO0ISQghTWB8qw3qNn5Q2mtfEskSPRrYZvtWI2pPC2RTgOfpN
+        +Npm0y9n9V2fADpYY0hz2a12cLjKjXMarEiudDxW50UiMT3/AIsHZofbnJHDFE2KGIB6ryP0nlfTnPUf
+        JdbJcW3GH3N3i+o29nJxP+3oZoMtjT/OeQwdGtl1hsKCYDUuc3c/88yFi8CW3Sea+gYncG7fzZ3MbDps
+        MOP83uab6SFX21LKtM2CM40Wgze12Vaz82FWTFtH2oS00B4r0nr3WquLpa/Wdb6toZztAlj8cZ122OWb
+        XQjWdIhmRZfJnSj2jjl4WbNgasdsbWaBpEysliFtCEuiWp/E3kRPhfj1zbm2guVyOtHDzGi3hGnNJYpE
+        OkdB0xvofSL9GxNHFNPQu7vVaG1SnnjZPLVlhknT7rn/AFoHC/CvgfjqXdosTm7pbbpTrUH77Zk5tBqo
+        6duxNDJAKf8ACmDzLJ0e9pJmWBhYzFdsEBSO1+3jk+pisb8Go32ioir69J69NVyq1PXtf+IqIvr03+v8
+        ta301Cjwnxrf8/Y2+s7noCdD2vTLjTv+dHQ1E8TEDoO6a+YvoaJrsvW/qeJH1sOglVALoqx8hze5B5J5
+        lt8dfR3+u1o1ul11xJxUbrugDNQGazBFqtPXvYxiGsKk2BFFxKriXH9YrBZ//9k=
+</value>
+  </data>
+  <data name="bAddTimeLine.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="bAddTimeLine.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="bAddTimeLine.Location" type="System.Drawing.Point, System.Drawing">
+    <value>814, 319</value>
+  </data>
+  <data name="bAddTimeLine.Size" type="System.Drawing.Size, System.Drawing">
+    <value>256, 60</value>
+  </data>
+  <data name="bAddTimeLine.TabIndex" type="System.Int32, mscorlib">
+    <value>146</value>
+  </data>
+  <data name="bAddTimeLine.Text" xml:space="preserve">
+    <value>Temps d'arrêt de la ligne</value>
+  </data>
+  <data name="bAddTimeLine.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="bAddTimeLine.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;bAddTimeLine.Name" xml:space="preserve">
+    <value>bAddTimeLine</value>
+  </data>
+  <data name="&gt;&gt;bAddTimeLine.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;bAddTimeLine.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;bAddTimeLine.ZOrder" xml:space="preserve">
+    <value>10</value>
+  </data>
+  <data name="GraphTemps.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Bottom, Left, Right</value>
+  </data>
+  <data name="GraphTemps.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 340</value>
+  </data>
+  <data name="GraphTemps.Size" type="System.Drawing.Size, System.Drawing">
+    <value>799, 284</value>
+  </data>
+  <data name="GraphTemps.TabIndex" type="System.Int32, mscorlib">
+    <value>145</value>
+  </data>
+  <data name="GraphTemps.Text" xml:space="preserve">
+    <value>chart1</value>
+  </data>
+  <data name="bLoadGraph.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 10pt, style=Bold</value>
+  </data>
+  <data name="bLoadGraph.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+        9dcHGIeEAnMKHnn/2Q==
+</value>
+  </data>
+  <data name="bLoadGraph.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="bLoadGraph.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="bLoadGraph.Location" type="System.Drawing.Point, System.Drawing">
+    <value>365, 15</value>
+  </data>
+  <data name="bLoadGraph.Size" type="System.Drawing.Size, System.Drawing">
+    <value>213, 36</value>
+  </data>
+  <data name="bLoadGraph.TabIndex" type="System.Int32, mscorlib">
+    <value>144</value>
+  </data>
+  <data name="bLoadGraph.Text" xml:space="preserve">
+    <value>Actualiser graphique</value>
+  </data>
+  <data name="bLoadGraph.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;bLoadGraph.Name" xml:space="preserve">
+    <value>bLoadGraph</value>
+  </data>
+  <data name="&gt;&gt;bLoadGraph.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;bLoadGraph.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;bLoadGraph.ZOrder" xml:space="preserve">
+    <value>12</value>
+  </data>
+  <data name="dtpFin.Location" type="System.Drawing.Point, System.Drawing">
+    <value>71, 34</value>
+  </data>
+  <data name="dtpFin.Size" type="System.Drawing.Size, System.Drawing">
+    <value>289, 23</value>
+  </data>
+  <data name="dtpFin.TabIndex" type="System.Int32, mscorlib">
+    <value>143</value>
+  </data>
+  <data name="&gt;&gt;dtpFin.Name" xml:space="preserve">
+    <value>dtpFin</value>
+  </data>
+  <data name="&gt;&gt;dtpFin.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DateTimePicker, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;dtpFin.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;dtpFin.ZOrder" xml:space="preserve">
+    <value>13</value>
+  </data>
+  <data name="Lfin.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="Lfin.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 10pt, style=Bold</value>
+  </data>
+  <data name="Lfin.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="Lfin.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 37</value>
+  </data>
+  <data name="Lfin.Size" type="System.Drawing.Size, System.Drawing">
+    <value>35, 17</value>
+  </data>
+  <data name="Lfin.TabIndex" type="System.Int32, mscorlib">
+    <value>142</value>
+  </data>
+  <data name="Lfin.Text" xml:space="preserve">
+    <value>Fin:</value>
+  </data>
+  <data name="&gt;&gt;Lfin.Name" xml:space="preserve">
+    <value>Lfin</value>
+  </data>
+  <data name="&gt;&gt;Lfin.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Lfin.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;Lfin.ZOrder" xml:space="preserve">
+    <value>14</value>
+  </data>
+  <data name="dtpDebut.Location" type="System.Drawing.Point, System.Drawing">
+    <value>71, 6</value>
+  </data>
+  <data name="dtpDebut.Size" type="System.Drawing.Size, System.Drawing">
+    <value>289, 23</value>
+  </data>
+  <data name="dtpDebut.TabIndex" type="System.Int32, mscorlib">
+    <value>141</value>
+  </data>
+  <data name="&gt;&gt;dtpDebut.Name" xml:space="preserve">
+    <value>dtpDebut</value>
+  </data>
+  <data name="&gt;&gt;dtpDebut.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DateTimePicker, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;dtpDebut.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;dtpDebut.ZOrder" xml:space="preserve">
+    <value>15</value>
+  </data>
+  <data name="LDebut.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LDebut.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 10pt, style=Bold</value>
+  </data>
+  <data name="LDebut.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LDebut.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 11</value>
+  </data>
+  <data name="LDebut.Size" type="System.Drawing.Size, System.Drawing">
+    <value>56, 17</value>
+  </data>
+  <data name="LDebut.TabIndex" type="System.Int32, mscorlib">
+    <value>140</value>
+  </data>
+  <data name="LDebut.Text" xml:space="preserve">
+    <value>Début:</value>
+  </data>
+  <data name="&gt;&gt;LDebut.Name" xml:space="preserve">
+    <value>LDebut</value>
+  </data>
+  <data name="&gt;&gt;LDebut.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;LDebut.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;LDebut.ZOrder" xml:space="preserve">
+    <value>16</value>
+  </data>
+  <data name="grpDetail.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Right</value>
+  </data>
+  <data name="lPlanifDate.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lPlanifDate.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 8pt</value>
+  </data>
+  <data name="lPlanifDate.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lPlanifDate.Location" type="System.Drawing.Point, System.Drawing">
+    <value>21, 67</value>
+  </data>
+  <data name="lPlanifDate.Size" type="System.Drawing.Size, System.Drawing">
+    <value>95, 13</value>
+  </data>
+  <data name="lPlanifDate.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="lPlanifDate.Text" xml:space="preserve">
+    <value>Date planification :</value>
+  </data>
+  <data name="&gt;&gt;lPlanifDate.Name" xml:space="preserve">
+    <value>lPlanifDate</value>
+  </data>
+  <data name="&gt;&gt;lPlanifDate.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lPlanifDate.Parent" xml:space="preserve">
+    <value>grpDetail</value>
+  </data>
+  <data name="&gt;&gt;lPlanifDate.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="LQtyAconsommer.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LQtyAconsommer.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 8pt</value>
+  </data>
+  <data name="LQtyAconsommer.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LQtyAconsommer.Location" type="System.Drawing.Point, System.Drawing">
+    <value>21, 169</value>
+  </data>
+  <data name="LQtyAconsommer.Size" type="System.Drawing.Size, System.Drawing">
+    <value>119, 13</value>
+  </data>
+  <data name="LQtyAconsommer.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="LQtyAconsommer.Text" xml:space="preserve">
+    <value>Quantité a consommer :</value>
+  </data>
+  <data name="&gt;&gt;LQtyAconsommer.Name" xml:space="preserve">
+    <value>LQtyAconsommer</value>
+  </data>
+  <data name="&gt;&gt;LQtyAconsommer.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;LQtyAconsommer.Parent" xml:space="preserve">
+    <value>grpDetail</value>
+  </data>
+  <data name="&gt;&gt;LQtyAconsommer.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="LQtyConsommee.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LQtyConsommee.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 8pt</value>
+  </data>
+  <data name="LQtyConsommee.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LQtyConsommee.Location" type="System.Drawing.Point, System.Drawing">
+    <value>21, 169</value>
+  </data>
+  <data name="LQtyConsommee.Size" type="System.Drawing.Size, System.Drawing">
+    <value>113, 13</value>
+  </data>
+  <data name="LQtyConsommee.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
+  <data name="LQtyConsommee.Text" xml:space="preserve">
+    <value>Quantité consommée :</value>
+  </data>
+  <data name="&gt;&gt;LQtyConsommee.Name" xml:space="preserve">
+    <value>LQtyConsommee</value>
+  </data>
+  <data name="&gt;&gt;LQtyConsommee.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;LQtyConsommee.Parent" xml:space="preserve">
+    <value>grpDetail</value>
+  </data>
+  <data name="&gt;&gt;LQtyConsommee.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="LtempsGraissage.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LtempsGraissage.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 8pt</value>
+  </data>
+  <data name="LtempsGraissage.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LtempsGraissage.Location" type="System.Drawing.Point, System.Drawing">
+    <value>21, 146</value>
+  </data>
+  <data name="LtempsGraissage.Size" type="System.Drawing.Size, System.Drawing">
+    <value>108, 13</value>
+  </data>
+  <data name="LtempsGraissage.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="LtempsGraissage.Text" xml:space="preserve">
+    <value>Temps de graissage :</value>
+  </data>
+  <data name="&gt;&gt;LtempsGraissage.Name" xml:space="preserve">
+    <value>LtempsGraissage</value>
+  </data>
+  <data name="&gt;&gt;LtempsGraissage.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;LtempsGraissage.Parent" xml:space="preserve">
+    <value>grpDetail</value>
+  </data>
+  <data name="&gt;&gt;LtempsGraissage.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="LpointPlanifie.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LpointPlanifie.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 8pt</value>
+  </data>
+  <data name="LpointPlanifie.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LpointPlanifie.Location" type="System.Drawing.Point, System.Drawing">
+    <value>21, 94</value>
+  </data>
+  <data name="LpointPlanifie.Size" type="System.Drawing.Size, System.Drawing">
+    <value>83, 13</value>
+  </data>
+  <data name="LpointPlanifie.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="LpointPlanifie.Text" xml:space="preserve">
+    <value>Points planifiés :</value>
+  </data>
+  <data name="&gt;&gt;LpointPlanifie.Name" xml:space="preserve">
+    <value>LpointPlanifie</value>
+  </data>
+  <data name="&gt;&gt;LpointPlanifie.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;LpointPlanifie.Parent" xml:space="preserve">
+    <value>grpDetail</value>
+  </data>
+  <data name="&gt;&gt;LpointPlanifie.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="LpointRetard.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LpointRetard.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 8pt</value>
+  </data>
+  <data name="LpointRetard.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LpointRetard.Location" type="System.Drawing.Point, System.Drawing">
+    <value>21, 117</value>
+  </data>
+  <data name="LpointRetard.Size" type="System.Drawing.Size, System.Drawing">
+    <value>87, 13</value>
+  </data>
+  <data name="LpointRetard.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="LpointRetard.Text" xml:space="preserve">
+    <value>Points en retard :</value>
+  </data>
+  <data name="&gt;&gt;LpointRetard.Name" xml:space="preserve">
+    <value>LpointRetard</value>
+  </data>
+  <data name="&gt;&gt;LpointRetard.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;LpointRetard.Parent" xml:space="preserve">
+    <value>grpDetail</value>
+  </data>
+  <data name="&gt;&gt;LpointRetard.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="LpointNonRealise.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LpointNonRealise.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 8pt</value>
+  </data>
+  <data name="LpointNonRealise.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LpointNonRealise.Location" type="System.Drawing.Point, System.Drawing">
+    <value>21, 94</value>
+  </data>
+  <data name="LpointNonRealise.Size" type="System.Drawing.Size, System.Drawing">
+    <value>101, 13</value>
+  </data>
+  <data name="LpointNonRealise.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="LpointNonRealise.Text" xml:space="preserve">
+    <value>Points non réalisés :</value>
+  </data>
+  <data name="&gt;&gt;LpointNonRealise.Name" xml:space="preserve">
+    <value>LpointNonRealise</value>
+  </data>
+  <data name="&gt;&gt;LpointNonRealise.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;LpointNonRealise.Parent" xml:space="preserve">
+    <value>grpDetail</value>
+  </data>
+  <data name="&gt;&gt;LpointNonRealise.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="LpointsRealise.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LpointsRealise.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 8pt</value>
+  </data>
+  <data name="LpointsRealise.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LpointsRealise.Location" type="System.Drawing.Point, System.Drawing">
+    <value>21, 117</value>
+  </data>
+  <data name="LpointsRealise.Size" type="System.Drawing.Size, System.Drawing">
+    <value>80, 13</value>
+  </data>
+  <data name="LpointsRealise.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="LpointsRealise.Text" xml:space="preserve">
+    <value>Points réalisés :</value>
+  </data>
+  <data name="&gt;&gt;LpointsRealise.Name" xml:space="preserve">
+    <value>LpointsRealise</value>
+  </data>
+  <data name="&gt;&gt;LpointsRealise.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;LpointsRealise.Parent" xml:space="preserve">
+    <value>grpDetail</value>
+  </data>
+  <data name="&gt;&gt;LpointsRealise.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="grpDetail.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 10pt</value>
+  </data>
+  <data name="grpDetail.Location" type="System.Drawing.Point, System.Drawing">
+    <value>859, 71</value>
+  </data>
+  <data name="grpDetail.Size" type="System.Drawing.Size, System.Drawing">
+    <value>278, 199</value>
+  </data>
+  <data name="grpDetail.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="grpDetail.Text" xml:space="preserve">
+    <value>Détails</value>
+  </data>
+  <data name="&gt;&gt;grpDetail.Name" xml:space="preserve">
+    <value>grpDetail</value>
+  </data>
+  <data name="&gt;&gt;grpDetail.Type" xml:space="preserve">
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;grpDetail.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;grpDetail.ZOrder" xml:space="preserve">
+    <value>17</value>
+  </data>
+  <data name="GraphMensuel.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left, Right</value>
+  </data>
+  <data name="GraphMensuel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 61</value>
+  </data>
+  <data name="GraphMensuel.Size" type="System.Drawing.Size, System.Drawing">
+    <value>802, 272</value>
+  </data>
+  <data name="GraphMensuel.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="GraphMensuel.Text" xml:space="preserve">
+    <value>chart1</value>
+  </data>
+  <data name="tabPage2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 25</value>
+  </data>
+  <data name="tabPage2.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 3, 3, 3</value>
+  </data>
+  <data name="tabPage2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1177, 630</value>
+  </data>
+  <data name="tabPage2.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="tabPage2.Text" xml:space="preserve">
+    <value>Graphique</value>
+  </data>
+  <data name="&gt;&gt;tabPage2.Name" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;tabPage2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tabPage2.Parent" xml:space="preserve">
+    <value>tabControl1</value>
+  </data>
+  <data name="&gt;&gt;tabPage2.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="tabControl1.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 10pt</value>
+  </data>
+  <data name="tabControl1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>12, 12</value>
+  </data>
+  <data name="tabControl1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1185, 659</value>
+  </data>
+  <data name="tabControl1.TabIndex" type="System.Int32, mscorlib">
+    <value>12</value>
+  </data>
+  <data name="&gt;&gt;tabControl1.Name" xml:space="preserve">
+    <value>tabControl1</value>
+  </data>
+  <data name="&gt;&gt;tabControl1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabControl, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tabControl1.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;tabControl1.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <metadata name="tRANSPONDERSTableAdapter.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>613, 17</value>
+  </metadata>
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
+    <value>6, 13</value>
+  </data>
+  <data name="$this.AutoScroll" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
+    <value>1196, 683</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Agenda</value>
+  </data>
+  <data name="&gt;&gt;transponderIDDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>transponderIDDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;transponderIDDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;drawingNumberDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>drawingNumberDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;drawingNumberDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;nippleRefDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>nippleRefDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;nippleRefDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;transponderNameDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>transponderNameDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;transponderNameDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pointTypeDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>pointTypeDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;pointTypeDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;greaseQuantityDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>greaseQuantityDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;greaseQuantityDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;greaseUnitDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>greaseUnitDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;greaseUnitDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;intervalDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>intervalDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;intervalDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;intervalUnitDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>intervalUnitDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;intervalUnitDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;intervalToleranceDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>intervalToleranceDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;intervalToleranceDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;firstFillingDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>firstFillingDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;firstFillingDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;commentDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>commentDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;commentDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;statusDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>statusDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;statusDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;refPressureDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>refPressureDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;refPressureDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;realPressureDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>realPressureDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;realPressureDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;creationDateDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>creationDateDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;creationDateDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lubricantsIDDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>lubricantsIDDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;lubricantsIDDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;roadsIDDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>roadsIDDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;roadsIDDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;rFIDDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>rFIDDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;rFIDDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;componentIDDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>componentIDDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;componentIDDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;machineStatusDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>machineStatusDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;machineStatusDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lastLubricationDateDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>lastLubricationDateDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;lastLubricationDateDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;categorieDataGridViewTextBoxColumn.Name" xml:space="preserve">
+    <value>categorieDataGridViewTextBoxColumn</value>
+  </data>
+  <data name="&gt;&gt;categorieDataGridViewTextBoxColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tRANSPONDERSBindingSource.Name" xml:space="preserve">
+    <value>tRANSPONDERSBindingSource</value>
+  </data>
+  <data name="&gt;&gt;tRANSPONDERSBindingSource.Type" xml:space="preserve">
+    <value>System.Windows.Forms.BindingSource, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;mINTDataSet.Name" xml:space="preserve">
+    <value>mINTDataSet</value>
+  </data>
+  <data name="&gt;&gt;mINTDataSet.Type" xml:space="preserve">
+    <value>Project_Mint.MINTDataSet, MINTDataSet.Designer.cs, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;ColSchedule.Name" xml:space="preserve">
+    <value>ColSchedule</value>
+  </data>
+  <data name="&gt;&gt;ColSchedule.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ColGroup.Name" xml:space="preserve">
+    <value>ColGroup</value>
+  </data>
+  <data name="&gt;&gt;ColGroup.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ColMach.Name" xml:space="preserve">
+    <value>ColMach</value>
+  </data>
+  <data name="&gt;&gt;ColMach.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ColComp.Name" xml:space="preserve">
+    <value>ColComp</value>
+  </data>
+  <data name="&gt;&gt;ColComp.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ColNipple.Name" xml:space="preserve">
+    <value>ColNipple</value>
+  </data>
+  <data name="&gt;&gt;ColNipple.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ColDateEff.Name" xml:space="preserve">
+    <value>ColDateEff</value>
+  </data>
+  <data name="&gt;&gt;ColDateEff.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ColDatetruncedEff.Name" xml:space="preserve">
+    <value>ColDatetruncedEff</value>
+  </data>
+  <data name="&gt;&gt;ColDatetruncedEff.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ColNbrHeureEff.Name" xml:space="preserve">
+    <value>ColNbrHeureEff</value>
+  </data>
+  <data name="&gt;&gt;ColNbrHeureEff.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ColDatetime.Name" xml:space="preserve">
+    <value>ColDatetime</value>
+  </data>
+  <data name="&gt;&gt;ColDatetime.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ColDateTrunced.Name" xml:space="preserve">
+    <value>ColDateTrunced</value>
+  </data>
+  <data name="&gt;&gt;ColDateTrunced.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ColNbrHeure.Name" xml:space="preserve">
+    <value>ColNbrHeure</value>
+  </data>
+  <data name="&gt;&gt;ColNbrHeure.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tRANSPONDERSTableAdapter.Name" xml:space="preserve">
+    <value>tRANSPONDERSTableAdapter</value>
+  </data>
+  <data name="&gt;&gt;tRANSPONDERSTableAdapter.Type" xml:space="preserve">
+    <value>Project_Mint.MINTDataSetTableAdapters.TRANSPONDERSTableAdapter, MINTDataSet.Designer.cs, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;$this.Name" xml:space="preserve">
+    <value>Calendar</value>
+  </data>
+  <data name="&gt;&gt;$this.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+</root>

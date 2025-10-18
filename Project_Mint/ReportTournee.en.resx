@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ColAction" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="ColCompName" xml:space="preserve">
+    <value>Machine/equipment</value>
+  </data>
+  <data name="ColError" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="ColErrorCode" xml:space="preserve">
+    <value>Error code</value>
+  </data>
+  <data name="ColMachineName" xml:space="preserve">
+    <value>Line/section</value>
+  </data>
+  <data name="ColNbrConnect" xml:space="preserve">
+    <value>Number of connection</value>
+  </data>
+  <data name="ColNippleName" xml:space="preserve">
+    <value>Component/nipple</value>
+  </data>
+  <data name="ColPress" xml:space="preserve">
+    <value>Max. measured</value>
+  </data>
+  <data name="ColQty" xml:space="preserve">
+    <value>Quantity injected</value>
+  </data>
+  <data name="ColRFID" xml:space="preserve">
+    <value>RFID</value>
+  </data>
+  <data name="ColTagID" xml:space="preserve">
+    <value>Component/nipple ID</value>
+  </data>
+  <data name="ColTime" xml:space="preserve">
+    <value>Duration lubrication</value>
+  </data>
+  <data name="gbError" xml:space="preserve">
+    <value>Error Description</value>
+  </data>
+  <data name="grbSearch" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="groupBoxRemarques" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="LAction" xml:space="preserve">
+    <value>Corrective Action:</value>
+  </data>
+  <data name="LAdd" xml:space="preserve">
+    <value>List of tags added to the tour:</value>
+  </data>
+  <data name="LAnomalie" xml:space="preserve">
+    <value>List of anomalies encountered during the tour of Grease:</value>
+  </data>
+  <data name="LDate" xml:space="preserve">
+    <value>Date of tour:</value>
+  </data>
+  <data name="LEff" xml:space="preserve">
+    <value>List of tags recognized by the grease pump:</value>
+  </data>
+  <data name="LListe" xml:space="preserve">
+    <value>List of reports:</value>
+  </data>
+  <data name="LOublie" xml:space="preserve">
+    <value>List of tags left in the tour:</value>
+  </data>
+  <data name="LRaison" xml:space="preserve">
+    <value>Reason:</value>
+  </data>
+  <data name="LTitle" xml:space="preserve">
+    <value>REPORT OF TOURS</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="pictureBox1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+</value>
+  </data>
+  <data name="tabAnomalies" xml:space="preserve">
+    <value>Fault </value>
+  </data>
+  <data name="tabPage1" xml:space="preserve">
+    <value>Performed</value>
+  </data>
+  <data name="tabPage2" xml:space="preserve">
+    <value>Add tag</value>
+  </data>
+  <data name="tabPage3" xml:space="preserve">
+    <value>Not performed</value>
+  </data>
+  <data name="WriteError" xml:space="preserve">
+    <value>Write error.</value>
+  </data>
+  <data name="WriteTagError" xml:space="preserve">
+    <value>Tag rewrite error.</value>
+  </data>
+  <data name="PrintQuestion" xml:space="preserve">
+    <value>Do you want to print the report data?</value>
+  </data>
+  <data name="bDetailGraph" xml:space="preserve">
+    <value>Graph details</value>
+  </data>
+  <data name="bExportExcel" xml:space="preserve">
+    <value>Report export</value>
+  </data>
+  <data name="bSendEMail" xml:space="preserve">
+    <value>Send E-Mail</value>
+  </data>
+  <data name="gbLengende" xml:space="preserve">
+    <value>Legend</value>
+  </data>
+  <data name="LlisteAnomalie" xml:space="preserve">
+    <value>List of anomalies:</value>
+  </data>
+  <data name="LNbrPoints" xml:space="preserve">
+    <value>Total points:</value>
+  </data>
+  <data name="LNomGraisseur" xml:space="preserve">
+    <value>Lubricator name:</value>
+  </data>
+  <data name="LQty" xml:space="preserve">
+    <value>Too greased :</value>
+  </data>
+  <data name="lQtyFaible" xml:space="preserve">
+    <value>Little greased :</value>
+  </data>
+  <data name="lTemps" xml:space="preserve">
+    <value>Lubrication time:</value>
+  </data>
+  <data name="ColGraisseurEff" xml:space="preserve">
+    <value>Lubricator name</value>
+  </data>
+  <data name="ColIdGraisseur" xml:space="preserve">
+    <value>Id</value>
+  </data>
+  <data name="ColNameUser" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="ColPressNomEff" xml:space="preserve">
+    <value>Nominal pressure</value>
+  </data>
+  <data name="ColQtyBouchEff" xml:space="preserve">
+    <value>Quantity cap</value>
+  </data>
+  <data name="ColQtyFuiteEff" xml:space="preserve">
+    <value>Quantity leak</value>
+  </data>
+  <data name="ColQtyNomEff" xml:space="preserve">
+    <value>Nominal quantity</value>
+  </data>
+  <data name="ColQtyTot" xml:space="preserve">
+    <value>Total quantity injected</value>
+  </data>
+  <data name="ColRemarque" xml:space="preserve">
+    <value>Anomaly</value>
+  </data>
+  <data name="ColTolGraisseEff" xml:space="preserve">
+    <value>Grease tolerance</value>
+  </data>
+  <data name="ColTolPressEff" xml:space="preserve">
+    <value>Pressure tolerance</value>
+  </data>
+  <data name="groupBox3" xml:space="preserve">
+    <value>Legend</value>
+  </data>
+  <data name="lProg" xml:space="preserve">
+    <value>Programming a tag
+not erased:</value>
+  </data>
+  <data name="lTotPoint" xml:space="preserve">
+    <value>Total point made​​:</value>
+  </data>
+  <data name="tabPage4" xml:space="preserve">
+    <value>Users/Lubricators</value>
+  </data>
+  <data name="LNumSerieModule" xml:space="preserve">
+    <value>N° serial module:</value>
+  </data>
+  <data name="lComment" xml:space="preserve">
+    <value>Commentaire :</value>
+  </data>
+  <data name="ErrorSelection" xml:space="preserve">
+    <value>Please select a report from the list.</value>
+  </data>
+  <data name="Information" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="ColumnComment" xml:space="preserve">
+    <value>Comment(s)</value>
+  </data>
+  <data name="bGenRapport" xml:space="preserve">
+    <value>Report generation</value>
+  </data>
+  <data name="ErrorSelectionDate" xml:space="preserve">
+    <value>Please select a report and a date.</value>
+  </data>
+  <data name="tabPage5" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="SaveComplete" xml:space="preserve">
+    <value>Saved successfully</value>
+  </data>
+  <data name="XLS_ANOMALIES" xml:space="preserve">
+    <value>Anomaly :</value>
+  </data>
+  <data name="XLS_ANOMALIES_ANOMALIE" xml:space="preserve">
+    <value>Anomaly</value>
+  </data>
+  <data name="XLS_DATETOURNEE" xml:space="preserve">
+    <value>DATE OF TOUR :</value>
+  </data>
+  <data name="XLS_DUREE_GRAISSAGE" xml:space="preserve">
+    <value>Lubrication time (sec)</value>
+  </data>
+  <data name="XLS_EFF_BOUCHON_GRAISSE" xml:space="preserve">
+    <value>Quantity cap</value>
+  </data>
+  <data name="XLS_EFF_COMMENTAIRE" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="XLS_EFF_COMPOSANT_GRAISSEUR" xml:space="preserve">
+    <value>Component/nipple</value>
+  </data>
+  <data name="XLS_EFF_DUREE_GRAISSAGE" xml:space="preserve">
+    <value>Lubrication time (sec)</value>
+  </data>
+  <data name="XLS_EFF_EFFECTUE" xml:space="preserve">
+    <value>Executed :</value>
+  </data>
+  <data name="XLS_EFF_FUITE_GRAISSE" xml:space="preserve">
+    <value>Quantity leak</value>
+  </data>
+  <data name="XLS_EFF_LIGNE_SECTION" xml:space="preserve">
+    <value>Line/section</value>
+  </data>
+  <data name="XLS_EFF_MACHINE_EQUIPEMENT" xml:space="preserve">
+    <value>Machine/equipment</value>
+  </data>
+  <data name="XLS_EFF_NOM_GRAISSEUR" xml:space="preserve">
+    <value>Lubrificator name</value>
+  </data>
+  <data name="XLS_EFF_NUM" xml:space="preserve">
+    <value>N° :</value>
+  </data>
+  <data name="XLS_EFF_PRESSION_MAX_MESUREE" xml:space="preserve">
+    <value>Max measured pressure (bar)</value>
+  </data>
+  <data name="XLS_EFF_PRESSION_NOMINALE" xml:space="preserve">
+    <value>Nominal Pressure (bar)</value>
+  </data>
+  <data name="XLS_EFF_QTY_NOMINALE" xml:space="preserve">
+    <value>Nominal QTY</value>
+  </data>
+  <data name="XLS_EFF_QTY_REELLE_INJECTEE" xml:space="preserve">
+    <value>Real QTY injected</value>
+  </data>
+  <data name="XLS_EFF_QTY_TOTALE_INJECTEE" xml:space="preserve">
+    <value>Total QTY injected</value>
+  </data>
+  <data name="XLS_EFF_TOLERANCE_GRAISSE" xml:space="preserve">
+    <value>Grease tolerance</value>
+  </data>
+  <data name="XLS_EFF_TOLERANCE_PRESSION" xml:space="preserve">
+    <value>Pressure tolerance (bar)</value>
+  </data>
+  <data name="XLS_IDENTIFIANT" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="XLS_LEGENDE" xml:space="preserve">
+    <value>Legend :</value>
+  </data>
+  <data name="XLS_NOM" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="XLS_NOMGRAISSEUR" xml:space="preserve">
+    <value>Lubricator name :</value>
+  </data>
+  <data name="XLS_NOM_GRAISSEUR" xml:space="preserve">
+    <value>Lubricator name</value>
+  </data>
+  <data name="XLS_NUMMODULE" xml:space="preserve">
+    <value>N° serial module :</value>
+  </data>
+  <data name="XLS_N_EFF_ACTION_CORRECTIVE" xml:space="preserve">
+    <value>Corrective Action</value>
+  </data>
+  <data name="XLS_N_EFF_NF" xml:space="preserve">
+    <value>Not done :</value>
+  </data>
+  <data name="XLS_N_EFF_RAISON" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="XLS_PEUGRAISSE" xml:space="preserve">
+    <value>Slightly greased :</value>
+  </data>
+  <data name="XLS_RAPPORTNUM" xml:space="preserve">
+    <value>REPORT N° :</value>
+  </data>
+  <data name="XLS_REMARQUES" xml:space="preserve">
+    <value>Notes : </value>
+  </data>
+  <data name="XLS_RFID" xml:space="preserve">
+    <value>RFID</value>
+  </data>
+  <data name="XLS_TAG_PROGRAMME" xml:space="preserve">
+    <value>Programmed TAG</value>
+  </data>
+  <data name="XLS_TEMPSDEGRAISSAGE" xml:space="preserve">
+    <value>Lubrication time :</value>
+  </data>
+  <data name="XLS_TOTALAJOUTTAG" xml:space="preserve">
+    <value>List of tags added :</value>
+  </data>
+  <data name="XLS_TOTALANOMALIES" xml:space="preserve">
+    <value>Total of anomalies :</value>
+  </data>
+  <data name="XLS_TOTALPOINTSREALISE" xml:space="preserve">
+    <value>Total point made ​​:</value>
+  </data>
+  <data name="XLS_TROPGRAISSE" xml:space="preserve">
+    <value>Too greased :</value>
+  </data>
+  <data name="XLS_UTILISATEURS_GRAISSEURS" xml:space="preserve">
+    <value>Users/Lubrificator</value>
+  </data>
+</root>

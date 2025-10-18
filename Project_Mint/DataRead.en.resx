@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Attention" xml:space="preserve">
+    <value>CAUTION ! Please disconnect the module !</value>
+  </data>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="button1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+</value>
+  </data>
+  <data name="DisconnectModule" xml:space="preserve">
+    <value>Please disconnect the module before committing...</value>
+  </data>
+  <data name="Information" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="pictureBox1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAADXpJREFUeF7tmnlw
+        G/UVxxvjtjP8x7SddjqllKulwHA13BBwQuKEEAiQEEIoCUlMuEIoDC24HCHkIB2OQK4GCEntBNvybct2
+        fFuyfDuWZSm+5EPHrlZaSbZjy1Kcw9++t8LGDg4EZtbmD3vmO1rv/vb33u+z73fs++3Pfjb9N01gmsA0
+        gWkCk0eguqossqgo/8+FhQVLCgsLY0hrSXRc8NfamsrIyfNkiizlaDPvycvLK21qavJbrdZh0hk+zs/P
+        1+fmaudNkVuTY1abnf7L7OzsbkEQ4PP5YDabFfn9frhcLmi1WrtWm3nh5HgzBVaSNYm319bW4vjx4ygp
+        KfEmJSWtYvExn2toaECyJuneKXBtckxqNImLuJGyLCM3NzcpJSXl4tTU1IvpOJHPGY1GaJIS50+ON5Nk
+        RVecGZmRprkmPVUzPzExIaa6uhr9/f38tB1paWnJLD7u6+tDeXk5qMzTqSmaBWmpmqtLCrU/rUGxOu66
+        35bu/UN86d6LSX8kXRJf+l8S/Zbs/VN88Z5L44v2XB5fuPuK+IJdV8Tnk7LjX6VBvrC9pqZGoMYLzc3N
+        CIVCCAQC4LGAxceDg4OgwRBchssWFBS0Z8W9UqCLuy+x/PD8pIrERZpqzcOautTHko9mLE8xZj2ZYtKu
+        TG3KXZ1qzluTZs5bm2Yh1Wvm/U61Z2svWRYF63oMNy/H6ZYYDLX9C0PtsROr7Q0ItW/AYDAoT5wbPaKh
+        oSGcPHlynPjc2DI8JnC0dNR8iBO23Riy78OQ4wsMOQ9iSDiEITGBpMGQKxmnXfEYlg4AcjKc5TH3qQeg
+        lABYHsIp4/3os34BWbLB4/FMKFEUkZWVBY1Go/xmZGT8IGVmZiI9PR3URWCznduO7BHQJ5TglGMX4PqM
+        ADyjMgDzQzhhWgG/WIeBgQEldCcSA0hISMCaNWuwYsUKLF++/AeJ71m5ciV27tyJ1tbWc9phH/zuNpyw
+        f0EA9k1CBJgfHAXAoc39dyJ1dHRg//79eOGFF7Bu3To888wziImJOS9xWb6HtWXLFmV2OJcd9iEM4HNA
+        3EsA1s5RrQs4qAsMmxchZHpCiYDvAtDb24u2tjYUFRX9aNFAiMrKSnA0fTeAVoRs+zAs7oGjfI2aAB6P
+        Gm56gAAsh1+oVQBwCE6llAiQWgjAXgwLu9SNAKdueRhA43L4CACP1FPZeLbNPvgkmlq7dxOAneoCEBQA
+        CwnA4z89AF2fYtj5CQSDimMAAzhjuh8h4zL4nDXg1Ru/1LS0tIAXOCO/fPxj9EPu57JsW/HBZUGo62MM
+        Oz5UF4CoAFiAoPExeL8G4HA4EBcXhwMHDuDgwYOTpvj4eLDtUQCdH2DY/h+Iag6Cgu5xAjCfACxVAPBI
+        z31wKsU++FxmhDq2E4BtBGC1erOAqACIJgBLCEC1AoDn+/fffx+bN29W5uzJEttk2woAkQBYt2HYthmi
+        QU0A+mVRZxrnIdjwKLyOKvT09CghOJViH7yCCaH2zRju3kgAnlYvAlwKgLkE4JFRALxIobc9UEoLvHCZ
+        LLFNtj0KoG0jhrvehMuwSk0Aj0WdNs5B8OjDowD4dXYEAEOYLLFNth0G0Ihg21s40/kGAVipNoDZBGAx
+        ZHulkstjB6ZS7IMsGBFsjcWZjtcgGZ6ardq7gEu/NOr00SgM1j2oAOB5mNf7W7duxaZNm/Dee++N++Vz
+        P0Qj9090z9nX2CbbZh9kZwOCLf/EmfZ/QKp4UkUAuiWzTx29B4G6RfDYKhTj/ASmUgoARz2Cza/gdNt6
+        dQE4Sh6dM1Q3C4HaMACv14vOzk5lEcSvvpMpXnSxbfZBAXBsA063Pg+3WhHgMW2f0Vmw+L5g1V3or144
+        CkCSJCWXZzKZJlVsk22HAdQhaH6R0nTrCMAKdbqA1LgtolX74Lw+3e3oqbgf7m6Dkt5mB6ZS7IPHXovB
+        pmdxunk1PGoBcBm3RViyFkV7S26FRzcfUle5kgtkB6ZSSk7SXoNBUwxOWZ4iAE+oEwHi0a0R5swHot1F
+        N8NVEg2XSgBEWYDZZ4JDto8D6+URv67uW7DDAKoJwGoC8ARktQAI9VsizBkLo6WCmXAWzYXYqYfb7T5n
+        Vvhc2eLvO1/jq8Te4ztQ6i+E5JHC9dO+YS9llwdef50aax9nk31w26owaFyJU+ZlFAHL1IkAZ91mAnB/
+        tKvgJjgK74PQEQZwPvLQa6vc3q405LvKm71NSOiNg9F7FFk9aWiSG+Gh5a7/yBH00uuvX6tFL2Wav1WP
+        rRIB4wqcND1CEaASAEfte2EA+TfCUTBHAcCjsJvldMJNy9IJG0cN8BUXo2/PHsiNjecE0OppRqo/ERZP
+        k1Km1luFLH8aRFM9eqjxMu0pso3ezz+HXF8/Wo/iAwNoeBwnG2mBVvGYOhFgr91EABZEu47cAHv+bDit
+        OgWARE559XrIVVWQ6Am7JBfaPC1oJfGxm/puDyVMFNHczWWU+8bI6m5Hpj8Vem/p6Hmn5EC+LwfNh7bB
+        W1yk2FGmvdJS+FNSqNG2b+rorkCgfilOGhfCW7FUJQA1myIsmfMJwPUEIEoBwHv63CCZNjX9X30FN72f
+        d0ldyPAlI9Efjw63FV56Q/TTE3RTF+jZt48aUzyu8dzQQt8RRXbJ/s01qtdZlImyQy/B5KgePc9A/YcO
+        QaZtMwai+EBTcqDuEZxsWABv5RJ1ANiq31UAiHnXwX7kXjjay5TXUXbA1d0NHw1SMj2dclmHI14tiuUC
+        5NoT4N/xESRatIyU6/30U7hpo4P/F10iDHIZcryZ6JQ6wmVYVK+bwrx3+3Y0UvY5nYBapfbRa7JOB29u
+        Llw0ICo+0Iw0ULsYQ/Vz1QSwMQwg91oCcA8BKFWMj8hdUwPPZ7uQ4N4Pi9QEm9AFfd5WGDM+glN0jpaT
+        aaPER9HiomhplBqQ4PsfjkmWcXVJlFT10VP2UNeyuWwolPNQJhfD4XKEy9GgKn7d+DAAPQZqHsBQXRR8
+        lY+qFQFjAOTNUgDw+/gIAKejG3WJG1FdRJsT1GCJBjxp3ydIs3+JOnfNaDluOAOwFlE3kQ/CJBkhiN/U
+        I1LflnNy4E1Npam2U7nW7DqGVG8imqTGcaDYNvvg6tTR8nwBTtTOUhPAO7QSjI4Wcq+BjQG0hQGMqEGq
+        R3LXXvi2vAsXbWZ6aaDyUJgeddUizZuEFrE5XJZmDHu1Dg37X0e1JX1cHXxdor7tpw1RF3UbLsvnnIID
+        encZkryHYBfs37rH1VlGAKIJwJ0E4BGVIqDq7YhjmQzgagJwF+xtJXB+7WAXhXueJxv11FgPbWv7d+yA
+        l0Z8kXL37HCpuwjZcjo6RCu4rNaTgdLC7fDEHYBAT3wEomi1wk/TpUT7gWPhKhDIVrYnHWXuYuV4rBQA
+        VXMRqrkN/orF6gDoHgGQc9U4AOyITbChSWxUGifyV18ffAA3LV6c1Ff5ulWwIsuThmJ3vtIAhtHeaYKX
+        +rmbZgkFJA2kMoW9h3R2Azn/b6c+3+ZoRbVQqRyPiK+JneUUAfMJwC0E4EG1ALwV0Zw1L1rI+QtsuXeO
+        RsDZzjqpISL1f4GmvbHXmgUL9fk4aOTDBMukXONyvt27IdKsINHg6P3ySwgUBWPv4wZ2U53tVN/ZO0f8
+        P2eFhM4aZRYIVc2kN9WFUaqkxLor3xwD4A7YW2lUJufOX3aYKHfXSLI77OH76ElKNE74Kb3lo34v0uc0
+        Z9fHT5o+pkQjweJPZqpowTVWnBfgpOgAJWlCVTcSgPkqAah4PaIla260oL0S3Tm3/wgAE8Ny0hP0HD4M
+        iTLKDhoPJgLAT5m/L+TX7mAwqGzLjyRk+euUAWcWAmVXIlR5PXor5qkEwPBKREvmHAJwBQG4TQEwti+q
+        dczhz6FOX44pCyEGMFaB4zL6za8hWPALAnAt+gxzVAJQ/nJEa9bsaCE7DMDWUjQpALq6unDs2DEl7Hnp
+        O67x9HkOf6wVKL0EwfyfI2S4Gn0VqgHYQACiCMDlkw7AYrEoXYAzwCMA+OOInq4UBIp/T42PVBTSX4Xj
+        FVEqRYB+PY0BBCDrMnRrb1EigD9fU1s8AHLClb8U413owQDtRstm9JhiESi8CINHIkYV0l9JAO5VC8CL
+        CgAnAejKvgm25jzVG8/9nwHwFMgDYKDXjv62j9Gvv3lcw0cgBHUMYJZKAHTPEYB7KQIuRVfyb9Bd/nI4
+        Ctorvld2KuOwVsDZcT6iVWBXLURbAySHhURrBVs+Bjp2YqB+CQL5F1LjZ0yooO4K9BvuVgvAuhlW7ZzZ
+        Sj4g9SLYMi6GLedG2HNnfqccdF3Mnwm5eCZ6dTejv/z7NWC4FQOG2xCouIN0OwKGGzBYdhkGi3+FwSIK
+        +3MoWPk3DFTOuludhVDZ2hnNR1b92lW17m2nftU7pI1O/dOk1WGVryXFbHQanv1az9EvqeK5jULl8+94
+        al98q7fxpX8PmDfEDlpePg9tiA1aXiKtJ70QGzQ/R1oXG2paS1pNWkVaGRsy/T32hOlJ0hOxJ/h/49KL
+        VAHAlXbrn59hM7waYat84wJb1VuRlCSJtNVsIW2LtNV9GGk7ujvS3ngw0t50iHQ40mEOy2k5fIHT8lWE
+        ao5NVzxNYJrANIFpAtMEfhSB/wPQIkVqkURKMwAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="QuestionValid" xml:space="preserve">
+    <value>Caution, would you validate the data from the road? No changes will be made later.</value>
+  </data>
+  <data name="ALL_ID_USED_MSG" xml:space="preserve">
+    <value>All id used</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="bars" xml:space="preserve">
+    <value>bars</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="cm3" xml:space="preserve">
+    <value>cm³</value>
+  </data>
+  <data name="Component" xml:space="preserve">
+    <value>Machine/equipment</value>
+  </data>
+  <data name="ENTRY_LOG_MSG" xml:space="preserve">
+    <value>Entry log</value>
+  </data>
+  <data name="ENTRY_ROAD_MSG" xml:space="preserve">
+    <value>Entry road</value>
+  </data>
+  <data name="ErrorID" xml:space="preserve">
+    <value>Illegible ID</value>
+  </data>
+  <data name="ErrorTypeGrease" xml:space="preserve">
+    <value>The type of fat does not corresponding</value>
+  </data>
+  <data name="ErrorWrite" xml:space="preserve">
+    <value>Error writing</value>
+  </data>
+  <data name="Failure" xml:space="preserve">
+    <value>Failure</value>
+  </data>
+  <data name="FULL_LIST_MSG" xml:space="preserve">
+    <value>List full</value>
+  </data>
+  <data name="IDNotFound" xml:space="preserve">
+    <value>ID not found</value>
+  </data>
+  <data name="IDNotInRoute" xml:space="preserve">
+    <value>The ID is not on the road.</value>
+  </data>
+  <data name="Init" xml:space="preserve">
+    <value>Initialization</value>
+  </data>
+  <data name="LoadData" xml:space="preserve">
+    <value>Loading data</value>
+  </data>
+  <data name="Machinery" xml:space="preserve">
+    <value>Line/section</value>
+  </data>
+  <data name="ModeCalib" xml:space="preserve">
+    <value>Calibration mode</value>
+  </data>
+  <data name="ModeProg" xml:space="preserve">
+    <value>Programming mode</value>
+  </data>
+  <data name="ModeRuntime" xml:space="preserve">
+    <value>Runtime mode</value>
+  </data>
+  <data name="MODE_ROAD_MSG" xml:space="preserve">
+    <value>Road mode</value>
+  </data>
+  <data name="MODE_SITE_MSG" xml:space="preserve">
+    <value>Site mode</value>
+  </data>
+  <data name="Nipples" xml:space="preserve">
+    <value>Component/nipple</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="PressMax" xml:space="preserve">
+    <value>Maximum pressure</value>
+  </data>
+  <data name="PressMes" xml:space="preserve">
+    <value>Pressure:</value>
+  </data>
+  <data name="QtyInjected" xml:space="preserve">
+    <value>Quantity:</value>
+  </data>
+  <data name="QtyNominal" xml:space="preserve">
+    <value>Nominal quantity</value>
+  </data>
+  <data name="Quit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="TAGS_IN_DB_MSG" xml:space="preserve">
+    <value>Tags in the db</value>
+  </data>
+  <data name="WriteMsg" xml:space="preserve">
+    <value>Write</value>
+  </data>
+  <data name="WRITE_NOT_ALLOWED_MSG" xml:space="preserve">
+    <value>Write not allowed</value>
+  </data>
+  <data name="bValid" xml:space="preserve">
+    <value>Validate</value>
+  </data>
+  <data name="CompleteAnomalies" xml:space="preserve">
+    <value>Please explain all the anomalies</value>
+  </data>
+  <data name="ErrorDelData" xml:space="preserve">
+    <value>Erasing data error</value>
+  </data>
+  <data name="ErrorEnreg" xml:space="preserve">
+    <value>Registration error ...</value>
+  </data>
+  <data name="ErrorSynchro" xml:space="preserve">
+    <value>Synchronization error</value>
+  </data>
+  <data name="gbError" xml:space="preserve">
+    <value>Description error</value>
+  </data>
+  <data name="groupBoxRemarques" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="LAction" xml:space="preserve">
+    <value>Corrective Action:</value>
+  </data>
+  <data name="LAddTag" xml:space="preserve">
+    <value>List of tags added to the tour:</value>
+  </data>
+  <data name="LAnomalie" xml:space="preserve">
+    <value>List of anomalies encountered during the tour of Grease:</value>
+  </data>
+  <data name="LEff" xml:space="preserve">
+    <value>List of tags recognized by the grease pump:</value>
+  </data>
+  <data name="LMemory" xml:space="preserve">
+    <value>Memory usage:</value>
+  </data>
+  <data name="LOublie" xml:space="preserve">
+    <value>List of tags left in the tour:</value>
+  </data>
+  <data name="LRaison" xml:space="preserve">
+    <value>Reason:</value>
+  </data>
+  <data name="LSynchro" xml:space="preserve">
+    <value>Clock Synchronization</value>
+  </data>
+  <data name="LTitle" xml:space="preserve">
+    <value>REPORT OF TOUR</value>
+  </data>
+  <data name="ModNotConnected" xml:space="preserve">
+    <value>Module not attached ...</value>
+  </data>
+  <data name="NoData" xml:space="preserve">
+    <value>No data in the log ...</value>
+  </data>
+  <data name="NoMoreData" xml:space="preserve">
+    <value>There is more data to the module</value>
+  </data>
+  <data name="TransfertComplete" xml:space="preserve">
+    <value>Transfer made. Please disconnect the module.</value>
+  </data>
+  <data name="INCONNU" xml:space="preserve">
+    <value>UNKNOWN</value>
+  </data>
+  <data name="NoDataReport" xml:space="preserve">
+    <value>No data for report generation ...</value>
+  </data>
+  <data name="SaveComplete" xml:space="preserve">
+    <value>Save complete...</value>
+  </data>
+  <data name="lPeuGraisse" xml:space="preserve">
+    <value>Little greased:</value>
+  </data>
+  <data name="LTropGraisse" xml:space="preserve">
+    <value>Too greased :</value>
+  </data>
+  <data name="buttonValidComment" xml:space="preserve">
+    <value>Assign</value>
+  </data>
+  <data name="ColumnComment" xml:space="preserve">
+    <value>Comment(s)</value>
+  </data>
+  <data name="CommentNoItemSelected" xml:space="preserve">
+    <value>Please first select one or more line to assign a comment !</value>
+  </data>
+  <data name="labelComment" xml:space="preserve">
+    <value>Comment(s) :</value>
+  </data>
+</root>

@@ -1,0 +1,1084 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{01132524-1221-4221-A05F-93D30FE6CEA7}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Project_Mint</RootNamespace>
+    <AssemblyName>Licorne</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <ApplicationIcon>MINT_64.ico</ApplicationIcon>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <TargetFrameworkProfile />
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.ReportViewer.Common, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1652.0\lib\net40\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1652.0\lib\net40\Microsoft.ReportViewer.DataVisualization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Design, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1652.0\lib\net40\Microsoft.ReportViewer.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1652.0\lib\net40\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WebDesign, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1652.0\lib\net40\Microsoft.ReportViewer.WebDesign.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WebForms, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1652.0\lib\net40\Microsoft.ReportViewer.WebForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportViewer.WinForms.10.0.40219.1\lib\Microsoft.ReportViewer.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Types, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.SqlServer.Types.14.0.314.76\lib\net40\Microsoft.SqlServer.Types.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualBasic, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\VisualBasic.PowerPacks.Vs.1.0.0\lib\Microsoft.VisualBasic.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.VisualBasic.PowerPacks.Vs, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\VisualBasic.PowerPacks.Vs.1.0.0\lib\Microsoft.VisualBasic.PowerPacks.Vs.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Design" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Services, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\..\..\..\..\..\WINDOWS\assembly\GAC_MSIL\System.Web.Services\2.0.0.0__b03f5f7f11d50a3a\System.Web.Services.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="ZedGraph, Version=5.2.1.437, Culture=neutral, PublicKeyToken=02a83cbd123fcd60, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZedGraph.5.2.1\lib\net35-Client\ZedGraph.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AcceleratedIdeas\AICalendar.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="AcceleratedIdeas\AICalendarEventArgs.cs" />
+    <Compile Include="AcceleratedIdeas\AIDayPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Analyse.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Analyse.Designer.cs">
+      <DependentUpon>Analyse.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BackGround.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BackGround.Designer.cs">
+      <DependentUpon>BackGround.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Block.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Block.Designer.cs">
+      <DependentUpon>Block.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Bootloader.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Bootloader.Designer.cs">
+      <DependentUpon>Bootloader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calendar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calendar.Designer.cs">
+      <DependentUpon>Calendar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Calibration.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Calibration.Designer.cs">
+      <DependentUpon>Calibration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ChangeNippleGroup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ChangeNippleGroup.Designer.cs">
+      <DependentUpon>ChangeNippleGroup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ChoixActionModule.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ChoixActionModule.Designer.cs">
+      <DependentUpon>ChoixActionModule.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Configurations.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Configurations.Designer.cs">
+      <DependentUpon>Configurations.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DataRead.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DataRead.Designer.cs">
+      <DependentUpon>DataRead.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DataReadExcel.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DataReadExcel.Designer.cs">
+      <DependentUpon>DataReadExcel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Data\Adresse.cs" />
+    <Compile Include="Data\ComboBoxItem.cs" />
+    <Compile Include="Data\DataBaseInfo.cs" />
+    <Compile Include="Data\DataTourneeComp.cs" />
+    <Compile Include="Data\DataTourneeMach.cs" />
+    <Compile Include="Data\DataTourneeNipple.cs" />
+    <Compile Include="Data\Debugging.cs" />
+    <Compile Include="Data\DebuggingDeclarations.cs" />
+    <Compile Include="Data\DetailsGraphe.cs" />
+    <Compile Include="Data\DeviceManagement.cs" />
+    <Compile Include="Data\DeviceManagementDeclarations.cs" />
+    <Compile Include="Data\Fingerprint.cs" />
+    <Compile Include="Data\Hid.cs" />
+    <Compile Include="Data\HidDeclarations.cs" />
+    <Compile Include="Data\Id.cs" />
+    <Compile Include="Data\MemoryRegions.cs" />
+    <Compile Include="Data\Zone3.cs" />
+    <Compile Include="Data\Zone3_Component.cs" />
+    <Compile Include="Data\Zone3_Graisseur.cs" />
+    <Compile Include="Data\Zone3_Machinery.cs" />
+    <Compile Include="Data\Zone4.cs" />
+    <Compile Include="Data\Zone4_Component.cs" />
+    <Compile Include="Data\Zone4_Graisseur.cs" />
+    <Compile Include="Data\Zone4_Machinery.cs" />
+    <Compile Include="Data\Zone5.cs" />
+    <Compile Include="Data\Zone5_IdTag.cs" />
+    <Compile Include="Data\Zone6.cs" />
+    <Compile Include="Data\Zone6_Nipple.cs" />
+    <Compile Include="DetailGraph.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DetailGraph.Designer.cs">
+      <DependentUpon>DetailGraph.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Details.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Details.Designer.cs">
+      <DependentUpon>Details.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Debug.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Debug.Designer.cs">
+      <DependentUpon>Debug.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormLoading.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormLoading.Designer.cs">
+      <DependentUpon>FormLoading.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GenerateKey.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GenerateKey.Designer.cs">
+      <DependentUpon>GenerateKey.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Info.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Info.Designer.cs">
+      <DependentUpon>Info.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Licensing.cs" />
+    <Compile Include="Module\DeviceManagement.cs" />
+    <Compile Include="Module\DeviceManagementApi.cs" />
+    <Compile Include="Module\FileIOApi.cs" />
+    <Compile Include="Module\WinUsbDevice.cs" />
+    <Compile Include="Module\WinUsbDeviceApi.cs" />
+    <Compile Include="PDM_Visu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PDM_Visu.Designer.cs">
+      <DependentUpon>PDM_Visu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RapportConsommations.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RapportConsommations.Designer.cs">
+      <DependentUpon>RapportConsommations.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RapportMensuel.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RapportMensuel.Designer.cs">
+      <DependentUpon>RapportMensuel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RapportNbrAnomalies.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RapportNbrAnomalies.Designer.cs">
+      <DependentUpon>RapportNbrAnomalies.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RapportNipple.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RapportNipple.Designer.cs">
+      <DependentUpon>RapportNipple.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportCalibration.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportCalibration.Designer.cs">
+      <DependentUpon>ReportCalibration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Components.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Components.Designer.cs">
+      <DependentUpon>Components.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Data\BinaryFile.cs" />
+    <Compile Include="Data\FonctionGlobale.cs" />
+    <Compile Include="Data\Users.cs" />
+    <Compile Include="FenPrincipal.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FenPrincipal.Designer.cs">
+      <DependentUpon>FenPrincipal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GroupTransponder.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GroupTransponder.Designer.cs">
+      <DependentUpon>GroupTransponder.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Login.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Login.Designer.cs">
+      <DependentUpon>Login.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Machinery.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Machinery.Designer.cs">
+      <DependentUpon>Machinery.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MINTDataSet.cs">
+      <DependentUpon>MINTDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="MINTDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MINTDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Planification.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Planification.Designer.cs">
+      <DependentUpon>Planification.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Content Include="SqlServerTypes\readme.htm" />
+    <Content Include="SqlServerTypes\x64\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x64\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <EmbeddedResource Include="Analyse.en.resx">
+      <DependentUpon>Analyse.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Analyse.fr.resx">
+      <DependentUpon>Analyse.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Analyse.pt.resx">
+      <DependentUpon>Analyse.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Analyse.resx">
+      <DependentUpon>Analyse.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BackGround.resx">
+      <DependentUpon>BackGround.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Block.en.resx">
+      <DependentUpon>Block.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Block.fr.resx">
+      <DependentUpon>Block.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Block.pt.resx">
+      <DependentUpon>Block.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Block.resx">
+      <DependentUpon>Block.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Bootloader.en.resx">
+      <DependentUpon>Bootloader.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Bootloader.fr.resx">
+      <DependentUpon>Bootloader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Bootloader.pt.resx">
+      <DependentUpon>Bootloader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Bootloader.resx">
+      <DependentUpon>Bootloader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calendar.en.resx">
+      <DependentUpon>Calendar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calendar.fr.resx">
+      <DependentUpon>Calendar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calendar.pt.resx">
+      <DependentUpon>Calendar.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calendar.resx">
+      <DependentUpon>Calendar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calibration.en.resx">
+      <DependentUpon>Calibration.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calibration.fr.resx">
+      <DependentUpon>Calibration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calibration.pt.resx">
+      <DependentUpon>Calibration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Calibration.resx">
+      <DependentUpon>Calibration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ChangeNippleGroup.en.resx">
+      <DependentUpon>ChangeNippleGroup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ChangeNippleGroup.fr.resx">
+      <DependentUpon>ChangeNippleGroup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ChangeNippleGroup.pt.resx">
+      <DependentUpon>ChangeNippleGroup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ChangeNippleGroup.resx">
+      <DependentUpon>ChangeNippleGroup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ChoixActionModule.en.resx">
+      <DependentUpon>ChoixActionModule.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ChoixActionModule.fr.resx">
+      <DependentUpon>ChoixActionModule.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ChoixActionModule.pt.resx">
+      <DependentUpon>ChoixActionModule.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ChoixActionModule.resx">
+      <DependentUpon>ChoixActionModule.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Components.pt.resx">
+      <DependentUpon>Components.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Configurations.en.resx">
+      <DependentUpon>Configurations.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Configurations.fr.resx">
+      <DependentUpon>Configurations.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Configurations.pt.resx">
+      <DependentUpon>Configurations.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Configurations.resx">
+      <DependentUpon>Configurations.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DataRead.en.resx">
+      <DependentUpon>DataRead.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DataRead.fr.resx">
+      <DependentUpon>DataRead.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DataRead.pt.resx">
+      <DependentUpon>DataRead.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DataRead.resx">
+      <DependentUpon>DataRead.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DataReadExcel.en.resx">
+      <DependentUpon>DataReadExcel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DataReadExcel.fr.resx">
+      <DependentUpon>DataReadExcel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DataReadExcel.pt.resx">
+      <DependentUpon>DataReadExcel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DataReadExcel.resx">
+      <DependentUpon>DataReadExcel.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Debug.resx">
+      <DependentUpon>Debug.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DetailGraph.en.resx">
+      <DependentUpon>DetailGraph.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DetailGraph.fr.resx">
+      <DependentUpon>DetailGraph.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DetailGraph.pt.resx">
+      <DependentUpon>DetailGraph.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DetailGraph.resx">
+      <DependentUpon>DetailGraph.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Details.resx">
+      <DependentUpon>Details.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FenPrincipal.pt.resx">
+      <DependentUpon>FenPrincipal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormLoading.resx">
+      <DependentUpon>FormLoading.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GenerateKey.en.resx">
+      <DependentUpon>GenerateKey.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GenerateKey.fr.resx">
+      <DependentUpon>GenerateKey.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GenerateKey.pt.resx">
+      <DependentUpon>GenerateKey.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GenerateKey.resx">
+      <DependentUpon>GenerateKey.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GroupTransponder.pt.resx">
+      <DependentUpon>GroupTransponder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Info.resx">
+      <DependentUpon>Info.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Login.pt.resx">
+      <DependentUpon>Login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Machinery.pt.resx">
+      <DependentUpon>Machinery.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PDM_Visu.en.resx">
+      <DependentUpon>PDM_Visu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PDM_Visu.fr.resx">
+      <DependentUpon>PDM_Visu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PDM_Visu.pt.resx">
+      <DependentUpon>PDM_Visu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PDM_Visu.resx">
+      <DependentUpon>PDM_Visu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Planification.pt.resx">
+      <DependentUpon>Planification.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RapportConsommations.en.resx">
+      <DependentUpon>RapportConsommations.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RapportConsommations.fr.resx">
+      <DependentUpon>RapportConsommations.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RapportConsommations.pt.resx">
+      <DependentUpon>RapportConsommations.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RapportConsommations.resx">
+      <DependentUpon>RapportConsommations.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RapportMensuel.en.resx">
+      <DependentUpon>RapportMensuel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RapportMensuel.fr.resx">
+      <DependentUpon>RapportMensuel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RapportMensuel.pt.resx">
+      <DependentUpon>RapportMensuel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RapportMensuel.resx">
+      <DependentUpon>RapportMensuel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RapportNbrAnomalies.en.resx">
+      <DependentUpon>RapportNbrAnomalies.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RapportNbrAnomalies.fr.resx">
+      <DependentUpon>RapportNbrAnomalies.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RapportNbrAnomalies.pt.resx">
+      <DependentUpon>RapportNbrAnomalies.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RapportNbrAnomalies.resx">
+      <DependentUpon>RapportNbrAnomalies.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RapportNipple.resx">
+      <DependentUpon>RapportNipple.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCalibration.en.resx">
+      <DependentUpon>ReportCalibration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCalibration.fr.resx">
+      <DependentUpon>ReportCalibration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCalibration.pt.resx">
+      <DependentUpon>ReportCalibration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCalibration.resx">
+      <DependentUpon>ReportCalibration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportIndex.en.resx">
+      <DependentUpon>ReportIndex.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportIndex.fr.resx">
+      <DependentUpon>ReportIndex.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Components.en.resx">
+      <DependentUpon>Components.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Components.fr.resx">
+      <DependentUpon>Components.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Components.resx">
+      <DependentUpon>Components.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FenPrincipal.en.resx">
+      <DependentUpon>FenPrincipal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FenPrincipal.fr.resx">
+      <DependentUpon>FenPrincipal.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FenPrincipal.resx">
+      <DependentUpon>FenPrincipal.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GroupTransponder.en.resx">
+      <DependentUpon>GroupTransponder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GroupTransponder.fr.resx">
+      <DependentUpon>GroupTransponder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GroupTransponder.resx">
+      <DependentUpon>GroupTransponder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Login.en.resx">
+      <DependentUpon>Login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Login.fr.resx">
+      <DependentUpon>Login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Login.resx">
+      <DependentUpon>Login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Login.ru-RU.resx">
+      <DependentUpon>Login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Machinery.en.resx">
+      <DependentUpon>Machinery.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Machinery.fr.resx">
+      <DependentUpon>Machinery.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Machinery.resx">
+      <DependentUpon>Machinery.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Planification.en.resx">
+      <DependentUpon>Planification.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Planification.fr.resx">
+      <DependentUpon>Planification.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Planification.resx">
+      <DependentUpon>Planification.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportIndex.pt.resx">
+      <DependentUpon>ReportIndex.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportIndex.resx">
+      <DependentUpon>ReportIndex.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportingTournee.en.resx">
+      <DependentUpon>ReportingTournee.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportingTournee.fr.resx">
+      <DependentUpon>ReportingTournee.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportingTournee.pt.resx">
+      <DependentUpon>ReportingTournee.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportingTournee.resx">
+      <DependentUpon>ReportingTournee.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportingView.resx">
+      <DependentUpon>ReportingView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportingViewAction.resx">
+      <DependentUpon>ReportingViewAction.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reporting\ReportTourneeAction_en.rdlc" />
+    <EmbeddedResource Include="Reporting\ReportTourneeAction_fr.rdlc" />
+    <EmbeddedResource Include="Reporting\ReportTourneeAction_pt.rdlc" />
+    <EmbeddedResource Include="Reporting\ReportTourneeImport_en.rdlc" />
+    <EmbeddedResource Include="Reporting\ReportTourneeImport.rdlc" />
+    <EmbeddedResource Include="Reporting\ReportTourneeImport_fr.rdlc" />
+    <EmbeddedResource Include="Reporting\ReportTourneeImport_pt.rdlc" />
+    <EmbeddedResource Include="Reporting\ReportTournee_en.rdlc" />
+    <EmbeddedResource Include="Reporting\ReportTournee_fr.rdlc" />
+    <EmbeddedResource Include="Reporting\ReportTournee_pt.rdlc" />
+    <EmbeddedResource Include="ReportManuAssociation.en.resx">
+      <DependentUpon>ReportManuAssociation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportManuAssociation.fr.resx">
+      <DependentUpon>ReportManuAssociation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportManuAssociation.pt.resx">
+      <DependentUpon>ReportManuAssociation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportManuAssociation.resx">
+      <DependentUpon>ReportManuAssociation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTournee.en.resx">
+      <DependentUpon>ReportTournee.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTournee.fr.resx">
+      <DependentUpon>ReportTournee.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reporting\ReportTournee.rdlc" />
+    <EmbeddedResource Include="ReportTournee.pt.resx">
+      <DependentUpon>ReportTournee.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTournee.resx">
+      <DependentUpon>ReportTournee.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reporting\ReportTourneeAction.rdlc" />
+    <EmbeddedResource Include="Search.en.resx">
+      <DependentUpon>Search.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Search.fr.resx">
+      <DependentUpon>Search.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Search.pt.resx">
+      <DependentUpon>Search.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Search.resx">
+      <DependentUpon>Search.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SendMail.resx">
+      <DependentUpon>SendMail.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Statistic.en.resx">
+      <DependentUpon>Statistic.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Statistic.fr.resx">
+      <DependentUpon>Statistic.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Statistic.pt.resx">
+      <DependentUpon>Statistic.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Statistic.resx">
+      <DependentUpon>Statistic.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TransfertData.en.resx">
+      <DependentUpon>TransfertData.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TransfertData.fr.resx">
+      <DependentUpon>TransfertData.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TransfertData.pt.resx">
+      <DependentUpon>TransfertData.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TransfertData.resx">
+      <DependentUpon>TransfertData.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transponders.en.resx">
+      <DependentUpon>Transponders.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transponders.fr.resx">
+      <DependentUpon>Transponders.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transponders.pt.resx">
+      <DependentUpon>Transponders.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transponders.resx">
+      <DependentUpon>Transponders.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Waiting.resx">
+      <DependentUpon>Waiting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Warning.en.resx">
+      <DependentUpon>Warning.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Warning.fr.resx">
+      <DependentUpon>Warning.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Warning.pt.resx">
+      <DependentUpon>Warning.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Warning.resx">
+      <DependentUpon>Warning.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="db_admin\register_authorized_user.bat" />
+    <Content Include="db_admin\unregister_authorized_user.bat" />
+    <None Include="MINTDataSet.xsc">
+      <DependentUpon>MINTDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="MINTDataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>MINTDataSet.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="MINTDataSet.xss">
+      <DependentUpon>MINTDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="ReportIndex.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportIndex.Designer.cs">
+      <DependentUpon>ReportIndex.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportingTournee.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportingTournee.Designer.cs">
+      <DependentUpon>ReportingTournee.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportingView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportingView.Designer.cs">
+      <DependentUpon>ReportingView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportingViewAction.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportingViewAction.Designer.cs">
+      <DependentUpon>ReportingViewAction.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportManuAssociation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportManuAssociation.Designer.cs">
+      <DependentUpon>ReportManuAssociation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTournee.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportTournee.Designer.cs">
+      <DependentUpon>ReportTournee.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Search.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Search.Designer.cs">
+      <DependentUpon>Search.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SendMail.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SendMail.Designer.cs">
+      <DependentUpon>SendMail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SqlServerTypes\Loader.cs" />
+    <Compile Include="Statistic.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Statistic.Designer.cs">
+      <DependentUpon>Statistic.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TransfertData.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TransfertData.Designer.cs">
+      <DependentUpon>TransfertData.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Transponders.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Transponders.Designer.cs">
+      <DependentUpon>Transponders.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Waiting.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Waiting.Designer.cs">
+      <DependentUpon>Waiting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Warning.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Warning.Designer.cs">
+      <DependentUpon>Warning.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 2.0 %28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.0 %28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Niveau0.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Niveau1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Niveau2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Niveau3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Niveau4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Niveau5.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\login.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\transfer.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\calendrier.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\diagramme.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\help.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Home.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\composant.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\keyring_dll_16_13.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\graisseur.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\etoile.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\fleche.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Sys-Workgroup_128.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MINT.ico" />
+    <None Include="Resources\UserGuide.pdf" />
+    <None Include="Resources\zone2.bin" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Config.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{967B4E0D-AD0C-4609-AB67-0FA40C0206D8}" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="Microsoft.Office.Interop.Excel">
+      <Guid>{00020813-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>8</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="Microsoft.Office.Interop.Outlook">
+      <Guid>{00062FFF-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>9</VersionMajor>
+      <VersionMinor>5</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="stdole">
+      <Guid>{00020430-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Close1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\refresh.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\refresh2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <DesignData Include="dependencies\dependencies.txt" />
+    <Content Include="db_admin\register_authorized_user.sql" />
+    <Content Include="db_admin\unregister_authorized_user.sql" />
+    <Content Include="License-LGPL.txt" />
+    <Content Include="MINT_64.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
