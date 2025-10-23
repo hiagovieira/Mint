@@ -122,21 +122,17 @@
     <value>Microsoft Sans Serif, 8.25pt</value>
   </data>
   <data name="TxtNomMachine.Location" type="System.Drawing.Point, System.Drawing">
-    <value>301, 190</value>
-  </data>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="TxtNomMachine.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>226, 154</value>
   </data>
   <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="TxtNomMachine.MaxLength" type="System.Int32, mscorlib">
     <value>22</value>
   </data>
   <data name="TxtNomMachine.Size" type="System.Drawing.Size, System.Drawing">
-    <value>325, 23</value>
+    <value>245, 20</value>
   </data>
   <data name="TxtNomMachine.TabIndex" type="System.Int32, mscorlib">
-    <value>3</value>
+    <value>5</value>
   </data>
   <data name="&gt;&gt;TxtNomMachine.Name" xml:space="preserve">
     <value>TxtNomMachine</value>
@@ -194,17 +190,15 @@
   <data name="BokAjout.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
   </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="BokAjout.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="BokAjout.Location" type="System.Drawing.Point, System.Drawing">
-    <value>655, 366</value>
-  </data>
-  <data name="BokAjout.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>491, 297</value>
   </data>
   <data name="BokAjout.Size" type="System.Drawing.Size, System.Drawing">
-    <value>153, 44</value>
+    <value>115, 36</value>
   </data>
   <data name="BokAjout.TabIndex" type="System.Int32, mscorlib">
     <value>10</value>
@@ -283,16 +277,13 @@
     <value>NoControl</value>
   </data>
   <data name="BAjouterMachine.Location" type="System.Drawing.Point, System.Drawing">
-    <value>888, 15</value>
-  </data>
-  <data name="BAjouterMachine.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>666, 12</value>
   </data>
   <data name="BAjouterMachine.Size" type="System.Drawing.Size, System.Drawing">
-    <value>152, 46</value>
+    <value>114, 37</value>
   </data>
   <data name="BAjouterMachine.TabIndex" type="System.Int32, mscorlib">
-    <value>13</value>
+    <value>1</value>
   </data>
   <data name="BAjouterMachine.Text" xml:space="preserve">
     <value>Ajouter</value>
@@ -367,16 +358,13 @@
     <value>NoControl</value>
   </data>
   <data name="BSupprimerMachine.Location" type="System.Drawing.Point, System.Drawing">
-    <value>888, 82</value>
-  </data>
-  <data name="BSupprimerMachine.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>666, 67</value>
   </data>
   <data name="BSupprimerMachine.Size" type="System.Drawing.Size, System.Drawing">
-    <value>153, 46</value>
+    <value>115, 37</value>
   </data>
   <data name="BSupprimerMachine.TabIndex" type="System.Int32, mscorlib">
-    <value>14</value>
+    <value>2</value>
   </data>
   <data name="BSupprimerMachine.Text" xml:space="preserve">
     <value>Désactiver</value>
@@ -447,16 +435,13 @@
     <value>NoControl</value>
   </data>
   <data name="BModifierMachine.Location" type="System.Drawing.Point, System.Drawing">
-    <value>888, 149</value>
-  </data>
-  <data name="BModifierMachine.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>666, 121</value>
   </data>
   <data name="BModifierMachine.Size" type="System.Drawing.Size, System.Drawing">
-    <value>153, 46</value>
+    <value>115, 37</value>
   </data>
   <data name="BModifierMachine.TabIndex" type="System.Int32, mscorlib">
-    <value>15</value>
+    <value>3</value>
   </data>
   <data name="BModifierMachine.Text" xml:space="preserve">
     <value>Modifier</value>
@@ -483,16 +468,13 @@
     <value>Microsoft Sans Serif, 8.25pt</value>
   </data>
   <data name="TxtIdMachine.Location" type="System.Drawing.Point, System.Drawing">
-    <value>301, 145</value>
-  </data>
-  <data name="TxtIdMachine.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>226, 118</value>
   </data>
   <data name="TxtIdMachine.Size" type="System.Drawing.Size, System.Drawing">
-    <value>325, 23</value>
+    <value>245, 20</value>
   </data>
   <data name="TxtIdMachine.TabIndex" type="System.Int32, mscorlib">
-    <value>1</value>
+    <value>4</value>
   </data>
   <data name="&gt;&gt;TxtIdMachine.Name" xml:space="preserve">
     <value>TxtIdMachine</value>
@@ -543,13 +525,10 @@
     <value>NoControl</value>
   </data>
   <data name="BCancelAjout.Location" type="System.Drawing.Point, System.Drawing">
-    <value>655, 436</value>
-  </data>
-  <data name="BCancelAjout.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>491, 354</value>
   </data>
   <data name="BCancelAjout.Size" type="System.Drawing.Size, System.Drawing">
-    <value>153, 44</value>
+    <value>115, 36</value>
   </data>
   <data name="BCancelAjout.TabIndex" type="System.Int32, mscorlib">
     <value>19</value>
@@ -576,16 +555,16 @@
     <value>Microsoft Sans Serif, 8.25pt</value>
   </data>
   <data name="TxtNumMachine.Location" type="System.Drawing.Point, System.Drawing">
-    <value>283, 506</value>
-  </data>
-  <data name="TxtNumMachine.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>212, 411</value>
   </data>
   <data name="TxtNumMachine.Size" type="System.Drawing.Size, System.Drawing">
-    <value>235, 23</value>
+    <value>177, 20</value>
   </data>
   <data name="TxtNumMachine.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
+  </data>
+  <data name="TxtNumMachine.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
   </data>
   <data name="&gt;&gt;TxtNumMachine.Name" xml:space="preserve">
     <value>TxtNumMachine</value>
@@ -603,16 +582,13 @@
     <value>Microsoft Sans Serif, 8.25pt</value>
   </data>
   <data name="TxtDescriptionMachine.Location" type="System.Drawing.Point, System.Drawing">
-    <value>301, 297</value>
-  </data>
-  <data name="TxtDescriptionMachine.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>226, 241</value>
   </data>
   <data name="TxtDescriptionMachine.Size" type="System.Drawing.Size, System.Drawing">
-    <value>325, 96</value>
+    <value>245, 79</value>
   </data>
   <data name="TxtDescriptionMachine.TabIndex" type="System.Int32, mscorlib">
-    <value>10</value>
+    <value>7</value>
   </data>
   <data name="TxtDescriptionMachine.Text" xml:space="preserve">
     <value />
@@ -677,13 +653,10 @@
     <value>NoControl</value>
   </data>
   <data name="BokSupprimer.Location" type="System.Drawing.Point, System.Drawing">
-    <value>655, 366</value>
-  </data>
-  <data name="BokSupprimer.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>491, 297</value>
   </data>
   <data name="BokSupprimer.Size" type="System.Drawing.Size, System.Drawing">
-    <value>153, 44</value>
+    <value>115, 36</value>
   </data>
   <data name="BokSupprimer.TabIndex" type="System.Int32, mscorlib">
     <value>22</value>
@@ -754,16 +727,13 @@
     <value>NoControl</value>
   </data>
   <data name="BokModifier.Location" type="System.Drawing.Point, System.Drawing">
-    <value>655, 366</value>
-  </data>
-  <data name="BokModifier.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>491, 297</value>
   </data>
   <data name="BokModifier.Size" type="System.Drawing.Size, System.Drawing">
-    <value>153, 44</value>
+    <value>115, 36</value>
   </data>
   <data name="BokModifier.TabIndex" type="System.Int32, mscorlib">
-    <value>11</value>
+    <value>8</value>
   </data>
   <data name="BokModifier.Text" xml:space="preserve">
     <value>Ok</value>
@@ -820,13 +790,10 @@
     <value>NoControl</value>
   </data>
   <data name="BCancelSuppr.Location" type="System.Drawing.Point, System.Drawing">
-    <value>655, 436</value>
-  </data>
-  <data name="BCancelSuppr.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>491, 354</value>
   </data>
   <data name="BCancelSuppr.Size" type="System.Drawing.Size, System.Drawing">
-    <value>153, 44</value>
+    <value>115, 36</value>
   </data>
   <data name="BCancelSuppr.TabIndex" type="System.Int32, mscorlib">
     <value>24</value>
@@ -886,16 +853,13 @@
     <value>NoControl</value>
   </data>
   <data name="BCancelModif.Location" type="System.Drawing.Point, System.Drawing">
-    <value>655, 436</value>
-  </data>
-  <data name="BCancelModif.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>491, 354</value>
   </data>
   <data name="BCancelModif.Size" type="System.Drawing.Size, System.Drawing">
-    <value>153, 44</value>
+    <value>115, 36</value>
   </data>
   <data name="BCancelModif.TabIndex" type="System.Int32, mscorlib">
-    <value>12</value>
+    <value>9</value>
   </data>
   <data name="BCancelModif.Text" xml:space="preserve">
     <value>Annuler</value>
@@ -925,13 +889,10 @@
     <value>NoControl</value>
   </data>
   <data name="LMachineID.Location" type="System.Drawing.Point, System.Drawing">
-    <value>28, 149</value>
-  </data>
-  <data name="LMachineID.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>21, 121</value>
   </data>
   <data name="LMachineID.Size" type="System.Drawing.Size, System.Drawing">
-    <value>155, 17</value>
+    <value>123, 13</value>
   </data>
   <data name="LMachineID.TabIndex" type="System.Int32, mscorlib">
     <value>40</value>
@@ -961,13 +922,10 @@
     <value>NoControl</value>
   </data>
   <data name="LMachineName.Location" type="System.Drawing.Point, System.Drawing">
-    <value>28, 193</value>
-  </data>
-  <data name="LMachineName.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>21, 157</value>
   </data>
   <data name="LMachineName.Size" type="System.Drawing.Size, System.Drawing">
-    <value>115, 17</value>
+    <value>91, 13</value>
   </data>
   <data name="LMachineName.TabIndex" type="System.Int32, mscorlib">
     <value>41</value>
@@ -997,13 +955,10 @@
     <value>NoControl</value>
   </data>
   <data name="LMachineDesc.Location" type="System.Drawing.Point, System.Drawing">
-    <value>28, 300</value>
-  </data>
-  <data name="LMachineDesc.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>21, 244</value>
   </data>
   <data name="LMachineDesc.Size" type="System.Drawing.Size, System.Drawing">
-    <value>171, 17</value>
+    <value>135, 13</value>
   </data>
   <data name="LMachineDesc.TabIndex" type="System.Int32, mscorlib">
     <value>42</value>
@@ -1033,19 +988,19 @@
     <value>NoControl</value>
   </data>
   <data name="LMachineNumber.Location" type="System.Drawing.Point, System.Drawing">
-    <value>28, 510</value>
-  </data>
-  <data name="LMachineNumber.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>21, 414</value>
   </data>
   <data name="LMachineNumber.Size" type="System.Drawing.Size, System.Drawing">
-    <value>139, 17</value>
+    <value>109, 13</value>
   </data>
   <data name="LMachineNumber.TabIndex" type="System.Int32, mscorlib">
     <value>43</value>
   </data>
   <data name="LMachineNumber.Text" xml:space="preserve">
     <value>Numéro machine :</value>
+  </data>
+  <data name="LMachineNumber.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
   </data>
   <data name="&gt;&gt;LMachineNumber.Name" xml:space="preserve">
     <value>LMachineNumber</value>
@@ -1069,19 +1024,19 @@
     <value>NoControl</value>
   </data>
   <data name="LFacultatif.Location" type="System.Drawing.Point, System.Drawing">
-    <value>21, 668</value>
-  </data>
-  <data name="LFacultatif.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>16, 543</value>
   </data>
   <data name="LFacultatif.Size" type="System.Drawing.Size, System.Drawing">
-    <value>118, 17</value>
+    <value>90, 13</value>
   </data>
   <data name="LFacultatif.TabIndex" type="System.Int32, mscorlib">
     <value>60</value>
   </data>
   <data name="LFacultatif.Text" xml:space="preserve">
     <value>* Champ facultatif</value>
+  </data>
+  <data name="LFacultatif.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
   </data>
   <data name="&gt;&gt;LFacultatif.Name" xml:space="preserve">
     <value>LFacultatif</value>
@@ -1111,13 +1066,10 @@
     <value>NoControl</value>
   </data>
   <data name="labelTitre.Location" type="System.Drawing.Point, System.Drawing">
-    <value>137, 23</value>
-  </data>
-  <data name="labelTitre.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>103, 19</value>
   </data>
   <data name="labelTitre.Size" type="System.Drawing.Size, System.Drawing">
-    <value>237, 39</value>
+    <value>192, 31</value>
   </data>
   <data name="labelTitre.TabIndex" type="System.Int32, mscorlib">
     <value>61</value>
@@ -1141,13 +1093,10 @@
     <value>NoControl</value>
   </data>
   <data name="pictureBox1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 15</value>
-  </data>
-  <data name="pictureBox1.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>13, 12</value>
   </data>
   <data name="pictureBox1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>124, 97</value>
+    <value>93, 79</value>
   </data>
   <data name="pictureBox1.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
     <value>StretchImage</value>
@@ -1186,7 +1135,7 @@
     <value>65</value>
   </data>
   <data name="shapeContainer1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1056, 695</value>
+    <value>792, 565</value>
   </data>
   <data name="shapeContainer1.TabIndex" type="System.Int32, mscorlib">
     <value>63</value>
@@ -1213,13 +1162,10 @@
     <value>NoControl</value>
   </data>
   <data name="label7.Location" type="System.Drawing.Point, System.Drawing">
-    <value>304, 256</value>
-  </data>
-  <data name="label7.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>228, 208</value>
   </data>
   <data name="label7.Size" type="System.Drawing.Size, System.Drawing">
-    <value>17, 17</value>
+    <value>14, 13</value>
   </data>
   <data name="label7.TabIndex" type="System.Int32, mscorlib">
     <value>99</value>
@@ -1246,16 +1192,13 @@
     <value>NoControl</value>
   </data>
   <data name="rbLvl0.Location" type="System.Drawing.Point, System.Drawing">
-    <value>304, 240</value>
-  </data>
-  <data name="rbLvl0.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>228, 195</value>
   </data>
   <data name="rbLvl0.Size" type="System.Drawing.Size, System.Drawing">
-    <value>17, 16</value>
+    <value>14, 13</value>
   </data>
   <data name="rbLvl0.TabIndex" type="System.Int32, mscorlib">
-    <value>4</value>
+    <value>6</value>
   </data>
   <data name="&gt;&gt;rbLvl0.Name" xml:space="preserve">
     <value>rbLvl0</value>
@@ -1279,13 +1222,10 @@
     <value>NoControl</value>
   </data>
   <data name="label6.Location" type="System.Drawing.Point, System.Drawing">
-    <value>521, 256</value>
-  </data>
-  <data name="label6.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>391, 208</value>
   </data>
   <data name="label6.Size" type="System.Drawing.Size, System.Drawing">
-    <value>17, 17</value>
+    <value>14, 13</value>
   </data>
   <data name="label6.TabIndex" type="System.Int32, mscorlib">
     <value>97</value>
@@ -1315,13 +1255,10 @@
     <value>NoControl</value>
   </data>
   <data name="label5.Location" type="System.Drawing.Point, System.Drawing">
-    <value>480, 256</value>
-  </data>
-  <data name="label5.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>360, 208</value>
   </data>
   <data name="label5.Size" type="System.Drawing.Size, System.Drawing">
-    <value>17, 17</value>
+    <value>14, 13</value>
   </data>
   <data name="label5.TabIndex" type="System.Int32, mscorlib">
     <value>96</value>
@@ -1351,13 +1288,10 @@
     <value>NoControl</value>
   </data>
   <data name="label4.Location" type="System.Drawing.Point, System.Drawing">
-    <value>437, 256</value>
-  </data>
-  <data name="label4.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>328, 208</value>
   </data>
   <data name="label4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>17, 17</value>
+    <value>14, 13</value>
   </data>
   <data name="label4.TabIndex" type="System.Int32, mscorlib">
     <value>95</value>
@@ -1387,13 +1321,10 @@
     <value>NoControl</value>
   </data>
   <data name="label3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>393, 256</value>
-  </data>
-  <data name="label3.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>295, 208</value>
   </data>
   <data name="label3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>17, 17</value>
+    <value>14, 13</value>
   </data>
   <data name="label3.TabIndex" type="System.Int32, mscorlib">
     <value>94</value>
@@ -1423,13 +1354,10 @@
     <value>NoControl</value>
   </data>
   <data name="label2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>348, 256</value>
-  </data>
-  <data name="label2.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>261, 208</value>
   </data>
   <data name="label2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>17, 17</value>
+    <value>14, 13</value>
   </data>
   <data name="label2.TabIndex" type="System.Int32, mscorlib">
     <value>93</value>
@@ -1456,13 +1384,10 @@
     <value>NoControl</value>
   </data>
   <data name="rbLvl5.Location" type="System.Drawing.Point, System.Drawing">
-    <value>521, 240</value>
-  </data>
-  <data name="rbLvl5.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>391, 195</value>
   </data>
   <data name="rbLvl5.Size" type="System.Drawing.Size, System.Drawing">
-    <value>17, 16</value>
+    <value>14, 13</value>
   </data>
   <data name="rbLvl5.TabIndex" type="System.Int32, mscorlib">
     <value>9</value>
@@ -1486,13 +1411,10 @@
     <value>NoControl</value>
   </data>
   <data name="rbLvl4.Location" type="System.Drawing.Point, System.Drawing">
-    <value>480, 240</value>
-  </data>
-  <data name="rbLvl4.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>360, 195</value>
   </data>
   <data name="rbLvl4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>17, 16</value>
+    <value>14, 13</value>
   </data>
   <data name="rbLvl4.TabIndex" type="System.Int32, mscorlib">
     <value>8</value>
@@ -1516,13 +1438,10 @@
     <value>NoControl</value>
   </data>
   <data name="rbLvl3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>437, 240</value>
-  </data>
-  <data name="rbLvl3.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>328, 195</value>
   </data>
   <data name="rbLvl3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>17, 16</value>
+    <value>14, 13</value>
   </data>
   <data name="rbLvl3.TabIndex" type="System.Int32, mscorlib">
     <value>7</value>
@@ -1546,13 +1465,10 @@
     <value>NoControl</value>
   </data>
   <data name="rbLvl2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>393, 240</value>
-  </data>
-  <data name="rbLvl2.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>295, 195</value>
   </data>
   <data name="rbLvl2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>17, 16</value>
+    <value>14, 13</value>
   </data>
   <data name="rbLvl2.TabIndex" type="System.Int32, mscorlib">
     <value>6</value>
@@ -1576,13 +1492,10 @@
     <value>NoControl</value>
   </data>
   <data name="rbLvl1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>348, 240</value>
-  </data>
-  <data name="rbLvl1.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>261, 195</value>
   </data>
   <data name="rbLvl1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>17, 16</value>
+    <value>14, 13</value>
   </data>
   <data name="rbLvl1.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -1609,13 +1522,10 @@
     <value>NoControl</value>
   </data>
   <data name="LNiveauDanger.Location" type="System.Drawing.Point, System.Drawing">
-    <value>28, 240</value>
-  </data>
-  <data name="LNiveauDanger.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>21, 195</value>
   </data>
   <data name="LNiveauDanger.Size" type="System.Drawing.Size, System.Drawing">
-    <value>147, 17</value>
+    <value>116, 13</value>
   </data>
   <data name="LNiveauDanger.TabIndex" type="System.Int32, mscorlib">
     <value>87</value>
@@ -1654,13 +1564,10 @@
     <value>NoControl</value>
   </data>
   <data name="labelDescLigneSection.Location" type="System.Drawing.Point, System.Drawing">
-    <value>636, 185</value>
-  </data>
-  <data name="labelDescLigneSection.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>477, 150</value>
   </data>
   <data name="labelDescLigneSection.Size" type="System.Drawing.Size, System.Drawing">
-    <value>196, 34</value>
+    <value>154, 26</value>
   </data>
   <data name="labelDescLigneSection.TabIndex" type="System.Int32, mscorlib">
     <value>158</value>
@@ -1686,16 +1593,13 @@ Séparateur obligatoire :  /
     <value>True</value>
   </metadata>
   <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
-    <value>8, 16</value>
+    <value>6, 13</value>
   </data>
   <data name="$this.AutoScroll" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
-    <value>1056, 695</value>
-  </data>
-  <data name="$this.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>792, 565</value>
   </data>
   <data name="$this.Text" xml:space="preserve">
     <value>Gestion machines</value>

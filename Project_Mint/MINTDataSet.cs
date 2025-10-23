@@ -2,24 +2,24 @@
 {
 
 
-    public partial class MINTDataSet
-    {
-        partial class CONFIGDataTable
-        {
-        }
+	public partial class MINTDataSet
+	{
+		partial class CONFIGDataTable
+		{
+		}
 
-        partial class TRANSPONDERSDataTable
-        {
-        }
+		partial class TRANSPONDERSDataTable
+		{
+		}
 
-        partial class MACHINERYDataTable
-        {
-        }
+		partial class MACHINERYDataTable
+		{
+		}
 
-        partial class USERSDataTable
-        {
-        }
-    }
+		partial class USERSDataTable
+		{
+		}
+	}
 }
 
 namespace Project_Mint.MINTDataSetTableAdapters {

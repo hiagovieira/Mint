@@ -545,7 +545,7 @@ namespace Project_Mint
                     if (d.Year.Equals(aDate.Year) && d.Month.Equals(aDate.Month))
                     {
                         aDay.BlendColor = Color.Firebrick;
-                        aDay.Description = aDay.Description.ToString() + "\r\n" + dr["SchedulesName"].ToString() + " (" + nbr.ToString() + ")";
+                        aDay.Description = aDay.Description?.ToString() + "\r\n" + dr["SchedulesName"].ToString() + " (" + nbr.ToString() + ")";
                         aDay.RePaint();
                         PointARealiser1 += nbr;
                         qtyTot += QtyGraisse;

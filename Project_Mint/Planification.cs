@@ -849,7 +849,7 @@ namespace Project_Mint
                     }
                     catch (Exception ex) { ex.ToString(); typePlanning = 0; }
                     
-                    taSchedules.Insert(dDebut, DateTime.MinValue, TxtNomPlanif.Text, tmp.ToString(), "ACTIVATED", idPeriod, typePlanning, txtComment.Text);
+                    taSchedules.Insert(dDebut, DateTime.Now, TxtNomPlanif.Text, tmp.ToString(), "ACTIVATED", idPeriod, typePlanning, txtComment.Text);
                     
                     idPlanning = (int)taSchedules.SelectMaxID();
                     if (cbPeriod.Checked.Equals(true))
@@ -1070,7 +1070,7 @@ namespace Project_Mint
                         dDebut = dDebut.AddDays(1);
                         if (CheckDayofWeekInList(dtConfig[0].Hebdo, GetTranslatedDay(dDebut.DayOfWeek)).Equals(true))
                         {
-                            taPlanning.Insert(dDebut, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                            taPlanning.Insert(dDebut, DateTime.Now, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                             i+=7;
                         }
                     }
@@ -1589,7 +1589,7 @@ namespace Project_Mint
                                     taTrans.SelectFromGroupe(dtTrans, Convert.ToInt32(str));
                                     foreach (DataRow dr in dtTrans)
                                     {
-                                        taIndex.Insert(Convert.ToInt32(dr["TransponderID"].ToString()), idPeriod, DateTime.MinValue);
+                                        taIndex.Insert(Convert.ToInt32(dr["TransponderID"].ToString()), idPeriod, DateTime.Parse("1900-01-01"));
                                     }
                                 }
                             }
@@ -1618,7 +1618,7 @@ namespace Project_Mint
                             typePlanning = (int)taSchedules.SelectMaxType() + 1;
                         }
                         catch (Exception ex) { ex.ToString(); typePlanning = 0; }
-                        taSchedules.Insert(dDebut, DateTime.MinValue, TxtNomPlanif.Text, tmp.ToString(), "ACTIVATED", idPeriod, typePlanning, txtComment.Text);
+                        taSchedules.Insert(dDebut, DateTime.Parse("1900-01-01"), TxtNomPlanif.Text, tmp.ToString(), "ACTIVATED", idPeriod, typePlanning, txtComment.Text);
                         idPlanning = (int)taSchedules.SelectMaxID();
                         if (rbQuotidienne.Checked.Equals(true))
                             CreatePlannigQuotidien(idPeriod, idPlanning, dDebut);

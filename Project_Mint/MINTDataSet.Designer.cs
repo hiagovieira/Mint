@@ -35576,7 +35576,7 @@ ORDER BY PlannedDate";
             this._commandCollection[13].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ParamDatePlanif", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "PlannedDate", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[14] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[14].Connection = this.Connection;
-            this._commandCollection[14].CommandText = @"SELECT Comment, GroupTransponderID, IdPeriodicity, PerformedDate, PlannedDate, PlanningID, SchedulesName, Status, TypePlanning FROM SCHEDULES WHERE (Status = 'ACTIVATED') AND (TypePlanning = @ParamType) AND (PlannedDate >= CONVERT (date, CURRENT_TIMESTAMP)) AND (PerformedDate = '1/01/0001') ORDER BY PlannedDate";
+            this._commandCollection[14].CommandText = @"SELECT Comment, GroupTransponderID, IdPeriodicity, PerformedDate, PlannedDate, PlanningID, SchedulesName, Status, TypePlanning FROM SCHEDULES WHERE (Status = 'ACTIVATED') AND (TypePlanning = @ParamType) AND (PlannedDate >= CONVERT (date, CURRENT_TIMESTAMP)) AND (PerformedDate = '1900-01-01') ORDER BY PlannedDate";
             this._commandCollection[14].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[14].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ParamType", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "TypePlanning", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[15] = new global::System.Data.SqlClient.SqlCommand();

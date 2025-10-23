@@ -112,20 +112,20 @@
     <value>2.0</value>
   </resheader>
   <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <assembly alias="mscorlib" name="mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="LInfo.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="LInfo.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold, Underline</value>
   </data>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="LInfo.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
@@ -145,7 +145,7 @@
     <value>LInfo</value>
   </data>
   <data name="&gt;&gt;LInfo.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;LInfo.Parent" xml:space="preserve">
     <value>$this</value>
@@ -163,13 +163,13 @@
     <value>124, 20</value>
   </data>
   <data name="TxtRFID.TabIndex" type="System.Int32, mscorlib">
-    <value>93</value>
+    <value>1</value>
   </data>
   <data name="&gt;&gt;TxtRFID.Name" xml:space="preserve">
     <value>TxtRFID</value>
   </data>
   <data name="&gt;&gt;TxtRFID.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;TxtRFID.Parent" xml:space="preserve">
     <value>$this</value>
@@ -202,7 +202,7 @@
     <value>LRFID</value>
   </data>
   <data name="&gt;&gt;LRFID.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;LRFID.Parent" xml:space="preserve">
     <value>$this</value>
@@ -235,7 +235,7 @@
     <value>LAjout</value>
   </data>
   <data name="&gt;&gt;LAjout.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;LAjout.Parent" xml:space="preserve">
     <value>$this</value>
@@ -268,7 +268,7 @@
     <value>LNomMachine</value>
   </data>
   <data name="&gt;&gt;LNomMachine.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;LNomMachine.Parent" xml:space="preserve">
     <value>$this</value>
@@ -301,7 +301,7 @@
     <value>LEtatMachine</value>
   </data>
   <data name="&gt;&gt;LEtatMachine.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;LEtatMachine.Parent" xml:space="preserve">
     <value>$this</value>
@@ -334,7 +334,7 @@
     <value>LComponent</value>
   </data>
   <data name="&gt;&gt;LComponent.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;LComponent.Parent" xml:space="preserve">
     <value>$this</value>
@@ -367,7 +367,7 @@
     <value>LLubrifiant</value>
   </data>
   <data name="&gt;&gt;LLubrifiant.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;LLubrifiant.Parent" xml:space="preserve">
     <value>$this</value>
@@ -385,13 +385,13 @@
     <value>124, 20</value>
   </data>
   <data name="TxtLub.TabIndex" type="System.Int32, mscorlib">
-    <value>151</value>
+    <value>2</value>
   </data>
   <data name="&gt;&gt;TxtLub.Name" xml:space="preserve">
     <value>TxtLub</value>
   </data>
   <data name="&gt;&gt;TxtLub.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;TxtLub.Parent" xml:space="preserve">
     <value>$this</value>
@@ -409,13 +409,13 @@
     <value>124, 20</value>
   </data>
   <data name="TxtComp.TabIndex" type="System.Int32, mscorlib">
-    <value>152</value>
+    <value>3</value>
   </data>
   <data name="&gt;&gt;TxtComp.Name" xml:space="preserve">
     <value>TxtComp</value>
   </data>
   <data name="&gt;&gt;TxtComp.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;TxtComp.Parent" xml:space="preserve">
     <value>$this</value>
@@ -433,13 +433,13 @@
     <value>124, 20</value>
   </data>
   <data name="TxtEtat.TabIndex" type="System.Int32, mscorlib">
-    <value>153</value>
+    <value>4</value>
   </data>
   <data name="&gt;&gt;TxtEtat.Name" xml:space="preserve">
     <value>TxtEtat</value>
   </data>
   <data name="&gt;&gt;TxtEtat.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;TxtEtat.Parent" xml:space="preserve">
     <value>$this</value>
@@ -457,13 +457,13 @@
     <value>124, 20</value>
   </data>
   <data name="TxtNomMach.TabIndex" type="System.Int32, mscorlib">
-    <value>154</value>
+    <value>5</value>
   </data>
   <data name="&gt;&gt;TxtNomMach.Name" xml:space="preserve">
     <value>TxtNomMach</value>
   </data>
   <data name="&gt;&gt;TxtNomMach.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;TxtNomMach.Parent" xml:space="preserve">
     <value>$this</value>
@@ -504,49 +504,49 @@
   <data name="dataGridViewNipple.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Left, Right</value>
   </data>
-  <metadata name="ColNippleName.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="ColNippleName.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <data name="ColNippleName.HeaderText" xml:space="preserve">
     <value>Nom composant/graisseur</value>
   </data>
-  <metadata name="Ref.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="Ref.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <data name="Ref.HeaderText" xml:space="preserve">
     <value>Pression</value>
   </data>
-  <metadata name="ColTolPress.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="ColTolPress.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <data name="ColTolPress.HeaderText" xml:space="preserve">
     <value>Tolérance pression</value>
   </data>
-  <metadata name="QtyGraisse.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="QtyGraisse.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <data name="QtyGraisse.HeaderText" xml:space="preserve">
     <value>Quantité de graisse</value>
   </data>
-  <metadata name="ColTolGraisse.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="ColTolGraisse.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <data name="ColTolGraisse.HeaderText" xml:space="preserve">
     <value>Tolérance graisse</value>
   </data>
-  <metadata name="IntervalGraisse.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="IntervalGraisse.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <data name="IntervalGraisse.HeaderText" xml:space="preserve">
     <value>Interval de graissage</value>
   </data>
-  <metadata name="UnitInterval.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="UnitInterval.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <data name="UnitInterval.HeaderText" xml:space="preserve">
     <value>Unité interval</value>
   </data>
-  <metadata name="Tolerance.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="Tolerance.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <data name="Tolerance.HeaderText" xml:space="preserve">
@@ -565,7 +565,7 @@
     <value>dataGridViewNipple</value>
   </data>
   <data name="&gt;&gt;dataGridViewNipple.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridView, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DataGridView, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;dataGridViewNipple.Parent" xml:space="preserve">
     <value>$this</value>
@@ -579,27 +579,26 @@
   <data name="bCancel.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         /9j/4AAQSkZJRgABAQEASABIAAD/4QBeRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAZKG
-        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD//gAU
-        Q3JlYXRlZCB3aXRoIEdJTVAA/9sAQwAFAwQEBAMFBAQEBQUFBgcMCAcHBwcPCwsJDBEPEhIRDxERExYc
-        FxMUGhURERghGBodHR8fHxMXIiQiHiQcHh8e/9sAQwEFBQUHBgcOCAgOHhQRFB4eHh4eHh4eHh4eHh4e
-        Hh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4e/8AAEQgAHgAdAwEiAAIRAQMRAf/EAB8A
-        AAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFB
-        BhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldY
-        WVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfI
-        ycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYH
-        CAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy
-        0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWG
-        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz
-        9PX29/j5+v/aAAwDAQACEQMRAD8A+yz0NeU/GT4l614L8R6FoukaRbalcavIIYklk2YY7zktkAD5D+dX
-        /GnxRh8N+IrrR5tOt3MIQh3u3UsGUHOBEwHJI6npmvnzxfq+q61rnge8ubz+0f7Gv44bi5Zv3m0h1Vnz
-        ywLOAHIzzhvm+Zlg8Xhp4pUZNXemvfT8ex247Iswjl7xkIvlVnp1jZtvTorK/X7me66V408d3ChtSsfD
-        VipH3Y5ppnHXqMKv/j1d54R1C41TQor268rzmlmjbygQp2SumQCTjO3PWvCLjXkgX95J8x4A4/lXsHwg
-        uPtPw+sLj/npNdN/5My17mZYONGipKNtV+p8flWOniK7i5N2V9/NDvEPw48Ia9qs2ratpj3N3KBvf7XM
-        g+VQowFcAcAdBXyh8Y/DFz8P/FPgSxfUZLjUZJYbm6cAeUsu6QAIMcgYHLZzjOFBwPt09K5/xp4R0fxZ
-        pT2GqRY3FCs8SJ50exw42synGSMH2JrxsLTw9LERrTgnby81r6n1eKzHMKuCnhIVnytWtd9E7LyV3qtn
-        bW9rHyZLdySzyTSEs8js7t0ySST/APqr6V+ArmT4V6USDkS3QP8A4Ey1b0T4YeCtK2tHo0V1KBzJdEy5
-        /wCAn5fyFdZa2sFpAsFrFFBEudqRoFUZOeAPcmvczXNaWLpqlTi0k7/0j5PJcmrYKpKrWkm2rWXrfc//
-        2Q==
+        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD/2wBD
+        AAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIe
+        JBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4e
+        Hh4eHh4eHh4eHh4eHh7/wAARCAAeAB0DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQF
+        BgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAk
+        M2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWG
+        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx
+        8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQA
+        AQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5
+        OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmq
+        srO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7
+        LPQ15T8ZPiXrXgvxHoWi6RpFtqVxq8ghiSWTZhjvOS2QAPkP51f8afFGHw34iutHm063cwhCHe7dSwZQ
+        c4ETAckjqema+fPF+r6rrWueB7y5vP7R/sa/jhuLlm/ebSHVWfPLAs4AcjPOG+b5mWDxeGnilRk1d6a9
+        9Px7HbjsizCOXvGQi+VWenWNm29Oisr9fuZ7rpXjTx3cKG1Kx8NWKkfdjmmmcdeowq/+PV3nhHULjVNC
+        ivbryvOaWaNvKBCnZK6ZAJOM7c9a8IuNeSBf3knzHgDj+VewfCC4+0/D6wuP+ek103/kzLXuZlg40aKk
+        o21X6nx+VY6eIruLk3ZX380O8Q/Djwhr2qzatq2mPc3coG9/tcyD5VCjAVwBwB0FfKHxj8MXPw/8U+BL
+        F9RkuNRklhubpwB5Sy7pAAgxyBgctnOM4UHA+3T0rn/GnhHR/FmlPYapFjcUKzxInnR7HDjazKcZIwfY
+        mvGwtPD0sRGtOCdvLzWvqfV4rMcwq4KeEhWfK1a130TsvJXeq2dtb2sfJkt3JLPJNISzyOzu3TJJJP8A
+        +qvpX4CuZPhXpRIORLdA/wDgTLVvRPhh4K0ra0ejRXUoHMl0TLn/AICfl/IV1lrawWkCwWsUUES52pGg
+        VRk54A9ya9zNc1pYumqVOLSTv/SPk8lyatgqkqtaSbatZet9z//Z
 </value>
   </data>
   <data name="bCancel.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
@@ -615,7 +614,7 @@
     <value>111, 36</value>
   </data>
   <data name="bCancel.TabIndex" type="System.Int32, mscorlib">
-    <value>158</value>
+    <value>7</value>
   </data>
   <data name="bCancel.Text" xml:space="preserve">
     <value>Fermer</value>
@@ -627,7 +626,7 @@
     <value>bCancel</value>
   </data>
   <data name="&gt;&gt;bCancel.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;bCancel.Parent" xml:space="preserve">
     <value>$this</value>
@@ -641,41 +640,41 @@
   <data name="bEnreg.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         /9j/4AAQSkZJRgABAQEASABIAAD/4QBeRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAZKG
-        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD//gAU
-        Q3JlYXRlZCB3aXRoIEdJTVAA/9sAQwABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
-        AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/9sAQwEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
-        AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/8AAEQgAHAAcAwEiAAIRAQMRAf/EAB8A
-        AAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFB
-        BhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldY
-        WVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfI
-        ycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYH
-        CAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy
-        0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWG
-        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz
-        9PX29/j5+v/aAAwDAQACEQMRAD8A/rA+Lvxr+IHhP4qfEbSLH4h+KtI0jS/G+laRpWk6Np/wwFno+lx/
-        DD4Y+JNSmS68R/DfxTq91Jfa14u1NnNxfeVEsAjgDIzrF9HxnW3lNqfjf8TgrXCxCRbP4IKi72Mpy03w
-        ZiBKxmWVch90kIzsT5D+Z37T0HjvxT+0h8WfBHw08J33jXxjeePpG0rw/Zap4d0U3JsP2b/2e9YmmuNU
-        8V6xouh21vAgw5ubnzGLjycEPn1aPV/211nNyn7H/iB3Eq3UTp8cvgMkjvEyiPbJJ4wzFDcTqFhkF1LL
-        aEMbcRs7B/1bivBUcFgOEY5O8nw9fEcN4TF5lh/ZcO4fEVMRUjgq9KVR4vBylz18P7ecZVPebipt1HUZ
-        +K8D1cRmGaeIc88ed4jC4bjTF4DJJyrcQ1MI8JhqeOWNw2DjhcxjCUaGZ18PSUKdNRi6koe6qN3yPhz9
-        tH4neN/DGkeK/Dev+M/Cmr3Wl+EvGFj4e8cX/wAH/Fvh3UdC8Vwy6ppNpr0/gv4TeGtftRcS2GpaPrWm
-        6Vrel6rpVpewatDqdrb6fdyx/qL8GPiXB8ZPhp4a+Ilvob6EdbGr2d7ot68F7LpWs+Gtd1Twtr9lDfW0
-        PlX9hDruiaiNL1AwWMt/pptLyfTtPmnks4fwdvPgJ8afgt4US/f9mv4jeAPAHhzS9Ns9Z8SeKPj58Pvi
-        zc2Ok6X/AGLofhTT7ayh+Il1q9voukxXmqubfTtMukVL9NqKsK7v1w/YD1GPU/2WfBV959vGs/jT46hM
-        BdsiQfH74oW6yoJtrhJPJ3KpA2j5RnGTfE+VZJX4Fhn+W0sNVx9Di+rlco+2wn1iOAxmEnisNQxTyynR
-        wtWNNYKrXwkowUqdOU1K8qs+XHhTMeJ8D4oV+Hs1xeIWWYrgDD51Fz+uwy2vnGCzWGX5jisqqZhVrY+i
-        oyzLC4HG01VWHxVaisQqNOUU5fn1468Yf2L/AMFJPibp2LaTztd+IDeTeaTda/aS/wDGFH7OzYudCsHS
-        /wBaiHmYfTLRle7BKE5C1keM/Fe95j/wr79nK7HJ8zUP+CSv7XHj0S5Ofnn8L+JbW1lk4/fpApSQlWjw
-        Mhv0f8VfsG/sx/Er4o6j8dvE/hPxxD8VPE1z9q1TxP4T+Ofx48AA3Vr4X0bwGLqy0TwJ8S/Dnh7Tbm48
-        K+GdB0q9uLDSreW9j0u0luXlniElakf7CX7PR3Bm+PbYIOT+2B+14STsRdx/4vn1KooJ4+6K+ez/ADvh
-        /PamUYiGLzDCVcDwvw3kmIp1MnliEsVlGBxGFq1KVWjm1KNShWVVVKcnSp1I2cJwv7z+64XynPOGqWd4
-        WvhcDjI5nxbxNn2HlQzWNBxw2b47D4mlSrQxGV1OStS+ruNRRqVIS5lKMlblPxp1Lxz/AGf8J/2jH/4Q
-        n4H+FfN+Gmlxfb/hn/wTP/ac/Yq1i6z8SPBDfZ9W+Jfxw1jVvCnjrS324l8A6L9n8Q30jJrdl5sOi3Hl
-        /qZ/wS21R9T/AGIvhfqA3kXfjL9oKYBZ7e425/aO+LS7Gm3BJWXbjzIh5cgxIPmZq63xR/wT1/Zf8S6J
-        feH/ABHpPxo17Q9Vijg1LSNX/az/AGtL/T72KC7tb6FLi2uPjfJG4ju7S3mXgENGOcEivZ/hF8Gvhv8A
-        s9fD3QfhD8I/Dn/CL/D7wrJrc2haHc6vrviiazk8TeINV8W607634u1PXtfvWvNf17VL9mv9UuWRrlo4
-        ysaqonEZ5lkuA8y4TyqWMx2c4ji/JeIvrFfBxyzA0stwmQ5rlM8P7SrjsfXqYqeIxUa6UaMKKpJxc3MX
-        9iZnPxAwHGeOjg8HlGF4LzThh4Oni5Y/HVMxx/EmX53DFfusFhMPHDQw+BeGa9o6rqTU3FRjZ//Z
+        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD/2wBD
+        AAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+        AQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+        AQEBAQEBAQEBAQEBAQH/wAARCAAcABwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQF
+        BgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAk
+        M2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWG
+        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx
+        8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQA
+        AQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5
+        OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmq
+        srO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+
+        sD4u/Gv4geE/ip8RtIsfiH4q0jSNL8b6VpGlaTo2n/DAWej6XH8MPhj4k1KZLrxH8N/FOr3Ul9rXi7U2
+        c3F95USwCOAMjOsX0fGdbeU2p+N/xOCtcLEJFs/ggqLvYynLTfBmIErGZZVyH3SQjOxPkP5nftPQeO/F
+        P7SHxZ8EfDTwnfeNfGN54+kbSvD9lqnh3RTcmw/Zv/Z71iaa41TxXrGi6HbW8CDDm5ufMYuPJwQ+fVo9
+        X/bXWc3Kfsf+IHcSrdROnxy+AySO8TKI9sknjDMUNxOoWGQXUstoQxtxGzsH/VuK8FRwWA4Rjk7yfD18
+        Rw3hMXmWH9lw7h8RUxFSOCr0pVHi8HKXPXw/t5xlU95uKm3UdRn4rwPVxGYZp4hzzx53iMLhuNMXgMkn
+        KtxDUwjwmGp45Y3DYOOFzGMJRoZnXw9JQp01GLqSh7qo3fI+HP20fid438MaR4r8N6/4z8KavdaX4S8Y
+        WPh7xxf/AAf8W+HdR0LxXDLqmk2mvT+C/hN4a1+1FxLYalo+tabpWt6XqulWl7Bq0Op2tvp93LH+ovwY
+        +JcHxk+Gnhr4iW+hvoR1savZ3ui3rwXsulaz4a13VPC2v2UN9bQ+Vf2EOu6JqI0vUDBYy3+mm0vJ9O0+
+        aeSzh/B28+Anxp+C3hRL9/2a/iN4A8AeHNL02z1nxJ4o+Pnw++LNzY6Tpf8AYuh+FNPtrKH4iXWr2+i6
+        TFeaq5t9O0y6RUv02oqwru/XD9gPUY9T/ZZ8FX3n28az+NPjqEwF2yJB8fvihbrKgm2uEk8ncqkDaPlG
+        cZN8T5VklfgWGf5bSw1XH0OL6uVyj7bCfWI4DGYSeKw1DFPLKdHC1Y01gqtfCSjBSp05TUryqz5ceFMx
+        4nwPihX4ezXF4hZZiuAMPnUXP67DLa+cYLNYZfmOKyqpmFWtj6KjLMsLgcbTVVYfFVqKxCo05RTl+fXj
+        rxh/Yv8AwUk+JunYtpPO134gN5N5pN1r9pL/AMYUfs7Ni50KwdL/AFqIeZh9MtGV7sEoTkLWR4z8V73m
+        P/Cvv2crscnzNQ/4JK/tcePRLk5+efwv4ltbWWTj9+kClJCVaPAyG/R/xV+wb+zH8SvijqPx28T+E/HE
+        PxU8TXP2rVPE/hP45/HjwADdWvhfRvAYurLRPAnxL8OeHtNubjwr4Z0HSr24sNKt5b2PS7SW5eWeISVq
+        R/sJfs9HcGb49tgg5P7YH7XhJOxF3H/i+fUqignj7or57P8AO+H89qZRiIYvMMJVwPC/DeSYinUyeWIS
+        xWUYHEYWrUpVaObUo1KFZVVUpydKnUjZwnC/vP7rhfKc84apZ3ha+FwOMjmfFvE2fYeVDNY0HHDZvjsP
+        iaVKtDEZXU5K1L6u41FGpUhLmUoyVuU/GnUvHP8AZ/wn/aMf/hCfgf4V834aaXF9v+Gf/BM/9pz9irWL
+        rPxI8EN9n1b4l/HDWNW8KeOtLfbiXwDov2fxDfSMmt2Xmw6LceX+pn/BLbVH1P8AYi+F+oDeRd+Mv2gp
+        gFnt7jbn9o74tLsabcElZduPMiHlyDEg+ZmrrfFH/BPX9l/xLol94f8AEek/GjXtD1WKODUtI1f9rP8A
+        a0v9PvYoLu1voUuLa4+N8kbiO7tLeZeAQ0Y5wSK9n+EXwa+G/wCz18PdB+EPwj8Of8Iv8PvCsmtzaFod
+        zq+u+KJrOTxN4g1XxbrTvrfi7U9e1+9a81/XtUv2a/1S5ZGuWjjKxqqicRnmWS4DzLhPKpYzHZziOL8l
+        4i+sV8HHLMDSy3CZDmuUzw/tKuOx9epip4jFRrpRowoqknFzcxf2Jmc/EDAcZ46ODweUYXgvNOGHg6eL
+        lj8dUzHH8SZfncMV+6wWEw8cNDD4F4Zr2jqupNTcVGNn/9k=
 </value>
   </data>
   <data name="bEnreg.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
@@ -691,7 +690,7 @@
     <value>111, 36</value>
   </data>
   <data name="bEnreg.TabIndex" type="System.Int32, mscorlib">
-    <value>157</value>
+    <value>6</value>
   </data>
   <data name="bEnreg.Text" xml:space="preserve">
     <value>Enregistrer</value>
@@ -703,7 +702,7 @@
     <value>bEnreg</value>
   </data>
   <data name="&gt;&gt;bEnreg.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;bEnreg.Parent" xml:space="preserve">
     <value>$this</value>
@@ -711,7 +710,7 @@
   <data name="&gt;&gt;bEnreg.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
-  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
@@ -733,54 +732,54 @@
     <value>ColNippleName</value>
   </data>
   <data name="&gt;&gt;ColNippleName.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;Ref.Name" xml:space="preserve">
     <value>Ref</value>
   </data>
   <data name="&gt;&gt;Ref.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;ColTolPress.Name" xml:space="preserve">
     <value>ColTolPress</value>
   </data>
   <data name="&gt;&gt;ColTolPress.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;QtyGraisse.Name" xml:space="preserve">
     <value>QtyGraisse</value>
   </data>
   <data name="&gt;&gt;QtyGraisse.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;ColTolGraisse.Name" xml:space="preserve">
     <value>ColTolGraisse</value>
   </data>
   <data name="&gt;&gt;ColTolGraisse.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;IntervalGraisse.Name" xml:space="preserve">
     <value>IntervalGraisse</value>
   </data>
   <data name="&gt;&gt;IntervalGraisse.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;UnitInterval.Name" xml:space="preserve">
     <value>UnitInterval</value>
   </data>
   <data name="&gt;&gt;UnitInterval.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewComboBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DataGridViewComboBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;Tolerance.Name" xml:space="preserve">
     <value>Tolerance</value>
   </data>
   <data name="&gt;&gt;Tolerance.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>Block</value>
   </data>
   <data name="&gt;&gt;$this.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
 </root>

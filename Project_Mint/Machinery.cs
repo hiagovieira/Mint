@@ -182,7 +182,7 @@ namespace Project_Mint
             //TxtNumMachine.Visible = true;
             TxtNomMachine.Visible = true;
             TxtDescriptionMachine.Visible = true;
-            LFacultatif.Visible = true;
+            //LFacultatif.Visible = true;
             DisableComponents();
         }
 

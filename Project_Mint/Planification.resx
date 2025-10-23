@@ -112,31 +112,28 @@
     <value>2.0</value>
   </resheader>
   <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <assembly alias="mscorlib" name="mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="LListeGroup.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="LListeGroup.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold, Underline</value>
   </data>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="LListeGroup.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="LListeGroup.Location" type="System.Drawing.Point, System.Drawing">
-    <value>23, 110</value>
-  </data>
-  <data name="LListeGroup.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>17, 89</value>
   </data>
   <data name="LListeGroup.Size" type="System.Drawing.Size, System.Drawing">
-    <value>148, 17</value>
+    <value>115, 13</value>
   </data>
   <data name="LListeGroup.TabIndex" type="System.Int32, mscorlib">
     <value>84</value>
@@ -148,7 +145,7 @@
     <value>LListeGroup</value>
   </data>
   <data name="&gt;&gt;LListeGroup.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;LListeGroup.Parent" xml:space="preserve">
     <value>$this</value>
@@ -166,13 +163,10 @@
     <value>NoControl</value>
   </data>
   <data name="LNomPlanif.Location" type="System.Drawing.Point, System.Drawing">
-    <value>23, 82</value>
-  </data>
-  <data name="LNomPlanif.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>17, 67</value>
   </data>
   <data name="LNomPlanif.Size" type="System.Drawing.Size, System.Drawing">
-    <value>138, 17</value>
+    <value>109, 13</value>
   </data>
   <data name="LNomPlanif.TabIndex" type="System.Int32, mscorlib">
     <value>90</value>
@@ -184,7 +178,7 @@
     <value>LNomPlanif</value>
   </data>
   <data name="&gt;&gt;LNomPlanif.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;LNomPlanif.Parent" xml:space="preserve">
     <value>$this</value>
@@ -193,25 +187,22 @@
     <value>38</value>
   </data>
   <data name="TxtNomPlanif.Location" type="System.Drawing.Point, System.Drawing">
-    <value>259, 80</value>
-  </data>
-  <data name="TxtNomPlanif.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>194, 65</value>
   </data>
   <data name="TxtNomPlanif.MaxLength" type="System.Int32, mscorlib">
     <value>50</value>
   </data>
   <data name="TxtNomPlanif.Size" type="System.Drawing.Size, System.Drawing">
-    <value>233, 22</value>
+    <value>176, 20</value>
   </data>
   <data name="TxtNomPlanif.TabIndex" type="System.Int32, mscorlib">
-    <value>91</value>
+    <value>2</value>
   </data>
   <data name="&gt;&gt;TxtNomPlanif.Name" xml:space="preserve">
     <value>TxtNomPlanif</value>
   </data>
   <data name="&gt;&gt;TxtNomPlanif.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;TxtNomPlanif.Parent" xml:space="preserve">
     <value>$this</value>
@@ -232,13 +223,10 @@
     <value>NoControl</value>
   </data>
   <data name="LListePlanif.Location" type="System.Drawing.Point, System.Drawing">
-    <value>9, 586</value>
-  </data>
-  <data name="LListePlanif.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>7, 476</value>
   </data>
   <data name="LListePlanif.Size" type="System.Drawing.Size, System.Drawing">
-    <value>180, 17</value>
+    <value>141, 13</value>
   </data>
   <data name="LListePlanif.TabIndex" type="System.Int32, mscorlib">
     <value>113</value>
@@ -250,7 +238,7 @@
     <value>LListePlanif</value>
   </data>
   <data name="&gt;&gt;LListePlanif.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;LListePlanif.Parent" xml:space="preserve">
     <value>$this</value>
@@ -258,29 +246,26 @@
   <data name="&gt;&gt;LListePlanif.ZOrder" xml:space="preserve">
     <value>36</value>
   </data>
-  <metadata name="IdPeriodicity.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="IdPeriodicity.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
-  <metadata name="Comment.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="Comment.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
-  <metadata name="ListeGroupe.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="ListeGroupe.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
-  <metadata name="sCHEDULESBindingSource.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  <metadata name="sCHEDULESBindingSource.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 54</value>
   </metadata>
   <data name="dataGridPlanif.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Bottom, Left</value>
   </data>
   <data name="dataGridPlanif.Location" type="System.Drawing.Point, System.Drawing">
-    <value>13, 614</value>
-  </data>
-  <data name="dataGridPlanif.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>10, 499</value>
   </data>
   <data name="dataGridPlanif.Size" type="System.Drawing.Size, System.Drawing">
-    <value>391, 149</value>
+    <value>293, 121</value>
   </data>
   <data name="dataGridPlanif.TabIndex" type="System.Int32, mscorlib">
     <value>114</value>
@@ -289,7 +274,7 @@
     <value>dataGridPlanif</value>
   </data>
   <data name="&gt;&gt;dataGridPlanif.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridView, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DataGridView, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;dataGridPlanif.Parent" xml:space="preserve">
     <value>$this</value>
@@ -327,7 +312,7 @@
   <data name="groupTransponderIDDataGridViewTextBoxColumn.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
-  <metadata name="IdPeriodicity.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="IdPeriodicity.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <data name="IdPeriodicity.HeaderText" xml:space="preserve">
@@ -336,7 +321,7 @@
   <data name="IdPeriodicity.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
-  <metadata name="Comment.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="Comment.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <data name="Comment.HeaderText" xml:space="preserve">
@@ -345,7 +330,7 @@
   <data name="Comment.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
-  <metadata name="ListeGroupe.UserAddedColumn" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="ListeGroupe.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <data name="ListeGroupe.HeaderText" xml:space="preserve">
@@ -357,13 +342,13 @@
   <data name="ListeGroupe.Width" type="System.Int32, mscorlib">
     <value>250</value>
   </data>
-  <metadata name="sCHEDULESBindingSource.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  <metadata name="sCHEDULESBindingSource.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 54</value>
   </metadata>
-  <metadata name="mINTDataSet.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  <metadata name="mINTDataSet.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
-  <metadata name="mINTDataSet.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  <metadata name="mINTDataSet.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
   <data name="BModifierPlanif.Font" type="System.Drawing.Font, System.Drawing">
@@ -372,40 +357,40 @@
   <data name="BModifierPlanif.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         /9j/4AAQSkZJRgABAQEASABIAAD/4QBeRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAZKG
-        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD//gAU
-        Q3JlYXRlZCB3aXRoIEdJTVAA/9sAQwABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
-        AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/9sAQwEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
-        AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/8AAEQgAHAAdAwEiAAIRAQMRAf/EAB8A
-        AAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFB
-        BhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldY
-        WVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfI
-        ycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYH
-        CAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy
-        0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWG
-        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz
-        9PX29/j5+v/aAAwDAQACEQMRAD8A/v4rP1W/sdK02+1PU7y007TdOtZr7UL+/nhtbGysbRDPd3V5dXEk
-        MFtawQRySXFxNLHFDErySOqKTTdYvrLS9Lv9S1G5trKw0+1lvb28vLi3tLW1tbVTNPcXN1dvHa28EMaN
-        JLPcSRwxIpeSSNVLr+aX7Rf7RdlaWN3fX11/ZfhTSlhvdK0m8Mlnc3U9rNFNp3jDxTZXAins4hO1vceF
-        PDW+DU9EljtvEHiJT43/ALI0P4efzx9I/wCkfwR9HDgp8QcSuWb8R5y6uXcC8DZdXo/29xjnr5KdPCYW
-        g3Ophcqwk69CrnOd1qLweAoSVCDxGZYrBYKr9Vwjwhm3GWbUcryzD1JxnOKxGISioUYylFRipTnTg6tS
-        /LGM5wgrqU5qP7ut81/8FCv2/vjf8BvC1x8U/gFpCeJPAPw8utI034o28nh/zdf8I67rusvP4a1X4teE
-        tX0i38ReHfhJ8RNLt4LHwh8QtCudOstM1yTxX4d8VXVj4gi0YaF+kX7JP7QGhftbfs5/C39obRtE13wf
-        Z/EbRtQurjw7NqDrdaXrWg6/q3hbxFajUYHthrOkxa5od+vh/VGtbR7/AEcWt+9lp8t3Jp9r+M37OXwu
-        +Ln7Znxrt/irp+uax8OPhF4Uttd8K+LdcWx0u/X4ieCvFljEvi34WavoninSta8K+LNL8U6cbGWbSNc0
-        i8sPBkUh1qK30/xLDpd74k/oA8AeBPCfww8GeF/h38O/D+l+EfA/gvQdN8O+F/DeiRRWOmaPo+mwm3s7
-        O0s5hcGGJI1zyPPkdne6nuJy3leP9GTivxC8SeFsH4ocb5bmXDeM4ty/kzng+eNxmZ8O4fM8vryoZfnf
-        A88dKOMy7KMfl8XQzjA1o16cs7wmIr4PF4nCVY1Y/sPi5Q4J4K4Qyfw0pZBkWI8SuHeI6mcVeP8AIMVj
-        5Y9cK51lM3jOCON8ocZYTMc8ynPlhcbleb4ZxxGHyyvVw2Y0sNUeFwsPkP4y/H34c658etd/Zog+JHhu
-        x+IvgX4RWHxo1HwGdX08a1qQ8Q+JZtE8JeJZNMi1CW6vdI+H48OX+q+JNJv9Pdorjx78NPEOn+Xd2dnc
-        r+XXw1+AfxQ/bc+MOsf8JHfnSfgL4E8U3Flr/i7RNSsdSs/E+o2sVneRWfhW+SS5stb1q90u7gjn1J0b
-        T/CUMk11qVlZajZL4X179bNa/wCCf/7HPiP9oy//AGp/FfwF8H+MPj34ktdOXVvH3i19a8RtK3hrwrZ+
-        C9IktfC+rardeC9MmtvDscdmZtM8N2kjzRx35b+0I0uV+w9D0vTtF07T9G0iytNL0jR7W303S9M0+2gs
-        7HT9PsrdbWzs7S2t444oLa2t40ihhjVUjRVRVCKqrw8bfRU4X8TfGbKPF/xD+qZpLhjLXk2TZNh1jHDF
-        YFZhPGYelmM69Z4ahQo4mtWnWp5dg8PisfGtVoY3G1sNKCo/OcPeMOB4H4dqZRwJgsZS4gzbJ8BQxmfZ
-        thctTyXMpUK9TOcTklPDurOvLF/WKTweIx3LLC1YKvUoVquHwjpc74A8FeGPh54d0LwZ4N0Ow8PeGfDV
-        gul6NpdhG6RWdmuZsb5mnuLqW7mke71C/ubq4vdQ1B5L3Uru/wBRluLyTvqKK/qihQo4ajSw+HpU6GHo
-        UqVChQowjTpUaNGnClSpU4RSjCEKdOEYwilCCio04wglFfjdWrVr1q1evUqVq1erUr1q1Wc6tatWqzlU
-        q1q1arKdWtWq1JTqVq1Wc6tWpOU5yben/9k=
+        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD/2wBD
+        AAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+        AQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+        AQEBAQEBAQEBAQEBAQH/wAARCAAcAB0DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQF
+        BgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAk
+        M2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWG
+        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx
+        8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQA
+        AQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5
+        OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmq
+        srO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+
+        /is/Vb+x0rTb7U9TvLTTtN061mvtQv7+eG1sbKxtEM93dXl1cSQwW1rBBHJJcXE0scUMSvJI6opNN1i+
+        stL0u/1LUbm2srDT7WW9vby8uLe0tbW1tVM09xc3V28drbwQxo0ks9xJHDEil5JI1Uuv5pftF/tF2VpY
+        3d9fXX9l+FNKWG90rSbwyWdzdT2s0U2neMPFNlcCKeziE7W9x4U8Nb4NT0SWO28QeIlPjf8AsjQ/h5/P
+        H0j/AKR/BH0cOCnxBxK5ZvxHnLq5dwLwNl1ej/b3GOevkp08JhaDc6mFyrCTr0Kuc53WovB4ChJUIPEZ
+        lisFgqv1XCPCGbcZZtRyvLMPUnGc4rEYhKKhRjKUVGKlOdODq1L8sYznCCupTmo/u63zX/wUK/b++N/w
+        G8LXHxT+AWkJ4k8A/Dy60jTfijbyeH/N1/wjruu6y8/hrVfi14S1fSLfxF4d+EnxE0u3gsfCHxC0K506
+        y0zXJPFfh3xVdWPiCLRhoX6Rfsk/tAaF+1t+zn8Lf2htG0TXfB9n8RtG1C6uPDs2oOt1petaDr+reFvE
+        VqNRge2Gs6TFrmh36+H9Ua1tHv8ARxa372Wny3cmn2v4zfs5fC74uftmfGu3+Kun65rHw4+EXhS213wr
+        4t1xbHS79fiJ4K8WWMS+LfhZq+ieKdK1rwr4s0vxTpxsZZtI1zSLyw8GRSHWorfT/EsOl3viT+gDwB4E
+        8J/DDwZ4X+Hfw78P6X4R8D+C9B03w74X8N6JFFY6Zo+j6bCbezs7SzmFwYYkjXPI8+R2d7qe4nLeV4/0
+        ZOK/ELxJ4WwfihxvluZcN4zi3L+TOeD543GZnw7h8zy+vKhl+d8Dzx0o4zLsox+XxdDOMDWjXpyzvCYi
+        vg8XicJVjVj+w+LlDgngrhDJ/DSlkGRYjxK4d4jqZxV4/wAgxWPlj1wrnWUzeM4I43yhxlhMxzzKc+WF
+        xuV5vhnHEYfLK9XDZjSw1R4XCw+Q/jL8ffhzrnx6139miD4keG7H4i+BfhFYfGjUfAZ1fTxrWpDxD4lm
+        0Twl4lk0yLUJbq90j4fjw5f6r4k0m/092iuPHvw08Q6f5d3Z2dyv5dfDX4B/FD9tz4w6x/wkd+dJ+Avg
+        TxTcWWv+LtE1Kx1Kz8T6jaxWd5FZ+Fb5JLmy1vWr3S7uCOfUnRtP8JQyTXWpWVlqNkvhfXv1s1r/AIJ/
+        /sc+I/2jL/8Aan8V/AXwf4w+PfiS105dW8feLX1rxG0reGvCtn4L0iS18L6tqt14L0ya28Oxx2Zm0zw3
+        aSPNHHflv7QjS5X7D0PS9O0XTtP0bSLK00vSNHtbfTdL0zT7aCzsdP0+yt1tbOztLa3jjigtra3jSKGG
+        NVSNFVFUIqqvDxt9FThfxN8Zso8X/EP6pmkuGMteTZNk2HWMcMVgVmE8Zh6WYzr1nhqFCjia1adanl2D
+        w+Kx8a1WhjcbWw0oKj85w94w4Hgfh2plHAmCxlLiDNsnwFDGZ9m2Fy1PJcylQr1M5xOSU8O6s68sX9Yp
+        PB4jHcssLVgq9ShWq4fCOlzvgDwV4Y+Hnh3QvBng3Q7Dw94Z8NWC6Xo2l2EbpFZ2a5mxvmae4upbuaR7
+        vUL+5uri91DUHkvdSu7/AFGW4vJO+oor+qKFCjhqNLD4elToYehSpUKFCjCNOlRo0acKVKlThFKMIQp0
+        4RjCKUIKKjTjCCUV+N1atWvWrV69SpWrV6tSvWrVZzq1q1arOVSrWrVqsp1a1arUlOpWrVZzq1ak5TnJ
+        t6f/2Q==
 </value>
   </data>
   <data name="BModifierPlanif.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
@@ -415,16 +400,13 @@
     <value>NoControl</value>
   </data>
   <data name="BModifierPlanif.Location" type="System.Drawing.Point, System.Drawing">
-    <value>593, 474</value>
-  </data>
-  <data name="BModifierPlanif.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>445, 385</value>
   </data>
   <data name="BModifierPlanif.Size" type="System.Drawing.Size, System.Drawing">
-    <value>147, 46</value>
+    <value>110, 37</value>
   </data>
   <data name="BModifierPlanif.TabIndex" type="System.Int32, mscorlib">
-    <value>117</value>
+    <value>22</value>
   </data>
   <data name="BModifierPlanif.Text" xml:space="preserve">
     <value>Modifier</value>
@@ -436,7 +418,7 @@
     <value>BModifierPlanif</value>
   </data>
   <data name="&gt;&gt;BModifierPlanif.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;BModifierPlanif.Parent" xml:space="preserve">
     <value>$this</value>
@@ -450,44 +432,43 @@
   <data name="BSupprimerPlanif.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         /9j/4AAQSkZJRgABAQEASABIAAD/4QBeRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAZKG
-        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD//gAU
-        Q3JlYXRlZCB3aXRoIEdJTVAA/9sAQwABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
-        AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/9sAQwEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
-        AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/8AAEQgAHQAdAwEiAAIRAQMRAf/EAB8A
-        AAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFB
-        BhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldY
-        WVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfI
-        ycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYH
-        CAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy
-        0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWG
-        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz
-        9PX29/j5+v/aAAwDAQACEQMRAD8A/tu+P/7RHgT9njwpZeIfF76hqWsa/f8A9ieCvBXh5Y7zxP408RRQ
-        vO+k6Fp9xNbwpb2FuPt+t6xczQ6doelxXOpapNbwQKG/MnWv+CgX7Rep3clzp8H7O/w6gnUyxeFdV0j4
-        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
-        x2LUaeBoUf/Z
+        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD/2wBD
+        AAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+        AQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+        AQEBAQEBAQEBAQEBAQH/wAARCAAdAB0DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQF
+        BgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAk
+        M2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWG
+        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx
+        8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQA
+        AQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5
+        OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmq
+        srO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+
+        274//tEeBP2ePCll4h8XvqGpaxr9/wD2J4K8FeHljvPE/jTxFFC876ToWn3E1vClvYW4+363rFzNDp2h
+        6XFc6lqk1vBAob8yda/4KBftF6ndyXOnwfs7/DqCdTLF4V1XSPiR8ZdW06JWJjg1jxr4S8W/C3w22quo
+        2XEegaVrWnafKS0fiC8lgWGTx79qbxDq3xm/4KNxfA5fElj4d1X/AIp74M/DybUZZLm1sIH+EC/tFeMN
+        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
 </value>
   </data>
   <data name="BSupprimerPlanif.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
@@ -497,16 +478,13 @@
     <value>NoControl</value>
   </data>
   <data name="BSupprimerPlanif.Location" type="System.Drawing.Point, System.Drawing">
-    <value>405, 474</value>
-  </data>
-  <data name="BSupprimerPlanif.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>304, 385</value>
   </data>
   <data name="BSupprimerPlanif.Size" type="System.Drawing.Size, System.Drawing">
-    <value>147, 46</value>
+    <value>110, 37</value>
   </data>
   <data name="BSupprimerPlanif.TabIndex" type="System.Int32, mscorlib">
-    <value>116</value>
+    <value>21</value>
   </data>
   <data name="BSupprimerPlanif.Text" xml:space="preserve">
     <value>Désactiver</value>
@@ -518,7 +496,7 @@
     <value>BSupprimerPlanif</value>
   </data>
   <data name="&gt;&gt;BSupprimerPlanif.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;BSupprimerPlanif.Parent" xml:space="preserve">
     <value>$this</value>
@@ -532,44 +510,44 @@
   <data name="BAjouterPlanif.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         /9j/4AAQSkZJRgABAQEASABIAAD/4QBeRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAZKG
-        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD//gAU
-        Q3JlYXRlZCB3aXRoIEdJTVAA/9sAQwABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
-        AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/9sAQwEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
-        AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/8AAEQgAHQAdAwEiAAIRAQMRAf/EAB8A
-        AAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFB
-        BhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldY
-        WVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfI
-        ycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYH
-        CAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy
-        0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWG
-        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz
-        9PX29/j5+v/aAAwDAQACEQMRAD8A/tg/aT/aU8F/s4aHoGo63pviXxt4z8a623hj4Z/CTwDYWmsfET4l
-        eKVsJb+fS/DGn315pelWdppulQzaj4n8T+Jda0Dwp4U0YHVNd17T0a0gv/z71r9qr9s8S293r/xC/YP/
-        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
+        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
+        AQEBAQEBAQEBAQEBAQH/wAARCAAdAB0DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQF
+        BgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAk
+        M2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWG
+        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx
+        8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQA
+        AQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5
+        OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmq
+        srO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+
+        2D9pP9pTwX+zhoegajrem+JfG3jPxrrbeGPhn8JPANhaax8RPiV4pWwlv59L8MaffXml6VZ2mm6VDNqP
+        ifxP4l1rQPCnhTRgdU13XtPRrSC//PvWv2qv2zxLb3ev/EL9g/8AZrkvrEXtl8PfHmi/ET4867bEnCz3
+        HxAg+N/7LumamiHiZtH+H0tk8jlbTULqCKO4ufP/ANoDxvqWqftn/GrWJo4T4i8IeMf2fP2PPhV/bGr3
+        FhpWjWnxV0L4RfEPxFq+jGS21iHSb/x34x+PHhXSfHd9pelrrGu+F/hJ4d0uIONLDt+iv7MfwY8efCi9
+        8fXvjubwxP8A8JNB4SstLtvDniDVvEPk/wBg3Pi+bUJtQvdb8OeGpt90des4gkUN205s5LiVzJKS/wDN
+        WZcW+IfHfH+acK8EYitw7w1wzj8TlGd8V08PhcRDC5rRwc8XTo4mjXxEMTiHjJwlhsPDDLDYehF+0rzx
+        NX2SX5as5zjiPPcwy/Kq2Jo4HLcfWwNWvhXUo0sHKiq0fb5hWwihmGIljamExtPB4alXoUMOsPzVZYn2
+        jhT+cvBH7c3xF8Ca34e0P9rDwV4F0jwT4y1Hw/ofhn9pv4MaxrGqfBxPEevXv2HR9P8Ain4P8Sw3Pin4
+        M2fiLUrnTbDwj4sXxR8S/Aeq6o02neIfGPga5+wDV/1PhKmJSrFxzliQSW3ENuwqgMGyGG0EMCCAQa/D
+        f4sfCXxj8EvCvhLwz8YLb4e+J/APxg1u4+C+saTb+Kdb1a28Spd/Djxn4ovbHV/D2oeC9Iga31fQPAut
+        26x2eqyalDqtzpLWsph0xAP0B/4J9+KvEPiv9kj4W/8ACU6pquv634IvviZ8GbrxJr17Lqev+KoPgH8W
+        /HfwQ07xbr+pzz3M+pa74r0z4fWfiLWtRnmea+1PU7q6lCSSsi+54ScecW5pmuccD8f5bVwHFGS4DD5v
+        TnX+ruvisqxld0aFatPCVJYeoqkVCvQn7LD4iNObp4qFWsnVO7hPiHH182xXD2bxr0sdh8BDH0qGMVJ4
+        7D03KhzUsTXpUqSxcalOv9ZwuIq06ddUY+yqxnJ+3l+Tf/BT/wCD3if4efH9fjJYR6vH8Pfizq3gPxR/
+        buk6hqunP4R+PvgGx8I+G9Mu7jUdKktJtC1PWfDnw8+FWo+B9UjujNca14C1uwVUvv7E3aP7FP7fPhj4
+        Q6h8V7H9qL4t/GLWrPW7PwPdeA21Xwv8evjebW5gu/HcPjZoNS8H+GfH9p4dgaNvCLm0urzTbZl8udWE
+        eCv73+NfCHhrx1oOo+EvGOhaR4o8M+I4n07V9B12wh1LSNQszA8phvrG53Q3Sq8RkiDhVhm8q4jUTwrI
+        fzg1z/gk3+zbrN0l94f8VfGfwBp0sMYh8PeGvF3hzV9MtFZFKCK8+Ifgrxz4ikCDPyXGuzQ5ZhHDFEsU
+        MXwPFXhH4k8K+J2M8UfCXNspxmGzzEY/GZ7wXxRnec5Tkn9t5hltDK8RmfLl9StRzGMsPhqeIwlLEUY1
+        cuxc6/1dujiJql+bcSeGviBknHFbjfw2xuWYujmeIxGMx/DeeZnj8FgI4/F4SWFxWJlRp16eBxVFzlPE
+        4WL9niMLia1WS9tCpJw/B7VfiT8Xvi1a+C7Lxf4s+LfxW8Qz67Yal4P8Haz4u8ba5c3XxC1rw7qOjJF4
+        X8J67qjrp2uX2l63reg2sd3ptsug2Wp6rJcQrYQ6uB/VP+yb8ItT+Bf7PXw2+G3iC8t9R8W6dp+seIvH
+        mo2c0lxZah8SPiD4m1v4h/Ei/sbiaOKaewvfHfirxDdWU88aTy2ssMk481nrgPgX+xX8A/2ddXbxF4J8
+        N3ureNxZ21g/j7xnqc3iDxVHZ3dxNDJBpT7LPQ/DKTh3XUk8LaHosesW6wQapHdfZ45K+xUXYoXIIBOM
+        DGFLEqMZPQEA4wvHyqq4UfUeBPg1n/h/iM74s454gqcQ8a8TYeng58uY5hmmDyTJKOYY3M8PlmHzDMa0
+        8TjpfWsdUXtZU4UsLhKGHwOFXsqbnP6Dwk8Ms74OnmOf8XZss24lzfD0sGo08bjcwoZbgKdaWIqYaOKx
+        05yrVqlaVKDlQUMPSwuHpYen7VRVV//Z
 </value>
   </data>
   <data name="BAjouterPlanif.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
@@ -579,16 +557,13 @@
     <value>NoControl</value>
   </data>
   <data name="BAjouterPlanif.Location" type="System.Drawing.Point, System.Drawing">
-    <value>233, 474</value>
-  </data>
-  <data name="BAjouterPlanif.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>175, 385</value>
   </data>
   <data name="BAjouterPlanif.Size" type="System.Drawing.Size, System.Drawing">
-    <value>147, 46</value>
+    <value>110, 37</value>
   </data>
   <data name="BAjouterPlanif.TabIndex" type="System.Int32, mscorlib">
-    <value>115</value>
+    <value>20</value>
   </data>
   <data name="BAjouterPlanif.Text" xml:space="preserve">
     <value>Ajouter</value>
@@ -600,7 +575,7 @@
     <value>BAjouterPlanif</value>
   </data>
   <data name="&gt;&gt;BAjouterPlanif.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;BAjouterPlanif.Parent" xml:space="preserve">
     <value>$this</value>
@@ -618,13 +593,10 @@
     <value>NoControl</value>
   </data>
   <data name="LInfo.Location" type="System.Drawing.Point, System.Drawing">
-    <value>15, 7</value>
-  </data>
-  <data name="LInfo.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>11, 6</value>
   </data>
   <data name="LInfo.Size" type="System.Drawing.Size, System.Drawing">
-    <value>107, 17</value>
+    <value>84, 13</value>
   </data>
   <data name="LInfo.TabIndex" type="System.Int32, mscorlib">
     <value>119</value>
@@ -636,7 +608,7 @@
     <value>LInfo</value>
   </data>
   <data name="&gt;&gt;LInfo.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;LInfo.Parent" xml:space="preserve">
     <value>$this</value>
@@ -654,13 +626,10 @@
     <value>NoControl</value>
   </data>
   <data name="LDatePlanif.Location" type="System.Drawing.Point, System.Drawing">
-    <value>23, 226</value>
-  </data>
-  <data name="LDatePlanif.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>17, 184</value>
   </data>
   <data name="LDatePlanif.Size" type="System.Drawing.Size, System.Drawing">
-    <value>163, 17</value>
+    <value>129, 13</value>
   </data>
   <data name="LDatePlanif.TabIndex" type="System.Int32, mscorlib">
     <value>120</value>
@@ -672,7 +641,7 @@
     <value>LDatePlanif</value>
   </data>
   <data name="&gt;&gt;LDatePlanif.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;LDatePlanif.Parent" xml:space="preserve">
     <value>$this</value>
@@ -681,22 +650,19 @@
     <value>30</value>
   </data>
   <data name="dateTimePlanif.Location" type="System.Drawing.Point, System.Drawing">
-    <value>224, 223</value>
-  </data>
-  <data name="dateTimePlanif.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>168, 181</value>
   </data>
   <data name="dateTimePlanif.Size" type="System.Drawing.Size, System.Drawing">
-    <value>320, 22</value>
+    <value>241, 20</value>
   </data>
   <data name="dateTimePlanif.TabIndex" type="System.Int32, mscorlib">
-    <value>121</value>
+    <value>4</value>
   </data>
   <data name="&gt;&gt;dateTimePlanif.Name" xml:space="preserve">
     <value>dateTimePlanif</value>
   </data>
   <data name="&gt;&gt;dateTimePlanif.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DateTimePicker, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DateTimePicker, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;dateTimePlanif.Parent" xml:space="preserve">
     <value>$this</value>
@@ -710,28 +676,28 @@
   <data name="bCancelSupprimer.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         /9j/4AAQSkZJRgABAQEASABIAAD/4QBeRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAZKG
-        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD//gAU
-        Q3JlYXRlZCB3aXRoIEdJTVAA/9sAQwAFAwQEBAMFBAQEBQUFBgcMCAcHBwcPCwsJDBEPEhIRDxERExYc
-        FxMUGhURERghGBodHR8fHxMXIiQiHiQcHh8e/9sAQwEFBQUHBgcOCAgOHhQRFB4eHh4eHh4eHh4eHh4e
-        Hh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4e/8AAEQgAHwAfAwEiAAIRAQMRAf/EAB8A
-        AAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFB
-        BhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldY
-        WVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfI
-        ycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYH
-        CAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy
-        0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWG
-        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz
-        9PX29/j5+v/aAAwDAQACEQMRAD8A+mvGHjnTPDOoJYXVteXVxJEJisBiUIpLBcmV0GSVbgE4284GK1vD
-        PiHS/EVgbzTbguEwssTrtlhbGdrL1B/Q9QSMGsH4keAbLxZtu452s9Shj8tJgoZXUEkKw64BJIIxjPfp
-        XgDanrPgzxJPbrqDRXdnI1s89lKrAkD5lDMpDKCejKdrZ4Vhx5WJxtbC1r1I3pvqj6/K8jwWbYTlw82q
-        8Vqne3/DbWad77o+lvEni3QtAcQ394zXbLuW1t4zLMR67Vzgf7RwPepPCfiC28Saa1/aW11bRLIY1E6r
-        l8AElSjEFecZz1BHavJfgp4c03xbDda1q12l2sd0Q+nb2JL9fMuCxJkLZyMkgjqTyq+5RIscSxxAIijC
-        qBgKPTFdWFq1ay9o1aL2XU8rNsJhMA3hYXlUj8T2S7pLr63+bPNP2hfHkvgzwxDa2D7NU1TfHDIDzDGo
-        HmOvYsN6qPQtuwdu0+QfAHwV/wAJ5q93qmtqz6LYjymQO6maYr8qBgc4QEOec5KdctXvPxR+HWifECzs
-        4NWmuraaykZoLi2ZQ6h8bl+YEYO1T06qPpW14N8O6V4U8PW2haLAYrS3BA3Nud2Jyzse5JJPYegAwBlV
-        wcq2IUqnwJaLzPTwef0MuyeVDCprEVG+aXaPk+9vu1Z86s2p/BD4s2z3M0kvh6+PltMx+WW23DJbsZIi
-        Qx46dMBzX1IjAqCOmOK5T4p+CLDx94Sl0K8l8hw4mtrgJvMEoGA23IyCCykZGQx5FbugWL6boWn6dJcN
-        dvaWscDTsMNKVQLuI7ZxnHPWtsNQdByjH4d15dzzs4zOGZ06Vaf8ZLln/eS+GXra6fpfqf/Z
+        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD/2wBD
+        AAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIe
+        JBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4e
+        Hh4eHh4eHh4eHh4eHh7/wAARCAAfAB8DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQF
+        BgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAk
+        M2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWG
+        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx
+        8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQA
+        AQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5
+        OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmq
+        srO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6
+        a8YeOdM8M6glhdW15dXEkQmKwGJQiksFyZXQZJVuATjbzgYrW8M+IdL8RWBvNNuC4TCyxOu2WFsZ2svU
+        H9D1BIwawfiR4BsvFm27jnaz1KGPy0mChldQSQrDrgEkgjGM9+leANqes+DPEk9uuoNFd2cjWzz2UqsC
+        QPmUMykMoJ6Mp2tnhWHHlYnG1sLWvUjem+qPr8ryPBZthOXDzarxWqd7f8NtZp3vuj6W8SeLdC0BxDf3
+        jNdsu5bW3jMsxHrtXOB/tHA96k8J+ILbxJprX9pbXVtEshjUTquXwASVKMQV5xnPUEdq8l+CnhzTfFsN
+        1rWrXaXax3RD6dvYkv18y4LEmQtnIySCOpPKr7lEixxLHEAiKMKoGAo9MV1YWrVrL2jVovZdTys2wmEw
+        DeFheVSPxPZLukuvrf5s80/aF8eS+DPDENrYPs1TVN8cMgPMMageY69iw3qo9C27B27T5B8AfBX/AAnm
+        r3eqa2rPotiPKZA7qZpivyoGBzhAQ55zkp1y1e8/FH4daJ8QLOzg1aa6tprKRmguLZlDqHxuX5gRg7VP
+        Tqo+lbXg3w7pXhTw9baFosBitLcEDc253YnLOx7kkk9h6ADAGVXByrYhSqfAlovM9PB5/Qy7J5UMKmsR
+        Ub5pdo+T72+7Vnzqzan8EPizbPczSS+Hr4+W0zH5ZbbcMluxkiJDHjp0wHNfUiMCoI6Y4rlPin4IsPH3
+        hKXQryXyHDia2uAm8wSgYDbcjIILKRkZDHkVu6BYvpuhafp0lw129paxwNOww0pVAu4jtnGcc9a2w1B0
+        HKMfh3Xl3POzjM4ZnTpVp/xkuWf95L4Zetrp+l+p/9k=
 </value>
   </data>
   <data name="bCancelSupprimer.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
@@ -741,16 +707,13 @@
     <value>NoControl</value>
   </data>
   <data name="bCancelSupprimer.Location" type="System.Drawing.Point, System.Drawing">
-    <value>901, 505</value>
-  </data>
-  <data name="bCancelSupprimer.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>676, 410</value>
   </data>
   <data name="bCancelSupprimer.Size" type="System.Drawing.Size, System.Drawing">
-    <value>129, 44</value>
+    <value>97, 36</value>
   </data>
   <data name="bCancelSupprimer.TabIndex" type="System.Int32, mscorlib">
-    <value>128</value>
+    <value>24</value>
   </data>
   <data name="bCancelSupprimer.Text" xml:space="preserve">
     <value>Annuler</value>
@@ -762,7 +725,7 @@
     <value>bCancelSupprimer</value>
   </data>
   <data name="&gt;&gt;bCancelSupprimer.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;bCancelSupprimer.Parent" xml:space="preserve">
     <value>$this</value>
@@ -776,28 +739,28 @@
   <data name="bCancelAjout.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         /9j/4AAQSkZJRgABAQEASABIAAD/4QBeRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAZKG
-        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD//gAU
-        Q3JlYXRlZCB3aXRoIEdJTVAA/9sAQwAFAwQEBAMFBAQEBQUFBgcMCAcHBwcPCwsJDBEPEhIRDxERExYc
-        FxMUGhURERghGBodHR8fHxMXIiQiHiQcHh8e/9sAQwEFBQUHBgcOCAgOHhQRFB4eHh4eHh4eHh4eHh4e
-        Hh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4e/8AAEQgAHwAfAwEiAAIRAQMRAf/EAB8A
-        AAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFB
-        BhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldY
-        WVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfI
-        ycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYH
-        CAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy
-        0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWG
-        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz
-        9PX29/j5+v/aAAwDAQACEQMRAD8A+mvGHjnTPDOoJYXVteXVxJEJisBiUIpLBcmV0GSVbgE4284GK1vD
-        PiHS/EVgbzTbguEwssTrtlhbGdrL1B/Q9QSMGsH4keAbLxZtu452s9Shj8tJgoZXUEkKw64BJIIxjPfp
-        XgDanrPgzxJPbrqDRXdnI1s89lKrAkD5lDMpDKCejKdrZ4Vhx5WJxtbC1r1I3pvqj6/K8jwWbYTlw82q
-        8Vqne3/DbWad77o+lvEni3QtAcQ394zXbLuW1t4zLMR67Vzgf7RwPepPCfiC28Saa1/aW11bRLIY1E6r
-        l8AElSjEFecZz1BHavJfgp4c03xbDda1q12l2sd0Q+nb2JL9fMuCxJkLZyMkgjqTyq+5RIscSxxAIijC
-        qBgKPTFdWFq1ay9o1aL2XU8rNsJhMA3hYXlUj8T2S7pLr63+bPNP2hfHkvgzwxDa2D7NU1TfHDIDzDGo
-        HmOvYsN6qPQtuwdu0+QfAHwV/wAJ5q93qmtqz6LYjymQO6maYr8qBgc4QEOec5KdctXvPxR+HWifECzs
-        4NWmuraaykZoLi2ZQ6h8bl+YEYO1T06qPpW14N8O6V4U8PW2haLAYrS3BA3Nud2Jyzse5JJPYegAwBlV
-        wcq2IUqnwJaLzPTwef0MuyeVDCprEVG+aXaPk+9vu1Z86s2p/BD4s2z3M0kvh6+PltMx+WW23DJbsZIi
-        Qx46dMBzX1IjAqCOmOK5T4p+CLDx94Sl0K8l8hw4mtrgJvMEoGA23IyCCykZGQx5FbugWL6boWn6dJcN
-        dvaWscDTsMNKVQLuI7ZxnHPWtsNQdByjH4d15dzzs4zOGZ06Vaf8ZLln/eS+GXra6fpfqf/Z
+        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD/2wBD
+        AAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIe
+        JBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4e
+        Hh4eHh4eHh4eHh4eHh7/wAARCAAfAB8DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQF
+        BgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAk
+        M2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWG
+        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx
+        8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQA
+        AQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5
+        OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmq
+        srO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6
+        a8YeOdM8M6glhdW15dXEkQmKwGJQiksFyZXQZJVuATjbzgYrW8M+IdL8RWBvNNuC4TCyxOu2WFsZ2svU
+        H9D1BIwawfiR4BsvFm27jnaz1KGPy0mChldQSQrDrgEkgjGM9+leANqes+DPEk9uuoNFd2cjWzz2UqsC
+        QPmUMykMoJ6Mp2tnhWHHlYnG1sLWvUjem+qPr8ryPBZthOXDzarxWqd7f8NtZp3vuj6W8SeLdC0BxDf3
+        jNdsu5bW3jMsxHrtXOB/tHA96k8J+ILbxJprX9pbXVtEshjUTquXwASVKMQV5xnPUEdq8l+CnhzTfFsN
+        1rWrXaXax3RD6dvYkv18y4LEmQtnIySCOpPKr7lEixxLHEAiKMKoGAo9MV1YWrVrL2jVovZdTys2wmEw
+        DeFheVSPxPZLukuvrf5s80/aF8eS+DPDENrYPs1TVN8cMgPMMageY69iw3qo9C27B27T5B8AfBX/AAnm
+        r3eqa2rPotiPKZA7qZpivyoGBzhAQ55zkp1y1e8/FH4daJ8QLOzg1aa6tprKRmguLZlDqHxuX5gRg7VP
+        Tqo+lbXg3w7pXhTw9baFosBitLcEDc253YnLOx7kkk9h6ADAGVXByrYhSqfAlovM9PB5/Qy7J5UMKmsR
+        Ub5pdo+T72+7Vnzqzan8EPizbPczSS+Hr4+W0zH5ZbbcMluxkiJDHjp0wHNfUiMCoI6Y4rlPin4IsPH3
+        hKXQryXyHDia2uAm8wSgYDbcjIILKRkZDHkVu6BYvpuhafp0lw129paxwNOww0pVAu4jtnGcc9a2w1B0
+        HKMfh3Xl3POzjM4ZnTpVp/xkuWf95L4Zetrp+l+p/9k=
 </value>
   </data>
   <data name="bCancelAjout.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
@@ -807,13 +770,10 @@
     <value>NoControl</value>
   </data>
   <data name="bCancelAjout.Location" type="System.Drawing.Point, System.Drawing">
-    <value>901, 505</value>
-  </data>
-  <data name="bCancelAjout.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>676, 410</value>
   </data>
   <data name="bCancelAjout.Size" type="System.Drawing.Size, System.Drawing">
-    <value>129, 44</value>
+    <value>97, 36</value>
   </data>
   <data name="bCancelAjout.TabIndex" type="System.Int32, mscorlib">
     <value>127</value>
@@ -828,7 +788,7 @@
     <value>bCancelAjout</value>
   </data>
   <data name="&gt;&gt;bCancelAjout.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;bCancelAjout.Parent" xml:space="preserve">
     <value>$this</value>
@@ -842,39 +802,39 @@
   <data name="bokSupprimer.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         /9j/4AAQSkZJRgABAQEASABIAAD/4QBeRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAZKG
-        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD//gAU
-        Q3JlYXRlZCB3aXRoIEdJTVAA/9sAQwABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
-        AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/9sAQwEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
-        AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/8AAEQgAGwAfAwEiAAIRAQMRAf/EAB8A
-        AAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFB
-        BhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldY
-        WVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfI
-        ycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYH
-        CAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy
-        0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWG
-        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz
-        9PX29/j5+v/aAAwDAQACEQMRAD8A/vs+2LtLbQQpCnDMBudyiKpeNAxyrb1HzqdoVJPMQs9bgMu4KMAt
-        n5m3YUY+VTGGZmf5UAG1wNysSQp/MT9vv4//ABC+D+qfBPQ/CHjjXPhtpXjtviKdb8aeGfCPgzxBrr6x
-        4Zi8GQ6P4WsLv4h6L4h8I+Xf2Gt+INfuNAfw+2ueJLjwfbaXp/iXwtBHrWow1vh3/wAFFdL1X4dHSfEX
-        hN9W/aXtr/TvCmhfCvwe2qWnhf4uarrVjqtzoXxA8B+L9W06ePw78Hrix0XUtV8e6v4mt/7b+DFxpOre
-        HfEuma5qlx4Fm+IX5vjPFXgrLeKs54PzTNv7KzbJsDSzGTzGEMPhsdQr4T6/Tjl1ROdXH1ZYecI0qNGn
-        GtiKq9hhY4nFqeGf5ti/FfgrLuJc54VzXNP7LzTJsJRxVT65CNOljPa4GjjvquBp05V8RiMfONeFLB4O
-        NNYjMKynQy6lj8RSq0ofb3xj+Nul/CbQfPi0hvFHjTVrfWD4N8DQ6xpuh3Guz6JbRXOr6lq2t6ow07wp
-        4L8NxXVld+LvGOpLPa6NaXunWen2Ou+Kte8LeFtf+b/2PP2qtf8A2ifEnxq0G+03QLvTfhdfeCLXSvGX
-        hiw8RaToeuXPi3Tdcm1nQFsdXN+13eeGbrw2moQax/aFteax4c8W+Hr/AFLwn4Qu2azvvy+1Cb43ftk/
-        EvX/AIOfDTxnZa5f6qdG1P8AaF+PT6Xqh8C6ZpdvdsNE8P8AhrSnulNv8L/Bkl9rVn8EPhJHq66r8QfF
-        kevfEfxp4lkuLn4heP5f3H+AX7OXw2/Zq+HGn/DP4W2E1jpFvdTavrOsao6ah4m8Z+K7+KBNa8Z+MtWR
-        LUaz4l1owRJcXEdtZ2GnaZZ6N4c0DT9H8MeH9D0Ww+Q4J4u4v8ReMKmfZXOWU+GeRzxuAhCtTXt+Ksyh
-        Tnh3GhNQkq2FwOIar4zF0506FHEwWU4KrjJYXMcXiPjuDuL+L/EfjGeeZL7fJ/DTI443BOVdUpPirNHQ
-        qYeNDCTjCUK1PK8VWWKzTMqc6uBw+JwmGyLLP7Qf9rZlWn+Pf7PPw3/aR+HWsfDL4oaY2oaHqLw3+mah
-        Ystn4h8JeJLGOb+yPF/hPVWE50nxJo888slpdtDcWtzazXej6rZajouoajp93+C3h/8AY4/bP0P4x6x+
-        zJa3Wr6f4R1nSpG1n9oHTtDuLX4Sa78K57+ziudXuIRdObP4oamthZaJrXwgsdXg17ULqOaNddt/hPMP
-        iDH/AEt1jmNPvbfm3A7skt/x8BMbic429s43fPjf81fReIPhLwd4g47Jsyzyhi8NmOT1HJY3Kq0MFisw
-        y3lnCvk2PrxpupUwVeE5QjUpyhi8JCVWODr0Y4mqo/R+IHg7wf4iY/Js1zeGOwGZZXiqNOpj8mrrA4vN
-        MqlDEU8RkeY14wdSeBxFKpUoxxFKX1/A0a2MpYGrTpY2rCj5f8EvgL8Pv2fvAGk/Dn4cWEllpGnyvf6l
-        qV+YrzxD4r8QXMVvFqXivxVqiRW/9reJNVFpbC5u2ghsbG1t7PR9B03RtA0zR9I072iiiv0vA4HBZZg8
-        Ll+XYWhgsDgsPSwuEwmFpQoYfDYajHlpUaNKnGMKdOEdEkrvVylOTcpfpmAwGCyvBYTLcuwtDA5fgMPS
-        wmCwWEpQoYXCYahHlpUKFCnGNOnTgm7KKbbcpSlOcpzn/9k=
+        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD/2wBD
+        AAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+        AQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+        AQEBAQEBAQEBAQEBAQH/wAARCAAbAB8DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQF
+        BgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAk
+        M2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWG
+        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx
+        8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQA
+        AQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5
+        OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmq
+        srO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+
+        +z7Yu0ttBCkKcMwG53KIql40DHKtvUfOp2hUk8xCz1uAy7gowC2fmbdhRj5VMYZmZ/lQAbXA3KxJCn8x
+        P2+/j/8AEL4P6p8E9D8IeONc+G2leO2+Ip1vxp4Z8I+DPEGuvrHhmLwZDo/hawu/iHoviHwj5d/Ya34g
+        1+40B/D7a54kuPB9tpen+JfC0EetajDW+Hf/AAUV0vVfh0dJ8ReE31b9pe2v9O8KaF8K/B7apaeF/i5q
+        utWOq3OhfEDwH4v1bTp4/DvweuLHRdS1Xx7q/ia3/tv4MXGk6t4d8S6ZrmqXHgWb4hfm+M8VeCst4qzn
+        g/NM2/srNsmwNLMZPMYQw+Gx1CvhPr9OOXVE51cfVlh5wjSo0aca2Iqr2GFjicWp4Z/m2L8V+Csu4lzn
+        hXNc0/svNMmwlHFVPrkI06WM9rgaOO+q4GnTlXxGIx8414UsHg401iMwrKdDLqWPxFKrSh9vfGP426X8
+        JtB8+LSG8UeNNWt9YPg3wNDrGm6Hca7PoltFc6vqWra3qjDTvCngvw3FdWV34u8Y6ks9ro1pe6dZ6fY6
+        74q17wt4W1/5v/Y8/aq1/wDaJ8SfGrQb7TdAu9N+F194ItdK8ZeGLDxFpOh65c+LdN1ybWdAWx1c37Xd
+        54ZuvDaahBrH9oW15rHhzxb4ev8AUvCfhC7ZrO+/L7UJvjd+2T8S9f8Ag58NPGdlrl/qp0bU/wBoX49P
+        peqHwLpml292w0Tw/wCGtKe6U2/wv8GSX2tWfwQ+EkerrqvxB8WR698R/GniWS4ufiF4/l/cf4Bfs5fD
+        b9mr4caf8M/hbYTWOkW91Nq+s6xqjpqHibxn4rv4oE1rxn4y1ZEtRrPiXWjBElxcR21nYadplno3hzQN
+        P0fwx4f0PRbD5Dgni7i/xF4wqZ9lc5ZT4Z5HPG4CEK1Ne34qzKFOeHcaE1CSrYXA4hqvjMXTnToUcTBZ
+        TgquMlhcxxeI+O4O4v4v8R+MZ55kvt8n8NMjjjcE5V1Sk+Ks0dCph40MJOMJQrU8rxVZYrNMypzq4HD4
+        nCYbIss/tB/2tmVaf49/s8/Df9pH4dax8MvihpjahoeovDf6ZqFiy2fiHwl4ksY5v7I8X+E9VYTnSfEm
+        jzzyyWl20Nxa3NrNd6PqtlqOi6hqOn3f4LeH/wBjj9s/Q/jHrH7Mlrdavp/hHWdKkbWf2gdO0O4tfhJr
+        vwrnv7OK51e4hF05s/ihqa2FlomtfCCx1eDXtQuo5o1123+E8w+IMf8AS3WOY0+9t+bcDuyS3/HwExuJ
+        zjb2zjd8+N/zV9F4g+EvB3iDjsmzLPKGLw2Y5PUcljcqrQwWKzDLeWcK+TY+vGm6lTBV4TlCNSnKGLwk
+        JVY4OvRjiaqj9H4geDvB/iJj8mzXN4Y7AZlleKo06mPyausDi80yqUMRTxGR5jXjB1J4HEUqlSjHEUpf
+        X8DRrYylgatOljasKPl/wS+Avw+/Z+8AaT8OfhxYSWWkafK9/qWpX5ivPEPivxBcxW8WpeK/FWqJFb/2
+        t4k1UWlsLm7aCGxsbW3s9H0HTdG0DTNH0jTvaKKK/S8DgcFlmDwuX5dhaGCwOCw9LC4TCYWlChh8NhqM
+        eWlRo0qcYwp04R0SSu9XKU5Nyl+mYDAYLK8FhMty7C0MDl+Aw9LCYLBYSlChhcJhqEeWlQoUKcY06dOC
+        bsopttylKU5ynOf/2Q==
 </value>
   </data>
   <data name="bokSupprimer.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
@@ -884,16 +844,13 @@
     <value>NoControl</value>
   </data>
   <data name="bokSupprimer.Location" type="System.Drawing.Point, System.Drawing">
-    <value>901, 453</value>
-  </data>
-  <data name="bokSupprimer.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>676, 368</value>
   </data>
   <data name="bokSupprimer.Size" type="System.Drawing.Size, System.Drawing">
-    <value>129, 44</value>
+    <value>97, 36</value>
   </data>
   <data name="bokSupprimer.TabIndex" type="System.Int32, mscorlib">
-    <value>126</value>
+    <value>23</value>
   </data>
   <data name="bokSupprimer.Text" xml:space="preserve">
     <value>Ok</value>
@@ -905,7 +862,7 @@
     <value>bokSupprimer</value>
   </data>
   <data name="&gt;&gt;bokSupprimer.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;bokSupprimer.Parent" xml:space="preserve">
     <value>$this</value>
@@ -919,39 +876,39 @@
   <data name="bokAjouter.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         /9j/4AAQSkZJRgABAQEASABIAAD/4QBeRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAZKG
-        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD//gAU
-        Q3JlYXRlZCB3aXRoIEdJTVAA/9sAQwABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
-        AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/9sAQwEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
-        AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/8AAEQgAGwAfAwEiAAIRAQMRAf/EAB8A
-        AAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFB
-        BhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldY
-        WVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfI
-        ycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYH
-        CAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy
-        0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWG
-        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz
-        9PX29/j5+v/aAAwDAQACEQMRAD8A/vs+2LtLbQQpCnDMBudyiKpeNAxyrb1HzqdoVJPMQs9bgMu4KMAt
-        n5m3YUY+VTGGZmf5UAG1wNysSQp/MT9vv4//ABC+D+qfBPQ/CHjjXPhtpXjtviKdb8aeGfCPgzxBrr6x
-        4Zi8GQ6P4WsLv4h6L4h8I+Xf2Gt+INfuNAfw+2ueJLjwfbaXp/iXwtBHrWow1vh3/wAFFdL1X4dHSfEX
-        hN9W/aXtr/TvCmhfCvwe2qWnhf4uarrVjqtzoXxA8B+L9W06ePw78Hrix0XUtV8e6v4mt/7b+DFxpOre
-        HfEuma5qlx4Fm+IX5vjPFXgrLeKs54PzTNv7KzbJsDSzGTzGEMPhsdQr4T6/Tjl1ROdXH1ZYecI0qNGn
-        GtiKq9hhY4nFqeGf5ti/FfgrLuJc54VzXNP7LzTJsJRxVT65CNOljPa4GjjvquBp05V8RiMfONeFLB4O
-        NNYjMKynQy6lj8RSq0ofb3xj+Nul/CbQfPi0hvFHjTVrfWD4N8DQ6xpuh3Guz6JbRXOr6lq2t6ow07wp
-        4L8NxXVld+LvGOpLPa6NaXunWen2Ou+Kte8LeFtf+b/2PP2qtf8A2ifEnxq0G+03QLvTfhdfeCLXSvGX
-        hiw8RaToeuXPi3Tdcm1nQFsdXN+13eeGbrw2moQax/aFteax4c8W+Hr/AFLwn4Qu2azvvy+1Cb43ftk/
-        EvX/AIOfDTxnZa5f6qdG1P8AaF+PT6Xqh8C6ZpdvdsNE8P8AhrSnulNv8L/Bkl9rVn8EPhJHq66r8QfF
-        kevfEfxp4lkuLn4heP5f3H+AX7OXw2/Zq+HGn/DP4W2E1jpFvdTavrOsao6ah4m8Z+K7+KBNa8Z+MtWR
-        LUaz4l1owRJcXEdtZ2GnaZZ6N4c0DT9H8MeH9D0Ww+Q4J4u4v8ReMKmfZXOWU+GeRzxuAhCtTXt+Ksyh
-        Tnh3GhNQkq2FwOIar4zF0506FHEwWU4KrjJYXMcXiPjuDuL+L/EfjGeeZL7fJ/DTI443BOVdUpPirNHQ
-        qYeNDCTjCUK1PK8VWWKzTMqc6uBw+JwmGyLLP7Qf9rZlWn+Pf7PPw3/aR+HWsfDL4oaY2oaHqLw3+mah
-        Ystn4h8JeJLGOb+yPF/hPVWE50nxJo888slpdtDcWtzazXej6rZajouoajp93+C3h/8AY4/bP0P4x6x+
-        zJa3Wr6f4R1nSpG1n9oHTtDuLX4Sa78K57+ziudXuIRdObP4oamthZaJrXwgsdXg17ULqOaNddt/hPMP
-        iDH/AEt1jmNPvbfm3A7skt/x8BMbic429s43fPjf81fReIPhLwd4g47Jsyzyhi8NmOT1HJY3Kq0MFisw
-        y3lnCvk2PrxpupUwVeE5QjUpyhi8JCVWODr0Y4mqo/R+IHg7wf4iY/Js1zeGOwGZZXiqNOpj8mrrA4vN
-        MqlDEU8RkeY14wdSeBxFKpUoxxFKX1/A0a2MpYGrTpY2rCj5f8EvgL8Pv2fvAGk/Dn4cWEllpGnyvf6l
-        qV+YrzxD4r8QXMVvFqXivxVqiRW/9reJNVFpbC5u2ghsbG1t7PR9B03RtA0zR9I072iiiv0vA4HBZZg8
-        Ll+XYWhgsDgsPSwuEwmFpQoYfDYajHlpUaNKnGMKdOEdEkrvVylOTcpfpmAwGCyvBYTLcuwtDA5fgMPS
-        wmCwWEpQoYXCYahHlpUKFCnGNOnTgm7KKbbcpSlOcpzn/9k=
+        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD/2wBD
+        AAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+        AQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+        AQEBAQEBAQEBAQEBAQH/wAARCAAbAB8DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQF
+        BgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAk
+        M2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWG
+        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx
+        8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQA
+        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
+        bsopttylKU5ynOf/2Q==
 </value>
   </data>
   <data name="bokAjouter.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
@@ -961,13 +918,10 @@
     <value>NoControl</value>
   </data>
   <data name="bokAjouter.Location" type="System.Drawing.Point, System.Drawing">
-    <value>901, 453</value>
-  </data>
-  <data name="bokAjouter.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>676, 368</value>
   </data>
   <data name="bokAjouter.Size" type="System.Drawing.Size, System.Drawing">
-    <value>129, 44</value>
+    <value>97, 36</value>
   </data>
   <data name="bokAjouter.TabIndex" type="System.Int32, mscorlib">
     <value>125</value>
@@ -982,7 +936,7 @@
     <value>bokAjouter</value>
   </data>
   <data name="&gt;&gt;bokAjouter.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;bokAjouter.Parent" xml:space="preserve">
     <value>$this</value>
@@ -996,28 +950,28 @@
   <data name="BCancelModif.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         /9j/4AAQSkZJRgABAQEASABIAAD/4QBeRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAZKG
-        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD//gAU
-        Q3JlYXRlZCB3aXRoIEdJTVAA/9sAQwAFAwQEBAMFBAQEBQUFBgcMCAcHBwcPCwsJDBEPEhIRDxERExYc
-        FxMUGhURERghGBodHR8fHxMXIiQiHiQcHh8e/9sAQwEFBQUHBgcOCAgOHhQRFB4eHh4eHh4eHh4eHh4e
-        Hh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4e/8AAEQgAHwAfAwEiAAIRAQMRAf/EAB8A
-        AAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFB
-        BhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldY
-        WVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfI
-        ycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYH
-        CAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy
-        0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWG
-        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz
-        9PX29/j5+v/aAAwDAQACEQMRAD8A+mvGHjnTPDOoJYXVteXVxJEJisBiUIpLBcmV0GSVbgE4284GK1vD
-        PiHS/EVgbzTbguEwssTrtlhbGdrL1B/Q9QSMGsH4keAbLxZtu452s9Shj8tJgoZXUEkKw64BJIIxjPfp
-        XgDanrPgzxJPbrqDRXdnI1s89lKrAkD5lDMpDKCejKdrZ4Vhx5WJxtbC1r1I3pvqj6/K8jwWbYTlw82q
-        8Vqne3/DbWad77o+lvEni3QtAcQ394zXbLuW1t4zLMR67Vzgf7RwPepPCfiC28Saa1/aW11bRLIY1E6r
-        l8AElSjEFecZz1BHavJfgp4c03xbDda1q12l2sd0Q+nb2JL9fMuCxJkLZyMkgjqTyq+5RIscSxxAIijC
-        qBgKPTFdWFq1ay9o1aL2XU8rNsJhMA3hYXlUj8T2S7pLr63+bPNP2hfHkvgzwxDa2D7NU1TfHDIDzDGo
-        HmOvYsN6qPQtuwdu0+QfAHwV/wAJ5q93qmtqz6LYjymQO6maYr8qBgc4QEOec5KdctXvPxR+HWifECzs
-        4NWmuraaykZoLi2ZQ6h8bl+YEYO1T06qPpW14N8O6V4U8PW2haLAYrS3BA3Nud2Jyzse5JJPYegAwBlV
-        wcq2IUqnwJaLzPTwef0MuyeVDCprEVG+aXaPk+9vu1Z86s2p/BD4s2z3M0kvh6+PltMx+WW23DJbsZIi
-        Qx46dMBzX1IjAqCOmOK5T4p+CLDx94Sl0K8l8hw4mtrgJvMEoGA23IyCCykZGQx5FbugWL6boWn6dJcN
-        dvaWscDTsMNKVQLuI7ZxnHPWtsNQdByjH4d15dzzs4zOGZ06Vaf8ZLln/eS+GXra6fpfqf/Z
+        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD/2wBD
+        AAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIe
+        JBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4e
+        Hh4eHh4eHh4eHh4eHh7/wAARCAAfAB8DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQF
+        BgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAk
+        M2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWG
+        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx
+        8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQA
+        AQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5
+        OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmq
+        srO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6
+        a8YeOdM8M6glhdW15dXEkQmKwGJQiksFyZXQZJVuATjbzgYrW8M+IdL8RWBvNNuC4TCyxOu2WFsZ2svU
+        H9D1BIwawfiR4BsvFm27jnaz1KGPy0mChldQSQrDrgEkgjGM9+leANqes+DPEk9uuoNFd2cjWzz2UqsC
+        QPmUMykMoJ6Mp2tnhWHHlYnG1sLWvUjem+qPr8ryPBZthOXDzarxWqd7f8NtZp3vuj6W8SeLdC0BxDf3
+        jNdsu5bW3jMsxHrtXOB/tHA96k8J+ILbxJprX9pbXVtEshjUTquXwASVKMQV5xnPUEdq8l+CnhzTfFsN
+        1rWrXaXax3RD6dvYkv18y4LEmQtnIySCOpPKr7lEixxLHEAiKMKoGAo9MV1YWrVrL2jVovZdTys2wmEw
+        DeFheVSPxPZLukuvrf5s80/aF8eS+DPDENrYPs1TVN8cMgPMMageY69iw3qo9C27B27T5B8AfBX/AAnm
+        r3eqa2rPotiPKZA7qZpivyoGBzhAQ55zkp1y1e8/FH4daJ8QLOzg1aa6tprKRmguLZlDqHxuX5gRg7VP
+        Tqo+lbXg3w7pXhTw9baFosBitLcEDc253YnLOx7kkk9h6ADAGVXByrYhSqfAlovM9PB5/Qy7J5UMKmsR
+        Ub5pdo+T72+7Vnzqzan8EPizbPczSS+Hr4+W0zH5ZbbcMluxkiJDHjp0wHNfUiMCoI6Y4rlPin4IsPH3
+        hKXQryXyHDia2uAm8wSgYDbcjIILKRkZDHkVu6BYvpuhafp0lw129paxwNOww0pVAu4jtnGcc9a2w1B0
+        HKMfh3Xl3POzjM4ZnTpVp/xkuWf95L4Zetrp+l+p/9k=
 </value>
   </data>
   <data name="BCancelModif.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
@@ -1027,13 +981,10 @@
     <value>NoControl</value>
   </data>
   <data name="BCancelModif.Location" type="System.Drawing.Point, System.Drawing">
-    <value>901, 505</value>
-  </data>
-  <data name="BCancelModif.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>676, 410</value>
   </data>
   <data name="BCancelModif.Size" type="System.Drawing.Size, System.Drawing">
-    <value>129, 44</value>
+    <value>97, 36</value>
   </data>
   <data name="BCancelModif.TabIndex" type="System.Int32, mscorlib">
     <value>124</value>
@@ -1048,7 +999,7 @@
     <value>BCancelModif</value>
   </data>
   <data name="&gt;&gt;BCancelModif.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;BCancelModif.Parent" xml:space="preserve">
     <value>$this</value>
@@ -1062,39 +1013,39 @@
   <data name="BokModifier.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         /9j/4AAQSkZJRgABAQEASABIAAD/4QBeRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAZKG
-        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD//gAU
-        Q3JlYXRlZCB3aXRoIEdJTVAA/9sAQwABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
-        AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/9sAQwEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
-        AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/8AAEQgAGwAfAwEiAAIRAQMRAf/EAB8A
-        AAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFB
-        BhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldY
-        WVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfI
-        ycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYH
-        CAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy
-        0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWG
-        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz
-        9PX29/j5+v/aAAwDAQACEQMRAD8A/vs+2LtLbQQpCnDMBudyiKpeNAxyrb1HzqdoVJPMQs9bgMu4KMAt
-        n5m3YUY+VTGGZmf5UAG1wNysSQp/MT9vv4//ABC+D+qfBPQ/CHjjXPhtpXjtviKdb8aeGfCPgzxBrr6x
-        4Zi8GQ6P4WsLv4h6L4h8I+Xf2Gt+INfuNAfw+2ueJLjwfbaXp/iXwtBHrWow1vh3/wAFFdL1X4dHSfEX
-        hN9W/aXtr/TvCmhfCvwe2qWnhf4uarrVjqtzoXxA8B+L9W06ePw78Hrix0XUtV8e6v4mt/7b+DFxpOre
-        HfEuma5qlx4Fm+IX5vjPFXgrLeKs54PzTNv7KzbJsDSzGTzGEMPhsdQr4T6/Tjl1ROdXH1ZYecI0qNGn
-        GtiKq9hhY4nFqeGf5ti/FfgrLuJc54VzXNP7LzTJsJRxVT65CNOljPa4GjjvquBp05V8RiMfONeFLB4O
-        NNYjMKynQy6lj8RSq0ofb3xj+Nul/CbQfPi0hvFHjTVrfWD4N8DQ6xpuh3Guz6JbRXOr6lq2t6ow07wp
-        4L8NxXVld+LvGOpLPa6NaXunWen2Ou+Kte8LeFtf+b/2PP2qtf8A2ifEnxq0G+03QLvTfhdfeCLXSvGX
-        hiw8RaToeuXPi3Tdcm1nQFsdXN+13eeGbrw2moQax/aFteax4c8W+Hr/AFLwn4Qu2azvvy+1Cb43ftk/
-        EvX/AIOfDTxnZa5f6qdG1P8AaF+PT6Xqh8C6ZpdvdsNE8P8AhrSnulNv8L/Bkl9rVn8EPhJHq66r8QfF
-        kevfEfxp4lkuLn4heP5f3H+AX7OXw2/Zq+HGn/DP4W2E1jpFvdTavrOsao6ah4m8Z+K7+KBNa8Z+MtWR
-        LUaz4l1owRJcXEdtZ2GnaZZ6N4c0DT9H8MeH9D0Ww+Q4J4u4v8ReMKmfZXOWU+GeRzxuAhCtTXt+Ksyh
-        Tnh3GhNQkq2FwOIar4zF0506FHEwWU4KrjJYXMcXiPjuDuL+L/EfjGeeZL7fJ/DTI443BOVdUpPirNHQ
-        qYeNDCTjCUK1PK8VWWKzTMqc6uBw+JwmGyLLP7Qf9rZlWn+Pf7PPw3/aR+HWsfDL4oaY2oaHqLw3+mah
-        Ystn4h8JeJLGOb+yPF/hPVWE50nxJo888slpdtDcWtzazXej6rZajouoajp93+C3h/8AY4/bP0P4x6x+
-        zJa3Wr6f4R1nSpG1n9oHTtDuLX4Sa78K57+ziudXuIRdObP4oamthZaJrXwgsdXg17ULqOaNddt/hPMP
-        iDH/AEt1jmNPvbfm3A7skt/x8BMbic429s43fPjf81fReIPhLwd4g47Jsyzyhi8NmOT1HJY3Kq0MFisw
-        y3lnCvk2PrxpupUwVeE5QjUpyhi8JCVWODr0Y4mqo/R+IHg7wf4iY/Js1zeGOwGZZXiqNOpj8mrrA4vN
-        MqlDEU8RkeY14wdSeBxFKpUoxxFKX1/A0a2MpYGrTpY2rCj5f8EvgL8Pv2fvAGk/Dn4cWEllpGnyvf6l
-        qV+YrzxD4r8QXMVvFqXivxVqiRW/9reJNVFpbC5u2ghsbG1t7PR9B03RtA0zR9I072iiiv0vA4HBZZg8
-        Ll+XYWhgsDgsPSwuEwmFpQoYfDYajHlpUaNKnGMKdOEdEkrvVylOTcpfpmAwGCyvBYTLcuwtDA5fgMPS
-        wmCwWEpQoYXCYahHlpUKFCnGNOnTgm7KKbbcpSlOcpzn/9k=
+        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD/2wBD
+        AAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+        AQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+        AQEBAQEBAQEBAQEBAQH/wAARCAAbAB8DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQF
+        BgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAk
+        M2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWG
+        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx
+        8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQA
+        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
+        bsopttylKU5ynOf/2Q==
 </value>
   </data>
   <data name="BokModifier.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
@@ -1104,13 +1055,10 @@
     <value>NoControl</value>
   </data>
   <data name="BokModifier.Location" type="System.Drawing.Point, System.Drawing">
-    <value>901, 453</value>
-  </data>
-  <data name="BokModifier.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>676, 368</value>
   </data>
   <data name="BokModifier.Size" type="System.Drawing.Size, System.Drawing">
-    <value>129, 44</value>
+    <value>97, 36</value>
   </data>
   <data name="BokModifier.TabIndex" type="System.Int32, mscorlib">
     <value>123</value>
@@ -1125,7 +1073,7 @@
     <value>BokModifier</value>
   </data>
   <data name="&gt;&gt;BokModifier.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;BokModifier.Parent" xml:space="preserve">
     <value>$this</value>
@@ -1143,13 +1091,10 @@
     <value>NoControl</value>
   </data>
   <data name="LId.Location" type="System.Drawing.Point, System.Drawing">
-    <value>23, 54</value>
-  </data>
-  <data name="LId.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>17, 44</value>
   </data>
   <data name="LId.Size" type="System.Drawing.Size, System.Drawing">
-    <value>152, 17</value>
+    <value>120, 13</value>
   </data>
   <data name="LId.TabIndex" type="System.Int32, mscorlib">
     <value>129</value>
@@ -1161,7 +1106,7 @@
     <value>LId</value>
   </data>
   <data name="&gt;&gt;LId.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;LId.Parent" xml:space="preserve">
     <value>$this</value>
@@ -1170,22 +1115,19 @@
     <value>22</value>
   </data>
   <data name="TxtID.Location" type="System.Drawing.Point, System.Drawing">
-    <value>259, 50</value>
-  </data>
-  <data name="TxtID.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>194, 41</value>
   </data>
   <data name="TxtID.Size" type="System.Drawing.Size, System.Drawing">
-    <value>233, 22</value>
+    <value>176, 20</value>
   </data>
   <data name="TxtID.TabIndex" type="System.Int32, mscorlib">
-    <value>130</value>
+    <value>1</value>
   </data>
   <data name="&gt;&gt;TxtID.Name" xml:space="preserve">
     <value>TxtID</value>
   </data>
   <data name="&gt;&gt;TxtID.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;TxtID.Parent" xml:space="preserve">
     <value>$this</value>
@@ -1193,7 +1135,7 @@
   <data name="&gt;&gt;TxtID.ZOrder" xml:space="preserve">
     <value>21</value>
   </data>
-  <metadata name="printDocument1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  <metadata name="printDocument1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>376, 54</value>
   </metadata>
   <data name="cbPeriod.AutoSize" type="System.Boolean, mscorlib">
@@ -1206,16 +1148,13 @@
     <value>NoControl</value>
   </data>
   <data name="cbPeriod.Location" type="System.Drawing.Point, System.Drawing">
-    <value>259, 254</value>
-  </data>
-  <data name="cbPeriod.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>194, 206</value>
   </data>
   <data name="cbPeriod.Size" type="System.Drawing.Size, System.Drawing">
-    <value>107, 21</value>
+    <value>86, 17</value>
   </data>
   <data name="cbPeriod.TabIndex" type="System.Int32, mscorlib">
-    <value>131</value>
+    <value>5</value>
   </data>
   <data name="cbPeriod.Text" xml:space="preserve">
     <value>Périodicité</value>
@@ -1224,7 +1163,7 @@
     <value>cbPeriod</value>
   </data>
   <data name="&gt;&gt;cbPeriod.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;cbPeriod.Parent" xml:space="preserve">
     <value>$this</value>
@@ -1242,13 +1181,10 @@
     <value>NoControl</value>
   </data>
   <data name="labelOption.Location" type="System.Drawing.Point, System.Drawing">
-    <value>23, 254</value>
-  </data>
-  <data name="labelOption.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>17, 206</value>
   </data>
   <data name="labelOption.Size" type="System.Drawing.Size, System.Drawing">
-    <value>61, 17</value>
+    <value>48, 13</value>
   </data>
   <data name="labelOption.TabIndex" type="System.Int32, mscorlib">
     <value>136</value>
@@ -1260,7 +1196,7 @@
     <value>labelOption</value>
   </data>
   <data name="&gt;&gt;labelOption.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;labelOption.Parent" xml:space="preserve">
     <value>$this</value>
@@ -1278,22 +1214,19 @@
     <value>Année(s)</value>
   </data>
   <data name="cbbAutre.Location" type="System.Drawing.Point, System.Drawing">
-    <value>254, 137</value>
-  </data>
-  <data name="cbbAutre.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>190, 111</value>
   </data>
   <data name="cbbAutre.Size" type="System.Drawing.Size, System.Drawing">
-    <value>197, 25</value>
+    <value>149, 21</value>
   </data>
   <data name="cbbAutre.TabIndex" type="System.Int32, mscorlib">
-    <value>149</value>
+    <value>13</value>
   </data>
   <data name="&gt;&gt;cbbAutre.Name" xml:space="preserve">
     <value>cbbAutre</value>
   </data>
   <data name="&gt;&gt;cbbAutre.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;cbbAutre.Parent" xml:space="preserve">
     <value>gbPeriodicite</value>
@@ -1308,13 +1241,10 @@
     <value>NoControl</value>
   </data>
   <data name="rbAutre.Location" type="System.Drawing.Point, System.Drawing">
-    <value>39, 142</value>
-  </data>
-  <data name="rbAutre.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>29, 115</value>
   </data>
   <data name="rbAutre.Size" type="System.Drawing.Size, System.Drawing">
-    <value>68, 21</value>
+    <value>55, 17</value>
   </data>
   <data name="rbAutre.TabIndex" type="System.Int32, mscorlib">
     <value>148</value>
@@ -1326,7 +1256,7 @@
     <value>rbAutre</value>
   </data>
   <data name="&gt;&gt;rbAutre.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;rbAutre.Parent" xml:space="preserve">
     <value>gbPeriodicite</value>
@@ -1335,22 +1265,19 @@
     <value>1</value>
   </data>
   <data name="nudAutre.Location" type="System.Drawing.Point, System.Drawing">
-    <value>185, 138</value>
-  </data>
-  <data name="nudAutre.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>139, 112</value>
   </data>
   <data name="nudAutre.Size" type="System.Drawing.Size, System.Drawing">
-    <value>61, 23</value>
+    <value>46, 20</value>
   </data>
   <data name="nudAutre.TabIndex" type="System.Int32, mscorlib">
-    <value>147</value>
+    <value>12</value>
   </data>
   <data name="&gt;&gt;nudAutre.Name" xml:space="preserve">
     <value>nudAutre</value>
   </data>
   <data name="&gt;&gt;nudAutre.Type" xml:space="preserve">
-    <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;nudAutre.Parent" xml:space="preserve">
     <value>gbPeriodicite</value>
@@ -1365,13 +1292,10 @@
     <value>NoControl</value>
   </data>
   <data name="lSemaine.Location" type="System.Drawing.Point, System.Drawing">
-    <value>255, 59</value>
-  </data>
-  <data name="lSemaine.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>191, 48</value>
   </data>
   <data name="lSemaine.Size" type="System.Drawing.Size, System.Drawing">
-    <value>88, 17</value>
+    <value>67, 13</value>
   </data>
   <data name="lSemaine.TabIndex" type="System.Int32, mscorlib">
     <value>146</value>
@@ -1383,7 +1307,7 @@
     <value>lSemaine</value>
   </data>
   <data name="&gt;&gt;lSemaine.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lSemaine.Parent" xml:space="preserve">
     <value>gbPeriodicite</value>
@@ -1398,22 +1322,19 @@
     <value>2</value>
   </data>
   <data name="cbbHebdo.Location" type="System.Drawing.Point, System.Drawing">
-    <value>185, 55</value>
-  </data>
-  <data name="cbbHebdo.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>139, 45</value>
   </data>
   <data name="cbbHebdo.Size" type="System.Drawing.Size, System.Drawing">
-    <value>60, 25</value>
+    <value>46, 21</value>
   </data>
   <data name="cbbHebdo.TabIndex" type="System.Int32, mscorlib">
-    <value>140</value>
+    <value>11</value>
   </data>
   <data name="&gt;&gt;cbbHebdo.Name" xml:space="preserve">
     <value>cbbHebdo</value>
   </data>
   <data name="&gt;&gt;cbbHebdo.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;cbbHebdo.Parent" xml:space="preserve">
     <value>gbPeriodicite</value>
@@ -1428,13 +1349,10 @@
     <value>NoControl</value>
   </data>
   <data name="rbAnnuelle.Location" type="System.Drawing.Point, System.Drawing">
-    <value>39, 113</value>
-  </data>
-  <data name="rbAnnuelle.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>29, 92</value>
   </data>
   <data name="rbAnnuelle.Size" type="System.Drawing.Size, System.Drawing">
-    <value>92, 21</value>
+    <value>74, 17</value>
   </data>
   <data name="rbAnnuelle.TabIndex" type="System.Int32, mscorlib">
     <value>139</value>
@@ -1446,7 +1364,7 @@
     <value>rbAnnuelle</value>
   </data>
   <data name="&gt;&gt;rbAnnuelle.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;rbAnnuelle.Parent" xml:space="preserve">
     <value>gbPeriodicite</value>
@@ -1461,13 +1379,10 @@
     <value>NoControl</value>
   </data>
   <data name="rbMenusuelle.Location" type="System.Drawing.Point, System.Drawing">
-    <value>39, 85</value>
-  </data>
-  <data name="rbMenusuelle.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>29, 69</value>
   </data>
   <data name="rbMenusuelle.Size" type="System.Drawing.Size, System.Drawing">
-    <value>102, 21</value>
+    <value>82, 17</value>
   </data>
   <data name="rbMenusuelle.TabIndex" type="System.Int32, mscorlib">
     <value>138</value>
@@ -1479,7 +1394,7 @@
     <value>rbMenusuelle</value>
   </data>
   <data name="&gt;&gt;rbMenusuelle.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;rbMenusuelle.Parent" xml:space="preserve">
     <value>gbPeriodicite</value>
@@ -1494,13 +1409,10 @@
     <value>NoControl</value>
   </data>
   <data name="rbHebdo.Location" type="System.Drawing.Point, System.Drawing">
-    <value>39, 57</value>
-  </data>
-  <data name="rbHebdo.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>29, 46</value>
   </data>
   <data name="rbHebdo.Size" type="System.Drawing.Size, System.Drawing">
-    <value>134, 21</value>
+    <value>106, 17</value>
   </data>
   <data name="rbHebdo.TabIndex" type="System.Int32, mscorlib">
     <value>137</value>
@@ -1512,7 +1424,7 @@
     <value>rbHebdo</value>
   </data>
   <data name="&gt;&gt;rbHebdo.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;rbHebdo.Parent" xml:space="preserve">
     <value>gbPeriodicite</value>
@@ -1527,16 +1439,13 @@
     <value>NoControl</value>
   </data>
   <data name="rbQuotidienne.Location" type="System.Drawing.Point, System.Drawing">
-    <value>39, 28</value>
-  </data>
-  <data name="rbQuotidienne.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>29, 23</value>
   </data>
   <data name="rbQuotidienne.Size" type="System.Drawing.Size, System.Drawing">
-    <value>117, 21</value>
+    <value>93, 17</value>
   </data>
   <data name="rbQuotidienne.TabIndex" type="System.Int32, mscorlib">
-    <value>136</value>
+    <value>10</value>
   </data>
   <data name="rbQuotidienne.Text" xml:space="preserve">
     <value>Quotidienne</value>
@@ -1545,7 +1454,7 @@
     <value>rbQuotidienne</value>
   </data>
   <data name="&gt;&gt;rbQuotidienne.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;rbQuotidienne.Parent" xml:space="preserve">
     <value>gbPeriodicite</value>
@@ -1557,16 +1466,10 @@
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
   </data>
   <data name="gbPeriodicite.Location" type="System.Drawing.Point, System.Drawing">
-    <value>572, 50</value>
-  </data>
-  <data name="gbPeriodicite.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
-  </data>
-  <data name="gbPeriodicite.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>429, 41</value>
   </data>
   <data name="gbPeriodicite.Size" type="System.Drawing.Size, System.Drawing">
-    <value>469, 183</value>
+    <value>352, 149</value>
   </data>
   <data name="gbPeriodicite.TabIndex" type="System.Int32, mscorlib">
     <value>137</value>
@@ -1581,7 +1484,7 @@
     <value>gbPeriodicite</value>
   </data>
   <data name="&gt;&gt;gbPeriodicite.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;gbPeriodicite.Parent" xml:space="preserve">
     <value>$this</value>
@@ -1589,155 +1492,20 @@
   <data name="&gt;&gt;gbPeriodicite.ZOrder" xml:space="preserve">
     <value>18</value>
   </data>
-  <data name="&gt;&gt;dtFinLe.Name" xml:space="preserve">
-    <value>dtFinLe</value>
-  </data>
-  <data name="&gt;&gt;dtFinLe.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DateTimePicker, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;dtFinLe.Parent" xml:space="preserve">
-    <value>gbPlagePeriod</value>
-  </data>
-  <data name="&gt;&gt;dtFinLe.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;LOccurence.Name" xml:space="preserve">
-    <value>LOccurence</value>
-  </data>
-  <data name="&gt;&gt;LOccurence.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;LOccurence.Parent" xml:space="preserve">
-    <value>gbPlagePeriod</value>
-  </data>
-  <data name="&gt;&gt;LOccurence.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="&gt;&gt;numOccurences.Name" xml:space="preserve">
-    <value>numOccurences</value>
-  </data>
-  <data name="&gt;&gt;numOccurences.Type" xml:space="preserve">
-    <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;numOccurences.Parent" xml:space="preserve">
-    <value>gbPlagePeriod</value>
-  </data>
-  <data name="&gt;&gt;numOccurences.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <data name="&gt;&gt;rbFinLe.Name" xml:space="preserve">
-    <value>rbFinLe</value>
-  </data>
-  <data name="&gt;&gt;rbFinLe.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;rbFinLe.Parent" xml:space="preserve">
-    <value>gbPlagePeriod</value>
-  </data>
-  <data name="&gt;&gt;rbFinLe.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
-  <data name="&gt;&gt;rbFinApres.Name" xml:space="preserve">
-    <value>rbFinApres</value>
-  </data>
-  <data name="&gt;&gt;rbFinApres.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;rbFinApres.Parent" xml:space="preserve">
-    <value>gbPlagePeriod</value>
-  </data>
-  <data name="&gt;&gt;rbFinApres.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
-  <data name="&gt;&gt;rbPasdeDate.Name" xml:space="preserve">
-    <value>rbPasdeDate</value>
-  </data>
-  <data name="&gt;&gt;rbPasdeDate.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;rbPasdeDate.Parent" xml:space="preserve">
-    <value>gbPlagePeriod</value>
-  </data>
-  <data name="&gt;&gt;rbPasdeDate.ZOrder" xml:space="preserve">
-    <value>5</value>
-  </data>
-  <data name="&gt;&gt;dtpDebut.Name" xml:space="preserve">
-    <value>dtpDebut</value>
-  </data>
-  <data name="&gt;&gt;dtpDebut.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DateTimePicker, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;dtpDebut.Parent" xml:space="preserve">
-    <value>gbPlagePeriod</value>
-  </data>
-  <data name="&gt;&gt;dtpDebut.ZOrder" xml:space="preserve">
-    <value>6</value>
-  </data>
-  <data name="&gt;&gt;LDebut.Name" xml:space="preserve">
-    <value>LDebut</value>
-  </data>
-  <data name="&gt;&gt;LDebut.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;LDebut.Parent" xml:space="preserve">
-    <value>gbPlagePeriod</value>
-  </data>
-  <data name="&gt;&gt;LDebut.ZOrder" xml:space="preserve">
-    <value>7</value>
-  </data>
-  <data name="gbPlagePeriod.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
-  </data>
-  <data name="gbPlagePeriod.Location" type="System.Drawing.Point, System.Drawing">
-    <value>572, 245</value>
-  </data>
-  <data name="gbPlagePeriod.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
-  </data>
-  <data name="gbPlagePeriod.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
-  </data>
-  <data name="gbPlagePeriod.Size" type="System.Drawing.Size, System.Drawing">
-    <value>471, 201</value>
-  </data>
-  <data name="gbPlagePeriod.TabIndex" type="System.Int32, mscorlib">
-    <value>138</value>
-  </data>
-  <data name="gbPlagePeriod.Text" xml:space="preserve">
-    <value>Plage de périodicité</value>
-  </data>
-  <data name="gbPlagePeriod.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="&gt;&gt;gbPlagePeriod.Name" xml:space="preserve">
-    <value>gbPlagePeriod</value>
-  </data>
-  <data name="&gt;&gt;gbPlagePeriod.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;gbPlagePeriod.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;gbPlagePeriod.ZOrder" xml:space="preserve">
-    <value>17</value>
-  </data>
   <data name="dtFinLe.Location" type="System.Drawing.Point, System.Drawing">
-    <value>133, 122</value>
-  </data>
-  <data name="dtFinLe.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>100, 99</value>
   </data>
   <data name="dtFinLe.Size" type="System.Drawing.Size, System.Drawing">
-    <value>320, 23</value>
+    <value>241, 20</value>
   </data>
   <data name="dtFinLe.TabIndex" type="System.Int32, mscorlib">
-    <value>145</value>
+    <value>18</value>
   </data>
   <data name="&gt;&gt;dtFinLe.Name" xml:space="preserve">
     <value>dtFinLe</value>
   </data>
   <data name="&gt;&gt;dtFinLe.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DateTimePicker, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DateTimePicker, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;dtFinLe.Parent" xml:space="preserve">
     <value>gbPlagePeriod</value>
@@ -1752,13 +1520,10 @@
     <value>NoControl</value>
   </data>
   <data name="LOccurence.Location" type="System.Drawing.Point, System.Drawing">
-    <value>239, 87</value>
-  </data>
-  <data name="LOccurence.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>179, 71</value>
   </data>
   <data name="LOccurence.Size" type="System.Drawing.Size, System.Drawing">
-    <value>103, 17</value>
+    <value>81, 13</value>
   </data>
   <data name="LOccurence.TabIndex" type="System.Int32, mscorlib">
     <value>144</value>
@@ -1770,7 +1535,7 @@
     <value>LOccurence</value>
   </data>
   <data name="&gt;&gt;LOccurence.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;LOccurence.Parent" xml:space="preserve">
     <value>gbPlagePeriod</value>
@@ -1779,22 +1544,19 @@
     <value>1</value>
   </data>
   <data name="numOccurences.Location" type="System.Drawing.Point, System.Drawing">
-    <value>161, 85</value>
-  </data>
-  <data name="numOccurences.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>121, 69</value>
   </data>
   <data name="numOccurences.Size" type="System.Drawing.Size, System.Drawing">
-    <value>69, 23</value>
+    <value>52, 20</value>
   </data>
   <data name="numOccurences.TabIndex" type="System.Int32, mscorlib">
-    <value>143</value>
+    <value>16</value>
   </data>
   <data name="&gt;&gt;numOccurences.Name" xml:space="preserve">
     <value>numOccurences</value>
   </data>
   <data name="&gt;&gt;numOccurences.Type" xml:space="preserve">
-    <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;numOccurences.Parent" xml:space="preserve">
     <value>gbPlagePeriod</value>
@@ -1809,16 +1571,13 @@
     <value>NoControl</value>
   </data>
   <data name="rbFinLe.Location" type="System.Drawing.Point, System.Drawing">
-    <value>40, 124</value>
-  </data>
-  <data name="rbFinLe.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>30, 101</value>
   </data>
   <data name="rbFinLe.Size" type="System.Drawing.Size, System.Drawing">
-    <value>79, 21</value>
+    <value>64, 17</value>
   </data>
   <data name="rbFinLe.TabIndex" type="System.Int32, mscorlib">
-    <value>142</value>
+    <value>17</value>
   </data>
   <data name="rbFinLe.Text" xml:space="preserve">
     <value>Fin le :</value>
@@ -1827,7 +1586,7 @@
     <value>rbFinLe</value>
   </data>
   <data name="&gt;&gt;rbFinLe.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;rbFinLe.Parent" xml:space="preserve">
     <value>gbPlagePeriod</value>
@@ -1842,16 +1601,13 @@
     <value>NoControl</value>
   </data>
   <data name="rbFinApres.Location" type="System.Drawing.Point, System.Drawing">
-    <value>40, 85</value>
-  </data>
-  <data name="rbFinApres.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>30, 69</value>
   </data>
   <data name="rbFinApres.Size" type="System.Drawing.Size, System.Drawing">
-    <value>107, 21</value>
+    <value>85, 17</value>
   </data>
   <data name="rbFinApres.TabIndex" type="System.Int32, mscorlib">
-    <value>141</value>
+    <value>15</value>
   </data>
   <data name="rbFinApres.Text" xml:space="preserve">
     <value>Fin après :</value>
@@ -1860,7 +1616,7 @@
     <value>rbFinApres</value>
   </data>
   <data name="&gt;&gt;rbFinApres.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;rbFinApres.Parent" xml:space="preserve">
     <value>gbPlagePeriod</value>
@@ -1875,16 +1631,13 @@
     <value>NoControl</value>
   </data>
   <data name="rbPasdeDate.Location" type="System.Drawing.Point, System.Drawing">
-    <value>40, 160</value>
-  </data>
-  <data name="rbPasdeDate.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>30, 130</value>
   </data>
   <data name="rbPasdeDate.Size" type="System.Drawing.Size, System.Drawing">
-    <value>162, 21</value>
+    <value>129, 17</value>
   </data>
   <data name="rbPasdeDate.TabIndex" type="System.Int32, mscorlib">
-    <value>140</value>
+    <value>19</value>
   </data>
   <data name="rbPasdeDate.Text" xml:space="preserve">
     <value>Pas de date de fin</value>
@@ -1896,7 +1649,7 @@
     <value>rbPasdeDate</value>
   </data>
   <data name="&gt;&gt;rbPasdeDate.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;rbPasdeDate.Parent" xml:space="preserve">
     <value>gbPlagePeriod</value>
@@ -1908,22 +1661,19 @@
     <value>False</value>
   </data>
   <data name="dtpDebut.Location" type="System.Drawing.Point, System.Drawing">
-    <value>133, 38</value>
-  </data>
-  <data name="dtpDebut.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>100, 31</value>
   </data>
   <data name="dtpDebut.Size" type="System.Drawing.Size, System.Drawing">
-    <value>320, 23</value>
+    <value>241, 20</value>
   </data>
   <data name="dtpDebut.TabIndex" type="System.Int32, mscorlib">
-    <value>139</value>
+    <value>14</value>
   </data>
   <data name="&gt;&gt;dtpDebut.Name" xml:space="preserve">
     <value>dtpDebut</value>
   </data>
   <data name="&gt;&gt;dtpDebut.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DateTimePicker, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DateTimePicker, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;dtpDebut.Parent" xml:space="preserve">
     <value>gbPlagePeriod</value>
@@ -1938,13 +1688,10 @@
     <value>NoControl</value>
   </data>
   <data name="LDebut.Location" type="System.Drawing.Point, System.Drawing">
-    <value>35, 43</value>
-  </data>
-  <data name="LDebut.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>26, 35</value>
   </data>
   <data name="LDebut.Size" type="System.Drawing.Size, System.Drawing">
-    <value>56, 17</value>
+    <value>45, 13</value>
   </data>
   <data name="LDebut.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -1956,7 +1703,7 @@
     <value>LDebut</value>
   </data>
   <data name="&gt;&gt;LDebut.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;LDebut.Parent" xml:space="preserve">
     <value>gbPlagePeriod</value>
@@ -1964,17 +1711,44 @@
   <data name="&gt;&gt;LDebut.ZOrder" xml:space="preserve">
     <value>7</value>
   </data>
-  <data name="txtIdPeriod.Location" type="System.Drawing.Point, System.Drawing">
-    <value>27, 370</value>
+  <data name="gbPlagePeriod.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
   </data>
-  <data name="txtIdPeriod.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+  <data name="gbPlagePeriod.Location" type="System.Drawing.Point, System.Drawing">
+    <value>429, 199</value>
+  </data>
+  <data name="gbPlagePeriod.Size" type="System.Drawing.Size, System.Drawing">
+    <value>353, 163</value>
+  </data>
+  <data name="gbPlagePeriod.TabIndex" type="System.Int32, mscorlib">
+    <value>138</value>
+  </data>
+  <data name="gbPlagePeriod.Text" xml:space="preserve">
+    <value>Plage de périodicité</value>
+  </data>
+  <data name="gbPlagePeriod.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;gbPlagePeriod.Name" xml:space="preserve">
+    <value>gbPlagePeriod</value>
+  </data>
+  <data name="&gt;&gt;gbPlagePeriod.Type" xml:space="preserve">
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;gbPlagePeriod.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;gbPlagePeriod.ZOrder" xml:space="preserve">
+    <value>17</value>
+  </data>
+  <data name="txtIdPeriod.Location" type="System.Drawing.Point, System.Drawing">
+    <value>20, 301</value>
   </data>
   <data name="txtIdPeriod.Size" type="System.Drawing.Size, System.Drawing">
-    <value>105, 22</value>
+    <value>80, 20</value>
   </data>
   <data name="txtIdPeriod.TabIndex" type="System.Int32, mscorlib">
-    <value>140</value>
+    <value>8</value>
   </data>
   <data name="txtIdPeriod.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -1983,7 +1757,7 @@
     <value>txtIdPeriod</value>
   </data>
   <data name="&gt;&gt;txtIdPeriod.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtIdPeriod.Parent" xml:space="preserve">
     <value>$this</value>
@@ -2001,16 +1775,13 @@
     <value>NoControl</value>
   </data>
   <data name="rbOccurence.Location" type="System.Drawing.Point, System.Drawing">
-    <value>259, 282</value>
-  </data>
-  <data name="rbOccurence.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>194, 229</value>
   </data>
   <data name="rbOccurence.Size" type="System.Drawing.Size, System.Drawing">
-    <value>117, 21</value>
+    <value>95, 17</value>
   </data>
   <data name="rbOccurence.TabIndex" type="System.Int32, mscorlib">
-    <value>142</value>
+    <value>6</value>
   </data>
   <data name="rbOccurence.Text" xml:space="preserve">
     <value>L'occurence</value>
@@ -2022,7 +1793,7 @@
     <value>rbOccurence</value>
   </data>
   <data name="&gt;&gt;rbOccurence.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;rbOccurence.Parent" xml:space="preserve">
     <value>$this</value>
@@ -2040,16 +1811,13 @@
     <value>NoControl</value>
   </data>
   <data name="rbPeriod.Location" type="System.Drawing.Point, System.Drawing">
-    <value>259, 311</value>
-  </data>
-  <data name="rbPeriod.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>194, 253</value>
   </data>
   <data name="rbPeriod.Size" type="System.Drawing.Size, System.Drawing">
-    <value>170, 21</value>
+    <value>135, 17</value>
   </data>
   <data name="rbPeriod.TabIndex" type="System.Int32, mscorlib">
-    <value>143</value>
+    <value>7</value>
   </data>
   <data name="rbPeriod.Text" xml:space="preserve">
     <value>Toute la périodicité</value>
@@ -2061,7 +1829,7 @@
     <value>rbPeriod</value>
   </data>
   <data name="&gt;&gt;rbPeriod.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;rbPeriod.Parent" xml:space="preserve">
     <value>$this</value>
@@ -2079,13 +1847,10 @@
     <value>NoControl</value>
   </data>
   <data name="LModif.Location" type="System.Drawing.Point, System.Drawing">
-    <value>23, 313</value>
-  </data>
-  <data name="LModif.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>17, 254</value>
   </data>
   <data name="LModif.Size" type="System.Drawing.Size, System.Drawing">
-    <value>220, 17</value>
+    <value>171, 13</value>
   </data>
   <data name="LModif.TabIndex" type="System.Int32, mscorlib">
     <value>141</value>
@@ -2100,7 +1865,7 @@
     <value>LModif</value>
   </data>
   <data name="&gt;&gt;LModif.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;LModif.Parent" xml:space="preserve">
     <value>$this</value>
@@ -2115,7 +1880,7 @@
     <value>0, 0, 0, 0</value>
   </data>
   <data name="shapeContainer1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1113, 778</value>
+    <value>835, 632</value>
   </data>
   <data name="shapeContainer1.TabIndex" type="System.Int32, mscorlib">
     <value>144</value>
@@ -2145,23 +1910,23 @@
     <value>10, 29</value>
   </data>
   <data name="rectangleShape1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1694, 433</value>
+    <value>1416, 433</value>
   </data>
   <data name="bDesactiveConfig.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt, style=Bold</value>
   </data>
   <data name="bDesactiveConfig.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        iVBORw0KGgoAAAANSUhEUgAAABcAAAAVCAIAAAAigOL8AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAcFJREFUOE9j+E86
-        +Pv4ye/jJ/99+gTl//9Psil/rl5/p2X0Vkblg7svVIhUU/5++PjBzRdoBARBRSGmHF292o6bT5+Lh4WN
-        HT9aIioFN+JrQwvECCBgAPoQLgFE7y3sPxeW/Vi5BmgtVAkMfJ89H67soasXVBQMGL71TYLLoaFPSRm/
-        jp2AqPt95eo7LUOI+CM51UNbt0LEIQDklldqunCdmOhjSNTPHbuQgyPL3OLAgf1QA8AAFC5AIXsH+z+P
-        HgNt/tY7EVkDJgIqACrGaQqEDwFAE4GqgWGEZgTQXUBZYk2BA2BIoxkEDHjSTEEOUWTUYGRCrCloCQwY
-        X3A2EF1oQiQWIMBuCtAVyIEC9BdQEOgXuAgQAbMCRDEQYDEFGK/IHoEYAQHIBgGtgWdIFFOAUYPmcmQj
-        IAAYd3BZeCaAmhJvaYkZHV/qmyGK0MBBVS24GmApARSBmgJM1HAJIAL6COgvsBYsIMTaGq7yC9ixWEwB
-        OgozKyIDoPev5RXC1QOdAzXFVVb+lLXjNr+gnuLS+oZG/EheTg6YG+GmAHMiyJSHjx41NDWShIBagH4B
-        GgEs96BuIQ8AoxnoClDo/v8PAMbk/3YjBd3KAAAAAElFTkSuQmCC
+        iVBORw0KGgoAAAANSUhEUgAAABcAAAAVCAIAAAAigOL8AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
+        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAByklEQVQ4T52TP0gCURzHHaKgoq0lzBZt
+        OIhIghShZ0MFQQ3R1BI4RUNwRK7+qTEDWxtaWiRXQ1wyIa9ratCcfdcU+O+sS72zF/Xs+fOuRPvynX5/
+        Pu93v3vPRPpXU3pWBfFDllnE1JHvQVo2V+TsBbO1vLrOgv1RmuVKeWW9YLZSs/gX5e7qanFkbHZ4dGBw
+        qLsvxycY4s1/3KaogsgSBbO15EBV3luLRJvlCiuiej+/YGX55TWYMimnZ5ACLXt2G+l7WqdmskVujsax
+        xZaKxTooqiC+TM8YEcyVre16PAHXsbfgSCZvOiiEkGTyBrmRhqVG+l4JhWGD0UoojNzoTwqMalhSQuGS
+        AxnnIoT0SmGq8l4dqBaJ9keBG4X22+d7pegumOzZhaDHYPuy/ElRM1m4lCrvJYTUIlEI0rK5bpR6PAE/
+        hCKoIKjkQOxBdlA0LOkmhwgqJRRmWfYIWpQdp9P4O159RzoE1a2NYzVN6blNwRYb7C9yc/V4Qt/9oy2X
+        q33S97C/UKq81/gUoZAbPe3zcJwWZXly6sG1dL2xeXJw6PMHunvKYknFYoyiCuIXJY+xPxjoy3mMX7/3
+        WOTsrVn+pw9ZVgWRbvcTxuT/dhTXJrIAAAAASUVORK5CYII=
 </value>
   </data>
   <data name="bDesactiveConfig.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
@@ -2171,13 +1936,10 @@
     <value>NoControl</value>
   </data>
   <data name="bDesactiveConfig.Location" type="System.Drawing.Point, System.Drawing">
-    <value>501, 178</value>
-  </data>
-  <data name="bDesactiveConfig.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>376, 145</value>
   </data>
   <data name="bDesactiveConfig.Size" type="System.Drawing.Size, System.Drawing">
-    <value>44, 38</value>
+    <value>33, 31</value>
   </data>
   <data name="bDesactiveConfig.TabIndex" type="System.Int32, mscorlib">
     <value>147</value>
@@ -2189,7 +1951,7 @@
     <value>bDesactiveConfig</value>
   </data>
   <data name="&gt;&gt;bDesactiveConfig.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;bDesactiveConfig.Parent" xml:space="preserve">
     <value>$this</value>
@@ -2225,13 +1987,10 @@
     <value>NoControl</value>
   </data>
   <data name="bActiverConfig.Location" type="System.Drawing.Point, System.Drawing">
-    <value>501, 139</value>
-  </data>
-  <data name="bActiverConfig.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>376, 113</value>
   </data>
   <data name="bActiverConfig.Size" type="System.Drawing.Size, System.Drawing">
-    <value>44, 38</value>
+    <value>33, 31</value>
   </data>
   <data name="bActiverConfig.TabIndex" type="System.Int32, mscorlib">
     <value>146</value>
@@ -2243,7 +2002,7 @@
     <value>bActiverConfig</value>
   </data>
   <data name="&gt;&gt;bActiverConfig.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;bActiverConfig.Parent" xml:space="preserve">
     <value>$this</value>
@@ -2252,22 +2011,19 @@
     <value>11</value>
   </data>
   <data name="checkedListBoxGroup.Location" type="System.Drawing.Point, System.Drawing">
-    <value>260, 110</value>
-  </data>
-  <data name="checkedListBoxGroup.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>195, 89</value>
   </data>
   <data name="checkedListBoxGroup.Size" type="System.Drawing.Size, System.Drawing">
-    <value>233, 89</value>
+    <value>176, 64</value>
   </data>
   <data name="checkedListBoxGroup.TabIndex" type="System.Int32, mscorlib">
-    <value>145</value>
+    <value>3</value>
   </data>
   <data name="&gt;&gt;checkedListBoxGroup.Name" xml:space="preserve">
     <value>checkedListBoxGroup</value>
   </data>
   <data name="&gt;&gt;checkedListBoxGroup.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckedListBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.CheckedListBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;checkedListBoxGroup.Parent" xml:space="preserve">
     <value>$this</value>
@@ -2276,22 +2032,19 @@
     <value>12</value>
   </data>
   <data name="dtpDebutDate.Location" type="System.Drawing.Point, System.Drawing">
-    <value>585, 624</value>
-  </data>
-  <data name="dtpDebutDate.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>439, 507</value>
   </data>
   <data name="dtpDebutDate.Size" type="System.Drawing.Size, System.Drawing">
-    <value>320, 22</value>
+    <value>241, 20</value>
   </data>
   <data name="dtpDebutDate.TabIndex" type="System.Int32, mscorlib">
-    <value>148</value>
+    <value>25</value>
   </data>
   <data name="&gt;&gt;dtpDebutDate.Name" xml:space="preserve">
     <value>dtpDebutDate</value>
   </data>
   <data name="&gt;&gt;dtpDebutDate.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DateTimePicker, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DateTimePicker, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;dtpDebutDate.Parent" xml:space="preserve">
     <value>$this</value>
@@ -2300,22 +2053,19 @@
     <value>9</value>
   </data>
   <data name="dtpFinDate.Location" type="System.Drawing.Point, System.Drawing">
-    <value>585, 654</value>
-  </data>
-  <data name="dtpFinDate.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>439, 531</value>
   </data>
   <data name="dtpFinDate.Size" type="System.Drawing.Size, System.Drawing">
-    <value>320, 22</value>
+    <value>241, 20</value>
   </data>
   <data name="dtpFinDate.TabIndex" type="System.Int32, mscorlib">
-    <value>149</value>
+    <value>26</value>
   </data>
   <data name="&gt;&gt;dtpFinDate.Name" xml:space="preserve">
     <value>dtpFinDate</value>
   </data>
   <data name="&gt;&gt;dtpFinDate.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DateTimePicker, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DateTimePicker, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;dtpFinDate.Parent" xml:space="preserve">
     <value>$this</value>
@@ -2333,13 +2083,10 @@
     <value>NoControl</value>
   </data>
   <data name="LFiltre.Location" type="System.Drawing.Point, System.Drawing">
-    <value>452, 586</value>
-  </data>
-  <data name="LFiltre.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>339, 476</value>
   </data>
   <data name="LFiltre.Size" type="System.Drawing.Size, System.Drawing">
-    <value>50, 17</value>
+    <value>39, 13</value>
   </data>
   <data name="LFiltre.TabIndex" type="System.Int32, mscorlib">
     <value>150</value>
@@ -2351,7 +2098,7 @@
     <value>LFiltre</value>
   </data>
   <data name="&gt;&gt;LFiltre.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;LFiltre.Parent" xml:space="preserve">
     <value>$this</value>
@@ -2369,13 +2116,10 @@
     <value>NoControl</value>
   </data>
   <data name="LDateDu.Location" type="System.Drawing.Point, System.Drawing">
-    <value>479, 628</value>
-  </data>
-  <data name="LDateDu.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>359, 510</value>
   </data>
   <data name="LDateDu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>90, 17</value>
+    <value>70, 13</value>
   </data>
   <data name="LDateDu.TabIndex" type="System.Int32, mscorlib">
     <value>151</value>
@@ -2387,7 +2131,7 @@
     <value>LDateDu</value>
   </data>
   <data name="&gt;&gt;LDateDu.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;LDateDu.Parent" xml:space="preserve">
     <value>$this</value>
@@ -2405,13 +2149,10 @@
     <value>NoControl</value>
   </data>
   <data name="LDateAu.Location" type="System.Drawing.Point, System.Drawing">
-    <value>480, 658</value>
-  </data>
-  <data name="LDateAu.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>360, 535</value>
   </data>
   <data name="LDateAu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>78, 17</value>
+    <value>61, 13</value>
   </data>
   <data name="LDateAu.TabIndex" type="System.Int32, mscorlib">
     <value>152</value>
@@ -2423,7 +2164,7 @@
     <value>LDateAu</value>
   </data>
   <data name="&gt;&gt;LDateAu.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;LDateAu.Parent" xml:space="preserve">
     <value>$this</value>
@@ -2437,31 +2178,31 @@
   <data name="bSearch.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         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
-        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
-        Niufd8XZcyZZ6rTBCo9vWYVQatel/9k=
+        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
+        2Q==
 </value>
   </data>
   <data name="bSearch.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
@@ -2471,16 +2212,13 @@
     <value>NoControl</value>
   </data>
   <data name="bSearch.Location" type="System.Drawing.Point, System.Drawing">
-    <value>483, 692</value>
-  </data>
-  <data name="bSearch.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>362, 562</value>
   </data>
   <data name="bSearch.Size" type="System.Drawing.Size, System.Drawing">
-    <value>151, 44</value>
+    <value>113, 36</value>
   </data>
   <data name="bSearch.TabIndex" type="System.Int32, mscorlib">
-    <value>153</value>
+    <value>27</value>
   </data>
   <data name="bSearch.Text" xml:space="preserve">
     <value>rechercher</value>
@@ -2492,7 +2230,7 @@
     <value>bSearch</value>
   </data>
   <data name="&gt;&gt;bSearch.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;bSearch.Parent" xml:space="preserve">
     <value>$this</value>
@@ -2506,28 +2244,28 @@
   <data name="bAnnulerRecherche.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         /9j/4AAQSkZJRgABAQEASABIAAD/4QBeRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAZKG
-        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD//gAU
-        Q3JlYXRlZCB3aXRoIEdJTVAA/9sAQwAFAwQEBAMFBAQEBQUFBgcMCAcHBwcPCwsJDBEPEhIRDxERExYc
-        FxMUGhURERghGBodHR8fHxMXIiQiHiQcHh8e/9sAQwEFBQUHBgcOCAgOHhQRFB4eHh4eHh4eHh4eHh4e
-        Hh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4e/8AAEQgAHwAfAwEiAAIRAQMRAf/EAB8A
-        AAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFB
-        BhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldY
-        WVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfI
-        ycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYH
-        CAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy
-        0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWG
-        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz
-        9PX29/j5+v/aAAwDAQACEQMRAD8A+mvGHjnTPDOoJYXVteXVxJEJisBiUIpLBcmV0GSVbgE4284GK1vD
-        PiHS/EVgbzTbguEwssTrtlhbGdrL1B/Q9QSMGsH4keAbLxZtu452s9Shj8tJgoZXUEkKw64BJIIxjPfp
-        XgDanrPgzxJPbrqDRXdnI1s89lKrAkD5lDMpDKCejKdrZ4Vhx5WJxtbC1r1I3pvqj6/K8jwWbYTlw82q
-        8Vqne3/DbWad77o+lvEni3QtAcQ394zXbLuW1t4zLMR67Vzgf7RwPepPCfiC28Saa1/aW11bRLIY1E6r
-        l8AElSjEFecZz1BHavJfgp4c03xbDda1q12l2sd0Q+nb2JL9fMuCxJkLZyMkgjqTyq+5RIscSxxAIijC
-        qBgKPTFdWFq1ay9o1aL2XU8rNsJhMA3hYXlUj8T2S7pLr63+bPNP2hfHkvgzwxDa2D7NU1TfHDIDzDGo
-        HmOvYsN6qPQtuwdu0+QfAHwV/wAJ5q93qmtqz6LYjymQO6maYr8qBgc4QEOec5KdctXvPxR+HWifECzs
-        4NWmuraaykZoLi2ZQ6h8bl+YEYO1T06qPpW14N8O6V4U8PW2haLAYrS3BA3Nud2Jyzse5JJPYegAwBlV
-        wcq2IUqnwJaLzPTwef0MuyeVDCprEVG+aXaPk+9vu1Z86s2p/BD4s2z3M0kvh6+PltMx+WW23DJbsZIi
-        Qx46dMBzX1IjAqCOmOK5T4p+CLDx94Sl0K8l8hw4mtrgJvMEoGA23IyCCykZGQx5FbugWL6boWn6dJcN
-        dvaWscDTsMNKVQLuI7ZxnHPWtsNQdByjH4d15dzzs4zOGZ06Vaf8ZLln/eS+GXra6fpfqf/Z
+        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD/2wBD
+        AAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIe
+        JBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4e
+        Hh4eHh4eHh4eHh4eHh7/wAARCAAfAB8DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQF
+        BgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAk
+        M2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWG
+        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx
+        8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQA
+        AQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5
+        OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmq
+        srO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6
+        a8YeOdM8M6glhdW15dXEkQmKwGJQiksFyZXQZJVuATjbzgYrW8M+IdL8RWBvNNuC4TCyxOu2WFsZ2svU
+        H9D1BIwawfiR4BsvFm27jnaz1KGPy0mChldQSQrDrgEkgjGM9+leANqes+DPEk9uuoNFd2cjWzz2UqsC
+        QPmUMykMoJ6Mp2tnhWHHlYnG1sLWvUjem+qPr8ryPBZthOXDzarxWqd7f8NtZp3vuj6W8SeLdC0BxDf3
+        jNdsu5bW3jMsxHrtXOB/tHA96k8J+ILbxJprX9pbXVtEshjUTquXwASVKMQV5xnPUEdq8l+CnhzTfFsN
+        1rWrXaXax3RD6dvYkv18y4LEmQtnIySCOpPKr7lEixxLHEAiKMKoGAo9MV1YWrVrL2jVovZdTys2wmEw
+        DeFheVSPxPZLukuvrf5s80/aF8eS+DPDENrYPs1TVN8cMgPMMageY69iw3qo9C27B27T5B8AfBX/AAnm
+        r3eqa2rPotiPKZA7qZpivyoGBzhAQ55zkp1y1e8/FH4daJ8QLOzg1aa6tprKRmguLZlDqHxuX5gRg7VP
+        Tqo+lbXg3w7pXhTw9baFosBitLcEDc253YnLOx7kkk9h6ADAGVXByrYhSqfAlovM9PB5/Qy7J5UMKmsR
+        Ub5pdo+T72+7Vnzqzan8EPizbPczSS+Hr4+W0zH5ZbbcMluxkiJDHjp0wHNfUiMCoI6Y4rlPin4IsPH3
+        hKXQryXyHDia2uAm8wSgYDbcjIILKRkZDHkVu6BYvpuhafp0lw129paxwNOww0pVAu4jtnGcc9a2w1B0
+        HKMfh3Xl3POzjM4ZnTpVp/xkuWf95L4Zetrp+l+p/9k=
 </value>
   </data>
   <data name="bAnnulerRecherche.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
@@ -2537,16 +2275,13 @@
     <value>NoControl</value>
   </data>
   <data name="bAnnulerRecherche.Location" type="System.Drawing.Point, System.Drawing">
-    <value>700, 692</value>
-  </data>
-  <data name="bAnnulerRecherche.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>525, 562</value>
   </data>
   <data name="bAnnulerRecherche.Size" type="System.Drawing.Size, System.Drawing">
-    <value>151, 44</value>
+    <value>113, 36</value>
   </data>
   <data name="bAnnulerRecherche.TabIndex" type="System.Int32, mscorlib">
-    <value>154</value>
+    <value>28</value>
   </data>
   <data name="bAnnulerRecherche.Text" xml:space="preserve">
     <value>Annuler</value>
@@ -2558,7 +2293,7 @@
     <value>bAnnulerRecherche</value>
   </data>
   <data name="&gt;&gt;bAnnulerRecherche.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;bAnnulerRecherche.Parent" xml:space="preserve">
     <value>$this</value>
@@ -2566,13 +2301,13 @@
   <data name="&gt;&gt;bAnnulerRecherche.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
-  <metadata name="gROUPTRANSPONDERSBindingSource.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  <metadata name="gROUPTRANSPONDERSBindingSource.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>136, 17</value>
   </metadata>
-  <metadata name="gROUP_TRANSPONDERSTableAdapter.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  <metadata name="gROUP_TRANSPONDERSTableAdapter.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>377, 17</value>
   </metadata>
-  <metadata name="sCHEDULESTableAdapter.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  <metadata name="sCHEDULESTableAdapter.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>199, 54</value>
   </metadata>
   <data name="lComment.AutoSize" type="System.Boolean, mscorlib">
@@ -2585,13 +2320,10 @@
     <value>NoControl</value>
   </data>
   <data name="lComment.Location" type="System.Drawing.Point, System.Drawing">
-    <value>23, 342</value>
-  </data>
-  <data name="lComment.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>17, 278</value>
   </data>
   <data name="lComment.Size" type="System.Drawing.Size, System.Drawing">
-    <value>107, 17</value>
+    <value>83, 13</value>
   </data>
   <data name="lComment.TabIndex" type="System.Int32, mscorlib">
     <value>155</value>
@@ -2603,7 +2335,7 @@
     <value>lComment</value>
   </data>
   <data name="&gt;&gt;lComment.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lComment.Parent" xml:space="preserve">
     <value>$this</value>
@@ -2612,25 +2344,22 @@
     <value>2</value>
   </data>
   <data name="txtComment.Location" type="System.Drawing.Point, System.Drawing">
-    <value>259, 340</value>
-  </data>
-  <data name="txtComment.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>194, 276</value>
   </data>
   <data name="txtComment.Multiline" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <data name="txtComment.Size" type="System.Drawing.Size, System.Drawing">
-    <value>233, 86</value>
+    <value>176, 71</value>
   </data>
   <data name="txtComment.TabIndex" type="System.Int32, mscorlib">
-    <value>156</value>
+    <value>9</value>
   </data>
   <data name="&gt;&gt;txtComment.Name" xml:space="preserve">
     <value>txtComment</value>
   </data>
   <data name="&gt;&gt;txtComment.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtComment.Parent" xml:space="preserve">
     <value>$this</value>
@@ -2648,13 +2377,10 @@
     <value>NoControl</value>
   </data>
   <data name="label1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>495, 84</value>
-  </data>
-  <data name="label1.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
+    <value>371, 68</value>
   </data>
   <data name="label1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>75, 17</value>
+    <value>59, 13</value>
   </data>
   <data name="label1.TabIndex" type="System.Int32, mscorlib">
     <value>157</value>
@@ -2666,7 +2392,7 @@
     <value>label1</value>
   </data>
   <data name="&gt;&gt;label1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label1.Parent" xml:space="preserve">
     <value>$this</value>
@@ -2674,20 +2400,17 @@
   <data name="&gt;&gt;label1.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
-    <value>8, 16</value>
+    <value>6, 13</value>
   </data>
   <data name="$this.AutoScroll" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
-    <value>1113, 778</value>
-  </data>
-  <data name="$this.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
+    <value>835, 632</value>
   </data>
   <data name="$this.Text" xml:space="preserve">
     <value>Création des planifications</value>
@@ -2696,67 +2419,67 @@
     <value>planningIDDataGridViewTextBoxColumn</value>
   </data>
   <data name="&gt;&gt;planningIDDataGridViewTextBoxColumn.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;schedulesNameDataGridViewTextBoxColumn.Name" xml:space="preserve">
     <value>schedulesNameDataGridViewTextBoxColumn</value>
   </data>
   <data name="&gt;&gt;schedulesNameDataGridViewTextBoxColumn.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;plannedDateDataGridViewTextBoxColumn.Name" xml:space="preserve">
     <value>plannedDateDataGridViewTextBoxColumn</value>
   </data>
   <data name="&gt;&gt;plannedDateDataGridViewTextBoxColumn.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;performedDateDataGridViewTextBoxColumn.Name" xml:space="preserve">
     <value>performedDateDataGridViewTextBoxColumn</value>
   </data>
   <data name="&gt;&gt;performedDateDataGridViewTextBoxColumn.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;groupTransponderIDDataGridViewTextBoxColumn.Name" xml:space="preserve">
     <value>groupTransponderIDDataGridViewTextBoxColumn</value>
   </data>
   <data name="&gt;&gt;groupTransponderIDDataGridViewTextBoxColumn.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;IdPeriodicity.Name" xml:space="preserve">
     <value>IdPeriodicity</value>
   </data>
   <data name="&gt;&gt;IdPeriodicity.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;Comment.Name" xml:space="preserve">
     <value>Comment</value>
   </data>
   <data name="&gt;&gt;Comment.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;ListeGroupe.Name" xml:space="preserve">
     <value>ListeGroupe</value>
   </data>
   <data name="&gt;&gt;ListeGroupe.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;sCHEDULESBindingSource.Name" xml:space="preserve">
     <value>sCHEDULESBindingSource</value>
   </data>
   <data name="&gt;&gt;sCHEDULESBindingSource.Type" xml:space="preserve">
-    <value>System.Windows.Forms.BindingSource, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.BindingSource, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;mINTDataSet.Name" xml:space="preserve">
     <value>mINTDataSet</value>
   </data>
   <data name="&gt;&gt;mINTDataSet.Type" xml:space="preserve">
-    <value>Project_Mint.MINTDataSet, MINTDataSet.Designer.cs, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+    <value>Project_Mint.MINTDataSet, MINTDataSet.Designer.cs.dll, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;printDocument1.Name" xml:space="preserve">
     <value>printDocument1</value>
   </data>
   <data name="&gt;&gt;printDocument1.Type" xml:space="preserve">
-    <value>System.Drawing.Printing.PrintDocument, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <value>System.Drawing.Printing.PrintDocument, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="&gt;&gt;rectangleShape2.Name" xml:space="preserve">
     <value>rectangleShape2</value>
@@ -2774,24 +2497,24 @@
     <value>gROUPTRANSPONDERSBindingSource</value>
   </data>
   <data name="&gt;&gt;gROUPTRANSPONDERSBindingSource.Type" xml:space="preserve">
-    <value>System.Windows.Forms.BindingSource, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.BindingSource, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;gROUP_TRANSPONDERSTableAdapter.Name" xml:space="preserve">
     <value>gROUP_TRANSPONDERSTableAdapter</value>
   </data>
   <data name="&gt;&gt;gROUP_TRANSPONDERSTableAdapter.Type" xml:space="preserve">
-    <value>Project_Mint.MINTDataSetTableAdapters.GROUP_TRANSPONDERSTableAdapter, MINTDataSet.Designer.cs, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+    <value>Project_Mint.MINTDataSetTableAdapters.GROUP_TRANSPONDERSTableAdapter, MINTDataSet.Designer.cs.dll, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;sCHEDULESTableAdapter.Name" xml:space="preserve">
     <value>sCHEDULESTableAdapter</value>
   </data>
   <data name="&gt;&gt;sCHEDULESTableAdapter.Type" xml:space="preserve">
-    <value>Project_Mint.MINTDataSetTableAdapters.SCHEDULESTableAdapter, MINTDataSet.Designer.cs, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+    <value>Project_Mint.MINTDataSetTableAdapters.SCHEDULESTableAdapter, MINTDataSet.Designer.cs.dll, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>Planification</value>
   </data>
   <data name="&gt;&gt;$this.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
 </root>
