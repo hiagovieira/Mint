@@ -1,0 +1,50 @@
+SLI WEB - Um sistema, varias areas, seus modulos e telefones - 04/12/2026
+
+MODELO
+Uma instalacao central SLI, com as areas existentes da estrutura (MACHINERY).
+Area -> modulo cadastrado -> telefone/navegador coletor -> rota e pontos.
+Nao cria sistemas/bancos/logins por area. Identidade unica do servidor permanece.
+Area e contexto operacional, NAO uma nova barreira de autorizacao por usuario.
+As permissoes legadas continuam protegendo todas as consultas e escritas.
+
+USO
+1. Em Rota em campo, selecionar Area do modulo / nova rota, planejamento e modulo.
+2. Iniciar o acompanhamento: snapshot contem apenas pontos daquela area.
+3. Copiar link para o telefone. Com o mesmo usuario, autorizar localizacao e vincular.
+4. A localizacao pode ser compartilhada antes de iniciar a leitura da placa.
+5. No desktop, Visualizar no desktop permite Todas as areas ou uma area especifica.
+   Cartoes, marcadores e equipamentos mudam juntos. Area vazia limpa mapa/rota antiga.
+6. Telefone manda GPS; modulo fornece registros dos pontos executados; desktop
+   acompanha ambos. GPS nunca conclui um ponto. Atualizacao por consultas de 5 s,
+   sujeita aos tempos de leitura, rede e entrega do registro pelo firmware.
+
+REGRAS
+Area escolhida fica congelada no acompanhamento, junto ao modulo e pontos.
+Planejamento que abrange varias areas exige area explicita; cada snapshot separa
+seus pontos. Planejamento sem pontos na area e recusado. Area deve estar ativa.
+Plano de uma unica area continua inferindo a area para compatibilidade com clientes
+anteriores. Rotas antigas de uma unica area recebem area inferida na consulta.
+Rotas antigas de varias areas ficam identificadas como acompanhamento anterior;
+nao sao copiadas artificialmente para cada area nem divididas alterando historico.
+Vinculo com area diferente da rota e recusado. Um modulo nao coleta em duas rotas
+simultaneas e um telefone nao coleta para dois modulos simultaneamente.
+A associacao operacional do modulo a area e a de sua rota/vinculo mais recente;
+nao e uma coluna nova no cadastro SQL MODULE, nem uma geocerca calculada pelo GPS.
+Registro RFID/UUID que nao pertence ao snapshot da area fica sem correspondencia,
+nao completa outro ponto nem altera outra rota. A conclusao depende de quantidade
+e tolerancia existentes. Primeira leitura continua sendo baseline de dados antigos.
+
+API
+Bootstrap inclui areas ativas. Start aceita areaId inteiro positivo opcional.
+Run e fleet incluem areaId/areaName. Fleet aceita ?areaId=N validado no servidor.
+No desktop, o seletor filtra os acompanhamentos recentes e seus marcadores.
+Nada altera a carga fisica ja enviada ao modulo nem o planejamento SQL original.
+Operador precisa conferir/carregar o planejamento correspondente na placa.
+
+VALIDACAO
+109 verificacoes principais de API: duas areas, dois modulos/telefones, plano
+multi-area, escopo de pontos, filtro, area inexistente e vinculo cruzado.
+DOM simulado testa troca de area, equipamentos separados, area vazia e Todas.
+Mapa simulado testa remocao de marcadores anteriores. Sem GPS fisico nem QA visual.
+Sem comandos de gravacao na placa ou DML no SQL. Teste fisico de Wi-Fi/GPS no
+iPhone e sincronizacao com registros reais ainda precisa ser confirmado.

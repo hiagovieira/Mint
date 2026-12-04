@@ -1,4 +1,4 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -34,13 +34,13 @@ namespace Project_Mint
             _rdlcFile = RM.GetString("rdlcFile");
 
             _NomRapport = RM.GetString("NomRapport") + NomRapport;
-            _NbrPoint = RM.GetString("NombrePointsRÃ©alise") + NbrPoint;
+            _NbrPoint = RM.GetString("NombrePointsRéalise") + NbrPoint;
             _NomGraisseur = RM.GetString("NomGraisseur") + NomGraisseur;
             _TempsGraiss = RM.GetString("TempsGraissage") + TempsGraiss;
             _NumSerie = RM.GetString("NumeroSerie") + NumSerie;
             _Commentaire = RM.GetString("Commentaire") + Commentaire;
             _Unity = " ("+Unity+")";
-            _QtyTot = RM.GetString("QuantiteTotalInj") + QtyTot + RM.GetString("Kg");
+            _QtyTot = RM.GetString("QuantiteTotalInj") + QtyTot + Unity;
             _Comment = Comment;
             
             InitializeComponent2();
@@ -183,7 +183,7 @@ namespace Project_Mint
             this.reportViewer1.LocalReport.DataSources.Add(reportDataSource7);
             this.reportViewer1.LocalReport.DataSources.Add(reportDataSource8);
             this.reportViewer1.LocalReport.DataSources.Add(reportDataSource9);
-            this.reportViewer1.LocalReport.ReportEmbeddedResource = "Project_Mint.Reporting." + _rdlcFile; // "Project_Mint.Reporting.ReportTourneeImport.rdlc";
+            this.reportViewer1.LocalReport.ReportEmbeddedResource = "Project_Mint.Reporting." + _rdlcFile;
             //this.reportViewer1.LocalReport.ReportEmbeddedResource = null;
             //Stream resourceStream = Resou Assembly.GetCallingAssembly().GetManifestResourceStream("Project_Mint.Reporting." + _rdlcFile);
             //this.reportViewer1.LocalReport.LoadReportDefinition(resourceStream);
@@ -252,7 +252,7 @@ namespace Project_Mint
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "ReportingTournee";
             this.ShowIcon = false;
-            this.Text = "ReportingTournee";
+            this.Text = Project_Mint.Data.UiTranslation.Text("ReportingTournee", "Relatório de rota");
             this.Load += new System.EventHandler(this.ReportingTournee_Load);
             ((System.ComponentModel.ISupportInitialize)(this.ReportViewBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.MINTDataSet)).EndInit();
@@ -273,25 +273,25 @@ namespace Project_Mint
         private void ReportingTournee_Load(object sender, EventArgs e)
         {
           
-            // TODOÂ : cette ligne de code charge les donnÃ©es dans la table 'MINTDataSet.RapportGraphEff'. Vous pouvez la dÃ©placer ou la supprimer selon vos besoins.
+            // TODO : cette ligne de code charge les données dans la table 'MINTDataSet.RapportGraphEff'. Vous pouvez la déplacer ou la supprimer selon vos besoins.
             this.rapportGraphEffTableAdapter.Fill(this.MINTDataSet.RapportGraphEff);
-            // TODOÂ : cette ligne de code charge les donnÃ©es dans la table 'MINTDataSet.RapportTabGraisseur'. Vous pouvez la dÃ©placer ou la supprimer selon vos besoins.
+            // TODO : cette ligne de code charge les données dans la table 'MINTDataSet.RapportTabGraisseur'. Vous pouvez la déplacer ou la supprimer selon vos besoins.
             this.rapportTabGraisseurTableAdapter.Fill(this.MINTDataSet.RapportTabGraisseur);
-            // TODOÂ : cette ligne de code charge les donnÃ©es dans la table 'MINTDataSet.RapportTabTagProg'. Vous pouvez la dÃ©placer ou la supprimer selon vos besoins.
+            // TODO : cette ligne de code charge les données dans la table 'MINTDataSet.RapportTabTagProg'. Vous pouvez la déplacer ou la supprimer selon vos besoins.
             this.rapportTabTagProgTableAdapter.Fill(this.MINTDataSet.RapportTabTagProg);
-            // TODOÂ : cette ligne de code charge les donnÃ©es dans la table 'MINTDataSet.RapportTabAnomalie'. Vous pouvez la dÃ©placer ou la supprimer selon vos besoins.
+            // TODO : cette ligne de code charge les données dans la table 'MINTDataSet.RapportTabAnomalie'. Vous pouvez la déplacer ou la supprimer selon vos besoins.
             this.rapportTabAnomalieTableAdapter.Fill(this.MINTDataSet.RapportTabAnomalie);
-            // TODOÂ : cette ligne de code charge les donnÃ©es dans la table 'MINTDataSet.RapportTabNonEff'. Vous pouvez la dÃ©placer ou la supprimer selon vos besoins.
+            // TODO : cette ligne de code charge les données dans la table 'MINTDataSet.RapportTabNonEff'. Vous pouvez la déplacer ou la supprimer selon vos besoins.
             this.rapportTabNonEffTableAdapter.Fill(this.MINTDataSet.RapportTabNonEff);
-            // TODOÂ : cette ligne de code charge les donnÃ©es dans la table 'MINTDataSet.RapportTabEff'. Vous pouvez la dÃ©placer ou la supprimer selon vos besoins.
+            // TODO : cette ligne de code charge les données dans la table 'MINTDataSet.RapportTabEff'. Vous pouvez la déplacer ou la supprimer selon vos besoins.
             this.rapportTabEffTableAdapter.Fill(this.MINTDataSet.RapportTabEff);
-            // TODOÂ : cette ligne de code charge les donnÃ©es dans la table 'MINTDataSet.TRANSPONDERS'. Vous pouvez la dÃ©placer ou la supprimer selon vos besoins.
+            // TODO : cette ligne de code charge les données dans la table 'MINTDataSet.TRANSPONDERS'. Vous pouvez la déplacer ou la supprimer selon vos besoins.
             this.tRANSPONDERSTableAdapter.Fill(this.MINTDataSet.TRANSPONDERS);
-            // TODOÂ : cette ligne de code charge les donnÃ©es dans la table 'MINTDataSet.HISTORY_REPORT'. Vous pouvez la dÃ©placer ou la supprimer selon vos besoins.
+            // TODO : cette ligne de code charge les données dans la table 'MINTDataSet.HISTORY_REPORT'. Vous pouvez la déplacer ou la supprimer selon vos besoins.
             this.hISTORY_REPORTTableAdapter.Fill(this.MINTDataSet.HISTORY_REPORT);
 
             this.rapportGraphAnomalieTableAdapter1.Fill(this.MINTDataSet.RapportGraphAnomalie);
-            // TODOÂ : cette ligne de code charge les donnÃ©es dans la table 'MINTDataSet.ReportView'. Vous pouvez la dÃ©placer ou la supprimer selon vos besoins.
+            // TODO : cette ligne de code charge les données dans la table 'MINTDataSet.ReportView'. Vous pouvez la déplacer ou la supprimer selon vos besoins.
             this.ReportViewTableAdapter.Fill(this.MINTDataSet.ReportView);
 
            
@@ -323,3 +323,4 @@ namespace Project_Mint
         }
     }
 }
+

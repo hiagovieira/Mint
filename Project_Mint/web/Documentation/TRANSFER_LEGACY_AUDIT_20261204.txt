@@ -1,0 +1,57 @@
+SLI — carregamento de dados e rotas: comparação com o legado
+Data: 04/12/2026
+
+Fontes conferidas
+- TransfertData.cs: TransfertData_Load, mcDatePlanif_DateSelected,
+  ListPlanif_SelectedIndexChanged, RefreshData, CalculateNippleSum,
+  bActiverConfig_Click, bDesactiveConfig_Click, BTransfert_Click,
+  TransfertNewModule e SendNewModuleSelectedBaseData.
+- MINTDataSet.xsd: SelectLastGreaseTimeFromIdNipple.
+
+Implementado nesta alteração
+- Área própria de carregamento, aberta a partir do card Módulo.
+- Seleção de data e listagem dos planejamentos ativos daquele dia.
+- Selecionar planejamento carrega automaticamente sua grade do SQL Server.
+- Apenas pontos ativos dos grupos vinculados ao planejamento. Grupo vazio
+  retorna grade vazia, nunca todos os pontos da planta.
+- Comentário do planejamento, lubrificador e associação USB preservados.
+- Grade: linha, equipamento, ponto, identificação, grupo, RFID, tipo,
+  lubrificante, quantidade/unidade, intervalo, tolerância, pressão,
+  última lubrificação e comentário.
+- Selecionar/desmarcar todos, pesquisa sem perder a seleção, limite de 256.
+- Totais por unidade e massa em kg (densidade por lubrificante quando cm³).
+- Tempo aproximado pela duração do último HISTORY.Type=0 de cada ponto;
+  informa quantos pontos dispõem de histórico, sem inventar duração.
+- Prévia, confirmações, permissões, protocolo e proteção contra reenvio
+  mantidos. Nenhum envio físico feito nesta alteração.
+
+Paridade ainda não concluída
+- CalculateCategorie, CheckColorPlanifPlus1 e CheckColorInGrid: categorias,
+  cores e seleção automática por vencimento/INDEX_TRANSPONDER_AGENDA.
+  Não foi introduzida uma aproximação por data: o legado altera índices
+  de agenda durante esses cálculos e exige migração/testes específicos.
+- Avisos adicionais de CheckPlanifInModule, CheckPlanifIsFinished e
+  AfficheMsgSecurite não foram adicionados nesta alteração.
+- Exportação/impressão e relatório manual existentes no formulário legado
+  não foram incorporados a esta nova área de seleção.
+- Não reproduzidos: número de série fixo 2606282 e transporte WinUSB
+  aposentado. Mantidos a configuração real e o transporte serial atual.
+
+Validação
+- Build .NET: zero erros e zero avisos.
+- Testes DOM: módulo, monitor USB, configuração, menus e contrato visual.
+- ModuleOperationsTests: 87 verificações, somente transportes simulados.
+- Testes novos: filtro de grupo, exclusão de inativos, nomes da hierarquia,
+  comentário, grupo vazio, seleção por data e totais da seleção.
+- Consulta SQL de duração compilada; não executada contra o módulo físico.
+- Aparência da nova área ainda não homologada por captura de navegador.
+
+Arquivos de implementação
+web/SqlModuleSelection.cs
+web/SqlModuleReports.cs
+web/ModuleApi.cs
+web/wwwroot/module.js
+web/wwwroot/module.css
+web/wwwroot/index.html
+web/tests/module_web.test.cjs
+tests/ModuleOperations/Program.cs

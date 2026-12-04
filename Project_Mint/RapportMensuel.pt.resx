@@ -112,11 +112,35 @@
     <value>2.0</value>
   </resheader>
   <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="BImprimer.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        /9j/4AAQSkZJRgABAQEASABIAAD/4QBeRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAZKG
+        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD/2wBD
+        AAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIe
+        JBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4e
+        Hh4eHh4eHh4eHh4eHh7/wAARCAAcACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQF
+        BgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAk
+        M2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWG
+        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx
+        8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQA
+        AQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5
+        OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmq
+        srO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7
+        LHIzWRPqDJe3MRnZRHIFAAXj5FPp7mofGF7PZaXdTQXklq0FlPchkCHJjUEZ3KRjmvKH8S62Lq6d7m3u
+        jJKXWV3VGKgADIVQOgA/Cu3C4OddNx6HBjMfTw0lGbtc9dhv3e8tohMzCRypBC8/Ix9PatcV4UviXWjd
+        20kdzbWnlyh2lRldlXBBwGUjOCRzXrPhC9nvdKtZ57yS5eezguSzhBgyKSQNoHpRisHOgk5dRYLHU8TJ
+        xg721Mj4i39raXVlFeGLybi2uYnWRsKwJiBB/AmvOdO8PeEdQiknsvDupTRJK8O9NQuNpZSQcfvunFe8
+        YFV3sbV5GkaM7nOWIdhk4A9fQCsqGInRvyyav2bR0V8PCtbminbuk/zPD9Q8PeEdPijmvfD2pwxPMkJd
+        tRuMKWOBn99x3/KvRPhpei7kvEjMDQwQQRRmD7gUNNtUZJ6LtB5PNdYtjarIsgjbchypLsccY9fc1ZAA
+        6Uq9edZrmk3bu2/zHh6EKKfLFK/ZJfkf/9k=
+</value>
+  </data>
   <data name="1" xml:space="preserve">
     <value>Jan.</value>
   </data>
@@ -156,34 +180,11 @@
   <data name="BImprimer" xml:space="preserve">
     <value>Imprimir</value>
   </data>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="BImprimer.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        /9j/4AAQSkZJRgABAQEASABIAAD//gATQ3JlYXRlZCB3aXRoIEdJTVD/2wBDAAUDBAQEAwUEBAQFBQUG
-        BwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcG
-        Bw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/
-        wAARCAAcACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgED
-        AwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJico
-        KSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKj
-        pKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEA
-        AwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJB
-        UQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldY
-        WVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbH
-        yMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7LHIzWRPqDJe3MRnZRHIF
-        AAXj5FPp7mofGF7PZaXdTQXklq0FlPchkCHJjUEZ3KRjmvKH8S62Lq6d7m3ujJKXWV3VGKgADIVQOgA/
-        Cu3C4OddNx6HBjMfTw0lGbtc9dhv3e8tohMzCRypBC8/Ix9PatcV4UviXWjd20kdzbWnlyh2lRldlXBB
-        wGUjOCRzXrPhC9nvdKtZ57yS5eezguSzhBgyKSQNoHpRisHOgk5dRYLHU8TJxg721Mj4i39raXVlFeGL
-        ybi2uYnWRsKwJiBB/AmvOdO8PeEdQiknsvDupTRJK8O9NQuNpZSQcfvunFe8YFV3sbV5GkaM7nOWIdhk
-        4A9fQCsqGInRvyyav2bR0V8PCtbminbuk/zPD9Q8PeEdPijmvfD2pwxPMkJdtRuMKWOBn99x3/KvRPhp
-        ei7kvEjMDQwQQRRmD7gUNNtUZJ6LtB5PNdYtjarIsgjbchypLsccY9fc1ZAA6Uq9edZrmk3bu2/zHh6E
-        KKfLFK/ZJfkf/9k=
-</value>
-  </data>
   <data name="GraphTitle" xml:space="preserve">
-    <value>Sínthese</value>
+    <value>Síntese</value>
   </data>
   <data name="LAnnee" xml:space="preserve">
-    <value>Ano do relatório de acompanahmento</value>
+    <value>Ano do relatório de acompanhamento</value>
   </data>
   <data name="LMarche" xml:space="preserve">
     <value>Em andamento</value>
@@ -205,5 +206,20 @@
   </data>
   <data name="YTitle" xml:space="preserve">
     <value>Nº de operação</value>
+  </data>
+  <data name="LMarche.Text" xml:space="preserve">
+    <value>Em andamento</value>
+  </data>
+  <data name="LStop.Text" xml:space="preserve">
+    <value>Parado</value>
+  </data>
+  <data name="LAnnee.Text" xml:space="preserve">
+    <value>Ano do relatório de acompanhamento</value>
+  </data>
+  <data name="BImprimer.Text" xml:space="preserve">
+    <value>Imprimir</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Relatório de acompanhamento mensal</value>
   </data>
 </root>

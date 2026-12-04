@@ -1,4 +1,4 @@
-﻿namespace Project_Mint
+namespace Project_Mint
 {
     partial class Details
     {
@@ -40,7 +40,7 @@
             this.LTitre.Name = "LTitre";
             this.LTitre.Size = new System.Drawing.Size(45, 20);
             this.LTitre.TabIndex = 0;
-            this.LTitre.Text = "Titre";
+            this.LTitre.Text = Project_Mint.Data.UiTranslation.Text("Titre", "Título");
             // 
             // txtListe
             // 
@@ -60,7 +60,7 @@
             this.Controls.Add(this.LTitre);
             this.Name = "Details";
             this.ShowIcon = false;
-            this.Text = "Details";
+            this.Text = Project_Mint.Data.UiTranslation.Text("Details", "Detalhes");
             this.ResumeLayout(false);
             this.PerformLayout();
 

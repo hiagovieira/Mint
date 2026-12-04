@@ -369,9 +369,72 @@
     <value>Validar dados</value>
   </data>
   <data name="SaveComplete" xml:space="preserve">
-    <value>Gravação concluida...</value>
+    <value>Gravação concluída...</value>
   </data>
   <data name="NoDataReport" xml:space="preserve">
     <value>Não há dados para gravar.</value>
+  </data>
+  <data name="LTitle.Text" xml:space="preserve">
+    <value>RELATÓRIO DE ROTA -MODO EXCEL</value>
+  </data>
+  <data name="LTotEff.Text" xml:space="preserve">
+    <value>Total de pontos:</value>
+  </data>
+  <data name="ColTagID.HeaderText" xml:space="preserve">
+    <value>Identificador da tag</value>
+  </data>
+  <data name="ColMachineName.HeaderText" xml:space="preserve">
+    <value>Linha/seção</value>
+  </data>
+  <data name="ColCompName.HeaderText" xml:space="preserve">
+    <value>Máquina/equipamento</value>
+  </data>
+  <data name="ColNipple.HeaderText" xml:space="preserve">
+    <value>Componente/ponto de lubrificação</value>
+  </data>
+  <data name="tabPage1.Text" xml:space="preserve">
+    <value>Ponto(s) realizado(s)</value>
+  </data>
+  <data name="button1.Text" xml:space="preserve">
+    <value>Adicionar</value>
+  </data>
+  <data name="label3.Text" xml:space="preserve">
+    <value>Ação corretiva:</value>
+  </data>
+  <data name="label7.Text" xml:space="preserve">
+    <value>Razão:</value>
+  </data>
+  <data name="groupBox4.Text" xml:space="preserve">
+    <value>Notas</value>
+  </data>
+  <data name="LTotOublie.Text" xml:space="preserve">
+    <value>Total de pontos:</value>
+  </data>
+  <data name="ColTagIdOublie.HeaderText" xml:space="preserve">
+    <value>Identificador da tag</value>
+  </data>
+  <data name="ColMachineNameOublie.HeaderText" xml:space="preserve">
+    <value>Linha/seção</value>
+  </data>
+  <data name="ColCompNameOublie.HeaderText" xml:space="preserve">
+    <value>Máquina/equipamento</value>
+  </data>
+  <data name="ColNippleOublie.HeaderText" xml:space="preserve">
+    <value>Componente/ponto de lubrificação</value>
+  </data>
+  <data name="ColErrOublie.HeaderText" xml:space="preserve">
+    <value>Código de erro</value>
+  </data>
+  <data name="ColErrMsg.HeaderText" xml:space="preserve">
+    <value>Mensagem de erro</value>
+  </data>
+  <data name="tabPage3.Text" xml:space="preserve">
+    <value>Ponto(s) não realizado(s)</value>
+  </data>
+  <data name="bValid.Text" xml:space="preserve">
+    <value>Validar dados</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Importação de dados da rota</value>
   </data>
 </root>

@@ -1,0 +1,30 @@
+{
+  "before": {
+    "code": 0,
+    "output": "{\"jsonrpc\":\"2.0.0\",\"result\":{\"UserQtd\":0,\"Users\":[]}}\r\n"
+  },
+  "hiago": {
+    "code": 0,
+    "output": "{\"jsonrpc\":\"2.0.0\",\"result\":{\"User\":\"Fail\",\"Code\":-5}}\r\n"
+  },
+  "afterHiago": {
+    "code": 0,
+    "output": "{\"jsonrpc\":\"2.0.0\",\"result\":{\"UserQtd\":0,\"Users\":[]}}\r\n"
+  },
+  "lucas": {
+    "code": 0,
+    "output": "{\"jsonrpc\":\"2.0.0\",\"result\":{\"User\":\"Fail\",\"Code\":-5}}\r\n"
+  },
+  "afterLucas": {
+    "code": 0,
+    "output": "{\"jsonrpc\":\"2.0.0\",\"result\":{\"UserQtd\":0,\"Users\":[]}}\r\n"
+  },
+  "example": {
+    "code": 0,
+    "output": "{\"jsonrpc\":\"2.0.0\",\"result\":{\"User\":\"Fail\",\"Code\":-5}}\r\n"
+  },
+  "final": {
+    "code": 0,
+    "output": "{\"jsonrpc\":\"2.0.0\",\"result\":{\"UserQtd\":0,\"Users\":[]}}\r\n"
+  }
+}

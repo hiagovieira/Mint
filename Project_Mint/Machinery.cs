@@ -1,4 +1,4 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -421,7 +421,7 @@ namespace Project_Mint
                 MessageBox.Show(RM.GetString("DelMachine"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 HideComponents();
                 Fen.RemoveNodeFromBothTreeViewsByKey("M" + machineId);
-                //Ecrire dans la table log si le parametre est activÃ©
+                //Ecrire dans la table log si le parametre est activé
                 //if (FenPrincipal.logStatus.Equals("True"))
                 //{
                 //    FonctionGlobale fct = new FonctionGlobale();
@@ -485,7 +485,7 @@ namespace Project_Mint
                     MessageBox.Show(RM.GetString("ChangeMachine"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                     HideComponents();
                     EnableComponents();
-                    //Ecrire dans la table log si le parametre est activÃ©
+                    //Ecrire dans la table log si le parametre est activé
                     //if (FenPrincipal.logStatus.Equals("True"))
                     //{
                     //    FonctionGlobale fct = new FonctionGlobale();
@@ -533,7 +533,7 @@ namespace Project_Mint
                 else maxMachineNum = maxMachineNum + 1;
 
 
-                //Tester si le numÃ©ro de machine existe dÃ©ja
+                //Tester si le numéro de machine existe déja
                 dtMachine = taMachine.SelectID(maxMachineNum);
                 if (dtMachine.Count > 0)
                     MessageBox.Show(RM.GetString("NumExist"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -545,7 +545,7 @@ namespace Project_Mint
                     TxtIdMachine.Text = taMachine.SelectMAX().ToString();
                     MessageBox.Show(RM.GetString("AddMachine"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                     HideComponents();
-                    //Ecrire dans la table log si le parametre est activÃ©
+                    //Ecrire dans la table log si le parametre est activé
                     //if (FenPrincipal.logStatus.Equals("True"))
                     //{
                     //    FonctionGlobale fct = new FonctionGlobale();
@@ -696,3 +696,4 @@ namespace Project_Mint
         }
     }
 }
+

@@ -206,7 +206,7 @@
     <value>Pressão </value>
   </data>
   <data name="GridTolerance" xml:space="preserve">
-    <value>Tolerânça (dia(s))</value>
+    <value>Tolerância (dia(s))</value>
   </data>
   <data name="GridUniteInterval" xml:space="preserve">
     <value>Unidade intervalo</value>
@@ -233,7 +233,7 @@
     <value>Nome linha/seção:</value>
   </data>
   <data name="LRFID" xml:space="preserve">
-    <value>Id parente:</value>
+    <value>Identificador do ponto pai:</value>
   </data>
   <data name="MainTitle" xml:space="preserve">
     <value>Adição de ponto de lub. num bloco</value>
@@ -246,5 +246,59 @@
   </data>
   <data name="ColTolPress" xml:space="preserve">
     <value>Tolerância pressão</value>
+  </data>
+  <data name="LInfo.Text" xml:space="preserve">
+    <value>Informações do bloco:</value>
+  </data>
+  <data name="LRFID.Text" xml:space="preserve">
+    <value>Identificador do ponto pai:</value>
+  </data>
+  <data name="LAjout.Text" xml:space="preserve">
+    <value>Adição de componente/pontos de lub.</value>
+  </data>
+  <data name="LNomMachine.Text" xml:space="preserve">
+    <value>Nome linha/seção:</value>
+  </data>
+  <data name="LEtatMachine.Text" xml:space="preserve">
+    <value>Estado máquina:</value>
+  </data>
+  <data name="LComponent.Text" xml:space="preserve">
+    <value>Máquina/equipamento:</value>
+  </data>
+  <data name="LLubrifiant.Text" xml:space="preserve">
+    <value>Lubrificante:</value>
+  </data>
+  <data name="ColNippleName.HeaderText" xml:space="preserve">
+    <value>Nome componente/ponto de lub.</value>
+  </data>
+  <data name="Ref.HeaderText" xml:space="preserve">
+    <value>Pressão</value>
+  </data>
+  <data name="ColTolPress.HeaderText" xml:space="preserve">
+    <value>Tolerância pressão</value>
+  </data>
+  <data name="QtyGraisse.HeaderText" xml:space="preserve">
+    <value>Quantidade de graxa</value>
+  </data>
+  <data name="ColTolGraisse.HeaderText" xml:space="preserve">
+    <value>Tolerância graxa</value>
+  </data>
+  <data name="IntervalGraisse.HeaderText" xml:space="preserve">
+    <value>Intervalo de lubrificação</value>
+  </data>
+  <data name="UnitInterval.HeaderText" xml:space="preserve">
+    <value>Unidade do intervalo</value>
+  </data>
+  <data name="Tolerance.HeaderText" xml:space="preserve">
+    <value>Tolerância (dia(s))</value>
+  </data>
+  <data name="bCancel.Text" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="bEnreg.Text" xml:space="preserve">
+    <value>Gravar </value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Adicionar pontos de lubrificação a um bloco</value>
   </data>
 </root>

@@ -1,4 +1,4 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -82,6 +82,7 @@ namespace Project_Mint
             RM = new System.Resources.ResourceManager("Project_Mint.Block", typeof(Block).Assembly);
             
             InitializeComponent();
+            Project_Mint.Data.UiTranslation.TranslateGridValues(this);
             TxtRFID.Text = _IdParent.ToString();
             TxtLub.Text = _LubName;
             TxtComp.Text = _CompName;
@@ -160,12 +161,12 @@ namespace Project_Mint
                         //taRFID.UpdateRFID();
                         //taRFID.Fill(dtRFID); 
                         string transponderName = "Bloc - " + dataGridViewNipple["ColNippleName", i].Value.ToString();
-                        taTransponder.Insert(Drawing, Nipple, transponderName, 2, Convert.ToDouble(dataGridViewNipple["QtyGraisse", i].Value.ToString()), "cmÂ³",
+                        taTransponder.Insert(Drawing, Nipple, transponderName, 2, Convert.ToDouble(dataGridViewNipple["QtyGraisse", i].Value.ToString()), "cm³",
                             Convert.ToInt32(dataGridViewNipple["IntervalGraisse", i].Value.ToString()), dataGridViewNipple["UnitInterval", i].Value.ToString(),
                             Convert.ToInt32(dataGridViewNipple["Tolerance", i].Value.ToString()), FirstFilling.Equals("") ? 0 : Convert.ToDouble(FirstFilling), "", "ACTIVATED", Convert.ToDouble(dataGridViewNipple["Ref", i].Value.ToString()),
                             0, DateTime.Now, Lub, Convert.ToInt32(NumGroup), newRfid, Comp,
                             TxtEtat.Text, DateTime.Now, -1, Convert.ToInt32(dataGridViewNipple["ColTolGraisse", i].Value.ToString()), Convert.ToInt32(dataGridViewNipple["ColTolPress", i].Value.ToString()),255,
-                             0 , 0); // DSO Ã  modifier 02/02/2015 );
+                             0 , 0); // DSO à modifier 02/02/2015 );
                         int maxId = (int)taTransponder.SelectMaxID();
                         taBlock.Insert(maxId.ToString() , TxtRFID.Text);
                         newlyCreatedTransponderIds[i] = maxId.ToString();
@@ -199,3 +200,4 @@ namespace Project_Mint
         }
     }
 }
+

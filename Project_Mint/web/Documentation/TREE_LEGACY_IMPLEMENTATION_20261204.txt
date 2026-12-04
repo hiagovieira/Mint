@@ -1,0 +1,50 @@
+SLI WEB - Implementacao apos auditoria de 04/12/2026
+
+ENTREGUE
+- Snapshot autenticado inclui grupos, filtrados por GroupeConsult.
+- Alternancia entre estrutura fisica e arvore por grupos/rotas, mantendo filtros
+  RoadsID e filhos de bloco como no legado; contexto, detalhes e totais por grupo.
+- Criar/editar/desativar/reativar grupos pelo servico transacional da arvore.
+  Desativar grupo libera RoadsID; reativar reconcilia pelas regras existentes.
+- Arrastar linha para grupo associa, com confirmacao, sem duplicar cadastros.
+- Inclusao de 1 a 256 filhos de bloco em grade; lote unico com If-Match, rollback
+  integral, validacao individual e limite de 5000 alteracoes derivadas.
+- Equipamento, lubrificante, estado e RFID do pai herdados na inclusao de filhos;
+  desenho/referencia/enchimento herdados quando ausentes.
+- RFID compartilhado somente dentro do mesmo bloco. Retirar filho com RFID
+  compartilhado limpa o RFID dele, para nao criar dois pontos individuais iguais.
+- Na escrita SQL da arvore, novos pontos/copias sem RFID usam contador legado
+  dbo.RFID dentro da mesma transacao (UPDLOCK/HOLDLOCK), pulando valores existentes
+  nos pontos e lubrificadores. Contador com zero/multiplas linhas gera erro claro.
+  Filhos criados no bloco herdam RFID do pai; pai sem RFID exige correcao antes.
+- Auditoria antes da escrita inclui tambem contador RFID. Nenhuma programacao
+  fisica de tag e executada por criar/copiar um cadastro.
+- Selecao do novo registro apos salvar/copiar/lote, abrindo ancestrais e foco.
+  Se o registro sumir da visao atual apos reload, volta a tela inicial sem manter
+  detalhes obsoletos. Se necessario, muda de grupos para estrutura fisica.
+- Totais de ramos vazios, contagem recursiva na confirmacao e restricoes de
+  descendentes/associacao refletidas nos botoes e arraste.
+
+PENDENCIAS EXPLICITAS - NAO ATESTAR PARIDADE TOTAL
+- Excel hierarquico legado (importar/exportar) nao foi implementado nesta entrega.
+- Desativacao de linha/bloco continua reversivel e preserva vinculos BLOCK/listas
+  de linhas nos grupos. Nao foram introduzidas exclusoes fisicas automaticas.
+  Isso difere da retirada dos vinculos executada pelo legado.
+- Copias mantem a politica web de sufixo no nome e ultima lubrificacao vazia;
+  a alocacao RFID SQL foi integrada, mas essas outras diferencas continuam.
+- Totais sao de nos visiveis/unicos, nao contagem SQL de registros ocultos/orfaos.
+
+VALIDACAO
+Build .NET 10: sem avisos/erros.
+plant_batch.py: 43 verificacoes HTTP isoladas (lote, rollback, reenvio,
+heranca RFID, bloqueio de compartilhamento externo, grupos e reinicio).
+plant_actions.py: 69 verificacoes isoladas de regressao.
+plant_web.py: 13 verificacoes de snapshot/sessao/isolation.
+TreeAuthorization: 132 verificacoes de autorizacao sem banco.
+menus_web.test.cjs: inclui alternancia por grupos, filtro, grupo vazio e grade.
+configuration_web.test.cjs, module_web.test.cjs, catalog_menu.test.cjs,
+visual_contract.test.cjs: PASS.
+
+Limites da validacao: DOM simulado, sem capturas novas e sem DML no SQL real.
+O alocador SQL foi compilado e revisado, nao exercitado no banco de producao.
+Nao houve envio de comandos ao modulo. Testes usam diretorios temporarios.

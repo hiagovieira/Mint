@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<config>
+  <pathManual path="C:\Documents and Settings\cpo\Bureau\Projets\24377 CMI\5. Documents\Doc et Manuels\UserGuide.pdf"/>
+  <QtyMinValue value="3"/>
+  <pathLoadFirmware path="C:\Users\cpo\Desktop\Projets\24377 CMI Graissage Li-Corne\6. Applications\Informatique\Bootloader\HID Bootloader - PC Software\Debug\HIDBootLoader.exe"/>
+</config>

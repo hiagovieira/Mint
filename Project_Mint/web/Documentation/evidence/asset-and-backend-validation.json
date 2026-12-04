@@ -1,0 +1,95 @@
+{
+  "assets": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "bytes": 8165,
+      "matchesWorkspace": true,
+      "sha256": "23b7f478dac8556f808a8b2d9a8b64d1269103ead80ca2c0670663a25bb5f474"
+    },
+    {
+      "file": "app.js",
+      "status": 200,
+      "bytes": 34296,
+      "matchesWorkspace": true,
+      "sha256": "e4dffc61a0445e2821614943026b5a919025203b4c8672eb81e0247b2f0df215"
+    },
+    {
+      "file": "plant-tree.js",
+      "status": 200,
+      "bytes": 27032,
+      "matchesWorkspace": true,
+      "sha256": "251d81b70868a990c9f33c66be867b247af6b3ee8f9b19f5f5aa9daf343607d8"
+    },
+    {
+      "file": "workspace.css",
+      "status": 200,
+      "bytes": 31631,
+      "matchesWorkspace": true,
+      "sha256": "061c00011c508a9a62cca94235798fafd50652945de48c2a99af2ca8a967b826"
+    },
+    {
+      "file": "shell-ui.js",
+      "status": 200,
+      "bytes": 11611,
+      "matchesWorkspace": true,
+      "sha256": "28e3f92344c89dab93027a1c62936a3f2f190f2b0791cd8564ce5f94aa339bd7"
+    },
+    {
+      "file": "dashboard.js",
+      "status": 200,
+      "bytes": 24460,
+      "matchesWorkspace": true,
+      "sha256": "f4c018e3d5f33eb4cad5752a371eb54c8aec074801a1bf8c70bf6d23317e1657"
+    },
+    {
+      "file": "dashboard.css",
+      "status": 200,
+      "bytes": 9523,
+      "matchesWorkspace": true,
+      "sha256": "04904be6a411f9466a53761122fe674ae2d9f29ba8089c867eaae0ef853ab04d"
+    },
+    {
+      "file": "assets/sli-legacy.png",
+      "status": 200,
+      "bytes": 155479,
+      "matchesWorkspace": true,
+      "sha256": "404d104035870f0106d804a42d8fda2c3b5c5015f811272802fe50198165055a"
+    },
+    {
+      "file": "assets/industrial-hero.jpg",
+      "status": 200,
+      "bytes": 262775,
+      "matchesWorkspace": true,
+      "sha256": "b7b20192f00115c31abd5a0f7478132385322751a695a3ed20c16a8de5b706c1"
+    }
+  ],
+  "backendUnchanged": {
+    "AssemblyInfo.cs": true,
+    "ConfigurationSchema.cs": true,
+    "ConfiguredPlanning.cs": true,
+    "CsvFiles.cs": true,
+    "DemoStore.cs": true,
+    "LegacyAuth.cs": true,
+    "LegacyPermissions.cs": true,
+    "ModuleApi.cs": true,
+    "ModuleGateway.cs": true,
+    "ModuleOperations.cs": true,
+    "ModuleSerialGateway.cs": true,
+    "Program.cs": true,
+    "Recurrence.cs": true,
+    "RuntimeSettings.cs": true,
+    "Schema.cs": true,
+    "SqlConfiguration.cs": true,
+    "SqlModuleOperations.cs": true,
+    "SqlModuleReports.cs": true,
+    "SqlPlanning.cs": true,
+    "SqlPlant.cs": true,
+    "SqlReadStore.cs": true,
+    "SqlTreeWrites.cs": true,
+    "StorePlant.cs": true,
+    "StoreWorkflows.cs": true,
+    "WebLocales.cs": true,
+    "WorkflowRules.cs": true
+  }
+}

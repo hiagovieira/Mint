@@ -1,0 +1,7 @@
+Wi-Fi: 192.168.25.71
+{"jsonrpc":"2.0.0","result":{"UserQtd":2,"Users":[["Hiago Henrique","6000000001"],["Lucas","6000000002"]]}}
+Lubrificadores 1/2: Hiago Henrique
+Lubrificadores 2/2: Lucas
+{"jsonrpc":"2.0.0","result":{"UserQtd":2,"Users":[["Hiago Henrique","6000000001"],["Lucas","6000000002"]]}}
+Todos os lubrificadores confirmados: 2/2
+PASS: 2 consultas, nenhuma inclus�o ou exclus�o.

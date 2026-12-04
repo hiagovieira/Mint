@@ -1,4 +1,4 @@
-ï»¿namespace Project_Mint
+namespace Project_Mint
 {
     partial class Debug
     {
@@ -73,7 +73,7 @@
             this.tabPageExportLang.Padding = new System.Windows.Forms.Padding(3);
             this.tabPageExportLang.Size = new System.Drawing.Size(814, 532);
             this.tabPageExportLang.TabIndex = 0;
-            this.tabPageExportLang.Text = "Langues";
+            this.tabPageExportLang.Text = Project_Mint.Data.UiTranslation.Text("Langues", "Idiomas");
             this.tabPageExportLang.UseVisualStyleBackColor = true;
             // 
             // checkBoxBR
@@ -116,7 +116,7 @@
             this.buttonImport.Name = "buttonImport";
             this.buttonImport.Size = new System.Drawing.Size(96, 23);
             this.buttonImport.TabIndex = 7;
-            this.buttonImport.Text = "Import XLS";
+            this.buttonImport.Text = Project_Mint.Data.UiTranslation.Text("Import XLS", "Importar XLS");
             this.buttonImport.UseVisualStyleBackColor = true;
             this.buttonImport.Click += new System.EventHandler(this.buttonImport_Click);
             // 
@@ -127,7 +127,7 @@
             this.buttonExportXLS.Name = "buttonExportXLS";
             this.buttonExportXLS.Size = new System.Drawing.Size(96, 23);
             this.buttonExportXLS.TabIndex = 6;
-            this.buttonExportXLS.Text = "Export XLS";
+            this.buttonExportXLS.Text = Project_Mint.Data.UiTranslation.Text("Export XLS", "Exportar XLS");
             this.buttonExportXLS.UseVisualStyleBackColor = true;
             this.buttonExportXLS.Click += new System.EventHandler(this.buttonExportXLS_Click);
             // 
@@ -139,8 +139,8 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(441, 26);
             this.label2.TabIndex = 5;
-            this.label2.Text = "L\'export des langues ne fonctionnent que si Licorne V1 est exÃ©cutÃ© Ã  partir de Vi" +
-                "sual Studio.\r\nLes fichiers RESX du projet doivent Ãªtre accessible.";
+            this.label2.Text = Project_Mint.Data.UiTranslation.Text("L\'export des langues ne fonctionnent que si Licorne V1 est exécuté à partir de Vi" +
+                "sual Studio.\r\nLes fichiers RESX du projet doivent être accessible.", "A exportação de idiomas funciona quando o Licorne V1 é executado pelo Visual Studio.\r\nOs arquivos RESX do projeto devem estar acessíveis.");
             // 
             // buttonSelectAll
             // 
@@ -148,7 +148,7 @@
             this.buttonSelectAll.Name = "buttonSelectAll";
             this.buttonSelectAll.Size = new System.Drawing.Size(83, 23);
             this.buttonSelectAll.TabIndex = 4;
-            this.buttonSelectAll.Text = "(DÃ¨)Selectionner tout";
+            this.buttonSelectAll.Text = Project_Mint.Data.UiTranslation.Text("(Dè)Selectionner tout", "Marcar/desmarcar tudo");
             this.buttonSelectAll.UseVisualStyleBackColor = true;
             this.buttonSelectAll.Click += new System.EventHandler(this.buttonSelectAll_Click);
             // 
@@ -158,7 +158,7 @@
             this.buttonRefresh.Name = "buttonRefresh";
             this.buttonRefresh.Size = new System.Drawing.Size(58, 23);
             this.buttonRefresh.TabIndex = 3;
-            this.buttonRefresh.Text = "MAJ";
+            this.buttonRefresh.Text = Project_Mint.Data.UiTranslation.Text("MAJ", "Atualizar");
             this.buttonRefresh.UseVisualStyleBackColor = true;
             this.buttonRefresh.Click += new System.EventHandler(this.buttonRefresh_Click);
             // 
@@ -169,7 +169,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(52, 13);
             this.label1.TabIndex = 2;
-            this.label1.Text = "Langue : ";
+            this.label1.Text = Project_Mint.Data.UiTranslation.Text("Langue : ", "Idioma: ");
             // 
             // listBoxResx
             // 
@@ -190,7 +190,7 @@
             this.Controls.Add(this.tabControlDebug);
             this.Name = "Debug";
             this.ShowIcon = false;
-            this.Text = "Debug";
+            this.Text = Project_Mint.Data.UiTranslation.Text("Debug", "Depuração");
             this.tabControlDebug.ResumeLayout(false);
             this.tabPageExportLang.ResumeLayout(false);
             this.tabPageExportLang.PerformLayout();

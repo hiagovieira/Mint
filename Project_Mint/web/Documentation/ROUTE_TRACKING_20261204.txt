@@ -1,0 +1,58 @@
+SLI WEB - Rota em campo - 04/12/2026
+
+ENTREGA
+Menu Rota em campo, responsivo para computador e telefone. A sequencia visual
+segue planta, area, equipamento e pontos do planejamento selecionado.
+Os checkpoints dependem dos registros efetivamente recebidos: nao ha conclusao
+manual. Quantidade fora da tolerancia ou identificacao ambigua nao conclui o ponto.
+
+USO
+1. Atualizar com Ctrl+F5 e entrar novamente, se solicitado.
+2. Abrir Rota em campo, escolher planejamento e modulo e iniciar uma rota.
+3. Antes do trabalho, conectar e iniciar coleta. A PRIMEIRA leitura e a referencia
+   inicial: registros antigos nao sao considerados novas execucoes.
+4. As leituras seguintes atualizam pontos, equipamentos e progresso.
+5. No PC, o modo servidor usa a conexao salva no F8, inclusive USB.
+6. No telefone, selecionar Wi-Fi no navegador e informar o IP privado do modulo.
+   A autorizacao e solicitada por acao explicita, nao ao abrir a pagina.
+
+PERSISTENCIA E LIMITES
+Telemetria separada do HISTORY validado: nao grava historico de lubrificacao no SQL.
+Snapshots e eventos completos ficam em MINT_WEB_DATA_DIR/RouteTracking, ou
+App_Data/RouteTracking, separados por fonte local/sqlserver e rota.
+Fila IndexedDB grava antes do envio, preserva a primeira leitura e confirma cada
+pacote somente apos resposta do servidor. Limites: 100 pacotes ou 32 MiB por fila.
+Somente o criador da rota coleta; outros usuarios autorizados podem acompanhar.
+O botao Copiar link abre a mesma rota no telefone e no computador, com login.
+O telefone usa o mesmo usuario que iniciou a rota; o link nao concede permissoes.
+Um identificador persistente do navegador vincula dispositivo, modulo e rota.
+O nome do coletor e o estado da ultima coleta aparecem para todos os observadores.
+Somente um coletor por rota/modulo fica ativo; concorrencia e bloqueada no servidor.
+Sem leitura por 60 segundos o coletor aparece sem coleta recente, permitindo
+vincular outro dispositivo. O antigo nao pode enviar depois da troca.
+O computador observa por consultas a cada 5 segundos, nao por push instantaneo.
+O vinculo do coletor nao comprova conexao fisica: a serie lida aparece separadamente.
+Navegador deve permanecer em primeiro plano. Bloqueio de tela pode suspender coleta.
+Prototipo para uma instancia do servidor; nao e armazenamento distribuido.
+
+PROTOCOLO
+Utiliza apenas leituras existentes do legado: registers, RegisterQtd/getdata e
+NS_IOT. Nao limpa registros, transfere cargas, altera firmware ou reinicia placa.
+Sem identificador imutavel de evento/horario comprovado no firmware, os horarios
+exibidos sao de recebimento. Reducao ou substituicao do buffer pausa a coleta.
+Uma limpeza seguida de buffer identico nao pode ser distinguida pelo protocolo.
+A associacao ao planejamento e definida pelo operador, nao comprovada pela placa.
+
+TELEFONE E HOSPEDAGEM
+Exige contexto seguro, navegador compativel, acesso ao IP do modulo e suporte
+CORS/permissoes de rede local no firmware e navegador. Nao desativa seguranca do
+navegador nem usa no-cors. Hospedagem HTTPS e acesso a rede devem ser configurados
+e verificados antes do uso no telefone. Listener padrao continua em loopback.
+MINT_WEB_ALLOWED_HOSTS permite hosts explicitos para futura hospedagem; nao abre
+portas, altera firewall ou publica o sistema por conta propria.
+
+VALIDACAO
+Testes isolados de API, permissoes, estados, fila e coletor com hardware simulado.
+Nao equivalem a conferencia visual ou teste fisico no telefone. A consulta somente
+leitura ao IP Wi-Fi salvo 192.168.25.33 expirou; conexao salva estava em USB.
+Nenhuma gravacao no equipamento ou DML no SQL realizada nesta implementacao.

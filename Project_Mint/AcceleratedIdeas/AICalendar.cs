@@ -1,4 +1,4 @@
-ï»¿using System;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -41,20 +41,20 @@ namespace AcceleratedIdeas
         {
             CurrentMonth = date.Month;
             CurrentYear = date.Year;
-            OnMonthChanged(); // Dispara o evento de mudanÃ§a de mÃªs, se necessÃ¡rio
+            OnMonthChanged(); // Dispara o evento de mudança de mês, se necessário
         }
         public AIDayPanel GetPanel(DateTime date)
         {
-            // ImplementaÃ§Ã£o real virÃ¡ depois.
+            // Implementação real virá depois.
             // Por enquanto, retorna um novo painel com a data solicitada.
             return new AIDayPanel { Date = date };
         }
-        // Define o mÃªs e ano visÃ­veis no calendÃ¡rio a partir de uma data
+        // Define o mês e ano visíveis no calendário a partir de uma data
         public void SetDisplayDate(DateTime date)
         {
             CurrentMonth = date.Month;
             CurrentYear = date.Year;
-            OnMonthChanged(); // Dispara o evento de mudanÃ§a de mÃªs, se alguÃ©m estiver escutando
+            OnMonthChanged(); // Dispara o evento de mudança de mês, se alguém estiver escutando
         }
 
         // Sobrecarga opcional: permite chamar SetDisplayDate(2025, 8)
@@ -73,7 +73,8 @@ namespace AcceleratedIdeas
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
-            e.Graphics.DrawString($"MÃªs: {CurrentMonth} / Ano: {CurrentYear}", HeaderFont, new SolidBrush(HeaderForeColor), 10, 10);
+            e.Graphics.DrawString($"Mês: {CurrentMonth} / Ano: {CurrentYear}", HeaderFont, new SolidBrush(HeaderForeColor), 10, 10);
         }
     }
 }
+

@@ -1,4 +1,4 @@
-﻿namespace Project_Mint
+namespace Project_Mint
 {
     partial class Block
     {
@@ -185,7 +185,7 @@
             "Jour(s)",
             "Semaine(s)",
             "Mois",
-            "Année(s)"});
+            "Ann�e(s)"});
 			this.UnitInterval.Name = "UnitInterval";
 			this.UnitInterval.Resizable = System.Windows.Forms.DataGridViewTriState.True;
 			this.UnitInterval.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;

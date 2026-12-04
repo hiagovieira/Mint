@@ -1,4 +1,4 @@
-﻿namespace Project_Mint
+namespace Project_Mint
 {
     partial class Waiting
     {
@@ -55,7 +55,7 @@
             this.Name = "Waiting";
             this.ShowIcon = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Veuillez attendre svp...";
+            this.Text = Project_Mint.Data.UiTranslation.Text("Veuillez attendre svp...", "Por favor, aguarde...");
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Waiting_FormClosing);
             this.ResumeLayout(false);
 

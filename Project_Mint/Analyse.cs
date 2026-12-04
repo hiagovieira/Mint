@@ -1,4 +1,4 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -23,6 +23,7 @@ namespace Project_Mint
         public Analyse()
         {
             InitializeComponent();
+            Project_Mint.Data.UiTranslation.TranslateGridValues(this);
             RM = new System.Resources.ResourceManager("Project_Mint.Analyse", typeof(Analyse).Assembly);
             AfficherTexte();
             tabControl1.Enabled = false;
@@ -225,7 +226,7 @@ namespace Project_Mint
                         taTrans.SelectByIDNipple(dtTrans, Convert.ToInt32(dr["IdNipple"].ToString()));
                         TimeSpan t = TimeSpan.FromSeconds(Convert.ToDouble(dr["DureeGraissage"].ToString()));
 
-                        string[] rowHistory = new string[] { dr["IdNipple"].ToString(), dtMach[0].MachineName, dtComp[0].ComponentName, dtTrans[0].TransponderName, Convert.ToDecimal(dr["QtyFuite"].ToString()) > 0 ? "1" : "0", Convert.ToDecimal(dr["QtyBouchon"].ToString()) > 0 ? "1" : "0", dr["Remarque"].ToString().Contains("GRAISSAGE HORS TOURNEE") ? "1" : "0", dr["Remarque"].ToString().Contains("GRAISSE INCOMP.") ? "1" : "0", dr["Remarque"].ToString().Contains("ABSENCE DE TAG") ? "1" : "0", dr["Remarque"].ToString().Contains("PEU GRAISSÃ‰") ? "1" : "0", dr["Remarque"].ToString().Contains("TROP GRAISSÃ‰") ? "1" : "0" };
+                        string[] rowHistory = new string[] { dr["IdNipple"].ToString(), dtMach[0].MachineName, dtComp[0].ComponentName, dtTrans[0].TransponderName, Convert.ToDecimal(dr["QtyFuite"].ToString()) > 0 ? "1" : "0", Convert.ToDecimal(dr["QtyBouchon"].ToString()) > 0 ? "1" : "0", dr["Remarque"].ToString().Contains("GRAISSAGE HORS TOURNEE") ? "1" : "0", dr["Remarque"].ToString().Contains("GRAISSE INCOMP.") ? "1" : "0", dr["Remarque"].ToString().Contains("ABSENCE DE TAG") ? "1" : "0", dr["Remarque"].ToString().Contains("PEU GRAISSÉ") ? "1" : "0", dr["Remarque"].ToString().Contains("TROP GRAISSÉ") ? "1" : "0" };
 
                         string[] rowDetails = new string[] { dtMach[0].MachineName, dtComp[0].ComponentName, dtTrans[0].TransponderName, dr["QtyInjected"].ToString(), dr["QtyRef"].ToString(), dr["TolGraisse"].ToString(), dr["PressMeasured"].ToString(), dr["PressRef"].ToString(), dr["TolPression"].ToString(), dr["QtyFuite"].ToString(), dr["QtyBouchon"].ToString(), dr["LubrifiantDate"].ToString(), string.Format("{0:D2}:{1:D2}:{2:D2}", t.Hours, t.Minutes, t.Seconds), dr["PlannedDate"].ToString(), dr["Frequence"].ToString(), dr["Anomalie"].ToString(), dr["CommentError"].ToString(), dr["Remarque"].ToString(), dr["LubricatorName"].ToString(), dr["RFID"].ToString(), dr["Type"].ToString(), dr["IdError"].ToString(), dr["StatutMach"].ToString(), dr["IdComp"].ToString(), dr["IdLub"].ToString(), dr["IdReport"].ToString(), dr["NbrConnect"].ToString(), dr["NomGraisseur"].ToString(), dr["IdHistory"].ToString(), dr["IdMach"].ToString(), dr["IdNipple"].ToString() };
 
@@ -508,19 +509,19 @@ namespace Project_Mint
                 if (Convert.ToInt32(dataGridViewHist[5, dataGridViewHist.SelectedRows[0].Index].Value.ToString()) > 0)
                     myPane.AddPieSlice(Convert.ToInt32(dataGridViewHist[5, dataGridViewHist.SelectedRows[0].Index].Value.ToString()), Color.Tan, Color.White, 45f, 0, "Bouchon : " + dataGridViewHist[5, dataGridViewHist.SelectedRows[0].Index].Value.ToString());
                 if (Convert.ToInt32(dataGridViewHist[6, dataGridViewHist.SelectedRows[0].Index].Value.ToString()) > 0)
-                    myPane.AddPieSlice(Convert.ToInt32(dataGridViewHist[6, dataGridViewHist.SelectedRows[0].Index].Value.ToString()), Color.Blue, Color.White, 45f, 0, "Graissage hors tournÃ©e : " + dataGridViewHist[6, dataGridViewHist.SelectedRows[0].Index].Value.ToString());
+                    myPane.AddPieSlice(Convert.ToInt32(dataGridViewHist[6, dataGridViewHist.SelectedRows[0].Index].Value.ToString()), Color.Blue, Color.White, 45f, 0, Project_Mint.Data.UiTranslation.Text("Graissage hors tournée : ", "Lubrificação fora de rota: ") + dataGridViewHist[6, dataGridViewHist.SelectedRows[0].Index].Value.ToString());
                 if (Convert.ToInt32(dataGridViewHist[7, dataGridViewHist.SelectedRows[0].Index].Value.ToString()) > 0)
-                    myPane.AddPieSlice(Convert.ToInt32(dataGridViewHist[7, dataGridViewHist.SelectedRows[0].Index].Value.ToString()), Color.Beige, Color.White, 45f, 0, "Graisse incompatible/Graissage hors tournÃ©e : " + dataGridViewHist[7, dataGridViewHist.SelectedRows[0].Index].Value.ToString());
+                    myPane.AddPieSlice(Convert.ToInt32(dataGridViewHist[7, dataGridViewHist.SelectedRows[0].Index].Value.ToString()), Color.Beige, Color.White, 45f, 0, Project_Mint.Data.UiTranslation.Text("Graisse incompatible/Graissage hors tournée : ", "Graxa incompatível/Lubrificação fora de rota: ") + dataGridViewHist[7, dataGridViewHist.SelectedRows[0].Index].Value.ToString());
                 if (Convert.ToInt32(dataGridViewHist[8, dataGridViewHist.SelectedRows[0].Index].Value.ToString()) > 0)
-                    myPane.AddPieSlice(Convert.ToInt32(dataGridViewHist[8, dataGridViewHist.SelectedRows[0].Index].Value.ToString()), Color.Brown, Color.White, 45f, 0, "Graissage d'un tag sÃ©lÃ©ctionnÃ© dans la liste hors tournÃ©e : " + dataGridViewHist[8, dataGridViewHist.SelectedRows[0].Index].Value.ToString());
+                    myPane.AddPieSlice(Convert.ToInt32(dataGridViewHist[8, dataGridViewHist.SelectedRows[0].Index].Value.ToString()), Color.Brown, Color.White, 45f, 0, Project_Mint.Data.UiTranslation.Text("Graissage d'un tag séléctionné dans la liste hors tournée : ", "Lubrificação de uma tag da lista fora de rota: ") + dataGridViewHist[8, dataGridViewHist.SelectedRows[0].Index].Value.ToString());
                 if (Convert.ToInt32(dataGridViewHist[9, dataGridViewHist.SelectedRows[0].Index].Value.ToString()) > 0)
-                    myPane.AddPieSlice(Convert.ToInt32(dataGridViewHist[9, dataGridViewHist.SelectedRows[0].Index].Value.ToString()), Color.Cyan, Color.White, 45f, 0, "Graisse incompatible/Graissage d'un tag sÃ©lÃ©ctionnÃ© dans la liste hors tournÃ©e : " + dataGridViewHist[9, dataGridViewHist.SelectedRows[0].Index].Value.ToString());
+                    myPane.AddPieSlice(Convert.ToInt32(dataGridViewHist[9, dataGridViewHist.SelectedRows[0].Index].Value.ToString()), Color.Cyan, Color.White, 45f, 0, Project_Mint.Data.UiTranslation.Text("Graisse incompatible/Graissage d'un tag séléctionné dans la liste hors tournée : ", "Graxa incompatível/Lubrificação de uma tag da lista fora de rota: ") + dataGridViewHist[9, dataGridViewHist.SelectedRows[0].Index].Value.ToString());
                 if (Convert.ToInt32(dataGridViewHist[10, dataGridViewHist.SelectedRows[0].Index].Value.ToString()) > 0)
-                    myPane.AddPieSlice(Convert.ToInt32(dataGridViewHist[10, dataGridViewHist.SelectedRows[0].Index].Value.ToString()), Color.DarkGreen, Color.White, 45f, 0, "Graissage d'un tag sÃ©lÃ©ctionnÃ© dans la liste dans la tournÃ©e : " + dataGridViewHist[10, dataGridViewHist.SelectedRows[0].Index].Value.ToString());
+                    myPane.AddPieSlice(Convert.ToInt32(dataGridViewHist[10, dataGridViewHist.SelectedRows[0].Index].Value.ToString()), Color.DarkGreen, Color.White, 45f, 0, Project_Mint.Data.UiTranslation.Text("Graissage d'un tag séléctionné dans la liste dans la tournée : ", "Lubrificação de uma tag da lista na rota: ") + dataGridViewHist[10, dataGridViewHist.SelectedRows[0].Index].Value.ToString());
                 if (Convert.ToInt32(dataGridViewHist[11, dataGridViewHist.SelectedRows[0].Index].Value.ToString()) > 0)
-                    myPane.AddPieSlice(Convert.ToInt32(dataGridViewHist[11, dataGridViewHist.SelectedRows[0].Index].Value.ToString()), Color.Gold, Color.White, 45f, 0, "Graisse incompatible/Graissage d'un tag sÃ©lÃ©ctionnÃ© dans la liste dans la tournÃ©e : " + dataGridViewHist[11, dataGridViewHist.SelectedRows[0].Index].Value.ToString());
+                    myPane.AddPieSlice(Convert.ToInt32(dataGridViewHist[11, dataGridViewHist.SelectedRows[0].Index].Value.ToString()), Color.Gold, Color.White, 45f, 0, Project_Mint.Data.UiTranslation.Text("Graisse incompatible/Graissage d'un tag séléctionné dans la liste dans la tournée : ", "Graxa incompatível/Lubrificação de uma tag da lista na rota: ") + dataGridViewHist[11, dataGridViewHist.SelectedRows[0].Index].Value.ToString());
                 if (Convert.ToInt32(dataGridViewHist[12, dataGridViewHist.SelectedRows[0].Index].Value.ToString()) > 0)
-                    myPane.AddPieSlice(Convert.ToInt32(dataGridViewHist[12, dataGridViewHist.SelectedRows[0].Index].Value.ToString()), Color.Yellow, Color.White, 45f, 0, "Graissage dans le vide/Pas RFID installÃ© : " + dataGridViewHist[12, dataGridViewHist.SelectedRows[0].Index].Value.ToString());
+                    myPane.AddPieSlice(Convert.ToInt32(dataGridViewHist[12, dataGridViewHist.SelectedRows[0].Index].Value.ToString()), Color.Yellow, Color.White, 45f, 0, Project_Mint.Data.UiTranslation.Text("Graissage dans le vide/Pas RFID installé : ", "Lubrificação no vazio/Ausência de RFID: ") + dataGridViewHist[12, dataGridViewHist.SelectedRows[0].Index].Value.ToString());
 
                 // Calculate the Axis Scale Ranges
                 GraphAnomalies.AxisChange();
@@ -630,7 +631,7 @@ namespace Project_Mint
                 // Set the titles and axis labels
                 //myPane.Title.Text = "";
                 //myPane.XAxis.Title.Text = "Date";
-                //myPane.YAxis.Title.Text = "QuantitÃ© de graisse (" + dtConfig[0].GreaseUnity.ToString() + ")";
+                //myPane.YAxis.Title.Text = "Quantité de graisse (" + dtConfig[0].GreaseUnity.ToString() + ")";
                 //myPane.XAxis.Type = AxisType.Date;
                 //myPane.XAxis.Scale.MinorUnit = DateUnit.Day;
                 //myPane.XAxis.Scale.MajorUnit = DateUnit.Day;
@@ -778,3 +779,4 @@ namespace Project_Mint
         }
     }
 }
+

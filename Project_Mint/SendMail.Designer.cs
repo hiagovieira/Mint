@@ -1,4 +1,4 @@
-﻿namespace Project_Mint
+namespace Project_Mint
 {
     partial class SendMail
     {
@@ -37,7 +37,7 @@
             this.ClientSize = new System.Drawing.Size(284, 262);
             this.Name = "SendMail";
             this.ShowIcon = false;
-            this.Text = "SendMail";
+            this.Text = Project_Mint.Data.UiTranslation.Text("SendMail", "Enviar e-mail");
             this.ResumeLayout(false);
 
         }

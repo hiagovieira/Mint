@@ -197,4 +197,19 @@
   <data name="Date" xml:space="preserve">
     <value>Data</value>
   </data>
+  <data name="LMois.Text" xml:space="preserve">
+    <value>Ano:</value>
+  </data>
+  <data name="BImprimer.Text" xml:space="preserve">
+    <value>Imprimir</value>
+  </data>
+  <data name="LListe.Text" xml:space="preserve">
+    <value>Lista de linhas/seções:</value>
+  </data>
+  <data name="bSearch.Text" xml:space="preserve">
+    <value>Pesquisar</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Relatório de acompanhamento dos consumos</value>
+  </data>
 </root>

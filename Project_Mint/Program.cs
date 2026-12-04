@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
@@ -17,6 +17,7 @@ namespace Project_Mint
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             l = new Login();
+            Application.Idle += delegate { Project_Mint.Data.UiTranslation.ApplyPortugueseLayoutToOpenForms(); };
             foreach (string arg in args)
             {
                 if (arg.Contains("debug"))
@@ -30,3 +31,4 @@ namespace Project_Mint
         }
     }
 }
+

@@ -157,7 +157,7 @@
     <value>O tipo de graxa não corresponde.</value>
   </data>
   <data name="ErrorWrite" xml:space="preserve">
-    <value>Erro de escritura</value>
+    <value>Erro de gravação</value>
   </data>
   <data name="Failure" xml:space="preserve">
     <value>Falha</value>
@@ -172,7 +172,7 @@
     <value>O ID não está na rota.</value>
   </data>
   <data name="IMPULSES_NUMBER_MSG" xml:space="preserve">
-    <value>Número de impulsões:</value>
+    <value>Número de pulsos:</value>
   </data>
   <data name="Information" xml:space="preserve">
     <value>Informação</value>
@@ -199,7 +199,7 @@
     <value>Modo programação</value>
   </data>
   <data name="ModeRuntime" xml:space="preserve">
-    <value>Modo runtime</value>
+    <value>Modo de operação</value>
   </data>
   <data name="MODE_ROAD_MSG" xml:space="preserve">
     <value>Modo rota</value>
@@ -781,7 +781,7 @@
     <value>Escrever</value>
   </data>
   <data name="WRITE_NOT_ALLOWED_MSG" xml:space="preserve">
-    <value>Escritura não autorizada</value>
+    <value>Gravação não autorizada</value>
   </data>
   <data name="bActiveCalib" xml:space="preserve">
     <value>Ativar modo calibração</value>
@@ -811,7 +811,7 @@
     <value>mbars</value>
   </data>
   <data name="lUnitVol" xml:space="preserve">
-    <value>mm³/impulsão</value>
+    <value>mm³/pulso</value>
   </data>
   <data name="LVol" xml:space="preserve">
     <value>Valor sensor volumétrico</value>
@@ -826,12 +826,48 @@
     <value>Erro gravação de dados. Queira reconectar o módulo.</value>
   </data>
   <data name="LoadDataFinish" xml:space="preserve">
-    <value>Carregamento concluido.</value>
+    <value>Carregamento concluído.</value>
   </data>
   <data name="NoCalibData" xml:space="preserve">
     <value>Não há dados de calibração.</value>
   </data>
   <data name="SaveFinish" xml:space="preserve">
-    <value>Gravação concluida. Os dados serão atualizados na próxima transferência</value>
+    <value>Gravação concluída. Os dados serão atualizados na próxima transferência</value>
+  </data>
+  <data name="lTitle.Text" xml:space="preserve">
+    <value>Módulo - CALIBRAÇÃO</value>
+  </data>
+  <data name="bActiveCalib.Text" xml:space="preserve">
+    <value>Ativar modo calibração</value>
+  </data>
+  <data name="bLoadData.Text" xml:space="preserve">
+    <value>Carregar dados</value>
+  </data>
+  <data name="LUnitPressRef.Text" xml:space="preserve">
+    <value>mbars</value>
+  </data>
+  <data name="LPressRef.Text" xml:space="preserve">
+    <value>Pressão de referência:</value>
+  </data>
+  <data name="LADCRef.Text" xml:space="preserve">
+    <value>Valor ADC pressão de referência:</value>
+  </data>
+  <data name="LADCnulle.Text" xml:space="preserve">
+    <value>Valor ADC pressão nula:</value>
+  </data>
+  <data name="LVol.Text" xml:space="preserve">
+    <value>Valor sensor volumétrico</value>
+  </data>
+  <data name="lUnitVol.Text" xml:space="preserve">
+    <value>mm³/pulso</value>
+  </data>
+  <data name="groupBox1.Text" xml:space="preserve">
+    <value>Informações</value>
+  </data>
+  <data name="bSaveData.Text" xml:space="preserve">
+    <value>Gravar dados</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Calibração</value>
   </data>
 </root>

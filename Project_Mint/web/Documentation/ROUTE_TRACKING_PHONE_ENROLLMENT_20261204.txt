@@ -1,0 +1,29 @@
+VINCULO POR NUMERO — 04/12/2026
+
+PC: Rota em campo > selecionar rota/area/modulo > Gerar vinculo.
+Celular: abrir o MESMO endereco HTTPS, entrar com usuario/senha e os oito
+digitos do Numero vinculador. O codigo e usado uma unica vez e expira em
+10 minutos. No proximo login, o navegador lembra o vinculo.
+
+Escopo persistente: identidade do servidor + fonte de dados + modulo + area.
+Nao pertence somente ao planejamento: outra rota do mesmo modulo/area pode
+usar o telefone cadastrado sem novo codigo. Um telefone por modulo.
+Desvincular telefone no PC revoga o token, interrompe o compartilhamento no
+servidor e libera os leases das rotas desse modulo. Registros sao preservados.
+
+O numero nao substitui autenticacao nem permissoes do legado. Geracao e
+revogacao exigem autor da rota e permissoes de coleta. GPS exige consentimento
+explicito separado. Cadastro nao inicia leituras nem comandos na placa.
+
+Persistencia privada: PhonePairings/{fonte}/{moduleId}.json em MINT_WEB_DATA_DIR
+ou App_Data. Somente hash/salt do codigo e hash do token sao armazenados.
+Token aleatorio em cookie HttpOnly/SameSite=Strict, validade renovada em um
+ano no login do celular; Secure quando acesso HTTPS. Nao ha token/codigo em
+localStorage. Limpar dados do navegador exige novo vinculo. Manter o mesmo
+dominio HTTPS, pois cookies de dominios diferentes nao sao compartilhados.
+
+Validacao automatizada: compilacao sem avisos; 126 checks HTTP de tracking,
+incluindo persistencia apos logout/reinicio, nova rota sem novo numero,
+isolamento de modulos, revogacao e replay negado. Testes JS de login mobile,
+iPad, desktop, dashboard, GPS simulado, fila e coletor passaram.
+Nao constitui teste fisico do iPhone, GPS real ou firmware/modulo.

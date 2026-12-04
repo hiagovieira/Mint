@@ -1,4 +1,4 @@
-﻿namespace Project_Mint
+namespace Project_Mint
 {
     partial class Calibration
     {

@@ -656,7 +656,65 @@
     <value>Uma ou varias rotas estão em curso, qualquer modificação risca não corresponder a(s) mesma(s), Efetuar as modificações após descarregamento para o computador das rotas em curso. S/N do ou dos módulos em curso:</value>
   </data>
   <data name="labelNomMachineEquipement" xml:space="preserve">
-    <value>Max : 22 chars
+    <value>Máx.: 22 caracteres
 Separador obrigatório :  /</value>
+  </data>
+  <data name="BModifierComponents.Text" xml:space="preserve">
+    <value>Modificar</value>
+  </data>
+  <data name="BSupprimerComponents.Text" xml:space="preserve">
+    <value>Desativar</value>
+  </data>
+  <data name="BAjouterComponents.Text" xml:space="preserve">
+    <value>Adicionar</value>
+  </data>
+  <data name="BCancelModif.Text" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="BokModifier.Text" xml:space="preserve">
+    <value>Ok</value>
+  </data>
+  <data name="LComponentID.Text" xml:space="preserve">
+    <value>Identificador:</value>
+  </data>
+  <data name="LComponentDesc.Text" xml:space="preserve">
+    <value>Comentário:</value>
+  </data>
+  <data name="LMachineName.Text" xml:space="preserve">
+    <value>Nome linha/seção:</value>
+  </data>
+  <data name="LComponentName.Text" xml:space="preserve">
+    <value>Nome:</value>
+  </data>
+  <data name="bokAjouter.Text" xml:space="preserve">
+    <value>Ok</value>
+  </data>
+  <data name="bokSupprimer.Text" xml:space="preserve">
+    <value>Ok</value>
+  </data>
+  <data name="bCancelAjout.Text" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="bCancelSupprimer.Text" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="LNumMachine.Text" xml:space="preserve">
+    <value>Número linha/seção:</value>
+  </data>
+  <data name="LFacultatif.Text" xml:space="preserve">
+    <value>* Campo facultativo</value>
+  </data>
+  <data name="LNiveauDanger.Text" xml:space="preserve">
+    <value>Nível de perigo:</value>
+  </data>
+  <data name="labelTitre.Text" xml:space="preserve">
+    <value>Máquina/equipamento</value>
+  </data>
+  <data name="labelNomMachineEquipement.Text" xml:space="preserve">
+    <value>Máx.: 22 caracteres
+Separador obrigatório :  /</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Gestão de máquinas/equipamentos</value>
   </data>
 </root>

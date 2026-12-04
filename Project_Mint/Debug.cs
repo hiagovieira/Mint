@@ -1,4 +1,4 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -84,7 +84,7 @@ namespace Project_Mint
 
             if (resxPath == "")
             {
-                MessageBox.Show("Aucun fichier RESX");
+                MessageBox.Show(Project_Mint.Data.UiTranslation.Text("Aucun fichier RESX", "Nenhum arquivo RESX"));
                 return;
             }
 
@@ -97,7 +97,7 @@ namespace Project_Mint
             saveFileDialog.RestoreDirectory = true;
             saveFileDialog.CreatePrompt = true;
             saveFileDialog.FileName = null;
-            saveFileDialog.Title = "Save path of the file to be exported";
+            saveFileDialog.Title = Project_Mint.Data.UiTranslation.Text("Save path of the file to be exported", "Escolha onde salvar o arquivo exportado");
             */
 
            //if (saveFileDialog.ShowDialog() != DialogResult.OK) return;
@@ -159,7 +159,7 @@ namespace Project_Mint
 
                   l++;
 
-                  newSheet.Cells[l, 1] = "ClÃ©";
+                  newSheet.Cells[l, 1] = "Clé";
                 //excelApp.get_Range(((Excel.Worksheet)newSheet.Cells[l, 1])
                   
                   int colFR = 2;
@@ -194,7 +194,7 @@ namespace Project_Mint
                   // Iterate through the resources and display the contents to the console.
                   foreach (DictionaryEntry d in rsxr_fr) 
                   {
-                      //  Console.WriteLine(d.Key.ToString() + ":\t" + d.Value.ToString());
+                      //  Console.WriteLine(d.Key.ToString() + ":	" + d.Value.ToString());
                       if (!d.Value.ToString().Contains("System.Drawing.Bitmap"))
                       {
                           newSheet.Cells[l, 1] = d.Key.ToString();
@@ -251,7 +251,7 @@ namespace Project_Mint
 
             if (resxPath == "")
             {
-                MessageBox.Show("Aucun fichier RESX");
+                MessageBox.Show(Project_Mint.Data.UiTranslation.Text("Aucun fichier RESX", "Nenhum arquivo RESX"));
                 return;
             }
 
@@ -263,7 +263,7 @@ namespace Project_Mint
             //ofd.CreatePrompt = true;
             ofd.FileName = null;
 
-            ofd.Title = "Choisissez le fichier d'import de langues svp !";
+            ofd.Title = Project_Mint.Data.UiTranslation.Text("Choisissez le fichier d'import de langues svp !", "Selecione o arquivo de importação dos idiomas!");
 
             if (ofd.ShowDialog() != DialogResult.OK) return;
 
@@ -339,23 +339,23 @@ namespace Project_Mint
 
                     XDocument xDoc = XDocument.Load(resxPath + destRESX);
 
-                    Excel.Range RclÃ© = (Excel.Range)currentSheet.Cells[r, 1];
-                    while ((RclÃ©.Value != null) && (RclÃ©.Value != ""))
+                    Excel.Range Rclé = (Excel.Range)currentSheet.Cells[r, 1];
+                    while ((Rclé.Value != null) && (Rclé.Value != ""))
                     {
                         Excel.Range RValue = (Excel.Range)currentSheet.Cells[r, 3];
                         if ((RValue.Value != null) && (RValue.Value != ""))
                         {
-                            // resx.AddResource(RclÃ©.Value.ToString(), RValue.Value);
-                            string key = RclÃ©.Value.ToString();
+                            // resx.AddResource(Rclé.Value.ToString(), RValue.Value);
+                            string key = Rclé.Value.ToString();
                             string value = RValue.Value.ToString();
                             var elementToBeEdited = from xle in xDoc.Element("root").Elements("data") where xle.Attribute("name").Value == key select xle;
                             elementToBeEdited.First().SetElementValue("value", value);
                         }
                         else
-                            message += "ProblÃ¨me : " + destRESX + " : " + RclÃ©.Value.ToString() + Environment.NewLine;
+                            message += "Problème : " + destRESX + " : " + Rclé.Value.ToString() + Environment.NewLine;
 
                         r++;
-                        RclÃ© = (Excel.Range)currentSheet.Cells[r, 1];
+                        Rclé = (Excel.Range)currentSheet.Cells[r, 1];
                     }
 
                     xDoc.Save(resxPath + destRESX);
@@ -383,7 +383,7 @@ namespace Project_Mint
 
                 l++;
 
-                newSheet.Cells[l, 1] = "ClÃ©";
+                newSheet.Cells[l, 1] = "Clé";
                 //excelApp.get_Range(((Excel.Worksheet)newSheet.Cells[l, 1])
 
 
@@ -405,7 +405,7 @@ namespace Project_Mint
                 // Iterate through the resources and display the contents to the console.
                 foreach (DictionaryEntry d in rsxr)
                 {
-                    //  Console.WriteLine(d.Key.ToString() + ":\t" + d.Value.ToString());
+                    //  Console.WriteLine(d.Key.ToString() + ":	" + d.Value.ToString());
                     if (!d.Value.ToString().Contains("System.Drawing.Bitmap"))
                     {
                         newSheet.Cells[l, 1] = d.Key.ToString();
@@ -431,7 +431,7 @@ namespace Project_Mint
             if (message.Length > 0)
                 MessageBox.Show(message);
             else 
-                MessageBox.Show("SuccÃ¨s !");
+                MessageBox.Show(Project_Mint.Data.UiTranslation.Text("Succès !", "Concluído!"));
         }
 
         /*
@@ -473,3 +473,4 @@ namespace Project_Mint
          * */
     }
 }
+

@@ -1,4 +1,4 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -198,19 +198,19 @@ namespace Project_Mint
                         Fuite += 1;
                     if (Convert.ToDecimal(dr["QtyBouchon"].ToString()) > 0)
                         Bouch += 1;
-                    if (dr["Remarque"].ToString().Equals("Graissage hors tournÃ©e"))
+                    if (dr["Remarque"].ToString().Equals("Graissage hors tournée"))
                         Err1 += 1;
-                    if (dr["Remarque"].ToString().Equals("Graisse incomp./Hors tournÃ©e"))
+                    if (dr["Remarque"].ToString().Equals("Graisse incomp./Hors tournée"))
                         Err2 += 1;
-                    if (dr["Remarque"].ToString().Equals("Absence de tag/Hors tournÃ©e"))
+                    if (dr["Remarque"].ToString().Equals("Absence de tag/Hors tournée"))
                         Err3 += 1;
-                    if (dr["Remarque"].ToString().Equals("Graisse incomp./Absence de tag/Hors tournÃ©e"))
+                    if (dr["Remarque"].ToString().Equals("Graisse incomp./Absence de tag/Hors tournée"))
                         Err4 += 1;
                     if (dr["Remarque"].ToString().Equals("Absence de tag"))
                         Err5 += 1;
                     if (dr["Remarque"].ToString().Equals("Graisse incomp./Absence de tag"))
                         Err6 += 1;
-                    if (dr["Remarque"].ToString().Equals("Graissage dans le vide/Pas RFID installÃ©"))
+                    if (dr["Remarque"].ToString().Equals("Graissage dans le vide/Pas RFID installé"))
                         Err7 += 1;
                 }
 
@@ -219,25 +219,25 @@ namespace Project_Mint
                 if (Bouch > 0)
                     myPane.AddPieSlice(Bouch, Color.Tan, Color.White, 45f, 0, "Bouchon : " + Bouch);
                 if (Err1 > 0)
-                    myPane.AddPieSlice(Err1, Color.Blue, Color.White, 45f, 0, "Graissage hors tournÃ©e : " + Err1);
+                    myPane.AddPieSlice(Err1, Color.Blue, Color.White, 45f, 0, Project_Mint.Data.UiTranslation.Text("Graissage hors tournée : ", "Lubrificação fora de rota: ") + Err1);
                 if (Err2 > 0)
-                    myPane.AddPieSlice(Err2, Color.Beige, Color.White, 45f, 0, "Graisse incomp./Hors tournÃ©e : " + Err2);
+                    myPane.AddPieSlice(Err2, Color.Beige, Color.White, 45f, 0, Project_Mint.Data.UiTranslation.Text("Graisse incomp./Hors tournée : ", "Graxa incompatível/Fora de rota: ") + Err2);
                 if (Err3 > 0)
-                    myPane.AddPieSlice(Err3, Color.Brown, Color.White, 45f, 0, "Absence de tag/Hors tournÃ©e : " + Err3);
+                    myPane.AddPieSlice(Err3, Color.Brown, Color.White, 45f, 0, Project_Mint.Data.UiTranslation.Text("Absence de tag/Hors tournée : ", "Ausência de tag/Fora de rota: ") + Err3);
                 if (Err4 > 0)
-                    myPane.AddPieSlice(Err4, Color.Cyan, Color.White, 45f, 0, "Graisse incomp./Absence de tag/Hors tournÃ©e : " + Err4);
+                    myPane.AddPieSlice(Err4, Color.Cyan, Color.White, 45f, 0, Project_Mint.Data.UiTranslation.Text("Graisse incomp./Absence de tag/Hors tournée : ", "Graxa incompatível/Ausência de tag/Fora de rota: ") + Err4);
                 if (Err5 > 0)
-                    myPane.AddPieSlice(Err5, Color.DarkGreen, Color.White, 45f, 0, "Absence de tag : " + Err5);
+                    myPane.AddPieSlice(Err5, Color.DarkGreen, Color.White, 45f, 0, Project_Mint.Data.UiTranslation.Text("Absence de tag : ", "Ausência de tag: ") + Err5);
                 if (Err6 > 0)
-                    myPane.AddPieSlice(Err6, Color.Gold, Color.White, 45f, 0, "Graisse incomp./Absence de tag : " + Err6);
+                    myPane.AddPieSlice(Err6, Color.Gold, Color.White, 45f, 0, Project_Mint.Data.UiTranslation.Text("Graisse incomp./Absence de tag : ", "Graxa incompatível/Ausência de tag: ") + Err6);
                 if (Err7 > 0)
-                    myPane.AddPieSlice(Err7, Color.Yellow, Color.White, 45f, 0, "Graissage dans le vide/Pas RFID installÃ© : " + Err7);
+                    myPane.AddPieSlice(Err7, Color.Yellow, Color.White, 45f, 0, Project_Mint.Data.UiTranslation.Text("Graissage dans le vide/Pas RFID installé : ", "Lubrificação no vazio/Ausência de RFID: ") + Err7);
 
                 // Calculate the Axis Scale Ranges
                 GraphTypeAnomalies.AxisChange();
                 GraphTypeAnomalies.Refresh();
             }
-            catch (Exception ex) { ex.ToString(); MessageBox.Show("Veuillez spÃ©cifier une date correcte."); }
+            catch (Exception ex) { ex.ToString(); MessageBox.Show(Project_Mint.Data.UiTranslation.Text("Veuillez spécifier une date correcte.", "Informe uma data válida.")); }
         }
 
         private void bSearch_Click(object sender, EventArgs e)
@@ -252,3 +252,4 @@ namespace Project_Mint
         }
     }
 }
+

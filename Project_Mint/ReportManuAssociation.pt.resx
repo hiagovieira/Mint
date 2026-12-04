@@ -361,7 +361,7 @@
     <value>Erro de gravação. Não há dados para gravar.</value>
   </data>
   <data name="bSave" xml:space="preserve">
-    <value>Manualmente Save Report</value>
+    <value>Salvar relatório manual</value>
   </data>
   <data name="ColCompGraisseur" xml:space="preserve">
     <value>Componente/ponto de lub.</value>
@@ -371,5 +371,32 @@
   </data>
   <data name="ColMachComp" xml:space="preserve">
     <value>Máquina/equipamento</value>
+  </data>
+  <data name="ColIdGraisseur.HeaderText" xml:space="preserve">
+    <value>Identificador do lubrificador</value>
+  </data>
+  <data name="ColLigneSection.HeaderText" xml:space="preserve">
+    <value>Linha/seção</value>
+  </data>
+  <data name="ColMachComp.HeaderText" xml:space="preserve">
+    <value>Máquina/equipamento</value>
+  </data>
+  <data name="ColCompGraisseur.HeaderText" xml:space="preserve">
+    <value>Componente/ponto de lub.</value>
+  </data>
+  <data name="lRecherche.Text" xml:space="preserve">
+    <value>Pesquisa da referência do relatório manual:</value>
+  </data>
+  <data name="lListEff.Text" xml:space="preserve">
+    <value>Lista dos pontos efetuados:</value>
+  </data>
+  <data name="lListNonEff.Text" xml:space="preserve">
+    <value>Lista dos pontos não efetuados:</value>
+  </data>
+  <data name="bSave.Text" xml:space="preserve">
+    <value>Salvar relatório manual</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Associação de ponto de lubrificação ao relatório manual</value>
   </data>
 </root>

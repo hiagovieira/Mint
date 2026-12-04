@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Globalization;
 using System.Threading;
 using System.Resources;
@@ -127,3 +127,4 @@ namespace Project_Mint.Data
         }
     }
 }
+

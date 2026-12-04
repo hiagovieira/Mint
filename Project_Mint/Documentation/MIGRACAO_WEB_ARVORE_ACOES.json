@@ -1,0 +1,272 @@
+[
+  {
+    "menu": "MenuMachine",
+    "node": "Planta",
+    "id": "testToolStripMenuItem",
+    "label": "Adicionar linha/seção",
+    "handler": "testToolStripMenuItem_Click",
+    "file": "FenPrincipal.cs",
+    "line": 1505
+  },
+  {
+    "menu": "MenuMachine",
+    "node": "Planta",
+    "id": "afficherDétailsToolStripMenuItem",
+    "label": "Mostrar detalhes",
+    "handler": "afficherDétailsToolStripMenuItem_Click",
+    "file": "FenPrincipal.cs",
+    "line": null
+  },
+  {
+    "menu": "MenuMachine",
+    "node": "Planta",
+    "id": "expandToolStripMenuItem",
+    "label": "Estender",
+    "handler": "expandToolStripMenuItem_Click",
+    "file": "FenPrincipal.cs",
+    "line": 1547
+  },
+  {
+    "menu": "MenuMachine",
+    "node": "Planta",
+    "id": "collapseToolStripMenuItem",
+    "label": "Esconder",
+    "handler": "collapseToolStripMenuItem_Click",
+    "file": "FenPrincipal.cs",
+    "line": 1552
+  },
+  {
+    "menu": "MenuComposant",
+    "node": "Linha / seção",
+    "id": "ajouterComposantToolStripMenuItem",
+    "label": "Adicionar Máquina/Equipamento",
+    "handler": "ajouterComposantToolStripMenuItem_Click",
+    "file": "FenPrincipal.cs",
+    "line": 1557
+  },
+  {
+    "menu": "MenuComposant",
+    "node": "Linha / seção",
+    "id": "supprimerComposantToolStripMenuItem",
+    "label": "Remover linha/seção",
+    "handler": "supprimerComposantToolStripMenuItem_Click",
+    "file": "FenPrincipal.cs",
+    "line": 1562
+  },
+  {
+    "menu": "MenuComposant",
+    "node": "Linha / seção",
+    "id": "afficherDétailsToolStripMenuItem1",
+    "label": "Mostrar detalhes",
+    "handler": "afficherDétailsToolStripMenuItem1_Click",
+    "file": "FenPrincipal.cs",
+    "line": null
+  },
+  {
+    "menu": "MenuComposant",
+    "node": "Linha / seção",
+    "id": "etendreToolStripMenuItem",
+    "label": "Estender",
+    "handler": "etendreToolStripMenuItem_Click",
+    "file": "FenPrincipal.cs",
+    "line": 1600
+  },
+  {
+    "menu": "MenuComposant",
+    "node": "Linha / seção",
+    "id": "masquerToolStripMenuItem",
+    "label": "Esconder",
+    "handler": "masquerToolStripMenuItem_Click",
+    "file": "FenPrincipal.cs",
+    "line": 1605
+  },
+  {
+    "menu": "MenuGraisseur",
+    "node": "Máquina / equipamento",
+    "id": "ajouterGraisseurToolStripMenuItem",
+    "label": "Adicionar componente/lubrificador",
+    "handler": "ajouterGraisseurToolStripMenuItem_Click",
+    "file": "FenPrincipal.cs",
+    "line": 1610
+  },
+  {
+    "menu": "MenuGraisseur",
+    "node": "Máquina / equipamento",
+    "id": "supprimerGraisseurToolStripMenuItem",
+    "label": "Remover Máquina/Equipamento",
+    "handler": "supprimerGraisseurToolStripMenuItem_Click",
+    "file": "FenPrincipal.cs",
+    "line": 1615
+  },
+  {
+    "menu": "MenuGraisseur",
+    "node": "Máquina / equipamento",
+    "id": "afficherDétailsToolStripMenuItem2",
+    "label": "Mostrar detalhes",
+    "handler": "afficherDétailsToolStripMenuItem2_Click",
+    "file": "FenPrincipal.cs",
+    "line": null
+  },
+  {
+    "menu": "MenuGraisseur",
+    "node": "Máquina / equipamento",
+    "id": "etendreToolStripMenuItem1",
+    "label": "Estender",
+    "handler": "etendreToolStripMenuItem1_Click",
+    "file": "FenPrincipal.cs",
+    "line": 1645
+  },
+  {
+    "menu": "MenuGraisseur",
+    "node": "Máquina / equipamento",
+    "id": "masquerToolStripMenuItem1",
+    "label": "Esconder",
+    "handler": "masquerToolStripMenuItem1_Click",
+    "file": "FenPrincipal.cs",
+    "line": 1650
+  },
+  {
+    "menu": "MenuDelGraisseur",
+    "node": "Componente / ponto de lubrificação",
+    "id": "supprimerGraisseurToolStripMenuItem1",
+    "label": "Remover Componente/lubrificador",
+    "handler": "supprimerGraisseurToolStripMenuItem1_Click",
+    "file": "FenPrincipal.cs",
+    "line": 1665
+  },
+  {
+    "menu": "contextMenuBloc",
+    "node": "Bloco",
+    "id": "ajouterNippleAuBlocToolStripMenuItem",
+    "label": "Adicionar componente/ponto de lubrificação",
+    "handler": "ajouterNippleAuBlocToolStripMenuItem_Click",
+    "file": "FenPrincipal.cs",
+    "line": 1676
+  },
+  {
+    "menu": "contextMenuBloc",
+    "node": "Bloco",
+    "id": "supprimerBlocToolStripMenuItem",
+    "label": "Excluir bloco",
+    "handler": null,
+    "file": "FenPrincipal.cs",
+    "line": null
+  },
+  {
+    "menu": "contextMenuBloc",
+    "node": "Bloco",
+    "id": "afficherDétailsToolStripMenuItem3",
+    "label": "Mostrar detalhes",
+    "handler": null,
+    "file": "FenPrincipal.cs",
+    "line": null
+  },
+  {
+    "menu": "contextMenuBloc",
+    "node": "Bloco",
+    "id": "etendreToolStripMenuItem2",
+    "label": "Expandir",
+    "handler": null,
+    "file": "FenPrincipal.cs",
+    "line": null
+  },
+  {
+    "menu": "contextMenuBloc",
+    "node": "Bloco",
+    "id": "masquerToolStripMenuItem2",
+    "label": "Ocultar",
+    "handler": null,
+    "file": "FenPrincipal.cs",
+    "line": null
+  },
+  {
+    "menu": "MenuAddGroupe",
+    "node": "Grupos",
+    "id": "ajouterGroupeToolStripMenuItem",
+    "label": "Adicionar grupo",
+    "handler": "ajouterGroupeToolStripMenuItem_Click",
+    "file": "FenPrincipal.cs",
+    "line": 2947
+  },
+  {
+    "menu": "MenuAddGroupe",
+    "node": "Grupos",
+    "id": "afficherDétailsToolStripMenuItem5",
+    "label": "Mostrar detalhes",
+    "handler": "afficherDétailsToolStripMenuItem5_Click",
+    "file": "FenPrincipal.cs",
+    "line": null
+  },
+  {
+    "menu": "MenuAddGroupe",
+    "node": "Grupos",
+    "id": "etendreToolStripMenuItem4",
+    "label": "Estender",
+    "handler": "etendreToolStripMenuItem4_Click",
+    "file": "FenPrincipal.cs",
+    "line": 3004
+  },
+  {
+    "menu": "MenuAddGroupe",
+    "node": "Grupos",
+    "id": "masquerToolStripMenuItem4",
+    "label": "Esconder",
+    "handler": "masquerToolStripMenuItem4_Click",
+    "file": "FenPrincipal.cs",
+    "line": 3009
+  },
+  {
+    "menu": "MenuGroupe",
+    "node": "Grupo selecionado",
+    "id": "ajouterMachineAuGroupeToolStripMenuItem",
+    "label": "Adicionar máquina no grupo",
+    "handler": "ajouterMachineAuGroupeToolStripMenuItem_Click",
+    "file": "FenPrincipal.cs",
+    "line": 2861
+  },
+  {
+    "menu": "MenuGroupe",
+    "node": "Grupo selecionado",
+    "id": "supprimerGroupeToolStripMenuItem",
+    "label": "Remover grupo",
+    "handler": "supprimerGroupeToolStripMenuItem_Click",
+    "file": "FenPrincipal.cs",
+    "line": 2876
+  },
+  {
+    "menu": "MenuGroupe",
+    "node": "Grupo selecionado",
+    "id": "afficherDétailsToolStripMenuItem4",
+    "label": "Mostrar detalhes",
+    "handler": "afficherDétailsToolStripMenuItem4_Click",
+    "file": "FenPrincipal.cs",
+    "line": null
+  },
+  {
+    "menu": "MenuGroupe",
+    "node": "Grupo selecionado",
+    "id": "etendreToolStripMenuItem3",
+    "label": "Estender",
+    "handler": "etendreToolStripMenuItem3_Click",
+    "file": "FenPrincipal.cs",
+    "line": 2937
+  },
+  {
+    "menu": "MenuGroupe",
+    "node": "Grupo selecionado",
+    "id": "masquerToolStripMenuItem3",
+    "label": "Esconder",
+    "handler": "masquerToolStripMenuItem3_Click",
+    "file": "FenPrincipal.cs",
+    "line": 2942
+  },
+  {
+    "menu": "MenuDelMach",
+    "node": "Máquina no grupo",
+    "id": "supprimerToolStripMenuItem",
+    "label": "Remover máquina no grupo",
+    "handler": "supprimerToolStripMenuItem_Click",
+    "file": "FenPrincipal.cs",
+    "line": 3069
+  }
+]

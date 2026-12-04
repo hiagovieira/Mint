@@ -1,0 +1,121 @@
+using System;
+using System.Diagnostics;
+using System.IO;
+using System.IO.Ports;
+using System.Net;
+using System.Text;
+using System.Web.Script.Serialization;
+
+namespace Project_Mint
+{
+    // The firmware accepts the API path and query verbatim, terminated by CRLF.
+    internal static class NewModuleConnection
+    {
+        private static readonly object Sync = new object();
+        public static bool UseUsb { get; set; }
+        public static string PortName { get; set; }
+        public static int BaudRate { get; set; } = 115200;
+        public static string Description { get { return UseUsb ? "USB (" + (PortName ?? "selecione a porta") + ")" : NewModuleNetwork.Ip; } }
+
+        public static string Get(string relativePath, int timeoutMs)
+        {
+            return GetCore(relativePath, timeoutMs, UseUsb, PortName, BaudRate, NewModuleNetwork.BaseUrl, true);
+        }
+
+        public static Func<string, int, string> CreateUserCleanupRequest()
+        {
+            // Freeze the selected device for the entire cleanup operation.
+            bool usb = UseUsb;
+            string port = PortName;
+            int baud = BaudRate;
+            string url = NewModuleNetwork.BaseUrl;
+            return delegate(string relativePath, int timeoutMs) {
+                if (relativePath != "users.api" && !relativePath.StartsWith("deleteuser.api?uuid=", StringComparison.Ordinal))
+                    throw new ArgumentException("Comando fora da limpeza de usuários.");
+                return GetCore(relativePath, timeoutMs, usb, port, baud, url, relativePath != "users.api");
+            };
+        }
+
+        private static string GetCore(string relativePath, int timeoutMs, bool useUsb, string portName, int baudRate, string baseUrl, bool validateJson)
+        {
+            if (string.IsNullOrEmpty(relativePath) || relativePath.Contains("\r") || relativePath.Contains("\n"))
+                throw new ArgumentException("Comando do módulo inválido.");
+            // Only one outstanding request: serial replies have no request identifier.
+            lock (Sync)
+            {
+                if (useUsb)
+                {
+                    if (string.IsNullOrWhiteSpace(portName))
+                        throw new InvalidOperationException("Selecione a porta USB do módulo no F8.");
+                    using (SerialPort port = new SerialPort(portName, baudRate, Parity.None, 8, StopBits.One))
+                    {
+                        port.Encoding = new UTF8Encoding(false);
+                        port.Handshake = Handshake.None;
+                        port.ReadTimeout = timeoutMs;
+                        port.WriteTimeout = timeoutMs;
+                        // Do not toggle DTR/RTS: these lines can reset some devices.
+                        port.Open();
+                        port.DiscardInBuffer();
+                        port.Write(relativePath + "\r\n");
+                        return ReadJson(port, timeoutMs, validateJson);
+                    }
+                }
+                HttpWebRequest request = (HttpWebRequest)WebRequest.Create(baseUrl + relativePath);
+                request.Method = "GET";
+                request.ProtocolVersion = HttpVersion.Version10;
+                request.KeepAlive = false;
+                request.Timeout = timeoutMs;
+                request.ReadWriteTimeout = timeoutMs;
+                using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+                using (StreamReader reader = new StreamReader(response.GetResponseStream(), Encoding.UTF8))
+                    return reader.ReadToEnd();
+            }
+        }
+
+        private static string ReadJson(SerialPort port, int timeoutMs, bool validateJson)
+        {
+            Stopwatch clock = Stopwatch.StartNew();
+            StringBuilder json = new StringBuilder();
+            int depth = 0;
+            bool inString = false, escaped = false;
+            while (clock.ElapsedMilliseconds < timeoutMs)
+            {
+                port.ReadTimeout = Math.Max(1, timeoutMs - (int)clock.ElapsedMilliseconds);
+                int value;
+                try { value = port.ReadChar(); }
+                catch (TimeoutException) { break; }
+                char c = (char)value;
+                if (json.Length == 0 && c != '{') continue;
+                json.Append(c);
+                if (json.Length > 16 * 1024 * 1024)
+                    throw new InvalidDataException("Resposta USB excedeu o limite de 16 MB.");
+                if (inString)
+                {
+                    if (escaped) escaped = false;
+                    else if (c == '\\') escaped = true;
+                    else if (c == '"') inString = false;
+                }
+                else if (c == '"') inString = true;
+                else if (c == '{' || c == '[') depth++;
+                else if (c == '}' || c == ']') depth--;
+                if (depth == 0)
+                {
+                    string text = json.ToString();
+                    if (validateJson)
+                    {
+                        JavaScriptSerializer serializer = new JavaScriptSerializer { MaxJsonLength = 16 * 1024 * 1024 };
+                        serializer.DeserializeObject(text);
+                    }
+                    return text;
+                }
+            }
+            throw new TimeoutException("O módulo não enviou uma resposta JSON completa pela USB dentro do prazo.");
+        }
+
+        public static void RequireWifiRpc()
+        {
+            if (UseUsb)
+                throw new NotSupportedException("Esta operação usa POST rpc.api. O formato serial desse comando ainda não foi especificado; use Wi-Fi para esta operação.");
+        }
+    }
+}

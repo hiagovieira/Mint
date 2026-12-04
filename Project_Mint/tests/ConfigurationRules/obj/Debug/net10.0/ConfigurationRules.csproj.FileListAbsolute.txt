@@ -1,0 +1,15 @@
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ConfigurationRules\bin\Debug\net10.0\ConfigurationRules.exe
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ConfigurationRules\bin\Debug\net10.0\ConfigurationRules.deps.json
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ConfigurationRules\bin\Debug\net10.0\ConfigurationRules.runtimeconfig.json
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ConfigurationRules\bin\Debug\net10.0\ConfigurationRules.dll
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ConfigurationRules\bin\Debug\net10.0\ConfigurationRules.pdb
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ConfigurationRules\obj\Debug\net10.0\ConfigurationRules.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ConfigurationRules\obj\Debug\net10.0\ConfigurationRules.AssemblyInfoInputs.cache
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ConfigurationRules\obj\Debug\net10.0\ConfigurationRules.AssemblyInfo.cs
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ConfigurationRules\obj\Debug\net10.0\ConfigurationRules.csproj.CoreCompileInputs.cache
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ConfigurationRules\obj\Debug\net10.0\ConfigurationRules.sourcelink.json
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ConfigurationRules\obj\Debug\net10.0\ConfigurationRules.dll
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ConfigurationRules\obj\Debug\net10.0\refint\ConfigurationRules.dll
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ConfigurationRules\obj\Debug\net10.0\ConfigurationRules.pdb
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ConfigurationRules\obj\Debug\net10.0\ConfigurationRules.genruntimeconfig.cache
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ConfigurationRules\obj\Debug\net10.0\ref\ConfigurationRules.dll

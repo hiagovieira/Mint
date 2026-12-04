@@ -1,4 +1,4 @@
-﻿namespace Project_Mint
+namespace Project_Mint
 {
     partial class ReportingView
     {
@@ -54,7 +54,7 @@
             reportDataSource1.Name = "MINTDataSet_ReportView";
             reportDataSource1.Value = this.ReportViewBindingSource;
             this.reportViewer1.LocalReport.DataSources.Add(reportDataSource1);
-            this.reportViewer1.LocalReport.ReportEmbeddedResource = "Project_Mint.Reporting.ReportTournee.rdlc";
+            this.reportViewer1.LocalReport.ReportEmbeddedResource = Project_Mint.Data.UiTranslation.Text("Project_Mint.Reporting.ReportTournee.rdlc", "Project_Mint.Reporting.ReportTournee_pt.rdlc");
             this.reportViewer1.Location = new System.Drawing.Point(0, 0);
             this.reportViewer1.Name = "reportViewer1";
             this.reportViewer1.Size = new System.Drawing.Size(914, 574);
@@ -73,7 +73,7 @@
             this.Controls.Add(this.reportViewer1);
             this.Name = "ReportingView";
             this.ShowIcon = false;
-            this.Text = "ReportingView";
+            this.Text = Project_Mint.Data.UiTranslation.Text("ReportingView", "Relatório de transferência de rota");
             this.Load += new System.EventHandler(this.ReportingView_Load);
             ((System.ComponentModel.ISupportInitialize)(this.ReportViewBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.MINTDataSet)).EndInit();

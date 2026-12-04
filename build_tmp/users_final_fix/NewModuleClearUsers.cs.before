@@ -1,0 +1,183 @@
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Text;
+using System.Threading;
+using System.Web.Script.Serialization;
+
+namespace Project_Mint
+{
+    internal static class NewModuleClearUsers
+    {
+        private const string Done = "{\"jsonrpc\":\"2.0.0\",\"result\":{\"ClearUsers\":\"Done\"}}";
+
+        public static string Execute(Func<string, int, string> request)
+        {
+            return Execute(request, delegate { Thread.Sleep(1000); }, null);
+        }
+
+        public static string Execute(Func<string, int, string> request, Action wait, Action<string> progress)
+        {
+            Snapshot initial = Read(request);
+            // Establish a complete inventory before any destructive request. After a deletion,
+            // this firmware can return stale rows and empty array slots, so keep this inventory.
+            if (initial.HasHoles || initial.Count != initial.Identifiers.Count)
+                throw new InvalidDataException("A lista inicial está incompleta. Nenhum usuário foi excluído. O contador informa " + initial.Count + " e a lista contém " + initial.Identifiers.Count + ".");
+            var remaining = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            var order = new List<string>();
+            foreach (string id in initial.Identifiers)
+            {
+                if (!remaining.ContainsKey(id)) { remaining.Add(id, 0); order.Add(id); }
+                remaining[id]++;
+            }
+            int removed = 0;
+            Snapshot current = initial;
+            Report(progress, "Excluindo usuários: 0/" + initial.Count);
+            try
+            {
+                foreach (string id in order)
+                {
+                    while (remaining[id] > 0)
+                    {
+                        int expected = initial.Count - removed - 1;
+                        // Send exactly one deletion. Never resend it while confirmation is pending.
+                        string reply = request("deleteuser.api?uuid=" + Uri.EscapeDataString(id), 15000);
+                        var deletion = Result(reply);
+                        object state;
+                        if (!deletion.TryGetValue("DeleteUser", out state) || !string.Equals(Convert.ToString(state, CultureInfo.InvariantCulture), "Done", StringComparison.OrdinalIgnoreCase))
+                            throw new InvalidDataException("O módulo recusou a exclusão de " + id + ": " + reply);
+                        current = WaitForCount(request, wait, remaining, expected);
+                        remaining[id]--;
+                        removed++;
+                        Report(progress, "Excluindo usuários: " + removed + "/" + initial.Count);
+                    }
+                }
+                // Confirm zero count and empty list twice, including the initially empty case.
+                current = WaitForEmpty(request, wait, remaining, current);
+                wait();
+                Snapshot final = Read(request);
+                ValidateKnownIds(final, remaining);
+                if (!final.Empty) throw new InvalidDataException("A lista mudou durante a confirmação final. Consulte o módulo antes de tentar novamente.");
+                Report(progress, "Cadastro de usuários vazio confirmado.");
+                return Done;
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException("Limpeza interrompida após confirmar " + removed + " de " + initial.Count + " exclusões. Nenhuma exclusão será repetida automaticamente. " + ex.Message, ex);
+            }
+        }
+
+        private static Snapshot WaitForCount(Func<string, int, string> request, Action wait, Dictionary<string, int> inventory, int expected)
+        {
+            Stopwatch clock = Stopwatch.StartNew();
+            for (int attempt = 0; attempt < 30 && clock.ElapsedMilliseconds < 60000; attempt++)
+            {
+                wait();
+                Snapshot value = Read(request, Math.Max(1, Math.Min(15000, 60000 - (int)clock.ElapsedMilliseconds)));
+                ValidateKnownIds(value, inventory);
+                if (value.Count == expected) return value;
+                if (value.Count != expected + 1)
+                    throw new InvalidDataException("Uma exclusão individual alterou o contador de forma inesperada. Esperado " + expected + ", recebido " + value.Count + ".");
+            }
+            throw new TimeoutException("O módulo não confirmou a redução de uma unidade no contador. Aguarde antes de tentar novamente.");
+        }
+
+        private static Snapshot WaitForEmpty(Func<string, int, string> request, Action wait, Dictionary<string, int> inventory, Snapshot value)
+        {
+            Stopwatch clock = Stopwatch.StartNew();
+            for (int attempt = 0; !value.Empty && attempt < 30 && clock.ElapsedMilliseconds < 60000; attempt++)
+            {
+                if (value.Count != 0) throw new InvalidDataException("O contador não zerou.");
+                wait();
+                value = Read(request, Math.Max(1, Math.Min(15000, 60000 - (int)clock.ElapsedMilliseconds)));
+                ValidateKnownIds(value, inventory);
+            }
+            if (!value.Empty) throw new InvalidDataException("O contador zerou, mas a lista ainda não confirmou o cadastro vazio.");
+            return value;
+        }
+
+        private static void ValidateKnownIds(Snapshot value, Dictionary<string, int> inventory)
+        {
+            foreach (string id in value.Identifiers)
+                if (!inventory.ContainsKey(id))
+                    throw new InvalidDataException("Outro identificador apareceu durante a limpeza. A operação foi interrompida.");
+        }
+
+        private sealed class Snapshot
+        {
+            public int Count;
+            public bool HasHoles;
+            public readonly List<string> Identifiers = new List<string>();
+            public bool Empty { get { return Count == 0 && Identifiers.Count == 0 && !HasHoles; } }
+        }
+
+        private static Snapshot Read(Func<string, int, string> request, int timeoutMs = 15000)
+        {
+            var result = Result(PreserveArrayHoles(request("users.api", timeoutMs)));
+            object rawRows, rawCount;
+            if (!result.TryGetValue("Users", out rawRows) || !result.TryGetValue("UserQtd", out rawCount))
+                throw new InvalidDataException("O módulo não retornou Users e UserQtd.");
+            var rows = rawRows as IList;
+            int count;
+            if (rows == null || !int.TryParse(Convert.ToString(rawCount, CultureInfo.InvariantCulture), NumberStyles.None, CultureInfo.InvariantCulture, out count))
+                throw new InvalidDataException("Lista ou contador de usuários inválido.");
+            var snapshot = new Snapshot { Count = count };
+            foreach (object item in rows)
+            {
+                if (item == null) { snapshot.HasHoles = true; continue; }
+                var row = item as IList;
+                if (row == null || row.Count != 2 || row[1] == null)
+                    throw new InvalidDataException("Usuário sem identificador válido.");
+                string id = Convert.ToString(row[1], CultureInfo.InvariantCulture);
+                if (string.IsNullOrWhiteSpace(id)) throw new InvalidDataException("Identificador de usuário vazio.");
+                snapshot.Identifiers.Add(id);
+            }
+            return snapshot;
+        }
+
+        // Recovery is limited to omitted array elements observed in users.api after deletion.
+        // Preserve their positions as null; do not alter quoted values or arbitrary malformed JSON.
+        private static string PreserveArrayHoles(string input)
+        {
+            if (input == null) throw new InvalidDataException("Resposta vazia do módulo.");
+            var output = new StringBuilder();
+            bool inside = false, escape = false;
+            char last = '\0';
+            foreach (char c in input)
+            {
+                if (inside)
+                {
+                    output.Append(c);
+                    if (escape) escape = false;
+                    else if (c == '\\') escape = true;
+                    else if (c == '"') { inside = false; last = '"'; }
+                    continue;
+                }
+                if (c == '"') { inside = true; output.Append(c); continue; }
+                if (c == ',' && (last == '[' || last == ',')) output.Append("null");
+                if (c == ']' && last == ',') output.Append("null");
+                output.Append(c);
+                if (!char.IsWhiteSpace(c)) last = c;
+            }
+            return output.ToString();
+        }
+
+        private static Dictionary<string, object> Result(string text)
+        {
+            var serializer = new JavaScriptSerializer { MaxJsonLength = 16 * 1024 * 1024 };
+            var response = serializer.Deserialize<Dictionary<string, object>>(text);
+            object value;
+            var result = response != null && response.TryGetValue("result", out value) ? value as Dictionary<string, object> : null;
+            if (result == null) throw new InvalidDataException("Resposta inválida do módulo.");
+            return result;
+        }
+
+        private static void Report(Action<string> progress, string text)
+        {
+            if (progress != null) progress(text);
+        }
+    }
+}

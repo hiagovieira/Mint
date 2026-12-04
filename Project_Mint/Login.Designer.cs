@@ -1,4 +1,4 @@
-﻿namespace Project_Mint
+namespace Project_Mint
 {
     partial class Login
     {
@@ -41,28 +41,30 @@
 			this.lANGUESBindingSource = new System.Windows.Forms.BindingSource(this.components);
 			this.TxtLogin = new System.Windows.Forms.TextBox();
 			this.TxtPassword = new System.Windows.Forms.TextBox();
-			this.pictureBox1 = new System.Windows.Forms.PictureBox();
 			this.lANGUESTableAdapter = new Project_Mint.MINTDataSetTableAdapters.LANGUAGESTableAdapter();
 			this.LVersion = new System.Windows.Forms.Label();
+			this.groupBox1 = new System.Windows.Forms.GroupBox();
 			((System.ComponentModel.ISupportInitialize)(this.lANGUAGESBindingSource)).BeginInit();
 			((System.ComponentModel.ISupportInitialize)(this.mINTDataSet)).BeginInit();
 			((System.ComponentModel.ISupportInitialize)(this.lANGUESBindingSource)).BeginInit();
-			((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
 			this.SuspendLayout();
 			// 
 			// LLangues
 			// 
 			resources.ApplyResources(this.LLangues, "LLangues");
+			this.LLangues.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
 			this.LLangues.Name = "LLangues";
 			// 
 			// LLogin
 			// 
 			resources.ApplyResources(this.LLogin, "LLogin");
+			this.LLogin.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
 			this.LLogin.Name = "LLogin";
 			// 
 			// LPassword
 			// 
 			resources.ApplyResources(this.LPassword, "LPassword");
+			this.LPassword.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
 			this.LPassword.Name = "LPassword";
 			// 
 			// BOk
@@ -120,20 +122,22 @@
 			this.TxtPassword.KeyDown += new System.Windows.Forms.KeyEventHandler(this.TxtPassword_KeyDown);
 			this.TxtPassword.KeyUp += new System.Windows.Forms.KeyEventHandler(this.TxtPassword_KeyUp);
 			// 
-			// pictureBox1
-			// 
-			resources.ApplyResources(this.pictureBox1, "pictureBox1");
-			this.pictureBox1.Name = "pictureBox1";
-			this.pictureBox1.TabStop = false;
-			// 
 			// lANGUESTableAdapter
 			// 
 			this.lANGUESTableAdapter.ClearBeforeFill = true;
 			// 
 			// LVersion
 			// 
+			this.LVersion.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
 			resources.ApplyResources(this.LVersion, "LVersion");
 			this.LVersion.Name = "LVersion";
+			// 
+			// groupBox1
+			// 
+			this.groupBox1.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
+			resources.ApplyResources(this.groupBox1, "groupBox1");
+			this.groupBox1.Name = "groupBox1";
+			this.groupBox1.TabStop = false;
 			// 
 			// Login
 			// 
@@ -141,7 +145,6 @@
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
 			this.Controls.Add(this.LVersion);
-			this.Controls.Add(this.pictureBox1);
 			this.Controls.Add(this.TxtPassword);
 			this.Controls.Add(this.TxtLogin);
 			this.Controls.Add(this.CbbLangues);
@@ -150,14 +153,15 @@
 			this.Controls.Add(this.LPassword);
 			this.Controls.Add(this.LLogin);
 			this.Controls.Add(this.LLangues);
+			this.Controls.Add(this.groupBox1);
 			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+			this.MaximizeBox = false;
 			this.Name = "Login";
 			this.Activated += new System.EventHandler(this.Login_Activated);
 			this.Load += new System.EventHandler(this.Login_Load);
 			((System.ComponentModel.ISupportInitialize)(this.lANGUAGESBindingSource)).EndInit();
 			((System.ComponentModel.ISupportInitialize)(this.mINTDataSet)).EndInit();
 			((System.ComponentModel.ISupportInitialize)(this.lANGUESBindingSource)).EndInit();
-			((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
 			this.ResumeLayout(false);
 			this.PerformLayout();
 
@@ -173,12 +177,13 @@
         private System.Windows.Forms.ComboBox CbbLangues;
         private System.Windows.Forms.TextBox TxtLogin;
         private System.Windows.Forms.TextBox TxtPassword;
-        private System.Windows.Forms.PictureBox pictureBox1;
         private MINTDataSet mINTDataSet;
         private System.Windows.Forms.BindingSource lANGUESBindingSource;
         private System.Windows.Forms.BindingSource lANGUAGESBindingSource;
         private Project_Mint.MINTDataSetTableAdapters.LANGUAGESTableAdapter lANGUESTableAdapter;
         private System.Windows.Forms.Label LVersion;
-    }
+		private System.Windows.Forms.GroupBox groupBox1;
+	}
 }
+
 

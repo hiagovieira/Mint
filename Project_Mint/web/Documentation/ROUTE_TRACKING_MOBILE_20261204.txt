@@ -1,0 +1,30 @@
+ROTA EM CAMPO — COLETOR MOBILE
+
+Celular: login + vinculo persistente + consentimento GPS. Tela reduzida com
+rota atribuida, IP local do modulo, Testar conexao, Iniciar rota, Pausar coleta,
+status de sincronizacao e checklist. Navegacao desktop/mapa ficam ocultos.
+PC preserva frota, mapa, area, planejamento, gestao do vinculo e progresso.
+
+Testar conexao consulta somente NS_IOT via get no protocolo legado. Confere
+a serie com o modulo atribuido; nao vincula lease, le registros nem grava
+telemetria. IP e lembrado por modulo apos identidade valida.
+
+Iniciar rota vincula o coletor com GPS atual e inicia o frame coletor local
+automaticamente, sem um segundo botao obrigatorio. Consultas a cada 5 segundos
+com a tela visivel; primeira leitura continua baseline, sem concluir pontos
+antigos. Dados recebidos passam pela fila persistente e validacao do servidor.
+Serie diferente interrompe coleta antes de enfileirar. Pausar interrompe o
+coletor e compartilhamento remoto. A placa nao recebe escrita/limpeza/carga.
+
+Rede: modulo e telefone precisam ter alcance IP local (mesmo Wi-Fi ou hotspot
+do telefone com clientes acessiveis). Telefone precisa tambem acessar o SLI
+online; PC nao precisa estar na rede do modulo. Nenhuma porta local e publicada.
+
+LIMITACAO REAL: firmware atual e consultado em HTTP. Pagina SLI HTTPS + HTTP
+local pode ser bloqueada por mixed content/CORS, especialmente Safari/iPhone.
+Mesmo Wi-Fi nao remove restricao. Nao ha bypass: suporte HTTPS na comunicacao
+ou ponte/aplicativo local precisa ser implementado para esse caso. O teste
+mostra falha, nunca conexao simulada. Nao foi validado em iPhone/placa fisicos.
+
+Testes: suite JS completa, teste de identidade sem registros, autostart do
+coletor, DOM mobile, permissoes/GPS simulados e tracking HTTP isolado.

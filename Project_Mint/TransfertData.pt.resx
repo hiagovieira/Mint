@@ -112,114 +112,118 @@
     <value>2.0</value>
   </resheader>
   <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="BImprimer.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        /9j/4AAQSkZJRgABAQEASABIAAD//gATQ3JlYXRlZCB3aXRoIEdJTVD/2wBDAAUDBAQEAwUEBAQFBQUG
-        BwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcG
-        Bw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/
-        wAARCAAcACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgED
-        AwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJico
-        KSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKj
-        pKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEA
-        AwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJB
-        UQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldY
-        WVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbH
-        yMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7LHIzWRPqDJe3MRnZRHIF
-        AAXj5FPp7mofGF7PZaXdTQXklq0FlPchkCHJjUEZ3KRjmvKH8S62Lq6d7m3ujJKXWV3VGKgADIVQOgA/
-        Cu3C4OddNx6HBjMfTw0lGbtc9dhv3e8tohMzCRypBC8/Ix9PatcV4UviXWjd20kdzbWnlyh2lRldlXBB
-        wGUjOCRzXrPhC9nvdKtZ57yS5eezguSzhBgyKSQNoHpRisHOgk5dRYLHU8TJxg721Mj4i39raXVlFeGL
-        ybi2uYnWRsKwJiBB/AmvOdO8PeEdQiknsvDupTRJK8O9NQuNpZSQcfvunFe8YFV3sbV5GkaM7nOWIdhk
-        4A9fQCsqGInRvyyav2bR0V8PCtbminbuk/zPD9Q8PeEdPijmvfD2pwxPMkJdtRuMKWOBn99x3/KvRPhp
-        ei7kvEjMDQwQQRRmD7gUNNtUZJ6LtB5PNdYtjarIsgjbchypLsccY9fc1ZAA6Uq9edZrmk3bu2/zHh6E
-        KKfLFK/ZJfkf/9k=
-</value>
-  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="BTransfert.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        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
-        NdI3GfXD6P4HTW4lQ03CS4gAAAAASUVORK5CYII=
+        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
+        3awAAAAASUVORK5CYII=
+</value>
+  </data>
+  <data name="BImprimer.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        /9j/4AAQSkZJRgABAQEASABIAAD/4QBeRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAZKG
+        AAcAAAAqAAAALAAAAABVTklDT0RFAABDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEcASQBNAFD/2wBD
+        AAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIe
+        JBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4e
+        Hh4eHh4eHh4eHh4eHh7/wAARCAAcACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQF
+        BgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAk
+        M2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWG
+        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx
+        8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQA
+        AQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5
+        OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmq
+        srO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7
+        LHIzWRPqDJe3MRnZRHIFAAXj5FPp7mofGF7PZaXdTQXklq0FlPchkCHJjUEZ3KRjmvKH8S62Lq6d7m3u
+        jJKXWV3VGKgADIVQOgA/Cu3C4OddNx6HBjMfTw0lGbtc9dhv3e8tohMzCRypBC8/Ix9PatcV4UviXWjd
+        20kdzbWnlyh2lRldlXBBwGUjOCRzXrPhC9nvdKtZ57yS5eezguSzhBgyKSQNoHpRisHOgk5dRYLHU8TJ
+        xg721Mj4i39raXVlFeGLybi2uYnWRsKwJiBB/AmvOdO8PeEdQiknsvDupTRJK8O9NQuNpZSQcfvunFe8
+        YFV3sbV5GkaM7nOWIdhk4A9fQCsqGInRvyyav2bR0V8PCtbminbuk/zPD9Q8PeEdPijmvfD2pwxPMkJd
+        tRuMKWOBn99x3/KvRPhpei7kvEjMDQwQQRRmD7gUNNtUZJ6LtB5PNdYtjarIsgjbchypLsccY9fc1ZAA
+        6Uq9edZrmk3bu2/zHh6EKKfLFK/ZJfkf/9k=
 </value>
   </data>
   <data name="BRefresh.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        /9j/4AAQSkZJRgABAQEASABIAAD//gATQ3JlYXRlZCB3aXRoIEdJTVD/2wBDAAEBAQEBAQEBAQEBAQEB
-        AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEB
-        AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/
-        wAARCAAeAB4DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgED
-        AwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJico
-        KSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKj
-        pKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEA
-        AwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJB
-        UQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldY
-        WVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbH
-        yMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+uf4/f8FDPhR+zb+0lb/A
-        r4vaV4g0bQtU+Evhj4lad8SNC0+68U2VrqOv+JfiF4bTwt4i8NaLZXfiSz+1zeCbSbQdW0qy1iC6v72W
-        11iPQ7C1j1K4+eF/4KTeL/HmpxzeAvCPhzwBoUcktxZf8JzomofEDxXrGgkpDDcatpHh3xr8OdH8EamX
-        KtLYWfiTx3Yxhyj6nHc2mp2enfIP/BUH4N/Eb4vf8FAdNHgPTL3UrXwt+yl8GbvxBNpmgeP/ABhdaXDq
-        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
+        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
+        AQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+        AQEBAQEBAQEBAQEBAQH/wAARCAAeAB4DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQF
+        BgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAk
+        M2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWG
+        h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx
+        8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQA
+        AQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5
+        OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmq
+        srO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+
+        uf4/f8FDPhR+zb+0lb/Ar4vaV4g0bQtU+Evhj4lad8SNC0+68U2VrqOv+JfiF4bTwt4i8NaLZXfiSz+1
+        zeCbSbQdW0qy1iC6v72W11iPQ7C1j1K4+eF/4KTeL/HmpxzeAvCPhzwBoUcktxZf8JzomofEDxXrGgkp
+        DDcatpHh3xr8OdH8EamXKtLYWfiTx3Yxhyj6nHc2mp2enfIP/BUH4N/Eb4vf8FAdNHgPTL3UrXwt+yl8
+        GbvxBNpmgeP/ABhdaXDqHxf/AGkYraaTQvhd4R8a+L7VZWgLC9TRxb3kcMltHNvgk2e5fs0/slfFnSvE
+        fge48SfDWbxF8Ole7sfFGjfFy5g+F/gzU9Jv7m/ln8V6B4R8OeLPE3j/AMSfEfTmdLCx0/47/CnTLQ+F
+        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
+        XrUoc7//2Q==
 </value>
   </data>
   <data name="ALL_ID_USED_MSG" xml:space="preserve">
@@ -259,7 +263,7 @@
     <value>Graxa incompatível!</value>
   </data>
   <data name="ErrorWrite" xml:space="preserve">
-    <value>Erro de escritura</value>
+    <value>Erro de gravação</value>
   </data>
   <data name="Failure" xml:space="preserve">
     <value>Falha</value>
@@ -292,7 +296,7 @@
     <value>Modo programação</value>
   </data>
   <data name="ModeRuntime" xml:space="preserve">
-    <value>Modo runtime</value>
+    <value>Modo de operação</value>
   </data>
   <data name="MODE_ROAD_MSG" xml:space="preserve">
     <value>Modo rota</value>
@@ -316,13 +320,13 @@
     <value>Quantidade:</value>
   </data>
   <data name="QtyNominal" xml:space="preserve">
-    <value>Quantidade nominale</value>
+    <value>Quantidade nominal</value>
   </data>
   <data name="QuestionValid" xml:space="preserve">
     <value>Atenção, quer validar os dados da rota? Nenhuma modificação poderá ser realizado ulteriormente.</value>
   </data>
   <data name="Quit" xml:space="preserve">
-    <value>Deixar</value>
+    <value>Sair</value>
   </data>
   <data name="TAGS_IN_DB_MSG" xml:space="preserve">
     <value>Tags no banco de dados</value>
@@ -331,19 +335,19 @@
     <value>Escrever</value>
   </data>
   <data name="WRITE_NOT_ALLOWED_MSG" xml:space="preserve">
-    <value>Escritura não autorizada</value>
+    <value>Gravação não autorizada</value>
   </data>
   <data name="CALIBRATION_DATA_MSG" xml:space="preserve">
     <value>Dados de calibração</value>
   </data>
   <data name="IMPULSES_NUMBER_MSG" xml:space="preserve">
-    <value>Número de impulsões:</value>
+    <value>Número de pulsos:</value>
   </data>
   <data name="MEASURED_QUANTITY_MSG" xml:space="preserve">
     <value>Quantidade medida:</value>
   </data>
   <data name="MEMORY_FULL_MSG" xml:space="preserve">
-    <value>Erro memoria</value>
+    <value>Erro de memória</value>
   </data>
   <data name="NEXT" xml:space="preserve">
     <value>Seguinte</value>
@@ -409,7 +413,7 @@
     <value>Erro apagamento dados</value>
   </data>
   <data name="ErrorNoData" xml:space="preserve">
-    <value>Não há dados pata transferir... Queira selecionar componentes/pontos de lub.na lista.</value>
+    <value>Não há dados para transferir... Queira selecionar componentes/pontos de lub.na lista.</value>
   </data>
   <data name="ErrorSynchro" xml:space="preserve">
     <value>Erro sincronização</value>
@@ -439,7 +443,7 @@
     <value>Unidade frequência</value>
   </data>
   <data name="lastLubricationDateDataGridViewTextBoxColumn" xml:space="preserve">
-    <value>última data de lubrificação</value>
+    <value>Última data de lubrificação</value>
   </data>
   <data name="LChoixMod" xml:space="preserve">
     <value>Escolha do módulo:</value>
@@ -475,7 +479,7 @@
     <value>Status linha/seção</value>
   </data>
   <data name="ModNotComp" xml:space="preserve">
-    <value>O módulo não é compatível com os compoenentes/pontos de lub.. Graxa ou tipo de componente/ponto de lub. diferente!</value>
+    <value>O módulo não é compatível com os componentes/pontos de lub.. Graxa ou tipo de componente/ponto de lub. diferente!</value>
   </data>
   <data name="ModNotDispo" xml:space="preserve">
     <value>Módulo indisponível...</value>
@@ -523,10 +527,10 @@
     <value>Nome componente/ponto de lub.</value>
   </data>
   <data name="WarningDataInMod" xml:space="preserve">
-    <value>Atenção! Este planejamento já é carragedo num módulo. Queira continuar a transferência?</value>
+    <value>Atenção! Este planejamento já é carregado num módulo. Queira continuar a transferência?</value>
   </data>
   <data name="WarningLongTrans" xml:space="preserve">
-    <value>A transferência pode demorar varias segundos. Continuar?</value>
+    <value>A transferência pode demorar vários segundos. Continuar?</value>
   </data>
   <data name="WarningMod" xml:space="preserve">
     <value>Atenção! Você vai atribuir  uma rota ao módulo.</value>
@@ -550,13 +554,13 @@
     <value>Dias</value>
   </data>
   <data name="FREQUENCY_MSG" xml:space="preserve">
-    <value>frequência:</value>
+    <value>Frequência:</value>
   </data>
   <data name="GREASED_BY_MSG" xml:space="preserve">
     <value>Por:</value>
   </data>
   <data name="INFOS_MSG" xml:space="preserve">
-    <value>Infos:</value>
+    <value>Informações:</value>
   </data>
   <data name="LAST_GREASING_DATE_MSG" xml:space="preserve">
     <value>Lubrificado o:</value>
@@ -568,10 +572,10 @@
     <value>Queira entrar um nome válido...</value>
   </data>
   <data name="UserQuestion" xml:space="preserve">
-    <value>Queira entrar o nome do Lubrificator. para a rota:</value>
+    <value>Queira entrar o nome do lubrificador para a rota:</value>
   </data>
   <data name="REFERENCE_PLAN_MSG" xml:space="preserve">
-    <value>Infos:</value>
+    <value>Informações:</value>
   </data>
   <data name="TransfertAllData" xml:space="preserve">
     <value>Transferir todos os dados</value>
@@ -592,7 +596,7 @@
     <value>Pontos a realizar:</value>
   </data>
   <data name="LpointRetard" xml:space="preserve">
-    <value>Pontos atrazados:</value>
+    <value>Pontos atrasados:</value>
   </data>
   <data name="lComment" xml:space="preserve">
     <value>Comentário:</value>
@@ -607,9 +611,153 @@
     <value>Queira verificar os parámetros de tolerância e de frequência dos pontos a lubrificar.</value>
   </data>
   <data name="bEnregistrerRapport" xml:space="preserve">
-    <value>Gerando o relatório compet</value>
+    <value>Relatório completo</value>
   </data>
   <data name="bEnregistrerRapportActionCorr" xml:space="preserve">
     <value>Ações corretivas relacionadas</value>
+  </data>
+  <data name="LDate.Text" xml:space="preserve">
+    <value>Data de planejamento:</value>
+  </data>
+  <data name="ColMachineName.HeaderText" xml:space="preserve">
+    <value>Nome linha/seção</value>
+  </data>
+  <data name="ColCompName.HeaderText" xml:space="preserve">
+    <value>Nome máquina/equipamento</value>
+  </data>
+  <data name="transponderNameDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Nome componente/ponto de lub.</value>
+  </data>
+  <data name="transponderIDDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>ID componente/ponto de lub.</value>
+  </data>
+  <data name="ColGroupName.HeaderText" xml:space="preserve">
+    <value>Nome do grupo</value>
+  </data>
+  <data name="rFIDDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>RFID</value>
+  </data>
+  <data name="ColCategorie.HeaderText" xml:space="preserve">
+    <value>Categoria</value>
+  </data>
+  <data name="drawingNumberDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Número de desenho</value>
+  </data>
+  <data name="nippleRefDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Tipo de componente/ponto de lub.</value>
+  </data>
+  <data name="ColLubName.HeaderText" xml:space="preserve">
+    <value>Nome lubrificante</value>
+  </data>
+  <data name="pointTypeDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Tipo de ponto</value>
+  </data>
+  <data name="greaseQuantityDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Quantidade de graxa</value>
+  </data>
+  <data name="greaseUnitDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Unidade de graxa</value>
+  </data>
+  <data name="intervalDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Frequência</value>
+  </data>
+  <data name="intervalUnitDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Unidade frequência</value>
+  </data>
+  <data name="intervalToleranceDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Frequência tolerância (dias)</value>
+  </data>
+  <data name="firstFillingDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Primeiro enchimento</value>
+  </data>
+  <data name="commentDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Comentário</value>
+  </data>
+  <data name="statusDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="refPressureDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Referência pressão</value>
+  </data>
+  <data name="realPressureDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Pressão real</value>
+  </data>
+  <data name="creationDateDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Data de criação</value>
+  </data>
+  <data name="lubricantsIDDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>ID lubrificante</value>
+  </data>
+  <data name="roadsIDDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Grupo ID</value>
+  </data>
+  <data name="componentIDDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Máquina/equipamento ID</value>
+  </data>
+  <data name="machineStatusDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Status linha/seção</value>
+  </data>
+  <data name="lastLubricationDateDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Última data de lubrificação</value>
+  </data>
+  <data name="LListe.Text" xml:space="preserve">
+    <value>Lista de componentes/pontos de lub.:</value>
+  </data>
+  <data name="BTransfert.Text" xml:space="preserve">
+    <value>Transferir a rota</value>
+  </data>
+  <data name="grbInfo.Text" xml:space="preserve">
+    <value>Informações da rota</value>
+  </data>
+  <data name="label1.Text" xml:space="preserve">
+    <value>kg</value>
+  </data>
+  <data name="lUnity.Text" xml:space="preserve">
+    <value>cm³</value>
+  </data>
+  <data name="LTempsApp.Text" xml:space="preserve">
+    <value>Tempo aproximado:</value>
+  </data>
+  <data name="LTotNipple.Text" xml:space="preserve">
+    <value>Total de pontos a lubrificar:</value>
+  </data>
+  <data name="LTotalGraisse.Text" xml:space="preserve">
+    <value>Total de graxa a utilizar:</value>
+  </data>
+  <data name="LListePlanif.Text" xml:space="preserve">
+    <value>Listas dos planejamentos:</value>
+  </data>
+  <data name="grbWait.Text" xml:space="preserve">
+    <value>Por favor, aguarde...</value>
+  </data>
+  <data name="gbLegende.Text" xml:space="preserve">
+    <value>Legenda:</value>
+  </data>
+  <data name="LpointRetard.Text" xml:space="preserve">
+    <value>Pontos atrasados:</value>
+  </data>
+  <data name="LPoint.Text" xml:space="preserve">
+    <value>Pontos a realizar:</value>
+  </data>
+  <data name="lGraisseur.Text" xml:space="preserve">
+    <value>Nome do Lubrificador:</value>
+  </data>
+  <data name="lComment.Text" xml:space="preserve">
+    <value>Comentário:</value>
+  </data>
+  <data name="bEnregistrerRapport.Text" xml:space="preserve">
+    <value>Relatório completo</value>
+  </data>
+  <data name="bEnregistrerRapportActionCorr.Text" xml:space="preserve">
+    <value>Ações corretivas relacionadas</value>
+  </data>
+  <data name="LTitle.Text" xml:space="preserve">
+    <value>TRANSFERÊNCIA DE ROTA</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Transferência de dados</value>
+  </data>
+  <data name="grbWait" xml:space="preserve">
+    <value>Por favor, aguarde...</value>
   </data>
 </root>

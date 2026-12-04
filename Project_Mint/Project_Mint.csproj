@@ -56,17 +56,17 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="Microsoft.ReportViewer.Common, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1652.0\lib\net40\Microsoft.ReportViewer.Common.dll</HintPath>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportViewer.Common.10.0.40219.1\lib\Microsoft.ReportViewer.Common.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1652.0\lib\net40\Microsoft.ReportViewer.DataVisualization.dll</HintPath>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportViewer.Common.10.0.40219.1\lib\Microsoft.ReportViewer.DataVisualization.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.ReportViewer.Design, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1652.0\lib\net40\Microsoft.ReportViewer.Design.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1652.0\lib\net40\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportViewer.Common.10.0.40219.1\lib\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.ReportViewer.WebDesign, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1652.0\lib\net40\Microsoft.ReportViewer.WebDesign.dll</HintPath>
@@ -96,6 +96,7 @@
     <Reference Include="System.Design" />
     <Reference Include="System.Management" />
     <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Web.Services, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\..\..\..\..\..\..\..\..\WINDOWS\assembly\GAC_MSIL\System.Web.Services\2.0.0.0__b03f5f7f11d50a3a\System.Web.Services.dll</HintPath>
@@ -111,7 +112,9 @@
     <Reference Include="System.Deployment" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
-    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml">
+      <Private>True</Private>
+    </Reference>
     <Reference Include="ZedGraph, Version=5.2.1.437, Culture=neutral, PublicKeyToken=02a83cbd123fcd60, processorArchitecture=MSIL">
       <HintPath>..\packages\ZedGraph.5.2.1\lib\net35-Client\ZedGraph.dll</HintPath>
     </Reference>
@@ -190,20 +193,15 @@
     <Compile Include="DataReadExcel.Designer.cs">
       <DependentUpon>DataReadExcel.cs</DependentUpon>
     </Compile>
+
     <Compile Include="Data\Adresse.cs" />
     <Compile Include="Data\ComboBoxItem.cs" />
     <Compile Include="Data\DataBaseInfo.cs" />
     <Compile Include="Data\DataTourneeComp.cs" />
     <Compile Include="Data\DataTourneeMach.cs" />
     <Compile Include="Data\DataTourneeNipple.cs" />
-    <Compile Include="Data\Debugging.cs" />
-    <Compile Include="Data\DebuggingDeclarations.cs" />
     <Compile Include="Data\DetailsGraphe.cs" />
-    <Compile Include="Data\DeviceManagement.cs" />
-    <Compile Include="Data\DeviceManagementDeclarations.cs" />
     <Compile Include="Data\Fingerprint.cs" />
-    <Compile Include="Data\Hid.cs" />
-    <Compile Include="Data\HidDeclarations.cs" />
     <Compile Include="Data\Id.cs" />
     <Compile Include="Data\MemoryRegions.cs" />
     <Compile Include="Data\Zone3.cs" />
@@ -255,11 +253,6 @@
       <DependentUpon>Info.cs</DependentUpon>
     </Compile>
     <Compile Include="Licensing.cs" />
-    <Compile Include="Module\DeviceManagement.cs" />
-    <Compile Include="Module\DeviceManagementApi.cs" />
-    <Compile Include="Module\FileIOApi.cs" />
-    <Compile Include="Module\WinUsbDevice.cs" />
-    <Compile Include="Module\WinUsbDeviceApi.cs" />
     <Compile Include="PDM_Visu.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -323,6 +316,10 @@
     <Compile Include="Login.Designer.cs">
       <DependentUpon>Login.cs</DependentUpon>
     </Compile>
+    <Compile Include="NewModuleNetwork.cs" />
+    <Compile Include="NewModuleConnection.cs" />
+    <Compile Include="NewModuleClearUsers.cs" />
+    <Compile Include="NewModuleUserTransfer.cs" />
     <Compile Include="Machinery.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -345,6 +342,7 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <None Include="Resources\login02.jpg" />
     <Content Include="SqlServerTypes\readme.htm" />
     <Content Include="SqlServerTypes\x64\msvcr120.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -366,6 +364,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Analyse.pt.resx">
       <DependentUpon>Analyse.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Analyse.resx">
       <DependentUpon>Analyse.cs</DependentUpon>
@@ -382,6 +381,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Block.pt.resx">
       <DependentUpon>Block.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Block.resx">
       <DependentUpon>Block.cs</DependentUpon>
@@ -422,6 +422,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Calibration.pt.resx">
       <DependentUpon>Calibration.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Calibration.resx">
       <DependentUpon>Calibration.cs</DependentUpon>
@@ -498,6 +499,7 @@
       <DependentUpon>DataReadExcel.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+
     <EmbeddedResource Include="Debug.resx">
       <DependentUpon>Debug.cs</DependentUpon>
     </EmbeddedResource>
@@ -518,6 +520,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FenPrincipal.pt.resx">
       <DependentUpon>FenPrincipal.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="FormLoading.resx">
       <DependentUpon>FormLoading.cs</DependentUpon>
@@ -615,9 +618,11 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportIndex.en.resx">
       <DependentUpon>ReportIndex.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportIndex.fr.resx">
       <DependentUpon>ReportIndex.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Components.en.resx">
       <DependentUpon>Components.cs</DependentUpon>
@@ -688,9 +693,11 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportIndex.pt.resx">
       <DependentUpon>ReportIndex.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportIndex.resx">
       <DependentUpon>ReportIndex.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportingTournee.en.resx">
       <DependentUpon>ReportingTournee.cs</DependentUpon>
@@ -713,13 +720,17 @@
     <EmbeddedResource Include="Reporting\ReportTourneeAction_en.rdlc" />
     <EmbeddedResource Include="Reporting\ReportTourneeAction_fr.rdlc" />
     <EmbeddedResource Include="Reporting\ReportTourneeAction_pt.rdlc" />
+
+
+
+
+    <EmbeddedResource Include="Reporting\ReportTournee_en.rdlc" />
+    <EmbeddedResource Include="Reporting\ReportTournee_fr.rdlc" />
+    <EmbeddedResource Include="Reporting\ReportTournee_pt.rdlc" />
     <EmbeddedResource Include="Reporting\ReportTourneeImport_en.rdlc" />
     <EmbeddedResource Include="Reporting\ReportTourneeImport.rdlc" />
     <EmbeddedResource Include="Reporting\ReportTourneeImport_fr.rdlc" />
     <EmbeddedResource Include="Reporting\ReportTourneeImport_pt.rdlc" />
-    <EmbeddedResource Include="Reporting\ReportTournee_en.rdlc" />
-    <EmbeddedResource Include="Reporting\ReportTournee_fr.rdlc" />
-    <EmbeddedResource Include="Reporting\ReportTournee_pt.rdlc" />
     <EmbeddedResource Include="ReportManuAssociation.en.resx">
       <DependentUpon>ReportManuAssociation.cs</DependentUpon>
     </EmbeddedResource>
@@ -874,6 +885,7 @@
     <Compile Include="ReportingViewAction.Designer.cs">
       <DependentUpon>ReportingViewAction.cs</DependentUpon>
     </Compile>
+
     <Compile Include="ReportManuAssociation.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1084,3 +1096,5 @@
   </Target>
   -->
 </Project>
+
+

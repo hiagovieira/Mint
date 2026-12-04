@@ -1,0 +1,216 @@
+/* Shared connection primitives also used by F2; page presentation is scoped below. */
+.module-connection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.module-connection-grid [hidden]{display:none}
+.module-hint{font-size:.85rem;color:var(--muted,#58776c)}
+.module-connection pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto}
+/* Module workspace: content-width breakpoints prevent narrow operational cards. */
+@media screen{
+#module-page{container-type:inline-size;min-width:0;--module-blue:var(--sli-accent,#087bc1);--module-text:var(--sli-text,#10243a);--module-muted:var(--sli-muted,#64748b);--module-border:var(--sli-border,#dce5ed);--module-card-bg:#fff;--module-card-border:#cad9e8;--module-card-radius:14px;--module-card-shadow:0 4px 12px #0f2d4b14,0 1px 3px #0f2d4b0d}
+#module-page .module-page-hero{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-start;gap:16px;min-height:112px;margin:0 0 18px;padding:22px 24px;overflow:hidden;border:1px solid #deebf3;border-radius:9px;background:linear-gradient(105deg,#edf5fb 0%,#f4f9fc 58%,#e8f2f8 100%)}
+#module-page .module-page-hero:after{content:"";position:absolute;inset:0 0 0 54%;z-index:-1;background:linear-gradient(90deg,#f1f7fb 0%,#f1f7fbc9 35%,#f1f7fb55 100%),url('/assets/industrial-hero.jpg') center 53%/cover no-repeat;opacity:.65}
+#module-page .module-page-icon{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border:1px solid #d0e3ef;border-radius:11px;background:#ffffffb3;color:#2879ae}
+#module-page svg.shell-icon.module-page-icon{display:block;width:52px;height:52px;flex:0 0 52px;padding:11px;stroke-width:1.5}
+#module-page .module-page-copy{min-width:0;max-width:650px}
+#module-page .module-page-copy h1,#module-page .module-page-copy h2{font-size:27px;font-weight:650;line-height:1.2;letter-spacing:-.5px;color:#164b75;margin:0 0 7px}
+#module-page .module-page-copy p{font-size:12px;line-height:1.6;color:#66829a;margin:0;max-width:610px}
+#module-page .module-page-tools{margin-left:auto;align-self:flex-end;flex:0 0 auto;position:relative}
+#module-page .module-page-tools a{display:inline-flex;align-items:center;gap:7px;border:1px solid #c9dde9;border-radius:5px;background:#ffffffd9;color:#386780;font-size:11px;font-weight:600;text-decoration:none;padding:8px 11px;min-height:33px}
+#module-page .module-page-tools a:hover{background:#fff;border-color:#9abfd6;color:#087bc1}
+#module-page .module-page-tools svg.shell-icon{width:15px;height:15px;flex-basis:15px}
+#module-page .module-intro{margin-bottom:18px}
+#module-page .module-connection{position:relative;min-width:0;padding:18px 20px;margin:0 0 20px;border:1px solid var(--module-border);border-radius:8px;background:#fff;box-shadow:0 2px 8px #0d2c4805}
+#module-page .module-connection legend{padding:0 6px;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:#1a496d}
+#module-page .module-connection>legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0;border:0}
+#module-page .module-connection-heading{display:flex;align-items:center;justify-content:flex-start;gap:9px;margin:0 0 16px}
+#module-page .module-connection-heading h2,#module-page .module-connection-heading strong{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650;color:#1b4a6d;margin:0}
+#module-page .module-connection-heading svg.shell-icon{width:18px;height:18px;flex:0 0 18px;color:#3889b9}
+#module-page .module-connection-heading>.module-connection-status{margin-left:auto}
+#module-page .module-connection-status{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-height:24px;border-radius:20px;padding:4px 9px;background:#f1f5f8;color:#71879a;font-size:10px;font-weight:600;white-space:nowrap}
+#module-page .module-connection-status:before{content:"";width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#9aa9b5}
+#module-page .module-connection-status[data-state=connected]{background:#eaf8f0;color:#278153}
+#module-page .module-connection-status[data-state=connected]:before{background:#20a363}
+#module-page .module-connection-status[data-state=checking]{background:#eaf5fc;color:#197cb5}
+#module-page .module-connection-status[data-state=checking]:before{background:#168dc8}
+#module-page .module-connection-status[data-state=error],#module-page .module-connection-status[data-state=disconnected]{background:#fff0ee;color:#b75648}
+#module-page .module-connection-status[data-state=error]:before,#module-page .module-connection-status[data-state=disconnected]:before{background:#d66d5c}
+#module-page .module-connection-status[data-state=modified]{background:#fff7e8;color:#9c783d}
+#module-page .module-connection-status[data-state=modified]:before{background:#e6a43b}
+#module-page .module-connection-fields{display:block;min-width:0}
+#module-page .module-connection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:13px 16px;align-items:start}
+#module-page .module-connection .config-field{display:flex;flex-direction:column;gap:6px;margin:0;min-width:0;font-size:11px;color:#6b8092;font-weight:500}
+#module-page .module-connection .config-field :is(input,select){height:35px;min-height:35px;padding:7px 10px;font-size:12px;background-color:#fff;border-color:#ccdae5}
+#module-page .module-connection-tools,#module-page .module-connection .config-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;margin:13px 0 0;padding:0;border:0}
+#module-page .module-connection-tools button,#module-page .module-connection .config-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:33px;padding:7px 12px;margin:0;border:1px solid #cbdde9;border-radius:5px;background:#fff;color:#46718f;font-size:11px;font-weight:600;white-space:normal}
+#module-page .module-connection-tools button:hover,#module-page .module-connection .config-actions button:hover{background:#eef7fc;border-color:#a4c5db}
+#module-page .module-connection-tools button.module-action-primary,#module-page .module-connection .config-actions button.module-action-primary{background:#087bc1;border-color:#087bc1;color:#fff}
+#module-page .module-connection-tools button.module-action-success,#module-page .module-connection .config-actions button.module-action-success{background:#19a477;border-color:#19a477;color:#fff}
+#module-page .module-connection-tools button.module-action-success:hover,#module-page .module-connection .config-actions button.module-action-success:hover{background:#168e68;border-color:#168e68}
+#module-page .module-connection-tools svg.shell-icon{width:15px;height:15px;flex-basis:15px}
+#module-page .module-connection-hint,#module-page .module-connection>.module-hint{display:flex;align-items:flex-start;gap:8px;line-height:1.55;background:#edf6fc;border:1px solid #e1eef7;border-radius:5px;color:#6b8ba2;font-size:11px;font-weight:400;padding:9px 11px;margin:13px 0 0}
+#module-page .module-connection-hint svg.shell-icon{flex:0 0 15px;width:15px;height:15px;margin-top:1px;color:#5395bc}
+#module-page .module-connection-feedback{white-space:pre-line;overflow-wrap:anywhere;font-size:11px;color:#537086;margin:10px 0 0}
+#module-page .module-connection-feedback:empty{display:none}
+#module-page .module-connection-feedback[data-state=error]{color:#b4483a}
+#module-page .module-connection-feedback[data-state=connected]{color:#218153}
+#module-page .module-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;margin:0;grid-template-areas:'transfer' 'download' 'cleanup' 'inspect' 'firmware'}
+#module-page .module-grid[data-reports-only=true]{grid-template-columns:minmax(0,1fr);grid-template-areas:'reports'}
+#module-page .module-card{--operation-color:#087bc1;--operation-bg:#e0effc;container-type:inline-size;min-width:0;height:auto;margin:0;padding:0;background:var(--module-card-bg);border:1px solid var(--module-card-border);border-radius:var(--module-card-radius);box-shadow:var(--module-card-shadow);overflow:hidden}
+#module-page .module-card[hidden]{display:none}
+#module-page .module-grid>.module-card:is([data-operation=transfer],[data-operation=download],[data-operation=cleanup]){align-self:stretch;display:flex;flex-direction:column}
+#module-page .module-grid>.module-card:is([data-operation=transfer],[data-operation=download],[data-operation=cleanup])>.module-card-body{flex:1}
+#module-page .module-grid>.module-card:is([data-operation=transfer],[data-operation=download],[data-operation=cleanup])>.module-card-body>:is(.module-card-actions,button){margin-top:auto}
+#module-page .module-grid>.module-card[hidden]{display:none}
+#module-page .module-card[data-operation=transfer]{grid-area:transfer}
+#module-page .module-card[data-operation=download]{grid-area:download;--operation-color:#16a34a;--operation-bg:#ddf4e8}
+#module-page .module-card[data-operation=inspect]{grid-area:inspect;--operation-color:#2563eb;--operation-bg:#e5eefc}
+#module-page .module-card[data-operation=cleanup]{grid-area:cleanup;--operation-color:#dc2626;--operation-bg:#fde8e8}
+#module-page .module-card[data-operation=reports]{grid-area:reports;--operation-color:#0284c7;--operation-bg:#e0f2fe}
+#module-page .module-card[data-operation=firmware]{grid-area:firmware;--operation-color:#d97706;--operation-bg:#fff3dd}
+#module-page .module-operation-heading{display:flex;align-items:center;justify-content:flex-start;gap:10px;box-sizing:border-box;min-height:50px;margin:0;padding:9px 14px;border-left:4px solid var(--operation-color);border-bottom:1px solid #0f2d4b0f;background:var(--operation-bg)}
+#module-page .module-operation-icon{display:block;flex:0 0 30px;width:30px;height:30px;padding:4px;box-sizing:border-box;border-radius:8px;background:#ffffffd9;color:var(--operation-color);border:1px solid #ffffffb3}
+#module-page svg.shell-icon.module-operation-icon{width:30px;height:30px;flex:0 0 30px;stroke-width:1.7}
+#module-page .module-operation-heading h2{font-size:16px;font-weight:700;line-height:1.35;color:#173f60;margin:0;overflow-wrap:anywhere}
+#module-page .module-card-body{padding:16px;min-width:0;display:flex;flex-direction:column;gap:12px}
+#module-page .module-card-body>p{margin:0;color:#536c82;font-size:12px;line-height:1.5}
+#module-page .module-card .config-field{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0;font-size:12px;font-weight:600;color:#45627b;margin:0}
+#module-page .module-card .config-field[hidden]{display:none}
+#module-page .module-card .config-field :is(input:not([type=checkbox]):not([type=radio]),select),#module-page .module-card input[type=search]{box-sizing:border-box;width:100%;min-width:0;height:36px;min-height:36px;font-size:12px;line-height:1.3;border:1px solid #c5d7e6;border-radius:7px;padding:7px 10px;background-color:#fff;color:#254963;margin:0}
+#module-page .module-card textarea{min-height:70px}
+#module-page .module-card input[type=file]{max-width:100%;height:auto!important;min-height:42px!important;padding:6px!important;background:#f5f9fd!important;border:1px dashed #b4cde1!important;font-size:11px!important}
+#module-page .module-card input[type=file]::file-selector-button{border:1px solid #c5d7e6;border-radius:5px;background:#fff;color:#2f6083;padding:6px 8px;margin-right:7px;font:inherit;cursor:pointer}
+#module-page .module-card .module-hint{font-size:12px;line-height:1.5;color:#62798d;margin:0}
+#module-page .module-card-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+#module-page .module-card button.module-action{display:flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;width:100%;min-width:0;min-height:36px;height:auto;margin:0;padding:8px;border:1px solid #c6d8e8;border-radius:7px;background:#fff;color:#285c80;font-size:12px;font-weight:600;line-height:1.35;white-space:normal;text-align:center;cursor:pointer}
+#module-page .module-card button.module-action:hover{background:#f0f7fc;border-color:#8eb9d8}
+#module-page .module-card button.module-action-primary{background:#087bc1;border-color:#087bc1;color:#fff}
+#module-page .module-card button.module-action-primary:hover{background:#076ba8;border-color:#076ba8}
+#module-page .module-card button.module-action-success{background:#16a34a;border-color:#16a34a;color:#fff}
+#module-page .module-card button.module-action-success:hover{background:#12843c;border-color:#12843c}
+#module-page .module-card button.module-action-danger{background:#fff7f7;border-color:#f1c9c9;color:#b52323}
+#module-page .module-card button.module-action-danger:hover{background:#fde8e8;border-color:#e8aaaa}
+#module-page .module-card button.module-action-warning{background:#fff9ed;border-color:#efd4a5;color:#925c0b}
+#module-page .module-card button:disabled{background:#f1f4f7;border-color:#d9e1e8;color:#8695a3;opacity:1;cursor:not-allowed;filter:none;box-shadow:none}
+#module-page .module-action svg.shell-icon{width:16px;height:16px;flex:0 0 16px}
+#module-page .module-card .config-fieldset{margin:0;padding:0;border:0;background:transparent;min-width:0}
+#module-page .module-card .config-fieldset legend{font-size:12px;font-weight:600;padding:0;margin:0 0 10px;color:#916621}
+#module-page .module-maintenance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#module-page .module-maintenance>legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:-1px;padding:0;border:0}
+#module-page .module-card .module-maintenance>p{grid-column:1/-1;font-size:12px;line-height:1.5;margin:0}
+#module-page .module-card p.module-firmware-hint{padding:10px 12px;border:1px solid #eedbb8;border-left:3px solid #d97706;border-radius:7px;background:#fffbf3;color:#795d2d}
+#module-page .module-card p.module-maintenance-availability{padding:8px 10px;border:1px solid #dce7f1;border-radius:7px;background:#f3f8fd;color:#536e86}
+#module-page .module-maintenance-availability:empty,#module-page .module-maintenance-feedback:empty{display:none}
+#module-page .module-maintenance-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;margin:0;border:0}
+#module-page .module-point-list{max-height:180px;overflow:auto;border:1px solid #dbe6ef;border-radius:7px;background:#f8fbfd;scrollbar-width:thin;margin:0}
+#module-page .module-point-list:empty{display:none}
+#module-page .module-point-list label{display:flex;align-items:flex-start;gap:8px;padding:8px;font-size:12px;font-weight:400;border-bottom:1px solid #e5edf4;color:#3c5e78}
+#module-page .module-point-list label:last-child{border-bottom:0}
+#module-page .module-point-list input{width:15px;height:15px;min-height:0;flex:0 0 15px;margin:1px 0 0;accent-color:#087bc1}
+#module-page .module-card[data-operation=reports] .module-card-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,1fr);align-items:start;column-gap:20px}
+#module-page .module-card[data-operation=reports] .module-card-body>p,#module-page .module-card[data-operation=reports] .module-card-body>.config-field{grid-column:1}
+#module-page .module-card[data-operation=reports] .module-card-actions{grid-column:2;grid-row:1/span 3}
+#module-page .module-card[data-operation=reports] .module-card-actions>button:first-child{grid-column:1/-1}
+#module-page .module-card[data-operation=inspect] .module-card-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,1fr);align-items:center;gap:16px}
+@container(min-width:340px){#module-page .module-card:not(.module-transfer-dialog) .config-field:not(.module-firmware-upload):not(.module-firmware-confirmation){display:grid;grid-template-columns:minmax(105px,.8fr) minmax(0,1.4fr);align-items:center;gap:12px}}
+@container(max-width:520px){#module-page .module-card[data-operation=reports] .module-card-body,#module-page .module-card[data-operation=inspect] .module-card-body{display:flex;flex-direction:column;align-items:stretch}#module-page .module-maintenance{grid-template-columns:minmax(0,1fr)}}
+@container(max-width:300px){#module-page .module-card-actions,#module-page .module-maintenance-actions{grid-template-columns:minmax(0,1fr)}}
+#module-page .module-result{min-width:0;margin-top:20px}
+#module-page .module-result:empty{display:none}
+#module-page .module-result>h2{font-size:17px;color:#245374;margin-bottom:13px}
+#module-page .module-result pre,#module-page .module-connection pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;background:#f5f9fc;border:1px solid var(--module-border);border-radius:6px;padding:13px;color:#4a6c84;font-size:11px;line-height:1.6}
+#module-page .module-result>[role=alert]{padding:10px 13px;border:1px solid #edcfca;border-radius:5px;background:#fff5f2;color:#b24c3e;font-size:12px}
+#module-page .module-result .table-wrap,#module-page .module-report .table-wrap{max-width:100%;overflow:auto;border:1px solid var(--module-border);border-radius:6px;background:#fff}
+#module-page .module-report{min-width:0;margin-top:20px;padding:18px;border:1px solid var(--module-border);border-radius:8px;background:#fff}
+#module-page .module-report h2{font-size:18px;color:#245374}
+#module-page .module-report p{font-size:12px;color:#698297}
+#module-page :is(button,a,input,select,textarea):focus-visible{outline:2px solid #087bc1;outline-offset:3px}
+@container(min-width:660px){#module-page .module-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:'transfer download' 'inspect cleanup' 'firmware firmware'}}
+@container(min-width:1100px){#module-page .module-grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:'transfer transfer download download cleanup cleanup' 'inspect inspect firmware firmware firmware firmware'}}
+
+@container(min-width:1250px){#module-page .module-connection{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,auto);column-gap:22px}#module-page .module-connection-heading{grid-column:1/-1}#module-page .module-connection-fields{grid-column:1}#module-page .module-connection-tools{grid-column:2;align-self:end;max-width:410px;margin-top:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#module-page .module-connection-hint,#module-page .module-connection-feedback{grid-column:1/-1}}
+@container(max-width:750px){#module-page .module-page-hero{padding:18px;gap:12px;flex-wrap:wrap}#module-page .module-page-icon{width:43px;height:43px;flex-basis:43px}#module-page .module-page-copy{flex:1;min-width:180px}#module-page .module-page-copy h1,#module-page .module-page-copy h2{font-size:24px}#module-page .module-page-tools{margin-left:55px;align-self:auto}#module-page .module-page-hero:after{left:25%;opacity:.35}#module-page .module-connection{padding:15px}#module-page .module-connection-heading{flex-wrap:wrap;gap:9px}#module-page .module-connection-tools,#module-page .module-connection .config-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch}#module-page .module-connection-tools button{width:100%}}
+@container(max-width:430px){#module-page .module-page-tools{margin-left:0}#module-page .module-page-hero:after{display:none}#module-page .module-connection-fields,#module-page .module-connection-grid{grid-template-columns:minmax(0,1fr)}}
+@supports not (container-type:inline-size){#module-page .module-grid{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));grid-template-areas:none}#module-page .module-grid>.module-card{grid-area:auto}}
+@container(max-width:750px){#module-page svg.shell-icon.module-page-icon{width:43px;height:43px;flex-basis:43px;padding:8px}}
+}
+/* Print only the reviewed execution report, not menus or pending forms. */
+@media print {
+ body.module-report-print{background:#fff;color:#111;font-size:10pt}
+ body.module-report-print #workspace{display:block!important}
+ body.module-report-print #workspace>aside,body.module-report-print #login-screen,
+ body.module-report-print main>:not(#module-page),body.module-report-print #module-page>:not(.module-report){display:none!important}
+ body.module-report-print main{margin:0;padding:0;max-width:none;width:100%}
+ body.module-report-print #module-page,body.module-report-print .module-report{display:block!important;position:static;max-width:none}
+ body.module-report-print .table-wrap{overflow:visible;max-height:none;border:0}
+ body.module-report-print table{width:100%;font-size:9pt;border-collapse:collapse}
+ body.module-report-print th,body.module-report-print td{padding:5px;border:1px solid #aaa;white-space:normal;overflow-wrap:anywhere;color:#111}
+ body.module-report-print thead{display:table-header-group}
+ body.module-report-print tr{break-inside:avoid}
+}
+
+/* Empty downloads are acknowledged in the center, not rendered as an empty report. */
+dialog.module-empty-dialog{position:fixed;inset:0;margin:auto;width:min(460px,calc(100vw - 32px));max-width:460px;max-height:calc(100dvh - 32px);overflow:auto;padding:30px;border:1px solid #cfe1ed;border-radius:16px;background:#fff;color:#173b57;box-shadow:0 24px 80px #082e4d38;text-align:center}
+dialog.module-empty-dialog::backdrop{background:#102d4566;backdrop-filter:blur(3px)}
+dialog.module-empty-dialog .module-empty-icon{display:block;width:44px;height:44px;margin:0 auto 15px;color:#009d77}
+dialog.module-empty-dialog h2{margin:0 0 12px;font-size:21px}
+dialog.module-empty-dialog p{line-height:1.6;font-size:14px}
+dialog.module-empty-dialog button{min-width:120px;margin-top:14px;padding:10px 22px;border:0;border-radius:7px;background:#087bc1;color:#fff;font-weight:600;cursor:pointer}
+
+.module-device-notice{position:fixed;z-index:10020;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:16px;width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;padding:36px 32px;border:1px solid #a9d6c8;border-top:6px solid #11a479;border-radius:20px;background:#fff;box-shadow:0 24px 100px #12344a55;color:#174c42;text-align:center}
+.module-device-notice::before{content:'\2713';display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#e5f7ef;color:#129568;font-size:42px;font-weight:700;line-height:1}
+.module-device-notice strong{font-size:clamp(23px,3vw,30px);line-height:1.3;overflow-wrap:anywhere}
+.module-device-notice span{font-size:16px;color:#617b87;line-height:1.5}
+.module-device-notice button{justify-self:center;min-width:160px;min-height:46px;margin-top:6px;padding:12px 24px;border:1px solid #087bc1;border-radius:9px;background:#087bc1;color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+.module-device-notice button:hover{background:#066ba9}.module-device-notice button:focus-visible{outline:3px solid #0a7ec7;outline-offset:4px}
+.module-device-notice[data-state=disconnected]{border-color:#e4c796;border-top-color:#d59733;color:#86601f}
+.module-device-notice[data-state=disconnected]::before{content:'!';background:#fff4df;color:#b97b19}
+@media(max-width:480px){.module-device-notice{padding:26px 20px;gap:14px}.module-device-notice::before{width:60px;height:60px;font-size:34px}}
+
+/* Dedicated transfer workspace follows TransfertData: date/planning + point grid. */
+#module-page dialog.module-transfer-dialog{position:fixed;inset:0;margin:auto;width:min(1440px,calc(100vw - 40px));max-width:none;height:min(850px,calc(100dvh - 40px));max-height:calc(100dvh - 40px);padding:0;overflow:auto;background:#fff;border:1px solid #bfd4e5;box-shadow:0 24px 90px #12344a55;border-radius:14px;color:#21465f;container-type:normal}
+#module-page dialog.module-transfer-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+#module-page dialog.module-transfer-dialog:not([open]){display:none}
+#module-page dialog.module-transfer-dialog::backdrop{background:#102c4566;backdrop-filter:blur(2px)}
+#module-page .module-transfer-dialog>.module-operation-heading{flex:0 0 auto;position:relative;top:0;z-index:2;justify-content:space-between;gap:20px;background:#e0effc}
+#module-page .module-transfer-dialog>.module-operation-heading button{flex-shrink:0;min-height:36px;padding:7px 14px;border:1px solid #a8c8df;border-radius:7px;background:#fff;color:#235e86;font-size:12px;font-weight:600}
+#module-page .module-transfer-workspace{display:grid;grid-template-columns:280px minmax(0,1fr);flex:1 1 auto;min-height:0;min-width:0;width:100%;align-items:start;overflow:auto}
+#module-page .module-transfer-context{position:static;inset:auto;width:auto;max-width:none;z-index:auto;color:inherit;margin:0;display:flex;flex-direction:column;gap:16px;padding:20px;background:#f5f9fc;border-right:1px solid #d8e5ef;min-width:0;align-self:stretch}
+#module-page .module-transfer-context .config-field{display:flex;flex-direction:column;gap:7px}
+#module-page .module-transfer-context .config-field[hidden],#module-page .module-transfer-context [hidden]{display:none}
+#module-page .module-transfer-context .module-plan-comment{padding:10px;border-left:3px solid #087bc1;background:#eaf4fb;font-size:12px;line-height:1.5;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#module-page .module-transfer-points{position:relative;width:100%;max-width:100%;display:flex;flex-direction:column;gap:12px;min-width:0;padding:20px}
+#module-page .module-transfer-selection{display:flex;flex-wrap:wrap;gap:8px}
+#module-page .module-transfer-selection button{width:auto}
+#module-page .module-transfer-points>p{margin:0;font-size:12px;line-height:1.6}
+#module-page .module-transfer-totals{padding:12px;border:1px solid #c6dce9;border-radius:8px;background:#edf7fc;color:#1c567a;font-weight:600}
+#module-page .module-point-list.module-transfer-table{max-height:440px;overflow:auto;min-width:0;width:100%;background:#fff}
+#module-page .module-transfer-table table{border-collapse:collapse;width:max-content;min-width:100%;font-size:12px}
+#module-page .module-transfer-table th{position:sticky;top:0;background:#eaf3fa;color:#244b69;z-index:1;text-align:left}
+#module-page .module-transfer-table :is(th,td){padding:9px 10px;border-bottom:1px solid #e1ebf2;white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis}
+#module-page .module-transfer-table tbody tr:hover{background:#f0f8fd}
+#module-page .module-transfer-feedback{min-width:0;overflow-wrap:anywhere;font-size:12px}
+#module-page .module-transfer-feedback:empty{display:none}
+#module-page .module-transfer-feedback pre{max-height:240px;overflow:auto;white-space:pre-wrap;background:#f5f9fc;padding:12px;border-radius:7px}
+#module-page .module-transfer-feedback .config-error{padding:12px;background:#fff2ef;border:1px solid #edcec6;border-radius:7px}
+#module-page .module-grid>.module-transfer-dialog .module-card-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:850px){#module-page dialog.module-transfer-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px);height:calc(100dvh - 20px)}#module-page .module-transfer-workspace{grid-template-columns:minmax(0,1fr)}#module-page .module-transfer-context{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-right:0;border-bottom:1px solid #d8e5ef;padding:14px}#module-page .module-transfer-points{padding:14px}}
+@media(max-width:480px){#module-page .module-transfer-context{display:flex}#module-page .module-transfer-dialog>.module-operation-heading{flex-wrap:wrap}#module-page .module-grid>.module-transfer-dialog .module-card-actions{grid-template-columns:minmax(0,1fr)}}
+
+/* Actual SQL planning dates, including multiple schedules on a single day. */
+#module-page .module-planning-calendar{min-width:0;padding:10px;border:1px solid #c9dce9;border-radius:10px;background:#fff}
+#module-page .module-calendar-heading{display:grid;grid-template-columns:28px minmax(0,1fr) 28px;align-items:center;gap:4px;margin-bottom:10px}
+#module-page .module-calendar-heading strong{font-size:13px;color:#234d6d;text-align:center;text-transform:capitalize}
+#module-page .module-calendar-weekdays,#module-page .module-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+#module-page .module-calendar-weekdays{margin-bottom:4px;color:#647b8d;font-size:11px;font-weight:600;text-align:center}
+#module-page .module-planning-calendar button{position:relative;display:grid;place-items:center;box-sizing:border-box;min-width:0;min-height:29px;width:100%;padding:3px 0;margin:0;border:1px solid transparent;border-radius:6px;background:#fff;color:#305974;font-size:12px;font-weight:500;line-height:1.2;cursor:pointer;box-shadow:none}
+#module-page .module-planning-calendar button:hover{background:#edf5fc;border-color:#a6cbe3}
+#module-page .module-planning-calendar button.module-calendar-navigation{font-size:20px;color:#1e648f;background:#f0f6fa}
+#module-page .module-calendar-day[data-outside=true]{color:#9aaab6}
+#module-page .module-calendar-day:not([data-plannings="0"]){background:#def2e8;border-color:#b4dbc9;color:#126446;font-weight:750}
+#module-page .module-calendar-day[aria-current=date]{box-shadow:inset 0 0 0 1px #4286b2}
+#module-page .module-calendar-day[aria-pressed=true]{background:#087bc1;border-color:#087bc1;color:#fff}
+#module-page .module-calendar-mark{position:absolute;bottom:2px;left:calc(50% - 2px);width:4px;height:4px;background:currentColor;border-radius:50%}
+#module-page .module-calendar-footer{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px}
+#module-page .module-calendar-footer small{font-size:10px;color:#197c56}
+#module-page .module-calendar-footer button{width:auto;min-width:40px;padding:3px 7px;font-size:11px}
+#module-page .module-planning-calendar button:focus-visible{outline:2px solid #087bc1;outline-offset:2px;z-index:1}
+#module-page .module-transfer-context input[name=planningDate]::-webkit-calendar-picker-indicator{display:none}

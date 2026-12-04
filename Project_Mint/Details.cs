@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -14,7 +14,7 @@ namespace Project_Mint
         public Details(string _Title,string _Liste)
         {
             InitializeComponent();
-            LTitre.Text = "Détails pour " + _Title;
+            LTitre.Text = Project_Mint.Data.UiTranslation.Text("D�tails pour ", "Detalhes de ") + _Title;
             string[] split = null;
             split = _Liste.Split(';');
             foreach (string str in split)
@@ -24,3 +24,4 @@ namespace Project_Mint
         }
     }
 }
+

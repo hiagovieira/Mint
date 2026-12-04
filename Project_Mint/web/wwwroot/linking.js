@@ -1,0 +1,46 @@
+'use strict';
+window.mintLinking=(()=>{
+  let generation=0,dispose=()=>{};
+  function clear(){generation++;dispose();dispose=()=>{};}
+  async function open(host,current){
+    clear();const gen=generation,source=state.source,alive=()=>gen===generation&&current()&&state.source===source;
+    const rights=['PlanConsult','MachConsult','CompConsult','NippleConsult','ModLoadData'];
+    if(state.session?.mode==='legado'&&!rights.every(r=>state.session.permissions?.includes(r))){host.append(node('p','Seu perfil não permite configurar a vinculação e coleta dos módulos.','config-message config-error'));return;}
+    const actor=state.session?.login||state.session?.username||'local';
+    const root=node('div',undefined,'linking-settings'),status=node('p',undefined,'config-message');status.setAttribute('role','status');host.append(root);
+    function card(title,description){const c=node('section',undefined,'linking-card');c.append(node('h3',title),node('p',description));root.append(c);return c;}
+    function field(parent,title,input){const label=node('label',title);label.append(input);parent.append(label);return input;}
+    function button(parent,title,fn,cls='quiet'){const b=node('button',title,cls);b.type='button';b.addEventListener('click',fn);parent.append(b);return b;}
+    function option(select,value,text){const o=node('option',text);o.value=String(value);select.append(o);}
+    const assignment=card('Área, módulo e rota','Defina aqui o planejamento atribuído ao módulo. Isso não envia carga nem altera a placa.');
+    const area=field(assignment,'Área',node('select')),module=field(assignment,'Módulo cadastrado',node('select')),planning=field(assignment,'Planejamento',node('select')),routes=field(assignment,'Rotas já atribuídas',node('select'));
+    const assignmentActions=node('div',undefined,'linking-actions');assignment.append(assignmentActions);
+    const connection=card('Conexão com o módulo','O IP é salvo no servidor e carregado no telefone vinculado. O celular sempre consulta pela própria rede local.');
+    const ip=field(connection,'IP Wi-Fi do módulo',node('input'));ip.type='text';ip.placeholder='Ex.: 192.168.25.33';ip.inputMode='decimal';
+    const mode=field(connection,'Origem da coleta no computador',node('select'));option(mode,'browser','Navegador deste dispositivo (Wi-Fi)');option(mode,'server','Servidor local de teste (conexão salva no F8)');
+    const connectionActions=node('div',undefined,'linking-actions'),testHost=node('div');connection.append(connectionActions,testHost);
+    const enrollment=card('Vínculo do telefone','Gere o número no computador e informe no primeiro login do celular, junto com usuário e senha. Use o mesmo endereço HTTPS nos dois dispositivos.');
+    const phoneStatus=node('p',undefined,'linking-phone-status'),code=field(enrollment,'Número vinculador',node('input'));code.readOnly=true;code.inputMode='numeric';code.placeholder='Clique em Gerar vínculo';code.setAttribute('aria-label','Número vinculador');
+    const expires=node('p',undefined,'config-message'),enrollmentActions=node('div',undefined,'linking-actions');enrollment.append(phoneStatus,expires,enrollmentActions);
+    enrollment.append(node('p','Uso único, válido por 10 minutos. O vínculo permanece neste navegador do celular e vale para novas rotas do mesmo módulo e área. A autorização de localização é separada.'));
+    const go=node('a','Abrir Rota em campo','linking-open-route');root.append(status,go);
+    let data=null,run=null,busy=false,selection=0,frame=null;
+    const own=()=>run?.actor===actor;
+    function draw(){const disabled=busy||!run||!own();save.disabled=test.disabled=generate.disabled=revoke.disabled=disabled;generate.disabled||=Boolean(run?.phoneRegistration?.linked);revoke.disabled||=!run?.phoneRegistration?.linked;assign.disabled=busy||!Number(area.value)||!Number(module.value)||!Number(planning.value);openRoute.disabled=busy||!routes.value;ip.disabled=mode.disabled=disabled;go.hidden=!run;go.href=run?'#tracking/'+run.id:'#tracking';phoneStatus.textContent=run?.phoneRegistration?.linked?'Telefone vinculado: '+run.phoneRegistration.name+' · '+run.phoneRegistration.areaName:run?'Nenhum telefone vinculado a este módulo.':'Selecione uma rota atribuída ou atribua um planejamento.';if(run&&!own())status.textContent='Somente o operador que atribuiu esta rota pode alterar o vínculo.';}
+    async function perform(fn){if(busy||!alive())return;busy=true;draw();try{await fn();}catch(e){if(alive())status.textContent=e.message;}finally{busy=false;if(alive())draw();}}
+    async function load(id){const seq=++selection;run=null;code.value='';expires.textContent='';status.textContent='Carregando vínculo…';frame?.remove();frame=null;draw();const result=await api('/tracking/run/'+encodeURIComponent(id));if(!alive()||seq!==selection)return;run=result;area.value=String(run.areaId);module.value=String(run.moduleId);planning.value=String(run.planningId);routes.value=run.id;ip.value=run.connectionSettings?.moduleIp||'';mode.value=run.connectionSettings?.mode||'server';status.textContent='';draw();}
+    function routeOptions(){run=null;selection++;code.value='';expires.textContent='';status.textContent='';testHost.replaceChildren();frame=null;routes.replaceChildren();for(const r of data.runs.filter(r=>(!area.value||String(r.areaId)===area.value)&&(!module.value||String(r.moduleId)===module.value)))option(routes,r.id,r.name+' · '+r.serial);routes.value=routes.children[0]?.value||'';draw();}
+    const openRoute=button(assignmentActions,'Carregar vínculo',()=>perform(()=>load(routes.value)));
+    const assign=button(assignmentActions,'Atribuir planejamento à rota',()=>perform(async()=>{const created=await api('/tracking/start','POST',{areaId:Number(area.value),moduleId:Number(module.value),planningId:Number(planning.value)});if(!alive())return;data.runs.unshift(created);option(routes,created.id,created.name+' · '+created.serial);await load(created.id);status.textContent='Planejamento atribuído. Configure a conexão e gere o vínculo para o telefone.';}),'');
+    const save=button(connectionActions,'Salvar conexão',()=>perform(async()=>{const id=run.id;const result=await api('/tracking/run/'+id+'/connection','POST',{moduleIp:ip.value.trim(),mode:mode.value});if(alive()&&run?.id===id){run.connectionSettings=result;status.textContent='Conexão salva. O telefone carregará este IP ao abrir a rota.';}}),'');
+    const test=button(connectionActions,'Testar conexão neste dispositivo',()=>{if(!window.mintTracking.validIp(ip.value)){status.textContent='Informe um IP privado válido.';return;}frame?.remove();frame=node('iframe');frame.title='Teste do módulo';frame.src='/api/tracking/collector?ip='+encodeURIComponent(ip.value.trim())+'&action=test&autostart=1';testHost.replaceChildren(frame);status.textContent='Testando pela rede deste dispositivo. O computador não testa a rede do telefone.';});
+    const generate=button(enrollmentActions,'Gerar vínculo',()=>perform(async()=>{const id=run.id,result=await api('/tracking/run/'+id+'/phone-code','POST',{});if(!alive()||run?.id!==id)return;code.value=result.code;expires.textContent='Válido até '+new Date(result.expiresAt).toLocaleTimeString('pt-BR')+'. Digite no login do celular.';}),'');
+    button(enrollmentActions,'Copiar número',async()=>{if(!code.value)return;try{await navigator.clipboard.writeText(code.value);status.textContent='Número copiado.';}catch{code.focus?.();code.select?.();status.textContent='Selecione e copie o número.';}});
+    const revoke=button(enrollmentActions,'Desvincular telefone',()=>{if(!confirm('Desvincular o telefone e interromper o compartilhamento deste módulo?'))return;perform(async()=>{const id=run.id;await api('/tracking/run/'+id+'/phone-revoke','POST',{});if(alive()&&run?.id===id){run.phoneRegistration=null;code.value='';expires.textContent='';status.textContent='Telefone desvinculado. Os registros foram preservados.';}});});
+    const receive=e=>{if(!alive()||!frame||e.source!==frame.contentWindow||e.origin!==location.origin||e.data?.channel!=='sli-tracking')return;if(e.data.type==='identity')status.textContent=String(e.data.serial)===String(run?.serial)?'Módulo '+e.data.serial+' conectado neste dispositivo.':'Módulo diferente do atribuído. Confira o IP e a série.';else if(e.data.type==='error')status.textContent=e.data.message;};
+    window.addEventListener('message',receive);dispose=()=>{selection++;window.removeEventListener('message',receive);frame?.remove();};
+    area.addEventListener('change',routeOptions);module.addEventListener('change',routeOptions);planning.addEventListener('change',draw);routes.addEventListener('change',()=>{selection++;run=null;code.value='';expires.textContent='';draw();});
+    draw();try{data=await api('/tracking/bootstrap');if(!alive())return;option(area,'','Selecione a área');for(const a of data.areas||[])option(area,a.id,a.name);for(const m of data.modules||[])option(module,m.id,m.name+' · '+m.serial);for(const p of data.planning||[])option(planning,p.id,(p.date||'')+' · '+p.name);for(const r of data.runs||[])option(routes,r.id,(r.areaName||'Área')+' · '+r.name+' · '+r.serial);if(data.runs.length)await load(data.runs[0].id);else{if(data.areas?.length===1)area.value=String(data.areas[0].id);draw();}}catch(e){if(alive())status.textContent=e.message;}
+  }
+  return {open,clear};
+})();

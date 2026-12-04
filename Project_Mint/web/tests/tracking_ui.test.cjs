@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const ctx={window:{},state:{session:{mode:'legado',permissions:['PlanConsult','MachConsult','CompConsult','NippleConsult']}}};
+vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../wwwroot/tracking.js'),'utf8'),ctx);
+const ui=ctx.window.mintTracking;
+assert(ui.allowed());ctx.state.session.permissions.pop();assert(!ui.allowed());
+for(const ip of ['192.168.25.33','10.1.2.3','172.16.2.3'])assert(ui.validIp(ip));
+for(const ip of ['8.8.8.8','127.0.0.1','192.168.1.255','192.168.1.0','192.168.1.999','localhost','192.168.1.1/evil','172.32.1.2'])assert(!ui.validIp(ip));
+const run={points:[{pointId:1,equipmentId:1,name:'A'},{pointId:2,equipmentId:1,name:'B'},{pointId:3,equipmentId:2,name:'C'}],events:[]};
+assert(ui.summary(run).every(e=>e.status==='pending'));
+run.events.push({pointId:1,status:'done'});assert.equal(ui.summary(run)[0].status,'partial');
+run.events.push({pointId:null,status:'unmatched'});assert.equal(ui.summary(run)[1].status,'pending');
+run.events.push({pointId:2,status:'done'});assert.equal(ui.summary(run)[0].status,'done');
+run.events.push({pointId:1,status:'issue'});assert.equal(ui.summary(run)[0].status,'issue','Latest occurrence cannot be hidden behind previous success');
+assert(ui.canOpen('tracking'));assert(ui.canOpen('tracking/abc'));assert(!ui.canOpen('module'));
+const source=fs.readFileSync(path.join(__dirname,'../wwwroot/tracking-collector.js'),'utf8');
+assert(source.includes('credentials:\'omit\''));assert(source.includes('redirect:\'error\''));assert(!source.includes('no-cors'));assert(source.includes('rpc.api')&&source.includes("method:'get',params:['NS_IOT']"),'Only the documented identity read is allowed');assert(!/clear(?:Routes|Plant|Users)|command\?/.test(source));
+console.log('PASS: tracking states, permissions, private addresses and read-only collector contracts. Not visual QA.');

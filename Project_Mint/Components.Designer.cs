@@ -1,4 +1,4 @@
-﻿namespace Project_Mint
+namespace Project_Mint
 {
     partial class Components
     {
@@ -481,3 +481,4 @@
         private System.Windows.Forms.Label labelNomMachineEquipement;
     }
 }
+

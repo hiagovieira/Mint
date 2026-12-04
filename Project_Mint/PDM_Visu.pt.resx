@@ -112,10 +112,10 @@
     <value>2.0</value>
   </resheader>
   <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ColComp" xml:space="preserve">
     <value>Máquina/equipamento</value>
@@ -124,7 +124,7 @@
     <value>Estado da linha/seção</value>
   </data>
   <data name="ColFreq" xml:space="preserve">
-    <value>frequência</value>
+    <value>Frequência</value>
   </data>
   <data name="ColLastDateGrease" xml:space="preserve">
     <value>Última data de lubrificação</value>
@@ -153,11 +153,50 @@
   <data name="ColTypeNipple" xml:space="preserve">
     <value>Tipo de componente/ponto de lub.</value>
   </data>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="label1.Size" type="System.Drawing.Size, System.Drawing">
     <value>37, 13</value>
   </data>
   <data name="Ltitle" xml:space="preserve">
     <value>Visualização do plano de manutenção</value>
+  </data>
+  <data name="ColMach.HeaderText" xml:space="preserve">
+    <value>Linha/seção</value>
+  </data>
+  <data name="ColComp.HeaderText" xml:space="preserve">
+    <value>Máquina/equipamento</value>
+  </data>
+  <data name="ColNipple.HeaderText" xml:space="preserve">
+    <value>Componente/ponto de lub.</value>
+  </data>
+  <data name="ColFreq.HeaderText" xml:space="preserve">
+    <value>Frequência</value>
+  </data>
+  <data name="ColLastDateGrease.HeaderText" xml:space="preserve">
+    <value>Última data de lubrificação</value>
+  </data>
+  <data name="ColQtyGrease.HeaderText" xml:space="preserve">
+    <value>Quantidade de graxa</value>
+  </data>
+  <data name="ColTolGrease.HeaderText" xml:space="preserve">
+    <value>Tolerância de graxa</value>
+  </data>
+  <data name="ColPression.HeaderText" xml:space="preserve">
+    <value>Pressão</value>
+  </data>
+  <data name="ColTolPress.HeaderText" xml:space="preserve">
+    <value>Tolerância de pressão</value>
+  </data>
+  <data name="ColLubName.HeaderText" xml:space="preserve">
+    <value>Nome lubrificante</value>
+  </data>
+  <data name="ColEtatMach.HeaderText" xml:space="preserve">
+    <value>Estado da linha/seção</value>
+  </data>
+  <data name="ColTypeNipple.HeaderText" xml:space="preserve">
+    <value>Tipo de componente/ponto de lub.</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Visualização do PDM</value>
   </data>
 </root>

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -14,6 +14,7 @@ namespace Project_Mint
         public RapportNipple()
         {
             InitializeComponent();
+            Project_Mint.Data.UiTranslation.TranslateGridValues(this);
         }
 
         private void RapportNipple_Load(object sender, EventArgs e)
@@ -99,3 +100,4 @@ namespace Project_Mint
 
     }
 }
+

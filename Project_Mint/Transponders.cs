@@ -1,4 +1,4 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -92,10 +92,19 @@ namespace Project_Mint
 		}
 		public bool showHistorique = true;
 		public bool flagFirst;
+
+		private const int LayoutPadding = 16;
 		public Transponders(Users u, int _idNipple, int _mode, FenPrincipal _fen, int _IdComp)
 		{
 			flagFirst = true;
 			InitializeComponent();
+            Project_Mint.Data.UiTranslation.TranslateGridValues(this);
+			UiTranslation.InitializeCombo(cbbEtatMachine, typeof(Transponders), "Stopped", "Started");
+			UiTranslation.InitializeCombo(cbbTypePoint, typeof(Transponders), "Individual", "Block");
+			AutoScroll = true;
+			AutoScrollMargin = new Size(LayoutPadding, LayoutPadding);
+			Resize += Transponders_Resize;
+			Shown += Transponders_Shown;
 			// TODO: This line of code loads data into the 'mINTDataSet.COMPONENTS' table. You can move, or remove it, as needed.
 			this.cOMPONENTSTableAdapter.Fill(this.mINTDataSet.COMPONENTS);
 
@@ -164,8 +173,84 @@ namespace Project_Mint
 			DetectUserRights();
 			RefreshData(IdNipple);
 			RefreshNippleImg();
+			ApplyResponsiveLayout();
 		}
 
+		private void Transponders_Shown(object sender, EventArgs e)
+		{
+			ApplyResponsiveLayout();
+		}
+
+		private void Transponders_Resize(object sender, EventArgs e)
+		{
+			ApplyResponsiveLayout();
+		}
+
+		private void ApplyResponsiveLayout()
+		{
+			if (IsDisposed)
+				return;
+
+			SuspendLayout();
+			try
+			{
+				Control[] actionButtons =
+				{
+					BAjouterTransponder,
+					BSupprimerTransponder,
+					BModifierTransponder,
+					bokAjouter,
+					BokModifier,
+					bokSupprimer,
+					bCancelAjout,
+					BCancelModif,
+					bCancelSupprimer
+				};
+
+				foreach (Control button in actionButtons)
+				{
+					button.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+					button.Left = ClientSize.Width - LayoutPadding - button.Width;
+				}
+
+				TransTabControl.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+				int tabWidth = ClientSize.Width - TransTabControl.Left - LayoutPadding;
+				if (tabWidth > 320)
+					TransTabControl.Width = tabWidth;
+
+				int tabHeight = ClientSize.Height - TransTabControl.Top - LayoutPadding;
+				if (tabHeight > 220)
+					TransTabControl.Height = tabHeight;
+
+				tabPageInformation.AutoScroll = true;
+				tabPageHistorique.AutoScroll = true;
+				tabPageGraphique.AutoScroll = true;
+
+				grpInfo.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+				int infoWidth = tabPageInformation.ClientSize.Width - grpInfo.Left - LayoutPadding - SystemInformation.VerticalScrollBarWidth;
+				if (infoWidth > 420)
+					grpInfo.Width = infoWidth;
+
+				int desiredGroupHeight = grpInfo.Controls.Cast<Control>().Where(control => control.Visible).Select(control => control.Bottom).DefaultIfEmpty(grpInfo.Height - LayoutPadding).Max() + LayoutPadding * 2;
+				int availableGroupHeight = tabPageInformation.ClientSize.Height - grpInfo.Top - LayoutPadding;
+				grpInfo.Height = Math.Max(desiredGroupHeight, Math.Max(availableGroupHeight, 220));
+
+				int maxBottom = 0;
+				foreach (Control control in Controls)
+				{
+					if (control == null || control == shapeContainer1)
+						continue;
+
+					maxBottom = Math.Max(maxBottom, control.Bottom);
+				}
+
+				AutoScrollMinSize = new Size(0, maxBottom + LayoutPadding);
+			}
+			finally
+			{
+				ResumeLayout();
+			}
+		}
 		//private void test()
 		//{
 		//    DisableComponents();
@@ -245,7 +330,7 @@ namespace Project_Mint
 			cbbUniteInterval.Items.Add(new ComboBoxItem(RM.GetString("LJours"), "Jour(s)"));
 			cbbUniteInterval.Items.Add(new ComboBoxItem(RM.GetString("LSemaines"), "Semaine(s)"));
 			cbbUniteInterval.Items.Add(new ComboBoxItem(RM.GetString("LMois"), "Mois"));
-			cbbUniteInterval.Items.Add(new ComboBoxItem(RM.GetString("LAnnees"), "AnnÃ©e(s)"));
+			cbbUniteInterval.Items.Add(new ComboBoxItem(RM.GetString("LAnnees"), "Année(s)"));
 
 			labelDescComposantGraisseur.Text = RM.GetString("labelDescComposantGraisseur");
 
@@ -402,7 +487,7 @@ namespace Project_Mint
 			tmpComp = cbbComposant.Text;
 			tmpDate = TxtdateCreation.Value;
 			tmpDraw = TxtDrawing.Text;
-			tmpEtatM = cbbEtatMachine.Text;
+			tmpEtatM = UiTranslation.ComboValue(cbbEtatMachine);
 			tmpFirstF = TxtFirstFilling.Text;
 			tmpId = TxtIdTransponder.Text;
 			tmpInterGr = numIntGraiss.Value.ToString();
@@ -414,7 +499,7 @@ namespace Project_Mint
 			tmpRFID = TxtRFID.Text;
 			tmpStatus = cbbStatus.Text;
 			tmpTol = numTolInt.Value.ToString();
-			tmpType = cbbTypePoint.Text;
+			tmpType = UiTranslation.ComboValue(cbbTypePoint);
 			tmpUniteInter = cbbUniteInterval.Text; //SelectedItem == null) ? "Jour(s)" : ((ComboBoxItem)cbbUniteInterval.SelectedItem).Value;
 			tmpNomNipple = txtNippleName.Text;
 			tmpTolGraisse = numTolGr.Value.ToString();
@@ -431,7 +516,7 @@ namespace Project_Mint
 			cbbComposant.Text = tmpComp;
 			TxtdateCreation.Value = tmpDate;
 			TxtDrawing.Text = tmpDraw;
-			cbbEtatMachine.Text = tmpEtatM;
+			UiTranslation.SelectComboValue(cbbEtatMachine, tmpEtatM);
 			TxtFirstFilling.Text = tmpFirstF;
 			TxtIdTransponder.Text = tmpId;
 			numIntGraiss.Value = Convert.ToInt32(tmpInterGr);
@@ -443,7 +528,7 @@ namespace Project_Mint
 			TxtRFID.Text = tmpRFID;
 			cbbStatus.Text = tmpStatus;
 			numTolInt.Value = Convert.ToInt32(tmpTol);
-			cbbTypePoint.Text = tmpType;
+			UiTranslation.SelectComboValue(cbbTypePoint, tmpType);
 			cbbUniteInterval.Text = tmpUniteInter;
 			txtNippleName.Text = tmpNomNipple;
 			numTolGr.Value = Convert.ToInt32(tmpTolGraisse);
@@ -497,7 +582,7 @@ namespace Project_Mint
 					int TypePoint;
 					char TypePointPrefix;
 
-					if (cbbTypePoint.Text.Equals("Individual"))
+					if (UiTranslation.ComboValue(cbbTypePoint).Equals("Individual"))
 					{
 						TypePoint = 1;
 						TypePointPrefix = 'G';
@@ -520,7 +605,7 @@ namespace Project_Mint
 						taTransponder.UpdateQuery(TxtDrawing.Text, cbbNipple.Text, txtNippleName.Text, TypePoint, Convert.ToDouble(String.Format("{0:0.00}", TxtGreaseQty.Text)), lUnity.Text,
 							(int)numIntGraiss.Value, ((ComboBoxItem)cbbUniteInterval.SelectedItem).Value, (int)numTolInt.Value, Convert.ToDouble(String.Format("{0:0.00}", TxtFirstFilling.Text)), TxtComment.Text, Status, Convert.ToDouble(TxtPressRef.Text),
 							0, Convert.ToDateTime(TxtdateCreation.Value).ToShortDateString(), Int32.Parse(cbbLubrifiant.SelectedValue.ToString()),
-							Int32.Parse(cbbComposant.SelectedValue.ToString()), cbbEtatMachine.Text, (int)numTolGr.Value, Convert.ToDouble(numTolPress.Text),
+							Int32.Parse(cbbComposant.SelectedValue.ToString()), UiTranslation.ComboValue(cbbEtatMachine), (int)numTolGr.Value, Convert.ToDouble(numTolPress.Text),
 							(int)numAnomalieFuite.Value, (int)numAnomalieBouchon.Value,
 							Convert.ToInt32(TxtIdTransponder.Text)); // DSO 2/2/15
 
@@ -549,19 +634,19 @@ namespace Project_Mint
 							taTransponder.UpdateQuery(TxtDrawing.Text, cbbNipple.Text, txtNippleName.Text, TypePoint, Convert.ToDouble(String.Format("{0:0.00}", TxtGreaseQty.Text)), lUnity.Text,
 							(int)numIntGraiss.Value, ((ComboBoxItem)cbbUniteInterval.SelectedItem).Value, (int)numTolInt.Value, Convert.ToDouble(String.Format("{0:0.00}", TxtFirstFilling.Text)), TxtComment.Text, Status, Convert.ToDouble(String.Format("{0:0.00}", TxtPressRef.Text)),
 							0, Convert.ToDateTime(TxtdateCreation.Value).ToShortDateString(), Int32.Parse(cbbLubrifiant.SelectedValue.ToString()),
-							Int32.Parse(cbbComposant.SelectedValue.ToString()), cbbEtatMachine.Text, (int)numTolGr.Value, Convert.ToDouble(numTolPress.Text),
+							Int32.Parse(cbbComposant.SelectedValue.ToString()), UiTranslation.ComboValue(cbbEtatMachine), (int)numTolGr.Value, Convert.ToDouble(numTolPress.Text),
 							 (int)numAnomalieFuite.Value, (int)numAnomalieBouchon.Value,
 							 Convert.ToInt32(TxtIdTransponder.Text)); // DSO 2/2/15
 
 							taBloc.SelectChildFromParentID(dtBloc, TxtIdTransponder.Text);
 							foreach (DataRow dr in dtBloc)
 							{
-								taTransponder.UpdateGroupBlocFromNippleID(cbbNipple.Text, Int32.Parse(cbbLubrifiant.SelectedValue.ToString()), Int32.Parse(cbbComposant.SelectedValue.ToString()), cbbEtatMachine.Text, Convert.ToInt32(dr["IdNipple"].ToString()));
+								taTransponder.UpdateGroupBlocFromNippleID(cbbNipple.Text, Int32.Parse(cbbLubrifiant.SelectedValue.ToString()), Int32.Parse(cbbComposant.SelectedValue.ToString()), UiTranslation.ComboValue(cbbEtatMachine), Convert.ToInt32(dr["IdNipple"].ToString()));
 							}
 							MessageBox.Show(RM.GetString("ChangeTransponderMsg"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 						}
 					}
-					if (!tmpLub.Equals(cbbLubrifiant.Text) || !tmpNumGr.Equals(cbbNipple.Text) || !tmpEtatM.Equals(cbbEtatMachine.Text) || !tmpNomM.Equals(TxtNomMachine.Text))
+					if (!tmpLub.Equals(cbbLubrifiant.Text) || !tmpNumGr.Equals(cbbNipple.Text) || !tmpEtatM.Equals(UiTranslation.ComboValue(cbbEtatMachine)) || !tmpNomM.Equals(TxtNomMachine.Text))
 					{
 						taTransponder.UpdateGroupID(0, Convert.ToInt32(TxtIdTransponder.Text));
 						Fen.RemoveTransponderFromGroupTreeViewByKey(TypePointPrefix + TxtIdTransponder.Text);
@@ -574,7 +659,7 @@ namespace Project_Mint
 					HideComponents();
 					EnableComponents();
 					Fen.RenameNodeInBothTreeViewsByKey(TypePointPrefix + TxtIdTransponder.Text, txtNippleName.Text);
-					//Ecrire dans la table log si le parametre est activÃ©
+					//Ecrire dans la table log si le parametre est activé
 					//if (FenPrincipal.logStatus.Equals("True"))
 					//{
 					//    FonctionGlobale fct = new FonctionGlobale();
@@ -598,7 +683,7 @@ namespace Project_Mint
 			MINTDataSet.BLOCKDataTable dtBloc = new MINTDataSet.BLOCKDataTable();
 			SetModifDate();
 			string transponderId = TxtIdTransponder.Text;
-			if (cbbTypePoint.Text.Equals("Block"))
+			if (UiTranslation.ComboValue(cbbTypePoint).Equals("Block"))
 			{
 				taBloc.SelectChildFromParentID(dtBloc, transponderId);
 				foreach (DataRow dr in dtBloc)
@@ -613,11 +698,11 @@ namespace Project_Mint
 			ResetData();
 			MessageBox.Show(RM.GetString("DesactivateTransponder"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 			HideComponents();
-			//Ecrire dans la table log si le parametre est activÃ©
+			//Ecrire dans la table log si le parametre est activé
 			//if (FenPrincipal.logStatus.Equals("True"))
 			//{
 			//    FonctionGlobale fct = new FonctionGlobale();
-			//    fct.WriteLog(CurrentUser, "DÃ©sactivation point de graissage", "");
+			//    fct.WriteLog(CurrentUser, "Désactivation point de graissage", "");
 			//}
 
 			/* It's easier to remove B and G types than trying to determine whether
@@ -659,7 +744,7 @@ namespace Project_Mint
 					int TypePoint;
 					char TypePointPrefix;
 
-					if (cbbTypePoint.Text.Equals("Individual"))
+					if (UiTranslation.ComboValue(cbbTypePoint).Equals("Individual"))
 					{
 						TypePoint = 1;
 						TypePointPrefix = 'G';
@@ -690,9 +775,9 @@ namespace Project_Mint
 							taTransponder.Insert(TxtDrawing.Text.Equals("") ? "" : TxtDrawing.Text, cbbNipple.Text, transponderName, TypePoint, Convert.ToDouble(String.Format("{0:0.00}", TxtGreaseQty.Text)), lUnity.Text,
 								(int)numIntGraiss.Value, ((ComboBoxItem)cbbUniteInterval.SelectedItem).Value, (int)numTolInt.Value, TxtFirstFilling.Text.Equals("") ? 0 : Convert.ToDouble(String.Format("{0:0.00}", TxtFirstFilling.Text)), TxtComment.Text.Equals("") ? "" : TxtComment.Text, Status, Convert.ToDouble(String.Format("{0:0.00}", TxtPressRef.Text)),
 								0, TxtdateCreation.Value, Int32.Parse(cbbLubrifiant.SelectedValue.ToString()), 0,
-								dtRFID[0].RFID.ToString(), componentId, cbbEtatMachine.Text,
+								dtRFID[0].RFID.ToString(), componentId, UiTranslation.ComboValue(cbbEtatMachine),
 								DateTime.Now, -1, (int)numTolGr.Value, Convert.ToDouble(numTolPress.Text), 255
-								, (int)numAnomalieBouchon.Value, (int)numAnomalieFuite.Value); //DSO Ã  modifier 2/2/2015
+								, (int)numAnomalieBouchon.Value, (int)numAnomalieFuite.Value); //DSO à modifier 2/2/2015
 							TxtIdTransponder.Text = taTransponder.SelectMaxID().ToString();
 							if (TxtFirstFilling.Text.Equals(""))
 								TxtFirstFilling.Text = "0";
@@ -703,9 +788,9 @@ namespace Project_Mint
 							taBlock.Insert(maxId.ToString(), "-1");
 
 							Fen.AddAndSelectNewlyCreatedBlock(maxId.ToString(), transponderName, componentId.ToString());
-							//Afficher la FenÃªtre ajout bloc
+							//Afficher la Fenêtre ajout bloc
 							FenPrincipal.listFen.Add("Block");
-							Block FenBlock = new Block(maxId, cbbLubrifiant.Text, cbbComposant.Text, cbbEtatMachine.Text, TxtNomMachine.Text, 0, cbbNipple.Text, TxtDrawing.Text, TxtFirstFilling.Text, Int32.Parse(cbbLubrifiant.SelectedValue.ToString()), Int32.Parse(cbbComposant.SelectedValue.ToString()), Fen);
+							Block FenBlock = new Block(maxId, cbbLubrifiant.Text, cbbComposant.Text, UiTranslation.ComboValue(cbbEtatMachine), TxtNomMachine.Text, 0, cbbNipple.Text, TxtDrawing.Text, TxtFirstFilling.Text, Int32.Parse(cbbLubrifiant.SelectedValue.ToString()), Int32.Parse(cbbComposant.SelectedValue.ToString()), Fen);
 							FenBlock.Show();
 						}
 					}
@@ -725,9 +810,9 @@ namespace Project_Mint
 						taTransponder.Insert(TxtDrawing.Text.Equals("") ? "" : TxtDrawing.Text, cbbNipple.Text, transponderName, TypePoint, Convert.ToDouble(String.Format("{0:0.00}", TxtGreaseQty.Text)), lUnity.Text,
 							(int)numIntGraiss.Value, ((ComboBoxItem)cbbUniteInterval.SelectedItem).Value, (int)numTolInt.Value, TxtFirstFilling.Text.Equals("") ? 0 : Convert.ToDouble(String.Format("{0:0.00}", TxtFirstFilling.Text)), TxtComment.Text.Equals("") ? "" : TxtComment.Text, Status, Convert.ToDouble(String.Format("{0:0.00}", TxtPressRef.Text)),
 							0, TxtdateCreation.Value, Int32.Parse(cbbLubrifiant.SelectedValue.ToString()), groupId,
-							dtRFID[0].RFID.ToString(), componentId, cbbEtatMachine.Text, DateTime.Now, -1,
+							dtRFID[0].RFID.ToString(), componentId, UiTranslation.ComboValue(cbbEtatMachine), DateTime.Now, -1,
 							(int)numTolGr.Value, Convert.ToDouble(numTolPress.Text), 255,
-							(int)numAnomalieBouchon.Value, (int)numAnomalieFuite.Value); // DSO Ã  modifier 02/02/2015 );
+							(int)numAnomalieBouchon.Value, (int)numAnomalieFuite.Value); // DSO à modifier 02/02/2015 );
 						TxtIdTransponder.Text = taTransponder.SelectMaxID().ToString();
 						if (TxtFirstFilling.Text.Equals(""))
 							TxtFirstFilling.Text = "0";
@@ -747,7 +832,7 @@ namespace Project_Mint
 					//MessageBox.Show(RM.GetString("AddTransponder"), RM.GetString("Information"));
 					HideComponents();
 					EnableComponents();
-					//Ecrire dans la table log si le parametre est activÃ©
+					//Ecrire dans la table log si le parametre est activé
 					//if (FenPrincipal.logStatus.Equals("True"))
 					//{
 					//    FonctionGlobale fct = new FonctionGlobale();
@@ -795,7 +880,7 @@ namespace Project_Mint
 		//            retour = dr["NumGroupTransponder"].ToString();                
 		//    }
 
-		//    if (retour.Equals(string.Empty)) //groupe pas trouvÃ©, crÃ©ation d'un nouveau groupe
+		//    if (retour.Equals(string.Empty)) //groupe pas trouvé, création d'un nouveau groupe
 		//    {
 		//        taGroup.Insert("NewGroup " + DateTime.Now.ToString(), NumMachine.ToString() + ";", Convert.ToInt32(NumLubrifiant.ToString()), Convert.ToInt32(NumNipple.ToString()), cbbEtatMachine.Text,"ACTIVATED");
 		//        MessageBox.Show(RM.GetString("CreateGroup"), RM.GetString("Information"));
@@ -860,7 +945,7 @@ namespace Project_Mint
 			// DSO
 			cbbStatus.Text = RM.GetString("ComboACTIVATED");
 			RefreshNippleImg();
-			cbbTypePoint.Text = "Individual";
+			UiTranslation.SelectComboValue(cbbTypePoint, "Individual");
 			TxtPressRef.Text = "0";
 			TxtGreaseQty.Text = "0";
 			numIntGraiss.Value = 0;
@@ -868,7 +953,7 @@ namespace Project_Mint
 			numTolInt.Value = 0;
 			numTolPress.Text = "0";
 			cbbUniteInterval.SelectedIndex = 0;
-			cbbEtatMachine.Text = "Stopped";
+			UiTranslation.SelectComboValue(cbbEtatMachine, "Stopped");
 			showHistorique = false;
 			HiddeButtons();
 			try
@@ -1048,9 +1133,9 @@ namespace Project_Mint
 				grpInfo.Text = RM.GetString("grpInfo") + txtNippleName.Text;
 				TxtdateCreation.Value = Convert.ToDateTime(dr["CreationDate"]);
 				if (dr["PointType"].ToString().Equals("1"))
-					cbbTypePoint.Text = "Individual";
+					UiTranslation.SelectComboValue(cbbTypePoint, "Individual");
 				else
-					cbbTypePoint.Text = "Block";
+					UiTranslation.SelectComboValue(cbbTypePoint, "Block");
 
 				if (dr["Status"].ToString().Substring(0, 1).Equals("A"))
 				{
@@ -1068,7 +1153,7 @@ namespace Project_Mint
 				cbbComposant.SelectedValue = Convert.ToInt32(dr["ComponentID"].ToString());
 				TxtPressRef.Text = dr["RefPressure"].ToString();
 				TxtGreaseQty.Text = dr["GreaseQuantity"].ToString();
-				cbbEtatMachine.Text = dr["MachineStatus"].ToString();
+				UiTranslation.SelectComboValue(cbbEtatMachine, dr["MachineStatus"].ToString());
 				numIntGraiss.Value = Convert.ToInt32(dr["Interval"].ToString());
 				//cbbUniteInterval.Text = dr["IntervalUnit"].ToString();
 				List<ComboBoxItem> items = cbbUniteInterval.Items.Cast<ComboBoxItem>().ToList();
@@ -1147,7 +1232,7 @@ namespace Project_Mint
 				tmp = (int)numIntGraiss.Value * 7;
 			if (((ComboBoxItem)cbbUniteInterval.SelectedItem).Value.Equals("Mois"))
 				tmp = (int)numIntGraiss.Value * 31;
-			if (((ComboBoxItem)cbbUniteInterval.SelectedItem).Value.Equals("AnnÃ©e(s)"))
+			if (((ComboBoxItem)cbbUniteInterval.SelectedItem).Value.Equals("Année(s)"))
 				tmp = (int)numIntGraiss.Value * 365;
 			if (tmp < numTolInt.Value)
 				check = true;
@@ -1248,7 +1333,7 @@ namespace Project_Mint
 			{
 				DataRow[] dtRowHistError = dtHist.Select("Type <> '0' AND IdReport = '" + r["IdReport"] + "'");
 
-				//dr["Remarque"].ToString().Contains("GRAISSAGE HORS TOURNEE") ? "1" : "0", dr["Remarque"].ToString().Contains("GRAISSE INCOMP.") ? "1" : "0", dr["Remarque"].ToString().Contains("ABSENCE DE TAG") ? "1" : "0", dr["Remarque"].ToString().Contains("PEU GRAISSÃ‰") ? "1" : "0", dr["Remarque"].ToString().Contains("TROP GRAISSÃ‰") ? "1" : "0" };
+				//dr["Remarque"].ToString().Contains("GRAISSAGE HORS TOURNEE") ? "1" : "0", dr["Remarque"].ToString().Contains("GRAISSE INCOMP.") ? "1" : "0", dr["Remarque"].ToString().Contains("ABSENCE DE TAG") ? "1" : "0", dr["Remarque"].ToString().Contains("PEU GRAISSÉ") ? "1" : "0", dr["Remarque"].ToString().Contains("TROP GRAISSÉ") ? "1" : "0" };
 
 
 				string raison = "", action = "", remarque = "";
@@ -1264,7 +1349,7 @@ namespace Project_Mint
                                                     //DateTime.ParseExact(r["LubrifiantDate"].ToString(),"dd/MM/yyyy HH:mm", ), // 1
                                                     //r["Remarque"].ToString(), // 2
                                                     remarque,
-													Math.Round(Convert.ToDouble(r["QtyInjected"]) + Convert.ToDouble(r["QtyBouchon"]) ,1).ToString(), //  DSO 8/4/15 + , // + Convert.ToDouble(r["QtyFuite"]) + Convert.ToDouble(r["QtyBouchon"])).ToString(), // qty rÃ©Ã©el
+													Math.Round(Convert.ToDouble(r["QtyInjected"]) + Convert.ToDouble(r["QtyBouchon"]) ,1).ToString(), //  DSO 8/4/15 + , // + Convert.ToDouble(r["QtyFuite"]) + Convert.ToDouble(r["QtyBouchon"])).ToString(), // qty rééel
                                                     Math.Round(Convert.ToDouble(r["QtyFuite"]),1).ToString(),
 													Math.Round(Convert.ToDouble(r["QtyBouchon"]),1).ToString(),
 
@@ -1326,8 +1411,8 @@ namespace Project_Mint
 					str.Contains("GRAISSAGE HORS TOURNEE") ||
 					str.Contains("GRAISSE INCOMP.") ||
 					str.Contains("ABSENCE DE TAG") ||
-					str.Contains("PEU GRAISSÃ‰") ||
-					str.Contains("TROP GRAISSÃ‰"))
+					str.Contains("PEU GRAISSÉ") ||
+					str.Contains("TROP GRAISSÉ"))
 				{
 					row.DefaultCellStyle.BackColor = Color.Orange;
 				}
@@ -1347,10 +1432,10 @@ namespace Project_Mint
 			string[,] columns = {   {"ColHistIdNipple", "" },
 									{"ColHistDateLub", "" },
 									{"ColHistAnomalie", "" },
-									{"ColHistQInj", " (gr)" },      // QuantitÃ© rÃ©el = QtÃ© rÃ©Ã©l + Bouchon + Fuite 
+									{"ColHistQInj", " (gr)" },      // Quantité réel = Qté réél + Bouchon + Fuite 
                                     {"ColHistQFuite", " (gr)" },
 									{"ColHistQBouchon", " (gr)" },
-									{"ColHistQRef", " (gr)" },      // QuantitÃ© ref +/- tol
+									{"ColHistQRef", " (gr)" },      // Quantité ref +/- tol
                                     //{"ColHistQTol", " (gr)" },
                                     {"ColHistPMesure", " (bars)" },
 									{"ColHistPRef", " (bars)" },
@@ -1555,8 +1640,8 @@ namespace Project_Mint
 					valGraissageHors += r["Remarque"].ToString().Contains("GRAISSAGE HORS TOURNEE") ? 1 : 0;
 					valGraisseIncomp += r["Remarque"].ToString().Contains("GRAISSE INCOMP.") ? 1 : 0;
 					valAbsenceTag += r["Remarque"].ToString().Contains("ABSENCE DE TAG") ? 1 : 0;
-					valPeuGraisse += r["Remarque"].ToString().Contains("PEU GRAISSÃ‰") ? 1 : 0;
-					valTropGraisse += r["Remarque"].ToString().Contains("TROP GRAISSÃ‰") ? 1 : 0;
+					valPeuGraisse += r["Remarque"].ToString().Contains("PEU GRAISSÉ") ? 1 : 0;
+					valTropGraisse += r["Remarque"].ToString().Contains("TROP GRAISSÉ") ? 1 : 0;
 				}
 
 				myPane.Legend.FontSpec.Size = 14;
@@ -1760,7 +1845,7 @@ namespace Project_Mint
 		{
 			switch (tabControlGraph.SelectedIndex)
 			{
-				case 0: // quantitÃ©
+				case 0: // quantité
 					{
 						LoadGraphQuantite();
 					}
@@ -1886,3 +1971,4 @@ namespace Project_Mint
 
 	}
 }
+

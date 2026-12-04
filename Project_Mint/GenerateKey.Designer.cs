@@ -1,4 +1,4 @@
-ï»¿namespace Project_Mint
+namespace Project_Mint
 {
     partial class GenerateKey
     {
@@ -55,7 +55,7 @@
             this.labelNouvelCle.Name = "labelNouvelCle";
             this.labelNouvelCle.Size = new System.Drawing.Size(236, 13);
             this.labelNouvelCle.TabIndex = 3;
-            this.labelNouvelCle.Text = "Encodage de la nouvelle clÃ© de licence:";
+            this.labelNouvelCle.Text = Project_Mint.Data.UiTranslation.Text("Encodage de la nouvelle clé de licence:", "Insira a nova chave de licença:");
             // 
             // shapeContainer1
             // 
@@ -86,7 +86,7 @@
             this.bSaveLicence.Name = "bSaveLicence";
             this.bSaveLicence.Size = new System.Drawing.Size(265, 46);
             this.bSaveLicence.TabIndex = 5;
-            this.bSaveLicence.Text = "Enregistrement de la clÃ© de licence";
+            this.bSaveLicence.Text = Project_Mint.Data.UiTranslation.Text("Enregistrement de la clé de licence", "Salvar chave de licença");
             this.bSaveLicence.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.bSaveLicence.UseVisualStyleBackColor = false;
             this.bSaveLicence.Click += new System.EventHandler(this.bSaveLicence_Click);
@@ -101,7 +101,7 @@
             this.btSendMail.Name = "btSendMail";
             this.btSendMail.Size = new System.Drawing.Size(265, 51);
             this.btSendMail.TabIndex = 2;
-            this.btSendMail.Text = "Envoyer une demande par E-Mail";
+            this.btSendMail.Text = Project_Mint.Data.UiTranslation.Text("Envoyer une demande par E-Mail", "Enviar solicitação por e-mail");
             this.btSendMail.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btSendMail.UseVisualStyleBackColor = false;
             this.btSendMail.Click += new System.EventHandler(this.bSendMail_Click);
@@ -116,7 +116,7 @@
             this.btAffReference.Name = "btAffReference";
             this.btAffReference.Size = new System.Drawing.Size(265, 51);
             this.btAffReference.TabIndex = 7;
-            this.btAffReference.Text = "Afficher la rÃ©fÃ©rence";
+            this.btAffReference.Text = Project_Mint.Data.UiTranslation.Text("Afficher la référence", "Mostrar referência");
             this.btAffReference.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btAffReference.UseVisualStyleBackColor = false;
             this.btAffReference.Click += new System.EventHandler(this.button1_Click);
@@ -146,7 +146,7 @@
             this.Name = "GenerateKey";
             this.ShowIcon = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Demande de clÃ© de licence";
+            this.Text = Project_Mint.Data.UiTranslation.Text("Demande de clé de licence", "Solicitação de chave de licença");
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.GenerateKey_FormClosing);
             this.Load += new System.EventHandler(this.GenerateKey_Load);
             this.ResumeLayout(false);

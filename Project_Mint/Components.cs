@@ -1,4 +1,4 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -60,6 +60,8 @@ namespace Project_Mint
 
 		List<int> ListIdMach;
 
+		private const int LayoutPadding = 16;
+
 		#endregion
 
 		public Users CurrentUser
@@ -74,6 +76,10 @@ namespace Project_Mint
 		public Components(Users u, int _idComp, int _mode, FenPrincipal _fen, int _IdMach)
 		{
 			InitializeComponent();
+			AutoScroll = true;
+			AutoScrollMargin = new Size(LayoutPadding, LayoutPadding);
+			Resize += Components_Resize;
+			Shown += Components_Shown;
 			// TODO: This line of code loads data into the 'mINTDataSet.MACHINERY' table. You can move, or remove it, as needed.
 			this.mACHINERYTableAdapter.Fill(this.mINTDataSet.MACHINERY);
 			// TODO: This line of code loads data into the 'mINTDataSet.COMPONENTS' table. You can move, or remove it, as needed.
@@ -126,6 +132,37 @@ namespace Project_Mint
 			//    RefreshDataFromGrid(0);
 			DetectUserRights();
 			RefreshData(IdComp);
+			UpdateScrollableArea();
+		}
+
+		private void Components_Shown(object sender, EventArgs e)
+		{
+			UpdateScrollableArea();
+		}
+
+		private void Components_Resize(object sender, EventArgs e)
+		{
+			UpdateScrollableArea();
+		}
+
+		private void UpdateScrollableArea()
+		{
+			if (IsDisposed)
+				return;
+
+			int maxRight = 0;
+			int maxBottom = 0;
+
+			foreach (Control control in Controls)
+			{
+				if (control == null || control == shapeContainer1)
+					continue;
+
+				maxRight = Math.Max(maxRight, control.Right);
+				maxBottom = Math.Max(maxBottom, control.Bottom);
+			}
+
+			AutoScrollMinSize = new Size(maxRight + LayoutPadding, maxBottom + LayoutPadding);
 		}
 
 		private void DetectUserRights()
@@ -353,7 +390,7 @@ namespace Project_Mint
 				ResetData();
 				MessageBox.Show(RM.GetString("DeleteComponent"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 				HideComponents();
-				//Ecrire dans la table log si le parametre est activÃ©
+				//Ecrire dans la table log si le parametre est activé
 				//if (FenPrincipal.logStatus.Equals("True"))
 				//{
 				//    FonctionGlobale fct = new FonctionGlobale();
@@ -421,7 +458,7 @@ namespace Project_Mint
 				taMach.UpdateProgRFID(255, Int32.Parse(TxtNumMachine.Text));
 				MessageBox.Show(RM.GetString("AddComponent"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 				HideComponents();
-				//Ecrire dans la table log si le parametre est activÃ©
+				//Ecrire dans la table log si le parametre est activé
 				//if (FenPrincipal.logStatus.Equals("True"))
 				//{
 				//    FonctionGlobale fct = new FonctionGlobale();
@@ -457,7 +494,7 @@ namespace Project_Mint
 
 				MessageBox.Show(RM.GetString("ModifComponent"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 				HideComponents();
-				//Ecrire dans la table log si le parametre est activÃ©
+				//Ecrire dans la table log si le parametre est activé
 				//if (FenPrincipal.logStatus.Equals("True"))
 				//{
 				//    FonctionGlobale fct = new FonctionGlobale();
@@ -718,3 +755,4 @@ namespace Project_Mint
 
 	}
 }
+

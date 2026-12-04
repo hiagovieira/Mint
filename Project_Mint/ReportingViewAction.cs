@@ -1,4 +1,4 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -24,14 +24,14 @@ namespace Project_Mint
 
         public ReportingViewAction(string RefRapport, string NomRapport, string NomGraisseur, string MsgSecurity, int NbrTotal, string NomLub, string QtyTotal, string EtatLigne,string Unity)
         {
-            _RefRapport = "RÃ©fÃ©rence du rapport: " + RefRapport;
-            _NomRapport = "Nom du rapport: " + NomRapport;
-            _NomGraisseur = "Nom du graisseur: " + NomGraisseur;
-            _MsgSecurity = "Message de sÃ©curitÃ©: " + MsgSecurity;
-            _NbrTotal = "Nombre total de point Ã  graisser: " + NbrTotal.ToString();
-            _NomLub = "Nom du lubrifiant: " + NomLub;
-            _QtyTotal = "Total de graisse Ã  utiliser: " + QtyTotal.ToString();
-            _EtatLigne = "Etat de la ligne: " + EtatLigne.ToString();
+            _RefRapport = Project_Mint.Data.UiTranslation.Text("Référence du rapport: ", "Referência do relatório: ") + RefRapport;
+            _NomRapport = Project_Mint.Data.UiTranslation.Text("Nom du rapport: ", "Nome do relatório: ") + NomRapport;
+            _NomGraisseur = Project_Mint.Data.UiTranslation.Text("Nom du graisseur: ", "Nome do lubrificador: ") + NomGraisseur;
+            _MsgSecurity = Project_Mint.Data.UiTranslation.Text("Message de sécurité: ", "Mensagem de segurança: ") + MsgSecurity;
+            _NbrTotal = Project_Mint.Data.UiTranslation.Text("Nombre total de point à graisser: ", "Total de pontos a lubrificar: ") + NbrTotal.ToString();
+            _NomLub = Project_Mint.Data.UiTranslation.Text("Nom du lubrifiant: ", "Nome do lubrificante: ") + NomLub;
+            _QtyTotal = Project_Mint.Data.UiTranslation.Text("Total de graisse à utiliser: ", "Total de graxa a utilizar: ") + QtyTotal.ToString();
+            _EtatLigne = Project_Mint.Data.UiTranslation.Text("Etat de la ligne: ", "Estado da linha: ") + EtatLigne.ToString();
             _Unity = " (" + Unity + ")";
             InitializeComponent();
         }
@@ -45,7 +45,7 @@ namespace Project_Mint
                 ReportParameter p1 = new ReportParameter("ParamRefRapport", _RefRapport);
                 ReportParameter p2 = new ReportParameter("ParamNomRapport", _NomRapport);
                 ReportParameter p3 = new ReportParameter("ParamNomGraisseur", _NomGraisseur);
-                ReportParameter p4 = new ReportParameter("ParamDateTransfert", "Date de transfert: " + DateTime.Now.ToShortDateString());
+                ReportParameter p4 = new ReportParameter("ParamDateTransfert", Project_Mint.Data.UiTranslation.Text("Date de transfert: ", "Data de transferência: ") + DateTime.Now.ToShortDateString());
                 ReportParameter p5 = new ReportParameter("ParamMsgSecurity", _MsgSecurity);
                 ReportParameter p6 = new ReportParameter("ParamNbrTotal", _NbrTotal);
                 ReportParameter p7 = new ReportParameter("ParamNomLubrifiant", _NomLub);
@@ -59,3 +59,4 @@ namespace Project_Mint
         }
     }
 }
+

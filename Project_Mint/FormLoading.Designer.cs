@@ -1,4 +1,4 @@
-﻿namespace Project_Mint
+namespace Project_Mint
 {
     partial class FormLoading
     {
@@ -50,7 +50,7 @@
             this.labelLoading.Name = "labelLoading";
             this.labelLoading.Size = new System.Drawing.Size(860, 24);
             this.labelLoading.TabIndex = 1;
-            this.labelLoading.Text = "Chargement ...";
+            this.labelLoading.Text = Project_Mint.Data.UiTranslation.Text("Chargement ...", "Carregando...");
             this.labelLoading.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // FormLoading

@@ -1,4 +1,4 @@
-ï»¿namespace Project_Mint
+namespace Project_Mint
 {
     partial class RapportNipple
     {
@@ -153,7 +153,7 @@
             this.groupBox1.Size = new System.Drawing.Size(1209, 198);
             this.groupBox1.TabIndex = 3;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "CritÃ¨res de recherche";
+            this.groupBox1.Text = Project_Mint.Data.UiTranslation.Text("Critères de recherche", "Critérios de pesquisa");
             // 
             // label7
             // 
@@ -163,7 +163,7 @@
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(37, 17);
             this.label7.TabIndex = 9;
-            this.label7.Text = " Au:";
+            this.label7.Text = Project_Mint.Data.UiTranslation.Text(" Au:", " Até:");
             // 
             // label6
             // 
@@ -173,7 +173,7 @@
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(38, 17);
             this.label6.TabIndex = 8;
-            this.label6.Text = " Du:";
+            this.label6.Text = Project_Mint.Data.UiTranslation.Text(" Du:", " De:");
             // 
             // dateTimePickerAu
             // 
@@ -199,7 +199,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(166, 17);
             this.label3.TabIndex = 5;
-            this.label3.Text = "Composant/graisseur:";
+            this.label3.Text = Project_Mint.Data.UiTranslation.Text("Composant/graisseur:", "Componente/ponto de lubrificação:");
             // 
             // label2
             // 
@@ -209,7 +209,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(162, 17);
             this.label2.TabIndex = 4;
-            this.label2.Text = "Machine/equipement:";
+            this.label2.Text = Project_Mint.Data.UiTranslation.Text("Machine/equipement:", "Máquina/equipamento:");
             // 
             // label1
             // 
@@ -219,7 +219,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(110, 17);
             this.label1.TabIndex = 3;
-            this.label1.Text = "Ligne/section:";
+            this.label1.Text = Project_Mint.Data.UiTranslation.Text("Ligne/section:", "Linha/seção:");
             // 
             // mACHINERYTableAdapter
             // 
@@ -242,7 +242,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(495, 17);
             this.label4.TabIndex = 4;
-            this.label4.Text = "Liste des derniers graissages du composant/graisseur sÃ©lectionnÃ©:";
+            this.label4.Text = Project_Mint.Data.UiTranslation.Text("Liste des derniers graissages du composant/graisseur sélectionné:", "Últimas lubrificações do componente/ponto selecionado:");
             // 
             // dataGridViewNipple
             // 
@@ -265,28 +265,28 @@
             // 
             // ColNippleID
             // 
-            this.ColNippleID.HeaderText = "Identifiant composant/graisseur";
+            this.ColNippleID.HeaderText = Project_Mint.Data.UiTranslation.Text("Identifiant composant/graisseur", "Identificador do componente/ponto de lubrificação");
             this.ColNippleID.Name = "ColNippleID";
             this.ColNippleID.ReadOnly = true;
             this.ColNippleID.Width = 120;
             // 
             // ColDateLub
             // 
-            this.ColDateLub.HeaderText = "Date de lubrifrication";
+            this.ColDateLub.HeaderText = Project_Mint.Data.UiTranslation.Text("Date de lubrifrication", "Data de lubrificação");
             this.ColDateLub.Name = "ColDateLub";
             this.ColDateLub.ReadOnly = true;
             this.ColDateLub.Width = 130;
             // 
             // ColQtyInjected
             // 
-            this.ColQtyInjected.HeaderText = "QuantitÃ© injectÃ©e";
+            this.ColQtyInjected.HeaderText = Project_Mint.Data.UiTranslation.Text("Quantité injectée", "Quantidade injetada");
             this.ColQtyInjected.Name = "ColQtyInjected";
             this.ColQtyInjected.ReadOnly = true;
             this.ColQtyInjected.Width = 120;
             // 
             // ColPressMeasured
             // 
-            this.ColPressMeasured.HeaderText = "Pression mesurÃ©e";
+            this.ColPressMeasured.HeaderText = Project_Mint.Data.UiTranslation.Text("Pression mesurée", "Pressão medida");
             this.ColPressMeasured.Name = "ColPressMeasured";
             this.ColPressMeasured.ReadOnly = true;
             this.ColPressMeasured.Width = 120;
@@ -312,7 +312,7 @@
             this.LTitle.Name = "LTitle";
             this.LTitle.Size = new System.Drawing.Size(312, 31);
             this.LTitle.TabIndex = 6;
-            this.LTitle.Text = "DETAILS GRAISSAGE";
+            this.LTitle.Text = Project_Mint.Data.UiTranslation.Text("DETAILS GRAISSAGE", "DETALHES DA LUBRIFICAÇÃO");
             // 
             // lineShape1
             // 
@@ -353,7 +353,7 @@
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(176, 17);
             this.label5.TabIndex = 10;
-            this.label5.Text = "Nombre max Ã  afficher:";
+            this.label5.Text = Project_Mint.Data.UiTranslation.Text("Nombre max à afficher:", "Número máximo a exibir:");
             // 
             // bRefreshList
             // 
@@ -387,7 +387,7 @@
             this.Name = "RapportNipple";
             this.ShowIcon = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "RapportNipple";
+            this.Text = Project_Mint.Data.UiTranslation.Text("RapportNipple", "Relatório de pontos de lubrificação");
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.RapportNipple_FormClosing);
             this.Load += new System.EventHandler(this.RapportNipple_Load);
             ((System.ComponentModel.ISupportInitialize)(this.mACHINERYBindingSource)).EndInit();

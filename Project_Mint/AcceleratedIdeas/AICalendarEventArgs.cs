@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace AcceleratedIdeas
 {
@@ -12,3 +12,4 @@ namespace AcceleratedIdeas
         }
     }
 }
+

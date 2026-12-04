@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -53,6 +53,7 @@ namespace Project_Mint
         public Planification(Users u)
         {
             InitializeComponent();
+            Project_Mint.Data.UiTranslation.TranslateGridValues(this);
             CurrentUser = u;
         }
 
@@ -280,7 +281,7 @@ namespace Project_Mint
             cbbAutre.Items.Clear();
             cbbAutre.Items.Add(new ComboBoxItem(RM.GetString("LJours"), "Jour(s)"));
             cbbAutre.Items.Add(new ComboBoxItem(RM.GetString("LMois"), "Mois"));
-            cbbAutre.Items.Add(new ComboBoxItem(RM.GetString("LAnnees"), "Année(s)"));
+            cbbAutre.Items.Add(new ComboBoxItem(RM.GetString("LAnnees"), "Ann�e(s)"));
 
         }
 
@@ -331,7 +332,7 @@ namespace Project_Mint
                         }
                         try
                         {
-                            if (!dtPeriod[0].FinishAt.Equals(DateTime.MinValue))
+                            if (!dtPeriod[0].FinishAt.Equals(FenPrincipal.DateTimeMinValue))
                             {
                                 rbFinLe.Checked = true;
                                 dtFinLe.Value = dtPeriod[0].FinishAt;
@@ -397,7 +398,7 @@ namespace Project_Mint
                         }
                         try
                         {
-                            if (!dtPeriod[0].FinishAt.Equals(DateTime.MinValue))
+                            if (!dtPeriod[0].FinishAt.Equals(FenPrincipal.DateTimeMinValue))
                             {
                                 rbFinLe.Checked = true;
                                 dtFinLe.Value = dtPeriod[0].FinishAt;
@@ -640,7 +641,7 @@ namespace Project_Mint
             ResetData();
             MessageBox.Show(RM.GetString("DeleteComponent"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             HideComponents();
-            //Ecrire dans la table log si le parametre est activé
+            //Ecrire dans la table log si le parametre est activ�
             //if (FenPrincipal.logStatus.Equals("True"))
             //{
             //    FonctionGlobale fct = new FonctionGlobale();
@@ -707,7 +708,7 @@ namespace Project_Mint
                     }
 
                     DateTime dDebut = dateTimePlanif.Value;
-                    // vérifie si la DB contient une configuration minimum + choix du jour de départ
+                    // v�rifie si la DB contient une configuration minimum + choix du jour de d�part
                     if (cbPeriod.Checked.Equals(true))
                     {
 
@@ -883,11 +884,11 @@ namespace Project_Mint
                             taTrans.SelectFromGroupe(dtTrans, Convert.ToInt32(str));
                             foreach (DataRow dr in dtTrans)
                             {
-                                taIndex.Insert(Convert.ToInt32(dr["TransponderID"].ToString()), idPeriod, DateTime.MinValue);
+                                taIndex.Insert(Convert.ToInt32(dr["TransponderID"].ToString()), idPeriod, FenPrincipal.DateTimeMinValue);
                             }
                         }
                     }
-                    //Ecrire dans le fichier log si le parametre est activé
+                    //Ecrire dans le fichier log si le parametre est activ�
                     //if (FenPrincipal.logStatus.Equals("True"))
                     //{
                     //    FonctionGlobale fct = new FonctionGlobale();
@@ -922,7 +923,7 @@ namespace Project_Mint
             MINTDataSetTableAdapters.CONFIG_PLANNINGTableAdapter taConfig = new Project_Mint.MINTDataSetTableAdapters.CONFIG_PLANNINGTableAdapter();
             MINTDataSet.CONFIG_PLANNINGDataTable dtConfig = new MINTDataSet.CONFIG_PLANNINGDataTable();
             DateTime dDebut = dtpDebut.Value;
-            DateTime dTmp = DateTime.MinValue;
+            DateTime dTmp = FenPrincipal.DateTimeMinValue;
             int nbrOcc = (int)numOccurences.Value;
             int nbrAutre = (int)nudAutre.Value;
 
@@ -936,7 +937,7 @@ namespace Project_Mint
                     for (int i = 0; i < numOccurences.Value - 1; i++)
                     {
                         dDebut = dDebut.AddDays(nbrAutre);
-                        taPlanning.Insert(dDebut, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                        taPlanning.Insert(dDebut, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                     }
                 }
                 if (((ComboBoxItem)cbbAutre.SelectedItem).Value.Equals("Mois"))
@@ -944,15 +945,15 @@ namespace Project_Mint
                     for (int i = 0; i < numOccurences.Value - 1; i++)
                     {
                         dDebut = dDebut.AddMonths(nbrAutre);
-                        taPlanning.Insert(dDebut, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                        taPlanning.Insert(dDebut, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                     }
                 }
-                if (((ComboBoxItem)cbbAutre.SelectedItem).Value.Equals("Année(s)"))
+                if (((ComboBoxItem)cbbAutre.SelectedItem).Value.Equals("Ann�e(s)"))
                 {
                     for (int i = 0; i < numOccurences.Value - 1; i++)
                     {
                         dDebut = dDebut.AddYears(nbrAutre);
-                        taPlanning.Insert(dDebut, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                        taPlanning.Insert(dDebut, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                     }
                 }
             }
@@ -964,7 +965,7 @@ namespace Project_Mint
                     dDebut = dDebut.AddDays(nbrAutre);
                     while (dDebut <= dFin)
                     {
-                        taPlanning.Insert(dDebut, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                        taPlanning.Insert(dDebut, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                         dDebut = dDebut.AddDays(nbrAutre);
                     }
                 }
@@ -974,17 +975,17 @@ namespace Project_Mint
                     dDebut = dDebut.AddMonths(nbrAutre);
                     while (dDebut <= dFin)
                     {
-                        taPlanning.Insert(dDebut, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                        taPlanning.Insert(dDebut, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                         dDebut = dDebut.AddMonths(nbrAutre);
                     }
                 }
-                if (((ComboBoxItem)cbbAutre.SelectedItem).Value.Equals("Année(s)"))
+                if (((ComboBoxItem)cbbAutre.SelectedItem).Value.Equals("Ann�e(s)"))
                 {
                     DateTime dFin = dtFinLe.Value;
                     dDebut = dDebut.AddYears(nbrAutre);
                     while (dDebut <= dFin)
                     {
-                        taPlanning.Insert(dDebut, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                        taPlanning.Insert(dDebut, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                         dDebut = dDebut.AddYears(nbrAutre);
                     }
                 }
@@ -1016,7 +1017,7 @@ namespace Project_Mint
                     dDebut = dDebut.AddDays(1);
                     if (CheckDayofWeekInList(dtConfig[0].Quotidiennement, GetTranslatedDay(dDebut.DayOfWeek)).Equals(true))
                     {
-                        taPlanning.Insert(dDebut, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                        taPlanning.Insert(dDebut, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                         i++;
                     }
                 }
@@ -1028,7 +1029,7 @@ namespace Project_Mint
                 while (dDebut.Date <= dFin.Date)
                 {
                     if (CheckDayofWeekInList(dtConfig[0].Quotidiennement, GetTranslatedDay(dDebut.DayOfWeek)).Equals(true))
-                        taPlanning.Insert(dDebut, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                        taPlanning.Insert(dDebut, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                     dDebut = dDebut.AddDays(1);
                 }
             }
@@ -1086,7 +1087,7 @@ namespace Project_Mint
                         dDebut = dDebut.AddDays(1);
                         if (CheckDayofWeekInList(dtConfig[0].DeuxHebdo, GetTranslatedDay(dDebut.DayOfWeek)).Equals(true))
                         {
-                            taPlanning.Insert(dDebut, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                            taPlanning.Insert(dDebut, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                             i += 7;
                         }
                     }
@@ -1101,7 +1102,7 @@ namespace Project_Mint
                     while (dDebut.Date <= dFin.Date)
                     {
                         if (CheckDayofWeekInList(dtConfig[0].Hebdo, GetTranslatedDay(dDebut.DayOfWeek)).Equals(true))
-                            taPlanning.Insert(dDebut, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                            taPlanning.Insert(dDebut, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                         dDebut = dDebut.AddDays(1);
                     }
                 }
@@ -1112,7 +1113,7 @@ namespace Project_Mint
                     while (dDebut.Date <= dFin.Date)
                     {
                         if (CheckDayofWeekInList(dtConfig[0].DeuxHebdo, GetTranslatedDay(dDebut.DayOfWeek)).Equals(true))
-                            taPlanning.Insert(dDebut, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                            taPlanning.Insert(dDebut, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                         dDebut = dDebut.AddDays(1);
                     }
                 }
@@ -1149,7 +1150,7 @@ namespace Project_Mint
                         {
                             if (CheckDayofWeekInList(dtConfig[0].Mensuel_Annuel, GetTranslatedDay(newd.DayOfWeek)).Equals(true))
                             {
-                                taPlanning.Insert(newd, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                                taPlanning.Insert(newd, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                                 i++;
                                 break;
                             }
@@ -1158,7 +1159,7 @@ namespace Project_Mint
                         {
                             if (CheckDayofWeekInList(dtConfig[0].Mensuel_Annuel, GetTranslatedDay(newd.DayOfWeek)).Equals(true))
                             {
-                                taPlanning.Insert(newd, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                                taPlanning.Insert(newd, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                                 i++;
                                 break;
                             }
@@ -1167,7 +1168,7 @@ namespace Project_Mint
                         {
                             if (CheckDayofWeekInList(dtConfig[0].Mensuel_Annuel, GetTranslatedDay(newd.DayOfWeek)).Equals(true))
                             {
-                                taPlanning.Insert(newd, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                                taPlanning.Insert(newd, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                                 i++;
                                 break;
                             }
@@ -1176,7 +1177,7 @@ namespace Project_Mint
                         {
                             if (CheckDayofWeekInList(dtConfig[0].Mensuel_Annuel, GetTranslatedDay(newd.DayOfWeek)).Equals(true))
                             {
-                                taPlanning.Insert(newd, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                                taPlanning.Insert(newd, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                                 i++;
                                 break;
                             }
@@ -1185,7 +1186,7 @@ namespace Project_Mint
                         {
                             if (CheckDayofWeekInList(dtConfig[0].Mensuel_Annuel, GetTranslatedDay(newd.DayOfWeek)).Equals(true))
                             {
-                                taPlanning.Insert(newd, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                                taPlanning.Insert(newd, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                                 i++;
                                 break;
                             }
@@ -1211,7 +1212,7 @@ namespace Project_Mint
                         {
                             if (CheckDayofWeekInList(dtConfig[0].Mensuel_Annuel, GetTranslatedDay(newd.DayOfWeek)).Equals(true))
                             {
-                                taPlanning.Insert(newd, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                                taPlanning.Insert(newd, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                                 break;
                             }
                         }
@@ -1219,7 +1220,7 @@ namespace Project_Mint
                         {
                             if (CheckDayofWeekInList(dtConfig[0].Mensuel_Annuel, GetTranslatedDay(newd.DayOfWeek)).Equals(true))
                             {
-                                taPlanning.Insert(newd, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                                taPlanning.Insert(newd, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                                 break;
                             }
                         }
@@ -1227,7 +1228,7 @@ namespace Project_Mint
                         {
                             if (CheckDayofWeekInList(dtConfig[0].Mensuel_Annuel, GetTranslatedDay(newd.DayOfWeek)).Equals(true))
                             {
-                                taPlanning.Insert(newd, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                                taPlanning.Insert(newd, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                                 break;
                             }
                         }
@@ -1235,7 +1236,7 @@ namespace Project_Mint
                         {
                             if (CheckDayofWeekInList(dtConfig[0].Mensuel_Annuel, GetTranslatedDay(newd.DayOfWeek)).Equals(true))
                             {
-                                taPlanning.Insert(newd, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                                taPlanning.Insert(newd, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                                 break;
                             }
                         }
@@ -1243,7 +1244,7 @@ namespace Project_Mint
                         {
                             if (CheckDayofWeekInList(dtConfig[0].Mensuel_Annuel, GetTranslatedDay(newd.DayOfWeek)).Equals(true))
                             {
-                                taPlanning.Insert(newd, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                                taPlanning.Insert(newd, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                                 break;
                             }
                         }
@@ -1271,7 +1272,7 @@ namespace Project_Mint
                 for (int i = 0; i < numOccurences.Value - 1; )
                 {
                     dDebut = dDebut.AddYears(1);
-                    taPlanning.Insert(dDebut, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                    taPlanning.Insert(dDebut, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                     i++;
                 }
             }
@@ -1281,7 +1282,7 @@ namespace Project_Mint
                 dDebut = dDebut.AddYears(1);
                 while (dDebut <= dFin)
                 {
-                    taPlanning.Insert(dDebut, DateTime.MinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
+                    taPlanning.Insert(dDebut, FenPrincipal.DateTimeMinValue, dtPlanning[0].SchedulesName, dtPlanning[0].GroupTransponderID, dtPlanning[0].Status, dtPlanning[0].IdPeriodicity, dtPlanning[0].TypePlanning, "");
                     dDebut = dDebut.AddYears(1);
                 }
             }
@@ -1385,7 +1386,7 @@ namespace Project_Mint
                     }
 
                     DateTime dDebut = dateTimePlanif.Value;
-                    // vérifie si la DB contient une configuration minimum + choix du jour de départ
+                    // v�rifie si la DB contient une configuration minimum + choix du jour de d�part
                     if (cbPeriod.Checked.Equals(true))
                     {
 
@@ -1465,7 +1466,7 @@ namespace Project_Mint
                     int idPeriod = Convert.ToInt32(txtIdPeriod.Text);
                     int nbrSem = 0;
                     string OtherType = string.Empty;
-                    //Update de la périodicité
+                    //Update de la p�riodicit�
                     if (txtIdPeriod.Text.Equals("0"))
                     {
                         if (cbPeriod.Checked.Equals(true))
@@ -1529,7 +1530,7 @@ namespace Project_Mint
                                     taTrans.SelectFromGroupe(dtTrans, Convert.ToInt32(str));
                                     foreach (DataRow dr in dtTrans)
                                     {
-                                        taIndex.Insert(Convert.ToInt32(dr["TransponderID"].ToString()), idPeriod, DateTime.MinValue);
+                                        taIndex.Insert(Convert.ToInt32(dr["TransponderID"].ToString()), idPeriod, FenPrincipal.DateTimeMinValue);
                                     }
                                 }
                             }
@@ -1547,7 +1548,7 @@ namespace Project_Mint
                             {
                                 if (cbbHebdo.Text.Length == 0)
                                 {
-                                    MessageBox.Show("Veuillez sélectionner un nombre de semaine svp", "Périodicité hebdomadaire", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                    MessageBox.Show(Project_Mint.Data.UiTranslation.Text("Veuillez s�lectionner un nombre de semaine svp", "Selecione o número de semanas."), Project_Mint.Data.UiTranslation.Text("P�riodicit� hebdomadaire", "Periodicidade semanal"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                                     return;
                                 }
                                 nbrSem = Convert.ToInt32(cbbHebdo.Text);
@@ -1643,7 +1644,7 @@ namespace Project_Mint
                     ResetData();
                     MessageBox.Show(RM.GetString("ModifComponent"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                     HideComponents();
-                    //Ecrire dans le fichier log si le parametre est activé
+                    //Ecrire dans le fichier log si le parametre est activ�
                     //if (FenPrincipal.logStatus.Equals("True"))
                     //{
                     //    FonctionGlobale fct = new FonctionGlobale();
@@ -1901,3 +1902,4 @@ namespace Project_Mint
         }
     }
 }
+

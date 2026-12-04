@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -39,6 +39,7 @@ namespace Project_Mint
             RM = new System.Resources.ResourceManager("Project_Mint.ChangeNippleGroup", typeof(ChangeNippleGroup).Assembly);
             
             InitializeComponent();
+            Project_Mint.Data.UiTranslation.TranslateGridValues(this);
             IdGroup = _idGroup;
             Fen = _fen;
         }
@@ -179,3 +180,4 @@ namespace Project_Mint
         }
     }
 }
+

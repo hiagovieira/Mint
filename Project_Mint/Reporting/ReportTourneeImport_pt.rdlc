@@ -545,7 +545,7 @@ FROM            RapportGraphEff</CommandText>
           <Paragraph>
             <TextRuns>
               <TextRun>
-                <Value>Relatório de excursão</Value>
+                <Value>Relatório de rota</Value>
                 <Style>
                   <FontStyle>Normal</FontStyle>
                   <FontFamily>Tahoma</FontFamily>
@@ -968,7 +968,7 @@ FROM            RapportGraphEff</CommandText>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>="Quan. total inject." &amp; Parameters!Param_Unity.Value</Value>
+                              <Value>="Quant. total injetada" &amp; Parameters!Param_Unity.Value</Value>
                               <Style>
                                 <Color>White</Color>
                               </Style>
@@ -997,7 +997,7 @@ FROM            RapportGraphEff</CommandText>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>="Quan. de injec. real"&amp; Parameters!Param_Unity.Value</Value>
+                              <Value>="Quant. real injetada"&amp; Parameters!Param_Unity.Value</Value>
                               <Style>
                                 <Color>White</Color>
                               </Style>
@@ -1026,7 +1026,7 @@ FROM            RapportGraphEff</CommandText>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>="Quan. nominal" &amp; Parameters!Param_Unity.Value</Value>
+                              <Value>="Quant. nominal" &amp; Parameters!Param_Unity.Value</Value>
                               <Style>
                                 <Color>White</Color>
                               </Style>
@@ -1653,7 +1653,7 @@ FROM            RapportGraphEff</CommandText>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>Não for feito</Value>
+                              <Value>Não realizado</Value>
                               <Style>
                                 <FontSize>20pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
@@ -2019,7 +2019,7 @@ FROM            RapportGraphEff</CommandText>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>="Quan. nominal" &amp; Parameters!Param_Unity.Value</Value>
+                              <Value>="Quant. nominal" &amp; Parameters!Param_Unity.Value</Value>
                               <Style>
                                 <Color>White</Color>
                               </Style>
@@ -2048,7 +2048,7 @@ FROM            RapportGraphEff</CommandText>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>Class.de pressão (bar)</Value>
+                              <Value>Pressão nominal (bar)</Value>
                               <Style>
                                 <Color>White</Color>
                               </Style>
@@ -2773,7 +2773,7 @@ FROM            RapportGraphEff</CommandText>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>="Quan. de injec. real" &amp; Parameters!Param_Unity.Value</Value>
+                              <Value>="Quant. real injetada" &amp; Parameters!Param_Unity.Value</Value>
                               <Style>
                                 <Color>White</Color>
                               </Style>
@@ -2802,7 +2802,7 @@ FROM            RapportGraphEff</CommandText>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>="Quan. nominal" &amp; Parameters!Param_Unity.Value</Value>
+                              <Value>="Quant. nominal" &amp; Parameters!Param_Unity.Value</Value>
                               <Style>
                                 <Color>White</Color>
                               </Style>
@@ -3792,7 +3792,7 @@ FROM            RapportGraphEff</CommandText>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>Usuários/Lubrificador</Value>
+                              <Value>Usuários/Lubrificadores</Value>
                               <Style>
                                 <FontSize>20pt</FontSize>
                                 <FontWeight>Bold</FontWeight>

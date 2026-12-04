@@ -211,7 +211,7 @@
     <value>Hoje</value>
   </data>
   <data name="MsgFormatInvalid" xml:space="preserve">
-    <value>Formato inválido, queira entar o formato indicado.</value>
+    <value>Formato inválido, queira informar o formato indicado.</value>
   </data>
   <data name="lPlanifDate" xml:space="preserve">
     <value>Data de planejamento:</value>
@@ -231,5 +231,188 @@
   </data>
   <data name="lGraphique" xml:space="preserve">
     <value>Gráfico</value>
+  </data>
+  <data name="transponderIDDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Identificador do ponto de lubrificação</value>
+  </data>
+  <data name="drawingNumberDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Número do desenho</value>
+  </data>
+  <data name="nippleRefDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Tipo do ponto de lubrificação</value>
+  </data>
+  <data name="transponderNameDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Nome do ponto de lubrificação</value>
+  </data>
+  <data name="pointTypeDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Tipo de ponto</value>
+  </data>
+  <data name="greaseQuantityDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Quantidade de graxa</value>
+  </data>
+  <data name="greaseUnitDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Unidade de graxa</value>
+  </data>
+  <data name="intervalDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Intervalo</value>
+  </data>
+  <data name="intervalUnitDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Unidade do intervalo</value>
+  </data>
+  <data name="intervalToleranceDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Tolerância do intervalo</value>
+  </data>
+  <data name="firstFillingDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Primeiro enchimento</value>
+  </data>
+  <data name="commentDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Comentário</value>
+  </data>
+  <data name="statusDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="refPressureDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Pressão de referência</value>
+  </data>
+  <data name="realPressureDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Pressão real</value>
+  </data>
+  <data name="creationDateDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Data de criação</value>
+  </data>
+  <data name="lubricantsIDDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Identificador do lubrificante</value>
+  </data>
+  <data name="roadsIDDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Identificador do grupo</value>
+  </data>
+  <data name="rFIDDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>RFID</value>
+  </data>
+  <data name="componentIDDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Identificador da máquina/equipamento</value>
+  </data>
+  <data name="machineStatusDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Estado da linha/seção</value>
+  </data>
+  <data name="lastLubricationDateDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Última lubrificação</value>
+  </data>
+  <data name="categorieDataGridViewTextBoxColumn.HeaderText" xml:space="preserve">
+    <value>Categoria</value>
+  </data>
+  <data name="LNbr.Text" xml:space="preserve">
+    <value>Número de ponto(s) a realizar por mês:</value>
+  </data>
+  <data name="ColSchedule.HeaderText" xml:space="preserve">
+    <value>Nome planejamento</value>
+  </data>
+  <data name="ColGroup.HeaderText" xml:space="preserve">
+    <value>Nome grupo</value>
+  </data>
+  <data name="ColMach.HeaderText" xml:space="preserve">
+    <value>Nome linha/seção</value>
+  </data>
+  <data name="ColComp.HeaderText" xml:space="preserve">
+    <value>Nome máquina/equipamento</value>
+  </data>
+  <data name="ColNipple.HeaderText" xml:space="preserve">
+    <value>Nome componente/ponto de lub.</value>
+  </data>
+  <data name="lList.Text" xml:space="preserve">
+    <value>Detalhes a realizar para:</value>
+  </data>
+  <data name="lQty.Text" xml:space="preserve">
+    <value>Quantidade de graxa a utilizar por mês:</value>
+  </data>
+  <data name="LTempsApp.Text" xml:space="preserve">
+    <value>Tempo aproximado de lubrificação:</value>
+  </data>
+  <data name="label1.Text" xml:space="preserve">
+    <value>kg</value>
+  </data>
+  <data name="lUnit.Text" xml:space="preserve">
+    <value>gr</value>
+  </data>
+  <data name="groupBox1.Text" xml:space="preserve">
+    <value>Informações</value>
+  </data>
+  <data name="Agenda.Text" xml:space="preserve">
+    <value>Agenda</value>
+  </data>
+  <data name="LTitre.Text" xml:space="preserve">
+    <value>Efetivo disponível</value>
+  </data>
+  <data name="ColDateEff.HeaderText" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="ColDatetruncedEff.HeaderText" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="ColNbrHeureEff.HeaderText" xml:space="preserve">
+    <value>Número de horas</value>
+  </data>
+  <data name="ColDatetime.HeaderText" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="ColDateTrunced.HeaderText" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="ColNbrHeure.HeaderText" xml:space="preserve">
+    <value>Número de horas</value>
+  </data>
+  <data name="bAddEffDispo.Text" xml:space="preserve">
+    <value>Força de trabalho disponível</value>
+  </data>
+  <data name="bAddTimeLine.Text" xml:space="preserve">
+    <value>Tempo de inatividade da linha</value>
+  </data>
+  <data name="GraphTemps.Text" xml:space="preserve">
+    <value>Gráfico</value>
+  </data>
+  <data name="bLoadGraph.Text" xml:space="preserve">
+    <value>Atualizar gráfico</value>
+  </data>
+  <data name="Lfin.Text" xml:space="preserve">
+    <value>Fim:</value>
+  </data>
+  <data name="LDebut.Text" xml:space="preserve">
+    <value>Início:</value>
+  </data>
+  <data name="lPlanifDate.Text" xml:space="preserve">
+    <value>Data de planejamento:</value>
+  </data>
+  <data name="LQtyAconsommer.Text" xml:space="preserve">
+    <value>Quantidade a consumir:</value>
+  </data>
+  <data name="LQtyConsommee.Text" xml:space="preserve">
+    <value>Quantidade consumida:</value>
+  </data>
+  <data name="LtempsGraissage.Text" xml:space="preserve">
+    <value>Tempo de lubrificação:</value>
+  </data>
+  <data name="LpointPlanifie.Text" xml:space="preserve">
+    <value>Pontos planejados:</value>
+  </data>
+  <data name="LpointRetard.Text" xml:space="preserve">
+    <value>Pontos em atraso:</value>
+  </data>
+  <data name="LpointNonRealise.Text" xml:space="preserve">
+    <value>Pontos não realizados:</value>
+  </data>
+  <data name="LpointsRealise.Text" xml:space="preserve">
+    <value>Pontos realizados:</value>
+  </data>
+  <data name="grpDetail.Text" xml:space="preserve">
+    <value>Detalhes do planejamento:</value>
+  </data>
+  <data name="GraphMensuel.Text" xml:space="preserve">
+    <value>Gráfico</value>
+  </data>
+  <data name="tabPage2.Text" xml:space="preserve">
+    <value>Gráfico</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Agenda</value>
   </data>
 </root>

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -89,6 +89,7 @@ namespace Project_Mint
             DateTime start = DateTime.Now;
             RM = new System.Resources.ResourceManager("Project_Mint.Calendar", typeof(Calendar).Assembly);
             InitializeComponent();
+            Project_Mint.Data.UiTranslation.TranslateGridValues(this);
             Fen = _fen;
             AfficheTexte();
             MINTDataSetTableAdapters.CONFIGTableAdapter taConfig = new Project_Mint.MINTDataSetTableAdapters.CONFIGTableAdapter();
@@ -706,8 +707,8 @@ namespace Project_Mint
             MINTDataSet.SCHEDULESDataTable dtPlanningPrec = new MINTDataSet.SCHEDULESDataTable();
             DateTime tj = d;//Date du jour de graissage
             DateTime tg = DateTime.Now;//Date du dernier graissage
-            DateTime td = DateTime.Now;//Date prévision graissage
-            int tol = 0;//Tolérance graissage
+            DateTime td = DateTime.Now;//Date pr�vision graissage
+            int tol = 0;//Tol�rance graissage
             int intervalJour = 0;
             int nbrTotal = 0;
             List<int> tabId = new List<int>();
@@ -741,7 +742,7 @@ namespace Project_Mint
                             //intervalJour = intervalJour * 30;
                             td = tg.AddMonths(intervalJour);
                             break;
-                        case "Année(s)":
+                        case "Ann�e(s)":
                             //intervalJour = intervalJour * 365;
                             td = tg.AddYears(intervalJour);
                             break;
@@ -844,7 +845,7 @@ namespace Project_Mint
                         case "Mois":
                             intervalJour = intervalJour * 30;
                             break;
-                        case "Année(s)":
+                        case "Ann�e(s)":
                             intervalJour = intervalJour * 365;
                             break;
                         default:
@@ -941,8 +942,8 @@ namespace Project_Mint
 
             DateTime tj = d;//Date du jour de graissage
             DateTime tg = DateTime.Now;//Date du dernier graissage
-            DateTime td = DateTime.Now;//Date prévision graissage
-            int tol = 0;//Tolérance graissage
+            DateTime td = DateTime.Now;//Date pr�vision graissage
+            int tol = 0;//Tol�rance graissage
             int intervalJour = 0;
             int nbrTotal = 0;
             List<int> tabId = new List<int>();
@@ -972,7 +973,7 @@ namespace Project_Mint
                         case "Mois":
                             intervalJour = intervalJour * 30;
                             break;
-                        case "Année(s)":
+                        case "Ann�e(s)":
                             intervalJour = intervalJour * 365;
                             break;
                         default:
@@ -1080,7 +1081,7 @@ namespace Project_Mint
                         case "Mois":
                             intervalJour = intervalJour * 30;
                             break;
-                        case "Année(s)":
+                        case "Ann�e(s)":
                             intervalJour = intervalJour * 365;
                             break;
                         default:
@@ -1184,7 +1185,7 @@ namespace Project_Mint
             taTransponder.SelectAllActive(dtTransponder);
             source1.DataSource = dtTransponder;
             dataGridViewNipple.DataSource = source1;
-            //Construction de la chaîne pour requête
+            //Construction de la cha�ne pour requ�te
             string[] splitId = ListGroupId.Split(';');
             foreach (string morceau in splitId)
             {
@@ -1284,7 +1285,7 @@ namespace Project_Mint
                 DateTime date = DayPanelArgs.DayPanel.Date;
 
                 dataGridViewDetailNipple.Rows.Clear();
-                lList.Text = "Détails planification pour le : " + date.Date.ToString();
+                lList.Text = Project_Mint.Data.UiTranslation.Text("D�tails planification pour le : ", "Detalhes do planejamento para: ") + date.Date.ToString();
                 taPlanif.SelectByDate(dtPlanif, date.ToString());
                 foreach (DataRow dr in dtPlanif)
                 {
@@ -1327,7 +1328,7 @@ namespace Project_Mint
                     if (dr.Index.Equals(result.PointIndex)) //planification selectionnee
                     {
                         grpDetail.Text = RM.GetString("grpDetail") + dr.NomPlanif;
-                        if (!dr.PointsPlanifie.Equals(-1)) //planification pas encore réalisé
+                        if (!dr.PointsPlanifie.Equals(-1)) //planification pas encore r�alis�
                         {                            
                             int tmp = Convert.ToInt32(dr.PointsRetard.ToString()) + Convert.ToInt32(dr.PointsPlanifie.ToString());
                             decimal retard; decimal planif;
@@ -1664,3 +1665,4 @@ namespace Project_Mint
 
     }
 }
+

@@ -1,4 +1,4 @@
-﻿using Microsoft.Reporting.WinForms;
+using Microsoft.Reporting.WinForms;
 
 namespace Project_Mint
 {
@@ -56,7 +56,7 @@ namespace Project_Mint
             reportDataSource1.Name = "MINTDataSet_ReportView";
             reportDataSource1.Value = this.ReportViewBindingSource;
             this.reportViewer1.LocalReport.DataSources.Add(reportDataSource1);
-            this.reportViewer1.LocalReport.ReportEmbeddedResource = "Project_Mint.Reporting.ReportTourneeAction.rdlc";
+            this.reportViewer1.LocalReport.ReportEmbeddedResource = Project_Mint.Data.UiTranslation.Text("Project_Mint.Reporting.ReportTourneeAction.rdlc", "Project_Mint.Reporting.ReportTourneeAction_pt.rdlc");
             this.reportViewer1.Location = new System.Drawing.Point(0, 0);
             this.reportViewer1.Name = "reportViewer1";
             this.reportViewer1.Size = new System.Drawing.Size(1019, 599);
@@ -75,7 +75,7 @@ namespace Project_Mint
             this.Controls.Add(this.reportViewer1);
             this.Name = "ReportingViewAction";
             this.ShowIcon = false;
-            this.Text = "ReportingViewAction";
+            this.Text = Project_Mint.Data.UiTranslation.Text("ReportingViewAction", "Relatório de ações corretivas");
             this.Load += new System.EventHandler(this.ReportingViewAction_Load);
             ((System.ComponentModel.ISupportInitialize)(this.ReportViewBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.MINTDataSet)).EndInit();

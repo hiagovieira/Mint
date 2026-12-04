@@ -1,4 +1,4 @@
-﻿namespace Project_Mint
+namespace Project_Mint
 {
     partial class Planification
     {
@@ -548,6 +548,7 @@
 			// rectangleShape1
 			// 
 			resources.ApplyResources(this.rectangleShape1, "rectangleShape1");
+			this.rectangleShape1.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
 			this.rectangleShape1.Name = "rectangleShape1";
 			// 
 			// bDesactiveConfig

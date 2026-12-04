@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -23,6 +23,7 @@ namespace Project_Mint
         {
             RM = new System.Resources.ResourceManager("Project_Mint.PDM_Visu", typeof(PDM_Visu).Assembly);
             InitializeComponent();
+            Project_Mint.Data.UiTranslation.TranslateGridValues(this);
             InitPDM();
             AfficheTexte();
         }
@@ -60,7 +61,7 @@ namespace Project_Mint
                             if (dtNipple[1].NumNipple.ToString().Equals(drTrans["NippleRef"].ToString()))
                                 typeNipple = "plat";
                             if (dtNipple[2].NumNipple.ToString().Equals(drTrans["NippleRef"].ToString()))
-                                typeNipple = "coudé";
+                                typeNipple = "coud�";
                         }
                         catch (Exception ex) { ex.ToString(); }
                         row = new string[] { drMach["MachineName"].ToString(), drComp["ComponentName"].ToString(), drTrans["TransponderName"].ToString(), drTrans["Interval"].ToString() + " - " + drTrans["IntervalUnit"].ToString(), drTrans["LastLubricationDate"].ToString(), drTrans["GreaseQuantity"].ToString(), drTrans["GreaseTolerance"].ToString(), drTrans["RefPressure"].ToString(), drTrans["PressureTolerance"].ToString(), dtLub[0].LubricantName.ToString(), drTrans["MachineStatus"].ToString(), typeNipple };
@@ -92,3 +93,4 @@ namespace Project_Mint
         }
     }
 }
+

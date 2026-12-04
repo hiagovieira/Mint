@@ -112,10 +112,10 @@
     <value>2.0</value>
   </resheader>
   <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="TradAbsencetag" xml:space="preserve">
     <value>Ausência de Tag : </value>
@@ -133,13 +133,13 @@
     <value>Lubrificação fora de rota :</value>
   </data>
   <data name="TradGraisseincompatible" xml:space="preserve">
-    <value>Graxa incompativel :</value>
+    <value>Graxa incompatível :</value>
   </data>
   <data name="TradNippleeffectues" xml:space="preserve">
-    <value>Nipple realizado :</value>
+    <value>Ponto de lubrificação realizado:</value>
   </data>
   <data name="TradNippleoublies" xml:space="preserve">
-    <value>Nipple  não realizado :</value>
+    <value>Ponto de lubrificação não realizado:</value>
   </data>
   <data name="TradPeugraisse" xml:space="preserve">
     <value>Pouco lubrificado :</value>
@@ -151,6 +151,6 @@
     <value>Nipples realizado / não realizado</value>
   </data>
   <data name="TradTropgraisse" xml:space="preserve">
-    <value>Lubrificado de mais :</value>
+    <value>Lubrificado demais :</value>
   </data>
 </root>

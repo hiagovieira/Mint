@@ -34,6 +34,7 @@ namespace Project_Mint
         {
             RM = new System.Resources.ResourceManager("Project_Mint.DataReadExcel", typeof(DataReadExcel).Assembly); 
             InitializeComponent();
+            Project_Mint.Data.UiTranslation.TranslateGridValues(this);
             Fen = _fen;
             AfficherTexte();
             _refReport = RefReport;
@@ -112,7 +113,7 @@ namespace Project_Mint
 
             taMsg.Fill(dtMsg);
             cbbErrCodeOublie.Items.Clear();
-            cbbErrCodeOublie.Items.Add("Veuillez sélectionner une raison");
+            cbbErrCodeOublie.Items.Add(Project_Mint.Data.UiTranslation.Text("Veuillez sélectionner une raison", "Selecione uma razão"));
             foreach (DataRow dr in dtMsg)
             {
                 cbbErrCodeOublie.Items.Add(dr["ErrorMsg"].ToString());
@@ -309,7 +310,7 @@ namespace Project_Mint
                         //}
                     }
                 }
-                catch (Exception ex) { MessageBox.Show("Reconnu: " + ex.ToString()); }
+                catch (Exception ex) { MessageBox.Show(Project_Mint.Data.UiTranslation.Text("Reconnu: ", "Reconhecidos: ") + ex.ToString()); }
 
                 try
                 {
@@ -332,7 +333,7 @@ namespace Project_Mint
                         taHist.Insert(dtTrans[0].RFID, DateTime.Now, 3, 0, 0, Convert.ToDouble(dtTrans[0].GreaseQuantity), Convert.ToDouble(dtTrans[0].RefPressure), Convert.ToInt32(row.Cells[row.Cells["ColTagIdOublie"].ColumnIndex].Value.ToString()), 0, errNum, err, DateTime.Now, dtTrans[0].MachineStatus.ToString(), dtTrans[0].ComponentID, dtTrans[0].LubricantsID, idReport, 0, dtTrans[0].GreaseTolerance, Convert.ToDouble(dtTrans[0].PressureTolerance), "", "", GetFrequence(dtTrans[0].Interval, dtTrans[0].IntervalUnit.ToString()), "", 0, 0, "", dtComp[0].MachineryID, "INCONNU", "");
                     }
                 }
-                catch (Exception ex) { ex.ToString(); MessageBox.Show("Oublie: " + ex.ToString()); }
+                catch (Exception ex) { ex.ToString(); MessageBox.Show(Project_Mint.Data.UiTranslation.Text("Oublie: ", "Não realizados: ") + ex.ToString()); }
                 //Effacer l historique dans send data
                 if (found.Equals(true))
                 {

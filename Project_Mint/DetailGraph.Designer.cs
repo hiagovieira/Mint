@@ -1,4 +1,4 @@
-﻿namespace Project_Mint
+namespace Project_Mint
 {
     partial class DetailGraph
     {
@@ -76,7 +76,7 @@
             this.lTitle.Name = "lTitle";
             this.lTitle.Size = new System.Drawing.Size(74, 26);
             this.lTitle.TabIndex = 6;
-            this.lTitle.Text = "TITLE";
+            this.lTitle.Text = Project_Mint.Data.UiTranslation.Text("TITLE", "Título");
             // 
             // DetailGraph
             // 
@@ -90,7 +90,7 @@
             this.Controls.Add(this.GraphEffOublie);
             this.Name = "DetailGraph";
             this.ShowIcon = false;
-            this.Text = "Details graphique";
+            this.Text = Project_Mint.Data.UiTranslation.Text("Details graphique", "Detalhes do gráfico");
             this.Load += new System.EventHandler(this.DetailGraph_Load);
             this.ResumeLayout(false);
             this.PerformLayout();

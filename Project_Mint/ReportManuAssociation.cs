@@ -29,6 +29,7 @@ namespace Project_Mint
         {
             RM = new System.Resources.ResourceManager("Project_Mint.ReportManuAssociation", typeof(ReportManuAssociation).Assembly);
             InitializeComponent();
+            Project_Mint.Data.UiTranslation.TranslateGridValues(this);
             AfficherTexte();
             fen = _fen;
         }

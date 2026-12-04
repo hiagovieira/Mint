@@ -366,7 +366,7 @@ FROM            ReportView</CommandText>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>="Quant. do graxa" &amp; Parameters!ParamUnity.Value</Value>
+                              <Value>="Quant. de graxa" &amp; Parameters!ParamUnity.Value</Value>
                               <Style>
                                 <FontFamily>Tahoma</FontFamily>
                                 <FontSize>8pt</FontSize>
@@ -404,7 +404,7 @@ FROM            ReportView</CommandText>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>Pression (bar)</Value>
+                              <Value>Pressão (bar)</Value>
                               <Style>
                                 <FontFamily>Tahoma</FontFamily>
                                 <FontSize>8pt</FontSize>
@@ -442,7 +442,7 @@ FROM            ReportView</CommandText>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>Anomalia detalhe</Value>
+                              <Value>Detalhes da anomalia</Value>
                               <Style>
                                 <FontFamily>Tahoma</FontFamily>
                                 <FontSize>8pt</FontSize>
@@ -860,7 +860,7 @@ FROM            ReportView</CommandText>
           <Paragraph>
             <TextRuns>
               <TextRun>
-                <Value>Relatório de Transferência de excursão</Value>
+                <Value>Relatório de transferência de rota</Value>
                 <Style>
                   <FontFamily>Tahoma</FontFamily>
                   <FontSize>20pt</FontSize>
@@ -1064,7 +1064,7 @@ FROM            ReportView</CommandText>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>="Quant. do graxa" &amp; Parameters!ParamUnity.Value</Value>
+                              <Value>="Quant. de graxa" &amp; Parameters!ParamUnity.Value</Value>
                               <Style>
                                 <FontFamily>Tahoma</FontFamily>
                                 <FontSize>8pt</FontSize>
@@ -1101,7 +1101,7 @@ FROM            ReportView</CommandText>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>Pression (bar)</Value>
+                              <Value>Pressão (bar)</Value>
                               <Style>
                                 <FontFamily>Tahoma</FontFamily>
                                 <FontSize>8pt</FontSize>
@@ -1138,7 +1138,7 @@ FROM            ReportView</CommandText>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>Anomalia detalhe</Value>
+                              <Value>Detalhes da anomalia</Value>
                               <Style>
                                 <FontStyle>Normal</FontStyle>
                                 <FontFamily>Tahoma</FontFamily>
@@ -1750,7 +1750,7 @@ FROM            ReportView</CommandText>
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>Relatório de Transferência de excursão</Value>
+                  <Value>Relatório de transferência de rota</Value>
                   <Style>
                     <FontFamily>Tahoma</FontFamily>
                     <FontSize>20pt</FontSize>

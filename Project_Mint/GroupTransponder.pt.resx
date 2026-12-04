@@ -817,4 +817,64 @@
   <data name="bChangeGroup" xml:space="preserve">
     <value>Atribuir novo componente/ponto de lub.ao grupo</value>
   </data>
+  <data name="BModifierGroupe.Text" xml:space="preserve">
+    <value>Modificar</value>
+  </data>
+  <data name="BSupprimerGroupe.Text" xml:space="preserve">
+    <value>Desativar</value>
+  </data>
+  <data name="BAjouterGroupe.Text" xml:space="preserve">
+    <value>Adicionar</value>
+  </data>
+  <data name="LGroupID.Text" xml:space="preserve">
+    <value>Identificador do grupo:</value>
+  </data>
+  <data name="LNomGroupe.Text" xml:space="preserve">
+    <value>Nome do grupo:</value>
+  </data>
+  <data name="LNumLub.Text" xml:space="preserve">
+    <value>Número de lubrificante:</value>
+  </data>
+  <data name="LListMachine.Text" xml:space="preserve">
+    <value>Lista das linhas/seções:</value>
+  </data>
+  <data name="LNomLub.Text" xml:space="preserve">
+    <value>Nome lubrificante:</value>
+  </data>
+  <data name="bCancelSupprimer.Text" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="bCancelAjout.Text" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="bokSupprimer.Text" xml:space="preserve">
+    <value>Ok</value>
+  </data>
+  <data name="bokAjouter.Text" xml:space="preserve">
+    <value>Ok</value>
+  </data>
+  <data name="BCancelModif.Text" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="BokModifier.Text" xml:space="preserve">
+    <value>Ok</value>
+  </data>
+  <data name="cbbEtatMachine.Items" xml:space="preserve">
+    <value>Em funcionamento</value>
+  </data>
+  <data name="cbbEtatMachine.Items1" xml:space="preserve">
+    <value>Parado</value>
+  </data>
+  <data name="LEtatMachine.Text" xml:space="preserve">
+    <value>Estado linha/seção:</value>
+  </data>
+  <data name="labelTitre.Text" xml:space="preserve">
+    <value>GRUPO</value>
+  </data>
+  <data name="bChangeGroup.Text" xml:space="preserve">
+    <value>Atribuir novo componente/ponto de lub.ao grupo</value>
+  </data>
+  <data name="label2.Text" xml:space="preserve">
+    <value>Opção:</value>
+  </data>
 </root>

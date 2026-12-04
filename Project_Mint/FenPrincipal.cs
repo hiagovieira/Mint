@@ -92,6 +92,25 @@ namespace Project_Mint
 		private CultureInfo FrenchCulture = new CultureInfo("fr-FR");
 		private CultureInfo PortugueseCulture = new CultureInfo("pt-BR");
 
+		private CultureInfo ResolveLanguageCulture(string langName)
+		{
+			string normalized = (langName ?? string.Empty).Trim().ToLowerInvariant();
+			if (normalized == "fr-fr" || normalized.StartsWith("fran"))
+				return FrenchCulture;
+			if (normalized == "en-us" || normalized == "english")
+				return EnglishCulture;
+			if (normalized == "pt-br" || normalized.StartsWith("portug"))
+				return PortugueseCulture;
+			return PortugueseCulture;
+		}
+
+		private void ApplyLanguage(string langName)
+		{
+			CultureInfo culture = ResolveLanguageCulture(langName);
+			System.Threading.Thread.CurrentThread.CurrentUICulture = culture;
+			System.Threading.Thread.CurrentThread.CurrentCulture = culture;
+		}
+
 		public Machinery FenMachinery;
 		public Components FenComponent;
 		public Transponders FenTransponder;
@@ -114,10 +133,7 @@ namespace Project_Mint
 		public ReportManuAssociation FenReportManu;
 
 		public SerialPort scanPort;
-		private WinUsbDevice myWinUsbDevice = new WinUsbDevice();
 		private Boolean myDeviceDetected = false;
-		private const String WINUSB_DEMO_GUID_STRING = "{D7904AE3-1693-435c-932D-0EAF8C5FE251}";
-		private DeviceManagement myDeviceManagement = new DeviceManagement();
 		private String myDevicePathName;
 		internal FenPrincipal frmMy;
 		private IntPtr deviceNotificationHandle;
@@ -155,6 +171,35 @@ namespace Project_Mint
 		}
 
 		TreeNode OldNodePos;
+
+		public static DateTime DateTimeMinValue
+		{
+			get { return new DateTime(1900, 1, 1); }
+		}
+		public static bool IsNumeric(string Nombre)
+		{
+			try
+			{
+				Int64.Parse(Nombre);
+				return true;
+			}
+			catch
+			{
+				return false;
+			}
+		}
+
+		// VID/PID (ajuste conforme hardware)
+		// === Logging auxiliar ===
+		private void Log(string msg)
+		{
+			try
+			{
+				System.Diagnostics.Debug.WriteLine($"[{this.Name}] {DateTime.Now:HH:mm:ss.fff} - {msg}");
+			}
+			catch { }
+		}
+
 		#endregion
 
 		public FenPrincipal()
@@ -164,7 +209,7 @@ namespace Project_Mint
 			System.Reflection.Assembly assembly = System.Reflection.Assembly.GetExecutingAssembly();
 			FileVersionInfo fvi = FileVersionInfo.GetVersionInfo(assembly.Location);
 			string version = fvi.FileVersion;
-			LVersion.Text = "Version : " + version;
+			LVersion.Text = Project_Mint.Data.UiTranslation.Text("Version : ", "Versão: ") + version;
 
 		}
 
@@ -181,6 +226,8 @@ namespace Project_Mint
 			fct.CreateDirectory();
 			OldNodePos = new TreeNode();
 			taConfig.Fill(dtConfig);
+			if (dtConfig.Count > 0)
+				ApplyLanguage(dtConfig[0].LanguageUsed);
 			InitializeComponent();
 			CurrentUser = u;
 			this.Text = RM.GetString("MainTitle") + " - " + CurrentUser.Login.ToString() + " " + RM.GetString("MainTitle2");
@@ -190,14 +237,15 @@ namespace Project_Mint
 				TimeOutValue = Convert.ToInt32(dr["TimeOutLogOut"].ToString());
 			}
 			listFen = new List<string>();
-			//Ecrire dans la table log si le parametre est activé
+			//Ecrire dans la table log si le parametre est activ�
 			//if (LogStatus.Equals("True"))
 			//    fct.WriteLog(CurrentUser, "Login user:"+currentUser.Login.ToString(), "");
 
 			//Start du thread
 			this.syncContext = SynchronizationContext.Current;
-			thr = new Thread(new ThreadStart(this.LogOutEvent));
-			thr.Start();
+			// Logout automatico desativado para evitar fechamento por inatividade.
+			// thr = new Thread(new ThreadStart(this.LogOutEvent));
+			// thr.Start();
 
 			frmMy = this;
 			Startup();
@@ -216,7 +264,7 @@ namespace Project_Mint
 			System.Reflection.Assembly assembly = System.Reflection.Assembly.GetExecutingAssembly();
 			FileVersionInfo fvi = FileVersionInfo.GetVersionInfo(assembly.Location);
 			string version = fvi.FileVersion;
-			LVersion.Text = "Version : " + version;
+			LVersion.Text = Project_Mint.Data.UiTranslation.Text("Version : ", "Versão: ") + version;
 		}
 
 		internal void AddNewlyCreatedTransponderUnderBlock(string[] transponderIds, string[] transponderNames, string parentBlockId, string groupId)
@@ -273,16 +321,7 @@ namespace Project_Mint
 
 		private void Startup()
 		{
-			try
-			{
-				myWinUsbDevice = new WinUsbDevice();
-			}
-			catch (Exception ex)
-			{
-				ex.ToString();
-				throw;
-			}
-		}
+}
 
 		private void DetectUserRights()
 		{
@@ -452,7 +491,7 @@ namespace Project_Mint
 			catch (Exception ex)
 			{
 				obj = null;
-				MessageBox.Show("Exception Occured while releasing object " + ex.ToString());
+				MessageBox.Show(Project_Mint.Data.UiTranslation.Text("Exception Occured while releasing object ", "Erro ao liberar o objeto: ") + ex.ToString());
 			}
 			finally
 			{
@@ -462,25 +501,9 @@ namespace Project_Mint
 
 		public void ChangeLangue(string langName)
 		{
-			bool changementLangue = false;
-			switch (langName)
-			{
-				case "Français":
-					if (System.Threading.Thread.CurrentThread.CurrentUICulture != FrenchCulture)
-						changementLangue = true;
-					System.Threading.Thread.CurrentThread.CurrentUICulture = FrenchCulture;
-					break;
-				case "English":
-					if (System.Threading.Thread.CurrentThread.CurrentUICulture != EnglishCulture)
-						changementLangue = true;
-					System.Threading.Thread.CurrentThread.CurrentUICulture = EnglishCulture;
-					break;
-				case "Português":
-					if (System.Threading.Thread.CurrentThread.CurrentUICulture != PortugueseCulture)
-						changementLangue = true;
-					System.Threading.Thread.CurrentThread.CurrentUICulture = PortugueseCulture;
-					break;
-			}
+			CultureInfo culture = ResolveLanguageCulture(langName);
+			bool changementLangue = System.Threading.Thread.CurrentThread.CurrentUICulture.Name != culture.Name;
+			ApplyLanguage(langName);
 			this.AfficherTexte();
 
 			if (changementLangue)
@@ -676,7 +699,8 @@ namespace Project_Mint
 
 			if (reply == DialogResult.Yes)
 			{
-				thr.Abort();
+				if (thr != null)
+					thr.Abort();
 				fenLogin.Close();
 				System.Windows.Forms.Application.Exit();
 				/*
@@ -691,7 +715,7 @@ namespace Project_Mint
 				e.Cancel = true;
 			}
 
-			//Ecrire dans la table log si le parametre est activé
+			//Ecrire dans la table log si le parametre est activ�
 			//if (LogStatus.Equals("True"))
 			//{
 			//    FonctionGlobale fct = new FonctionGlobale();
@@ -711,6 +735,8 @@ namespace Project_Mint
 
 		string[] ConvertToStringArray(System.Array values)
 		{
+			if (values == null)
+				return new string[0];
 
 			// create a new string array
 			string[] theArray = new string[values.Length];
@@ -725,6 +751,89 @@ namespace Project_Mint
 			}
 
 			return theArray;
+		}
+
+		private string[] ReadExcelRow(Excel.Worksheet sheet, int row, string lastColumn)
+		{
+			Excel.Range range = sheet.get_Range("A" + row.ToString(), lastColumn + row.ToString());
+			Array values = (System.Array)range.Cells.Value2;
+			return ConvertToStringArray(values);
+		}
+
+		private bool IsSimplifiedTreeHeader(string[] row)
+		{
+			if (row == null || row.Length == 0)
+				return false;
+			string header = row[0].ToString().Trim().ToUpperInvariant();
+			return header.Equals("ARBORESCENCE SIMPLIFIEE") ||
+				   header.Equals("SIMPLIFIED TREEVIEW") ||
+				   header.Equals("ARVORE SIMPLIFICADA") ||
+				   header.Equals("�RVORE SIMPLIFICADA");
+		}
+
+		private void NormalizeImportBaseTables()
+		{
+			using (System.Data.SqlClient.SqlConnection connection = new System.Data.SqlClient.SqlConnection(Project_Mint.Properties.Settings.Default.MINTConnectionString))
+			using (System.Data.SqlClient.SqlCommand command = connection.CreateCommand())
+			{
+				connection.Open();
+				command.CommandText =
+@"DECLARE @Rfid bigint;
+SELECT @Rfid = ISNULL(MAX(RFID), 1) FROM RFID;
+DELETE FROM RFID;
+INSERT INTO RFID (RFID) VALUES (@Rfid);";
+				command.ExecuteNonQuery();
+			}
+		}
+
+		private string NextImportRfid(
+			MINTDataSetTableAdapters.RFIDTableAdapter taRFID,
+			MINTDataSet.RFIDDataTable dtRFID)
+		{
+			NormalizeImportBaseTables();
+			dtRFID.Clear();
+			taRFID.UpdateRFID();
+			NormalizeImportBaseTables();
+			dtRFID.Clear();
+			taRFID.Fill(dtRFID);
+			return dtRFID.Count > 0 ? dtRFID[0].RFID.ToString() : "0";
+		}
+
+		private void EnsureImportPrerequisites(
+			MINTDataSetTableAdapters.CONFIGTableAdapter taConfig,
+			MINTDataSet.CONFIGDataTable dtConfig,
+			MINTDataSetTableAdapters.NIPPLESTableAdapter taNipple,
+			MINTDataSet.NIPPLESDataTable dtNipple,
+			MINTDataSetTableAdapters.RFIDTableAdapter taRFID,
+			MINTDataSet.RFIDDataTable dtRFID)
+		{
+			NormalizeImportBaseTables();
+			dtConfig.Clear();
+			taConfig.Fill(dtConfig);
+			if (dtConfig.Count == 0)
+			{
+				taConfig.Insert(30, false, "", "", "", "", "", "", "MINT", "pt-BR", "", 30, 0, true, "gr");
+				dtConfig.Clear();
+				taConfig.Fill(dtConfig);
+			}
+
+			dtNipple.Clear();
+			taNipple.Fill(dtNipple);
+			while (dtNipple.Count < 3)
+			{
+				taNipple.Insert("");
+				dtNipple.Clear();
+				taNipple.Fill(dtNipple);
+			}
+
+			dtRFID.Clear();
+			taRFID.Fill(dtRFID);
+			if (dtRFID.Count == 0)
+			{
+				taRFID.Insert(1);
+				dtRFID.Clear();
+				taRFID.Fill(dtRFID);
+			}
 		}
 
 		internal void MoveChildNodeToParentInBothTreeViewsByKey(string childKey, string parentKey)
@@ -775,7 +884,7 @@ namespace Project_Mint
 					retour = dr["NumGroupTransponder"].ToString();
 			}
 
-			if (retour.Equals(string.Empty)) //groupe pas trouvé, création d'un nouveau groupe
+			if (retour.Equals(string.Empty)) //groupe pas trouv�, création d'un nouveau groupe
 			{
 				taGroup.Insert("NewGroup " + DateTime.Now.ToString(), NumMachine.ToString() + ";", Convert.ToInt32(NumLubrifiant.ToString()), Convert.ToInt32(NumNipple.ToString()), EtatMachine, "ACTIVATED");
 				MessageBox.Show(RM.GetString("CreateGroup"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -1255,7 +1364,7 @@ namespace Project_Mint
 
 		//    switch (dtConfig[0].LanguageUsed)
 		//    {
-		//        case "Français":
+		//        case "Fran�ais":
 		//            System.Threading.Thread.CurrentThread.CurrentUICulture = FrenchCulture;
 		//            break;
 		//        case "English":
@@ -1295,33 +1404,75 @@ namespace Project_Mint
 
 		public void OpenMachinery(string str, int mode)
 		{
-			FenMachinery = new Machinery(currentUser, Convert.ToInt32(str.Substring(1).ToString()), mode, this);//(user,id,mode)
-			FenMachinery.labelTitre.Text = titreLigneSection;
-			FenMachinery.MdiParent = this;
-			FenMachinery.WindowState = FormWindowState.Maximized;
-			FenMachinery.Show();
-			listFen.Add("Machine");
+			try
+			{
+				if (mode >= 0)
+				{
+					FenMachinery = new Machinery(currentUser, Convert.ToInt32(str.Substring(1).ToString()), mode, this);
+				}
+				else
+				{
+					//TreeNode newNode = treeView.SelectedNode;
+					if (listFen.Contains("Machine"))
+						FenMachinery.Close();
+					FenMachinery = new Machinery(currentUser, -1, constAdd, this);
+				}
 
+				FenMachinery.labelTitre.Text = titreLigneSection;
+				FenMachinery.MdiParent = this;
+				FenMachinery.WindowState = FormWindowState.Maximized;
+				FenMachinery.Show();
+				listFen.Add("Machine");
+			}
+			catch (Exception ex) { ex.ToString(); MessageBox.Show(RM.GetString("SelectElem"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
 		}
 
 		public void OpenComponent(string str, int mode)
 		{
-			FenComponent = new Components(currentUser, Convert.ToInt32(str.Substring(1).ToString()), mode, this, -1);
-			FenComponent.labelTitre.Text = titreMachineEquipment;
-			FenComponent.MdiParent = this;
-			FenComponent.WindowState = FormWindowState.Maximized;
-			FenComponent.Show();
-			listFen.Add("Composant");
+			try
+			{
+				if (mode >= 0)
+				{
+					FenComponent = new Components(currentUser, Convert.ToInt32(str.Substring(1).ToString()), mode, this, -1);
+				}
+				else
+				{
+					if (listFen.Contains("Composant"))
+						FenComponent.Close();
+					FenComponent = new Components(currentUser, -1, constAdd, this, Convert.ToInt32(LastNodeSelected.Substring(1).ToString()));
+				}
+
+				FenComponent.labelTitre.Text = titreMachineEquipment;
+				FenComponent.MdiParent = this;
+				FenComponent.WindowState = FormWindowState.Maximized;
+				FenComponent.Show();
+				listFen.Add("Composant");
+			}
+			catch (Exception ex) { ex.ToString(); MessageBox.Show(RM.GetString("SelectElem"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
 		}
 
 		public void OpenNipple(string str, int mode)
 		{
-			FenTransponder = new Transponders(currentUser, Convert.ToInt32(str.Substring(1).ToString()), mode, this, -1);
-			FenTransponder.labelTitre.Text = titreTranspondeur;
-			FenTransponder.MdiParent = this;
-			FenTransponder.WindowState = FormWindowState.Maximized;
-			FenTransponder.Show();
-			listFen.Add("Transponder");
+			try
+			{
+				if (mode >= 0)
+				{
+					FenTransponder = new Transponders(currentUser, Convert.ToInt32(str.Substring(1).ToString()), mode, this, -1);
+				}
+				else
+				{
+					if (listFen.Contains("Transponder"))
+						FenTransponder.Close();
+					FenTransponder = new Transponders(currentUser, -1, constAdd, this, Convert.ToInt32(LastNodeSelected.Substring(1).ToString()));
+				}
+
+				FenTransponder.labelTitre.Text = titreTranspondeur;
+				FenTransponder.MdiParent = this;
+				FenTransponder.WindowState = FormWindowState.Maximized;
+				FenTransponder.Show();
+				listFen.Add("Transponder");
+			}
+			catch (Exception ex) { ex.ToString(); MessageBox.Show(RM.GetString("SelectElem"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
 		}
 
 		public void OpenNippleWithId(int IdNipple)
@@ -1353,14 +1504,7 @@ namespace Project_Mint
 
 		private void testToolStripMenuItem_Click(object sender, EventArgs e)
 		{
-			//TreeNode newNode = treeView.SelectedNode;
-			if (listFen.Contains("Machine"))
-				FenMachinery.Close();
-			FenMachinery = new Machinery(currentUser, -1, constAdd, this);//(user,id,mode)
-			FenMachinery.MdiParent = this;
-			FenMachinery.WindowState = FormWindowState.Maximized;
-			FenMachinery.Show();
-			listFen.Add("Machine");
+			OpenMachinery("", -1);
 		}
 
 		private void afficherDétailsToolStripMenuItem_Click(object sender, EventArgs e)
@@ -1371,11 +1515,11 @@ namespace Project_Mint
 			MINTDataSetTableAdapters.TRANSPONDERSTableAdapter taTransponder = new Project_Mint.MINTDataSetTableAdapters.TRANSPONDERSTableAdapter();
 
 			int cpt = (int)taMachine.SelectCount();
-			str = "Machine(s) :  " + cpt;
+			str = Project_Mint.Data.UiTranslation.Text("Machine(s) :  ", "Linha(s)/seção(ões): ") + cpt;
 			cpt = (int)taComponent.SelectCount();
-			str = str + ";Composant(s) :  " + cpt;
+			str = str + Project_Mint.Data.UiTranslation.Text(";Composant(s) :  ", ";Máquina(s)/equipamento(s): ") + cpt;
 			cpt = (int)taTransponder.SelectCount();
-			str = str + ";Nipple(s) :  " + cpt;
+			str = str + Project_Mint.Data.UiTranslation.Text(";Nipple(s) :  ", ";Componente(s)/ponto(s) de lubrificação: ") + cpt;
 
 			Details FenDetails = new Details(treeView.SelectedNode.Name.ToString(), str);
 			FenDetails.Show();
@@ -1412,17 +1556,7 @@ namespace Project_Mint
 
 		private void ajouterComposantToolStripMenuItem_Click(object sender, EventArgs e)
 		{
-			try
-			{
-				if (listFen.Contains("Composant"))
-					FenComponent.Close();
-				FenComponent = new Components(currentUser, -1, constAdd, this, Convert.ToInt32(LastNodeSelected.Substring(1).ToString()));
-				FenComponent.MdiParent = this;
-				FenComponent.WindowState = FormWindowState.Maximized;
-				FenComponent.Show();
-				listFen.Add("Composant");
-			}
-			catch (Exception ex) { ex.ToString(); MessageBox.Show(RM.GetString("SelectElem"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
+			OpenComponent("", -1);
 		}
 
 		private void supprimerComposantToolStripMenuItem_Click(object sender, EventArgs e)
@@ -1447,7 +1581,7 @@ namespace Project_Mint
 			MINTDataSetTableAdapters.TRANSPONDERSTableAdapter taTransponder = new Project_Mint.MINTDataSetTableAdapters.TRANSPONDERSTableAdapter();
 			MINTDataSet.COMPONENTSDataTable dtComponent = new MINTDataSet.COMPONENTSDataTable();
 
-			str = "Machine(s) :  1";
+			str = Project_Mint.Data.UiTranslation.Text("Machine(s) :  1", "Linha(s)/seção(ões): 1");
 			int cptC = 0, cptG = 0;
 			taComponent.FindByIDMachine(dtComponent, Convert.ToInt32(treeView.SelectedNode.Name.Substring(1).ToString()));
 			foreach (DataRow dr in dtComponent)
@@ -1456,8 +1590,8 @@ namespace Project_Mint
 				cptG = cptG + (int)taTransponder.SelectCountCompId(Convert.ToInt32(dr["ComponentID"].ToString()));
 			}
 
-			str = str + ";Composant(s) :  " + cptC;
-			str = str + ";Nipple(s) :  " + cptG;
+			str = str + Project_Mint.Data.UiTranslation.Text(";Composant(s) :  ", ";Máquina(s)/equipamento(s): ") + cptC;
+			str = str + Project_Mint.Data.UiTranslation.Text(";Nipple(s) :  ", ";Componente(s)/ponto(s) de lubrificação: ") + cptG;
 
 			Details FenDetails = new Details(treeView.SelectedNode.Name.ToString(), str);
 			FenDetails.Show();
@@ -1475,17 +1609,7 @@ namespace Project_Mint
 
 		private void ajouterGraisseurToolStripMenuItem_Click(object sender, EventArgs e)
 		{
-			try
-			{
-				if (listFen.Contains("Transponder"))
-					FenTransponder.Close();
-				FenTransponder = new Transponders(currentUser, -1, constAdd, this, Convert.ToInt32(LastNodeSelected.Substring(1).ToString()));
-				FenTransponder.MdiParent = this;
-				FenTransponder.WindowState = FormWindowState.Maximized;
-				FenTransponder.Show();
-				listFen.Add("Transponder");
-			}
-			catch (Exception ex) { ex.ToString(); MessageBox.Show(RM.GetString("SelectElem"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
+			OpenNipple("", -1);
 		}
 
 		private void supprimerGraisseurToolStripMenuItem_Click(object sender, EventArgs e)
@@ -1510,9 +1634,9 @@ namespace Project_Mint
 			MINTDataSetTableAdapters.TRANSPONDERSTableAdapter taTransponder = new Project_Mint.MINTDataSetTableAdapters.TRANSPONDERSTableAdapter();
 			MINTDataSet.COMPONENTSDataTable dtComponent = new MINTDataSet.COMPONENTSDataTable();
 
-			str = "Machine(s) :  1;Composant(s) : 1";
+			str = Project_Mint.Data.UiTranslation.Text("Machine(s) :  1;Composant(s) : 1", "Linha(s)/seção(ões): 1;Máquina(s)/equipamento(s): 1");
 			int cpt = (int)taTransponder.SelectCountCompId(Convert.ToInt32(treeView.SelectedNode.Name.Substring(1).ToString()));
-			str = str + ";Nipple(s) :  " + cpt;
+			str = str + Project_Mint.Data.UiTranslation.Text(";Nipple(s) :  ", ";Componente(s)/ponto(s) de lubrificação: ") + cpt;
 
 			Details FenDetails = new Details(treeView.SelectedNode.Name.ToString(), str);
 			FenDetails.Show();
@@ -1834,7 +1958,7 @@ namespace Project_Mint
 						myvalues = (System.Array)range.Cells.Value2;
 						string[] strArray = ConvertToStringArray(myvalues);
 
-						if (strArray[0].Equals("Machine") || strArray[0].Equals("Máquina"))
+						if (strArray[0].Equals("Machine") || strArray[0].Equals("M�quina"))
 						{
 							DeleteMachine();
 							for (int i = 3; i < newSheet.Rows.Count; i++)
@@ -2022,7 +2146,7 @@ namespace Project_Mint
 										Convert.ToInt32(strArray[4].ToString()), strArray[5].ToString(), Convert.ToInt32(strArray[6].ToString()), 0, "", strArray[7].ToString(),
 										Convert.ToDouble(strArray[8].ToString()), 0, DateTime.Now, Convert.ToInt32(strArray[9].ToString()), 0, dtRFID[0].RFID.ToString(),
 										Convert.ToInt32(strArray[10].ToString()), strArray[11].ToString(), Convert.ToDateTime(strArray[12].ToString()),
-										-1, Convert.ToInt32(strArray[13].ToString()), Convert.ToInt32(strArray[14].ToString()), 255, 0, 0); // DSO à modifier 02/02/2015
+										-1, Convert.ToInt32(strArray[13].ToString()), Convert.ToInt32(strArray[14].ToString()), 255, 0, 0); // DSO � modifier 02/02/2015
 									taComponent.UpdateProgRFID(255, Convert.ToInt32(strArray[10].ToString()));
 									cpt = cpt + 1;
 								}
@@ -2245,7 +2369,7 @@ namespace Project_Mint
 							Convert.ToInt32(dr["Interval"].ToString()), dr["IntervalUnit"].ToString(), Convert.ToInt32(dr["IntervalTolerance"].ToString()), Convert.ToDouble(dr["FirstFilling"].ToString()), dr["Comment"].ToString(), dr["Status"].ToString(),
 							Convert.ToDouble(dr["RefPressure"].ToString()), Convert.ToDouble(dr["RealPressure"].ToString()), DateTime.Now, Convert.ToInt32(dr["LubricantsID"].ToString()), groupId,
 							dtRFID[0].RFID.ToString(), componentId, dr["MachineStatus"].ToString(), DateTime.Now, -1, Convert.ToInt32(dr["GreaseTolerance"].ToString()),
-							Convert.ToInt32(dr["PressureTolerance"].ToString()), 255, Convert.ToInt32(dr["AnomalieBouchon"]), Convert.ToInt32(dr["AnomalieFuite"])); // DSO à modifier 02/02/2015 );
+							Convert.ToInt32(dr["PressureTolerance"].ToString()), 255, Convert.ToInt32(dr["AnomalieBouchon"]), Convert.ToInt32(dr["AnomalieFuite"])); // DSO � modifier 02/02/2015 );
 						taComponent.UpdateProgRFID(255, componentId);
 						string newId = taGraisseur.SelectMaxID().ToString();
 
@@ -2290,7 +2414,7 @@ namespace Project_Mint
 								Convert.ToInt32(dr["Interval"].ToString()), dr["IntervalUnit"].ToString(), Convert.ToInt32(dr["IntervalTolerance"].ToString()), Convert.ToDouble(dr["FirstFilling"].ToString()), dr["Comment"].ToString(), dr["Status"].ToString(),
 								Convert.ToDouble(dr["RefPressure"].ToString()), Convert.ToDouble(dr["RealPressure"].ToString()), DateTime.Now, Convert.ToInt32(dr["LubricantsID"].ToString()), Convert.ToInt32(groupId),
 								dtRFID[0].RFID.ToString(), Convert.ToInt32(dr["ComponentID"].ToString()), dr["MachineStatus"].ToString(), DateTime.Now, -1, Convert.ToInt32(dr["GreaseTolerance"].ToString()),
-								Convert.ToInt32(dr["PressureTolerance"].ToString()), 255, Convert.ToInt32(dr["AnomalieBouchon"]), Convert.ToInt32(dr["AnomalieFuite"])); // DSO à modifier 02/02/2015 );
+								Convert.ToInt32(dr["PressureTolerance"].ToString()), 255, Convert.ToInt32(dr["AnomalieBouchon"]), Convert.ToInt32(dr["AnomalieFuite"])); // DSO � modifier 02/02/2015 );
 							taComponent.UpdateProgRFID(255, Convert.ToInt32(dr["ComponentID"].ToString()));
 							int maxId = (int)taGraisseur.SelectMaxID();
 							taBlock.Insert(maxId.ToString(), blockId);
@@ -2363,7 +2487,7 @@ namespace Project_Mint
 							taGraisseur.Insert(dr2["DrawingNumber"].ToString(), dr2["NippleRef"].ToString(), dr2["TransponderName"].ToString(), Convert.ToInt32(dr2["PointType"].ToString()), Convert.ToDouble(dr2["GreaseQuantity"].ToString()), dr2["GreaseUnit"].ToString(),
 								Convert.ToInt32(dr2["Interval"].ToString()), dr2["IntervalUnit"].ToString(), Convert.ToInt32(dr2["IntervalTolerance"].ToString()), Convert.ToDouble(dr2["FirstFilling"].ToString()), dr2["Comment"].ToString(), dr2["Status"].ToString(),
 								Convert.ToDouble(dr2["RefPressure"].ToString()), Convert.ToDouble(dr2["RealPressure"].ToString()), DateTime.Now, Convert.ToInt32(dr2["LubricantsID"].ToString()), Convert.ToInt32(dr2["RoadsID"].ToString()),
-								dtRFID[0].RFID.ToString(), idComp, dr2["MachineStatus"].ToString(), DateTime.Now, -1, Convert.ToInt32(dr2["GreaseTolerance"].ToString()), Convert.ToInt32(dr2["PressureTolerance"].ToString()), 255, Convert.ToInt32(dr2["AnomalieBouchon"]), Convert.ToInt32(dr2["AnomalieFuite"])); // DSO à modifier 02/02/2015 );
+								dtRFID[0].RFID.ToString(), idComp, dr2["MachineStatus"].ToString(), DateTime.Now, -1, Convert.ToInt32(dr2["GreaseTolerance"].ToString()), Convert.ToInt32(dr2["PressureTolerance"].ToString()), 255, Convert.ToInt32(dr2["AnomalieBouchon"]), Convert.ToInt32(dr2["AnomalieFuite"])); // DSO � modifier 02/02/2015 );
 							taComponent.UpdateProgRFID(255, idComp);
 						}
 						taGraisseur.SelectByCompIdAndType(dtGraisseur, Convert.ToInt32(dr["ComponentID"].ToString()), 2);
@@ -2375,7 +2499,7 @@ namespace Project_Mint
 							taGraisseur.Insert(dr3["DrawingNumber"].ToString(), dr3["NippleRef"].ToString(), dr3["TransponderName"].ToString(), Convert.ToInt32(dr3["PointType"].ToString()), Convert.ToDouble(dr3["GreaseQuantity"].ToString()), dr3["GreaseUnit"].ToString(),
 								Convert.ToInt32(dr3["Interval"].ToString()), dr3["IntervalUnit"].ToString(), Convert.ToInt32(dr3["IntervalTolerance"].ToString()), Convert.ToDouble(dr3["FirstFilling"].ToString()), dr3["Comment"].ToString(), dr3["Status"].ToString(),
 								Convert.ToDouble(dr3["RefPressure"].ToString()), Convert.ToDouble(dr3["RealPressure"].ToString()), DateTime.Now, Convert.ToInt32(dr3["LubricantsID"].ToString()), Convert.ToInt32(dr3["RoadsID"].ToString()),
-								dtRFID[0].RFID.ToString(), idComp, dr3["MachineStatus"].ToString(), DateTime.Now, -1, Convert.ToInt32(dr3["GreaseTolerance"].ToString()), Convert.ToInt32(dr3["PressureTolerance"].ToString()), 255, Convert.ToInt32(dr3["AnomalieBouchon"]), Convert.ToInt32(dr3["AnomalieFuite"])); // DSO à modifier 02/02/2015 );
+								dtRFID[0].RFID.ToString(), idComp, dr3["MachineStatus"].ToString(), DateTime.Now, -1, Convert.ToInt32(dr3["GreaseTolerance"].ToString()), Convert.ToInt32(dr3["PressureTolerance"].ToString()), 255, Convert.ToInt32(dr3["AnomalieBouchon"]), Convert.ToInt32(dr3["AnomalieFuite"])); // DSO � modifier 02/02/2015 );
 							taComponent.UpdateProgRFID(255, idComp);
 							taBloc.SelectByIdNipple(dtBloc, dr3["TransponderID"].ToString());
 							if (dtBloc[0].IdParentNipple.Equals("-1"))
@@ -2545,77 +2669,17 @@ namespace Project_Mint
 
 		private void Shutdown()
 		{
-			try
-			{
-				myWinUsbDevice.CloseDeviceHandle();
-
-				myDeviceManagement.StopReceivingDeviceNotifications
-					(deviceNotificationHandle);
-			}
-			catch (Exception ex)
-			{
-				ex.ToString();
-				throw;
-			}
-		}
+}
 
 		public bool ModuleConnected()
 		{
-			myDeviceDetected = false;
-			if ((bool)this.Invoke(new Find(FindMyDevice)).Equals(true))
-				return true;
-			else
-				return false;
+			return false;
 		}
 
 		#region Methode module
 		public void SendAndReceiveViaBulkTransfers(byte[] writeTab)
 		{
-			try
-			{
-				Boolean success;
-				UInt32 bytesToSend;
-				//String dataToSend = "";
-				Byte[] databuffer;
-				//String formText = "";
-				System.Text.ASCIIEncoding myEncoder = new System.Text.ASCIIEncoding();
-
-				//  Get data to send from the textbox.
-				//dataToSend = txtBulkDataToSend.Text;
-				//  Convert the String to a byte array.
-				//databuffer = myEncoder.GetBytes(dataToSend);
-
-				databuffer = writeTab;
-				bytesToSend = Convert.ToUInt32(databuffer.Length);
-
-				// If the device hasn't been detected, was removed, or timed out on a previous attempt
-				// to access it, look for the device.
-
-				//myDeviceDetected = FindMyDevice();
-
-				if (myDeviceDetected)
-				{
-					success = myWinUsbDevice.SendViaBulkTransfer
-						(ref databuffer,
-						bytesToSend);
-
-					//if (success)
-					//{
-					//    LCommentMsg.Text = "Data sent transfer success.";
-					//}
-					//else
-					//{
-					//    LCommentMsg.Text = "Data sent transfer failed.";
-					//}
-
-					ReadDataViaBulkTransfer();
-				}
-			}
-			catch (Exception ex)
-			{
-				ex.ToString();
-				throw;
-			}
+			return;
 		}
 
 
@@ -2633,210 +2697,22 @@ namespace Project_Mint
 
 		private Boolean FindMyDevice()
 		{
-			Boolean deviceFound;
-			String devicePathName = "";
-			//Boolean lastDevice;
-			Boolean success;
-
-			try
-			{
-				if (!(myDeviceDetected))
-				{
-
-					//  Convert the device interface GUID String to a GUID object: 
-
-					System.Guid winUsbDemoGuid =
-						new System.Guid(WINUSB_DEMO_GUID_STRING);
-
-					// Fill an array with the device path names of all attached devices with matching GUIDs.
-
-					deviceFound = myDeviceManagement.FindDeviceFromGuid
-						(winUsbDemoGuid,
-						ref devicePathName);
-
-					if (deviceFound == true)
-					{
-						success = myWinUsbDevice.GetDeviceHandle(devicePathName);
-
-						if (success)
-						{
-							//LEtatModule.Text = "CONNECTED";
-							//LEtatModule.BackColor = Color.Green;
-
-							myDeviceDetected = true;
-
-							// Save DevicePathName so OnDeviceChange() knows which name is my device.
-
-							myDevicePathName = devicePathName;
-						}
-						else
-						{
-							// There was a problem in retrieving the information.
-
-							myDeviceDetected = false;
-							myWinUsbDevice.CloseDeviceHandle();
-						}
-					}
-
-					if (myDeviceDetected)
-					{
-
-						// The device was detected.
-						// Register to receive notifications if the device is removed or attached.
-
-						success = myDeviceManagement.RegisterForDeviceNotifications
-							(myDevicePathName,
-							frmMy.Handle,
-							winUsbDemoGuid,
-							ref deviceNotificationHandle);
-
-						if (success)
-						{
-							myWinUsbDevice.InitializeDevice();
-
-							//Commented out due to unreliable response from WinUsb_QueryDeviceInformation.                            
-							//DisplayDeviceSpeed(); 
-						}
-					}
-					else
-					{
-						//LEtatModule.Text = "DISCONNECTED";
-						//LEtatModule.BackColor = Color.Red;
-					}
-				}
-				else
-				{
-					//LEtatModule.Text = "CONNECTED";
-					//LEtatModule.BackColor = Color.Green;
-				}
-
-				return myDeviceDetected;
-
-			}
-			catch (Exception ex)
-			{
-				ex.ToString();
-				throw;
-			}
-		}
+			return false;
+}
 
 		private void SendData(byte[] writeTab)
 		{
-			try
-			{
-				Boolean success;
-				UInt32 bytesToSend;
-				//String dataToSend = "";
-				Byte[] databuffer;
-				//String formText = "";
-				System.Text.ASCIIEncoding myEncoder = new System.Text.ASCIIEncoding();
-
-				databuffer = writeTab;
-				bytesToSend = Convert.ToUInt32(databuffer.Length);
-
-				// If the device hasn't been detected, was removed, or timed out on a previous attempt
-				// to access it, look for the device.
-
-				myDeviceDetected = FindMyDevice();
-				if (myDeviceDetected)
-				{
-					success = myWinUsbDevice.SendViaBulkTransfer
-						(ref databuffer,
-						bytesToSend);
-
-					//if (success)
-					//{
-					//    LCommentMsg.Text = "Data sent transfer success.";
-					//}
-					//else
-					//{
-					//    LCommentMsg.Text = "Data sent transfer failed.";
-					//}
-				}
-			}
-			catch (Exception ex)
-			{
-				ex.ToString();
-				throw;
-			}
+			return;
 		}
 
 		private void ReadDataViaBulkTransfer()
 		{
-
-			IAsyncResult ar = null;
-			Byte[] buffer = new Byte[64];
-			UInt32 bytesRead = 0;
-			UInt32 bytesToRead = System.Convert.ToUInt32(64);
-			Boolean success = false;
-
-			//  Define a delegate for the ReadViaBulkTransfer method of WinUsbDevice.
-
-			ReadFromDeviceDelegate MyReadFromDeviceDelegate =
-				new ReadFromDeviceDelegate(myWinUsbDevice.ReadViaBulkTransfer);
-
-			try
-			{
-				//  The BeginInvoke method calls MyWinUsbDevice.ReadViaBulkTransfer to attempt 
-				//  to read data. The method has the same parameters as ReadViaBulkTransfer,
-				//  plus two additional parameters:
-				//  GetReceivedBulkData is the callback routine that executes when 
-				//  ReadViaBulkTransfer returns.
-				//  MyReadFromDeviceDelegate is the asynchronous delegate object.
-
-				ar = MyReadFromDeviceDelegate.BeginInvoke
-					(System.Convert.ToByte(myWinUsbDevice.myDevInfo.bulkInPipe),
-					bytesToRead,
-					ref buffer,
-					ref bytesRead,
-					ref success,
-					new AsyncCallback(GetReceivedBulkData),
-					MyReadFromDeviceDelegate);
-			}
-			catch (Exception ex)
-			{
-				ex.ToString();
-				throw;
-			}
+			return;
 		}
 
 		private void ReadData()
 		{
-
-			IAsyncResult ar = null;
-			Byte[] buffer = new Byte[64];
-			UInt32 bytesRead = 0;
-			UInt32 bytesToRead = System.Convert.ToUInt32(64);
-			Boolean success = false;
-
-			//  Define a delegate for the ReadViaBulkTransfer method of WinUsbDevice.
-
-			ReadFromDeviceDelegate MyReadFromDeviceDelegate =
-				new ReadFromDeviceDelegate(myWinUsbDevice.ReadViaBulkTransfer);
-
-			try
-			{
-				//  The BeginInvoke method calls MyWinUsbDevice.ReadViaBulkTransfer to attempt 
-				//  to read data. The method has the same parameters as ReadViaBulkTransfer,
-				//  plus two additional parameters:
-				//  GetReceivedBulkData is the callback routine that executes when 
-				//  ReadViaBulkTransfer returns.
-				//  MyReadFromDeviceDelegate is the asynchronous delegate object.
-
-				ar = MyReadFromDeviceDelegate.BeginInvoke
-					(System.Convert.ToByte(myWinUsbDevice.myDevInfo.bulkInPipe),
-					bytesToRead,
-					ref buffer,
-					ref bytesRead,
-					ref success,
-					new AsyncCallback(GetData),
-					MyReadFromDeviceDelegate);
-			}
-			catch (Exception ex)
-			{
-				ex.ToString();
-				throw;
-			}
+			return;
 		}
 
 		private void GetData(IAsyncResult ar)
@@ -3029,10 +2905,10 @@ namespace Project_Mint
 				if (dtGroup.Count > 0)
 				{
 					split = dtGroup[0].ListeNumMachine.Split(';');
-					str = "Machine(s) : " + (Convert.ToInt32(split.Length) - 1);
+					str = Project_Mint.Data.UiTranslation.Text("Machine(s) : ", "Linha(s)/seção(ões): ") + (Convert.ToInt32(split.Length) - 1);
 				}
 				else
-					str = "Machine(s) : 0";
+					str = Project_Mint.Data.UiTranslation.Text("Machine(s) : 0", "Linha(s)/seção(ões): 0");
 
 				int cptC = 0, cptG = 0;
 				foreach (string idMach in split)
@@ -3048,8 +2924,8 @@ namespace Project_Mint
 					}
 				}
 
-				str = str + ";Composant(s) :  " + cptC;
-				str = str + ";Nipple(s) :  " + cptG;
+				str = str + Project_Mint.Data.UiTranslation.Text(";Composant(s) :  ", ";Máquina(s)/equipamento(s): ") + cptC;
+				str = str + Project_Mint.Data.UiTranslation.Text(";Nipple(s) :  ", ";Componente(s)/ponto(s) de lubrificação: ") + cptG;
 
 				Details FenDetails = new Details(treeViewGroup.SelectedNode.Name.ToString(), str);
 				FenDetails.Show();
@@ -3117,9 +2993,9 @@ namespace Project_Mint
 			}
 
 			str = "Groupe(s) : " + cptG;
-			str = str + ";Machine(s) : " + cptM;
-			str = str + ";Composant(s) :  " + cptC;
-			str = str + ";Nipple(s) :  " + cptT;
+			str = str + Project_Mint.Data.UiTranslation.Text(";Machine(s) : ", ";Linha(s)/seção(ões): ") + cptM;
+			str = str + Project_Mint.Data.UiTranslation.Text(";Composant(s) :  ", ";Máquina(s)/equipamento(s): ") + cptC;
+			str = str + Project_Mint.Data.UiTranslation.Text(";Nipple(s) :  ", ";Componente(s)/ponto(s) de lubrificação: ") + cptT;
 
 			Details FenDetails = new Details(treeViewGroup.SelectedNode.Name.ToString(), str);
 			FenDetails.Show();
@@ -3343,7 +3219,7 @@ namespace Project_Mint
 			xlWorkSheet.Cells[2, 4] = RM.GetString("ColMacStatus");
 			#endregion
 
-			//Remplissage des données
+			//Remplissage des donn�es
 			taMach.SelectExportData(dtMach);
 			int row = 3;
 			foreach (DataRow dr in dtMach)
@@ -3402,7 +3278,7 @@ namespace Project_Mint
 			xlWorkSheet.Cells[2, 5] = RM.GetString("ColDangerlvl");
 			#endregion
 
-			//Remplissage des données
+			//Remplissage des donn�es
 			taComp.SelectExportData(dtComp);
 			int row = 3;
 			foreach (DataRow dr in dtComp)
@@ -3477,7 +3353,7 @@ namespace Project_Mint
 			//xlWorkSheet.Cells[2, 13] = "RFID";
 			#endregion
 
-			//Remplissage des données
+			//Remplissage des donn�es
 			taNipple.SelectExportData(dtNipple);
 			int row = 3;
 			foreach (DataRow dr in dtNipple)
@@ -3541,7 +3417,7 @@ namespace Project_Mint
 			xlWorkSheet.Cells[2, 2] = RM.GetString("ColLubStatus");
 			#endregion
 
-			//Remplissage de données
+			//Remplissage de donn�es
 			int row = 3;
 			taLub.SelectExportData(dtLub);
 			foreach (DataRow dr in dtLub)
@@ -3635,7 +3511,6 @@ namespace Project_Mint
 
 			if (e.Node == null) return;
 
-			//MessageBox.Show(e.Node.Name.ToString());
 			LastNodeSelected = e.Node.Name.ToString();
 			switch (e.Node.Name.Substring(0, 1))
 			{
@@ -3663,16 +3538,6 @@ namespace Project_Mint
 
 					break;
 				case "G"://Graisseur
-					if (dtRights[0].NippleConsult.ToString().Equals("True"))
-					{
-						if (listFen.Contains("Transponder"))
-							FenTransponder.Close();
-						OpenNipple(e.Node.Name, constRead);
-					}
-					else
-						MessageBox.Show(RM.GetString("NoMachCons"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-					break;
 				case "B"://bloc
 					if (dtRights[0].NippleConsult.ToString().Equals("True"))
 					{
@@ -3748,11 +3613,11 @@ namespace Project_Mint
 			try
 			{
 				openFileDialog1.Filter = "bak files (*.bak)|*.bak";
-				openFileDialog1.Title = "Select a backup file";
+				openFileDialog1.Title = Project_Mint.Data.UiTranslation.Text("Select a backup file", "Selecionar uma cópia de segurança");
 				if (openFileDialog1.ShowDialog() == DialogResult.OK)
 				{
 					taQuerie.RESTORE_DATABASE(openFileDialog1.FileName);
-					MessageBox.Show("Restauration de la base de données terminée...", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+					MessageBox.Show(Project_Mint.Data.UiTranslation.Text("Restauration de la base de donn�es termin�e...", "Restauração do banco de dados concluída..."), Project_Mint.Data.UiTranslation.Text("Information", "Informação"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 				}
 			}
 			catch (Exception ex) { MessageBox.Show(ex.ToString()); }
@@ -3778,7 +3643,7 @@ namespace Project_Mint
 					System.Diagnostics.Process.Start("Documentation\\" + RM.GetString("HelpFile"));
 				}
 
-				//KPU  17-11-2016 ouverture du PDF à la racine
+				//KPU  17-11-2016 ouverture du PDF � la racine
 				//System.Diagnostics.Process.Start("UserGuide.pdf");
 
 				/*XmlDocument config = new XmlDocument();
@@ -3981,7 +3846,7 @@ namespace Project_Mint
 			string message = "";
 
 			openFileDialog1.Title = RM.GetString("OpenFileTitle");
-			openFileDialog1.Filter = "Excel(*.xls)\"|*.xls";
+			openFileDialog1.Filter = "Excel (*.xls;*.xlsx)|*.xls;*.xlsx|Todos os arquivos (*.*)|*.*";
 			//openFileDialog1.InitialDirectory = System.Windows.Forms.Application.ExecutablePath;//  @"C:\"
 			openFileDialog1.FileName = "";
 			if (openFileDialog1.ShowDialog() == DialogResult.OK)
@@ -3994,7 +3859,6 @@ namespace Project_Mint
 				//bool flag = true;
 				bool flagDelete = false;
 				bool flagIgnoreGroupsFromImport = true;
-				Array myvalues;
 				int cpt = 0;
 				int maxRFID = -1;
 				int alreadyGroupedNipples = 0;
@@ -4017,20 +3881,29 @@ namespace Project_Mint
 
 						newSheet = (Excel.Worksheet)wb.ActiveSheet;
 
-						Excel.Range range = newSheet.get_Range("A1", "b1".ToString());
-						myvalues = (System.Array)range.Cells.Value2;
-						string[] strArray = ConvertToStringArray(myvalues);
+						Excel.Range usedRange = newSheet.UsedRange;
+						if (usedRange == null || usedRange.Rows.Count < 3 || usedRange.Columns.Count < 27)
+						{
+							MessageBox.Show(RM.GetString("FileNotCompatible") + "\r\nA planilha deve conter o cabecalho nas linhas 1 e 2 e dados a partir da linha 3, com colunas A ate AA.", RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+							return;
+						}
+
+						string[] strArray = ReadExcelRow(newSheet, 1, "B");
 
 						// Check that file content is compliant - file "type"
-						if (strArray[0].Equals("ARBORESCENCE SIMPLIFIEE") || strArray[0].Equals("SIMPLIFIED TREEVIEW") || strArray[0].Equals("ARVORE SIMPLIFICADA"))
+						if (IsSimplifiedTreeHeader(strArray))
 						{
 
 							// Check that file content is compliant - column headers non void (== enough columns (?))
-							range = newSheet.get_Range("A2", "AA2");
-							myvalues = (System.Array)range.Cells.Value2;
-							for (int col = 1; col <= myvalues.Length; col++)
+							strArray = ReadExcelRow(newSheet, 2, "AA");
+							if (strArray.Length < 27)
 							{
-								if (myvalues.GetValue(1, col).ToString() == "")
+								MessageBox.Show(RM.GetString("FileNotCompatible") + "\r\nCabecalho incompleto. A linha 2 precisa ter colunas de A ate AA.", RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+								return;
+							}
+							for (int col = 1; col <= strArray.Length; col++)
+							{
+								if (strArray[col - 1].ToString() == "")
 								{
 									//excelApp.Quit();
 									//releaseObject(newSheet);
@@ -4041,23 +3914,25 @@ namespace Project_Mint
 								}
 							}
 
-							range = newSheet.get_Range("A3", "AA3");
-							myvalues = (System.Array)range.Cells.Value2;
-							strArray = ConvertToStringArray(myvalues);
+							strArray = ReadExcelRow(newSheet, 3, "AA");
+							if (strArray.Length < 27)
+							{
+								MessageBox.Show(RM.GetString("FileNotCompatible") + "\r\nNao ha dados validos na linha 3.", RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+								return;
+							}
+							NormalizeImportBaseTables();
 							if (strArray[25].ToString().Trim().Equals("")) // DSO 3/2/15
 								taRFID.UpdateSetRFIDUnique(1);
-							taNipple.Fill(dtNipple);
+							EnsureImportPrerequisites(taConfig, dtConfig, taNipple, dtNipple, taRFID, dtRFID);
 							uint c = 0;
 
-							Excel.Range usedRange = newSheet.UsedRange;
-
-							// vérification
+							// v�rification
 							for (int i = 3; i <= usedRange.Rows.Count; i++)
 							{
 
-								range = newSheet.get_Range("A" + i.ToString(), "AA" + i.ToString());
-								myvalues = (System.Array)range.Cells.Value2;
-								strArray = ConvertToStringArray(myvalues);
+								strArray = ReadExcelRow(newSheet, i, "AA");
+								if (strArray.Length < 27)
+									break;
 
 								if (strArray[0].ToString().Trim().Length < 1) break;
 
@@ -4078,7 +3953,10 @@ namespace Project_Mint
 								if (section.Length > 10)
 									section = strArray[c].Substring(0, 10);
 
-								if ((ligne.Length < 1) && (section.Length < 1)) { message += "Cellules vides, ligne :" + i.ToString() + Environment.NewLine + "Ligne et Section non précisé !" + Environment.NewLine; }
+								if ((ligne.Length < 1) && (section.Length < 1))
+								{
+									message += $"Linha {i:00} - LINHA/SECAO: C�lulas vazias - Linha/Se��o n�o especificadas" + Environment.NewLine;
+								}
 
 								/*
                             else
@@ -4089,6 +3967,10 @@ namespace Project_Mint
 								machine = strArray[c].ToString().Trim();
 								if (machine.Length > 10)
 									machine = strArray[c].Substring(0, 10);
+								if (machine.Length < 1)
+								{
+									message += $"Linha {i:00} - MAQUINA: C�lulas vazias - M�quina n�o especificada" + Environment.NewLine;
+								}
 								//if (machine.Length < 1) { message += "Cellule vide : " + (char)(65 + c) + i.ToString() + Environment.NewLine; }
 								/*else
                                     if ((machine[0] >= 48) && (machine[0] <= 57)) { message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit commencer par une lettre." + Environment.NewLine; }*/
@@ -4100,18 +3982,25 @@ namespace Project_Mint
 									equip = strArray[c].Substring(0, 10);
 								//if (equip.Length < 1) { message += "Cellule vide : " + (char)(65 + c) + i.ToString() + Environment.NewLine; }
 
-								if ((machine.Length < 1) && (equip.Length < 1)) { message += "Cellules vides, ligne :" + i.ToString() + Environment.NewLine + "Machine et Equipement non précisé !" + Environment.NewLine; }
+								if (equip.Length < 1)
+								{
+									message += $"Linha {i:00} - EQUIPAMENTO: C�lulas vazias - Equipamento n�o especificado" + Environment.NewLine;
+								}
 								/*else
-                                    if ((equip[0] >= 48) && (equip[0] <= 57)) { message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit commencer par une lettre." + Environment.NewLine; }*/
+									if ((equip[0] >= 48) && (equip[0] <= 57)) { message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit commencer par une lettre." + Environment.NewLine; }*/
 
 								// E : composant
 								c = 4;
 								comp = strArray[c].ToString().Trim();
 								if (comp.Length > 10)
 									comp = strArray[c].Substring(0, 10);
+								if (equip.Length < 1)
+								{
+									message += $"Linha {i:00} - COMPONENTE: C�lulas vazias - Componente n�o especificado" + Environment.NewLine;
+								}
 								//if (comp.Length < 1) { message += "Cellule vide : " + (char)(65 + c) + i.ToString() + Environment.NewLine; }
 								/*else
-                                    if ((comp[0] >= 48) && (comp[0] <= 57)) { message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit commencer par une lettre." + Environment.NewLine; }*/
+									if ((comp[0] >= 48) && (comp[0] <= 57)) { message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit commencer par une lettre." + Environment.NewLine; }*/
 
 								// F : nom du point
 								c = 5;
@@ -4119,9 +4008,12 @@ namespace Project_Mint
 								if (nomPoint.Length > 10)
 									nomPoint = strArray[c].Substring(0, 10);
 								//if (nomPoint.Length < 1) { message += "Cellule vide : " + (char)(65 + c) + i.ToString() + Environment.NewLine; }
-								if ((comp.Length < 1) && (nomPoint.Length < 1)) { message += "Cellules vides, ligne :" + i.ToString() + Environment.NewLine + "Composant et Nom du point non précisé !" + Environment.NewLine; }
+								if ((comp.Length < 1) && (nomPoint.Length < 1))
+								{
+									message += $"Linha {i:00} - NOME DO PONTO DE LUB.: C�lulas vazias - Ponto de lubrifica��o n�o especificado" + Environment.NewLine;
+								}
 								/*else
-                                    if ((nomPoint[0] >= 48) && (nomPoint[0] <= 57)) { message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit commencer par une lettre." + Environment.NewLine; }*/
+									if ((nomPoint[0] >= 48) && (nomPoint[0] <= 57)) { message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit commencer par une lettre." + Environment.NewLine; }*/
 
 								// J : Commentaire
 								comment = strArray[9].ToString().Trim();
@@ -4131,64 +4023,91 @@ namespace Project_Mint
 								// L : type de point
 								c = 11;
 								typePoint = strArray[11].ToString().Trim();
-								if (typePoint.Length < 1) { message += "Cellule vide : " + (char)(65 + c) + i.ToString() + Environment.NewLine; }
-								else
-									if (!typePoint.ToUpper().Equals("BLOC") && !typePoint.ToUpper().Equals("IND"))
-								{ message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit contenir BLOC ou IND." + Environment.NewLine; }
+								if (typePoint.Length < 1)
+								{
+									message += $"Linha {i:00} - TIPO DO PONTO DE LUB.: C�lulas vazias - Ponto de lubrifica��o n�o especificado" + Environment.NewLine;
+								}
+								else if (!typePoint.ToUpper().Equals("BLOC") && !typePoint.ToUpper().Equals("IND"))
+								{
+									message += $"Linha {i:00} - TIPO DO PONTO DE LUB.: Valor inv�lido! Valores Permitidos: BLOC | IND" + Environment.NewLine;
+								}
 
 								// M : lubrifiant
 								c = 12;
 								lub = strArray[c].ToString().Trim();
 								if (lub.Length > 14)
 									lub = strArray[c].Substring(0, 14);
-								if (lub.Length < 1) { message += "Cellule vide : " + (char)(65 + c) + i.ToString() + Environment.NewLine; }
+								if (lub.Length < 1)
+								{
+									message += $"Linha {i:00} - LUBRIFICANTE: C�lulas vazias - Lubrificante n�o especificado" + Environment.NewLine;
+								}
 								/*else
-                                    if (!CheckCellNumber(lub)) { message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit contenir un numérique. " + Environment.NewLine; }*/
+									if (!CheckCellNumber(lub)) { message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit contenir un num�rique. " + Environment.NewLine; }*/
 
 								// N : etat machine
 								c = 13;
 								Etat = strArray[c].ToString().Trim();
-								if (Etat.Length < 1) { message += "Cellule vide : " + (char)(65 + c) + i.ToString() + Environment.NewLine; }
-								else
-									if (!Etat.ToUpper().Equals("ARRET") && !Etat.ToUpper().Equals("MARCHE"))
-								{ message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit contenir ARRET ou MARCHE." + Environment.NewLine; }
+								if (Etat.Length < 1)
+								{
+									message += $"Linha {i:00} - ESTADO MAQUINA: C�lulas vazias - Status da m�quina n�o especificado" + Environment.NewLine;
+								}
+								else if (!Etat.ToUpper().Equals("ARRET") && !Etat.ToUpper().Equals("MARCHE") &&
+										!Etat.ToUpper().Equals("PARADO") && !Etat.ToUpper().Equals("ANDAMENTO"))
+								{
+									message += $"Linha {i:00} - ESTADO MAQUINA: Valor inv�lido! Valores Permitidos: PARADO | ANDAMENTO" + Environment.NewLine;
+								}
 
 								// P : pression MIN
 								c = 15;
 								pressionMin = strArray[c].ToString().Trim();
-								if (pressionMin.Length < 1) { message += "Cellule vide : " + (char)(65 + c) + i.ToString() + Environment.NewLine; }
-								else
-									if (!Microsoft.VisualBasic.CompilerServices.Versioned.IsNumeric(pressionMin))
-								{ message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit contenir une valeur numérique !" + Environment.NewLine; }
-								else
-										if (pressionMin.Contains('.') || pressionMin.Contains(','))
-								{ message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit être une valeur entière !" + Environment.NewLine; }
+								if (pressionMin.Length < 1)
+								{
+									message += $"Linha {i:00} - PRESSAO MIN: C�lulas vazias - Press�o m�nima n�o especificada" + Environment.NewLine;
+								}
+								else if (!Microsoft.VisualBasic.CompilerServices.Versioned.IsNumeric(pressionMin))
+								{
+									message += $"Linha {i:00} - PRESSAO MIN: Valor inv�lido - Press�o m�nima precisa ser uma valor num�rico" + Environment.NewLine;
+								}
+								else if (pressionMin.Contains('.') || pressionMin.Contains(','))
+								{
+									message += $"Linha {i:00} - PRESSAO MIN: Valor inv�lido - Press�o m�nima n�o pode conter '.' ou ','" + Environment.NewLine;
+								}
 
 								// Q : pression MAX
 								c = 16;
 								pressionMax = strArray[c].ToString().Trim();
-								if (pressionMax.Length < 1) { message += "Cellule vide : " + (char)(65 + c) + i.ToString() + Environment.NewLine; }
-								else
-									if (!Microsoft.VisualBasic.CompilerServices.Versioned.IsNumeric(pressionMax))
-								{ message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit contenir une valeur numérique !" + Environment.NewLine; }
-								else
-										if (Convert.ToDouble(pressionMax) <= Convert.ToDouble(pressionMin))
-								{ message += "Cellule : " + (char)(65 + c) + i.ToString() + " la pression Max doit être supérieure à la pression Min !" + Environment.NewLine; }
-								else
-											if (pressionMax.Contains('.') || pressionMax.Contains(','))
-								{ message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit être une valeur entière !" + Environment.NewLine; }
+								if (pressionMax.Length < 1)
+								{
+									message += $"Linha {i:00} - PRESSAO MAX: C�lulas vazias - Press�o m�nima n�o especificada" + Environment.NewLine;
+								}
+								else if (!Microsoft.VisualBasic.CompilerServices.Versioned.IsNumeric(pressionMax))
+								{
+									message += $"Linha {i:00} - PRESSAO MAX: Valor inv�lido - Press�o m�nima precisa ser uma valor num�rico" + Environment.NewLine;
+								}
+								else if (Convert.ToDouble(pressionMax) <= Convert.ToDouble(pressionMin))
+								{
+									message += $"Linha {i:00} - PRESSAO MAX: Valor inv�lido - Press�o m�xima n�o pode ser inferior � press�o m�nima" + Environment.NewLine;
+								}
+								else if (pressionMax.Contains('.') || pressionMax.Contains(','))
+								{
+									message += $"Linha {i:00} - PRESSAO MAX: Valor inv�lido - Press�o m�nima n�o pode conter '.' ou ','" + Environment.NewLine;
+								}
 
-								// S : unité fréquence
+								// S : unit� fr�quence
 								c = 18;
 								UniteFrequ = strArray[c].ToString().Trim();
-								if (UniteFrequ.Length < 1) { message += "Cellule vide : " + (char)(65 + c) + i.ToString() + Environment.NewLine; }
-								else
-									if (!UniteFrequ.ToUpper().Equals("SEM") &&
+								if (UniteFrequ.Length < 1)
+								{
+									message += $"Linha {i:00} - UNIDADE DE FREQUENCIA: C�lulas vazias - Unidade de fequ�ncia n�o especificada" + Environment.NewLine;
+								}
+								else if (!UniteFrequ.ToUpper().Equals("SEM") &&
 										!UniteFrequ.ToUpper().Equals("JOUR") &&
 										!UniteFrequ.ToUpper().Equals("MOIS") &&
 										!UniteFrequ.ToUpper().Equals("ANNEE") &&
-										!UniteFrequ.ToUpper().Equals("ANNÉE"))
-								{ message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit contenir SEM, JOUR, MOIS ou ANNEE." + Environment.NewLine; }
+										!UniteFrequ.ToUpper().Equals("ANN�E"))
+								{
+									message += $"Linha {i:00} - UNIDADE DE FREQUENCIA: Valor inv�lido! Valores Permitidos: SEM | DIA | MES | ANO" + Environment.NewLine;
+								}
 
 								infos = strArray[24].ToString().Trim();  // DSO 3/2/15
 								if (infos.Length > 15)
@@ -4198,55 +4117,30 @@ namespace Project_Mint
 								c = 19;
 								//DateTime dateValue;
 								dateDerGraissage = strArray[c].ToString().Trim();
-								if (dateDerGraissage.Length < 5)
-								{
-									message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit contenir une date au format dd/MM/yyyy" + Environment.NewLine;
-									/*
-                                    DateTime tempDate = DateTime.FromOADate(Convert.ToDouble(dateDerGraissage));
-                                    dateValue = 
-                                    if (tempDate.Length != 10) { message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit contenir une date au format dd/MM/yyyy" + Environment.NewLine; }
-                                    else
-                                    {
-                                        if (DateTime.TryParse(DateTime.FromOADate(Convert.ToDouble(dateDerGraissage)).ToString(), out dateValue) == false)
-                                        {
-                                            message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit contenir une date au format dd/MM/yyyy" + Environment.NewLine;
-                                        }
-                                    }
-                                     * */
-								}
-								//        if (!DateTime.TryParseExact(DateTime.FromOADate(Convert.ToDouble(dateDerGraissage)), "dd/MM/yyyy",
-								//                        new CultureInfo("en-US"),
-								//                        DateTimeStyles.None,
-								//                        out dateValue))
-								//        {
-								//            message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit contenir une date au format dd/MM/yyyy" + Environment.NewLine;
-								//        }
-								//DateTime parsedDate;
-								//lastLub = dr["LastLubricationDate"].ToString();
+								//DateTime.TryParse(dateDerGraissage, out var parsedDate);
+								//double d = double.Parse(strArray[19].ToString());
 								//DateTime.TryParse(lastLub, out parsedDate);
-								//lastLub = parsedDate.Month + "/" + parsedDate.Day + "/" + parsedDate.Year;
 
-
+								if (dateDerGraissage.Length < 5 || DateTime.TryParse(dateDerGraissage, out var parsedDate) == false)
+								{
+									message += $"Linha {i:00} - ULTIMA DATA DE LUBRIFICACAO: Valor inv�lido! Insira uma data v�lida, no formato universal: yyyy-MM-dd HH:mm:ss. Ex.: 2001-01-01 00:00:00" + Environment.NewLine;
+								}
 
 								// W : ano fuite
 								c = 22;
 								anoFuite = strArray[c].ToString().Trim(); // DSO 3/2/15
-								if (anoFuite.Length < 1) { message += "Cellule vide : " + (char)(65 + c) + i.ToString() + Environment.NewLine; }
-								else
-									if (CheckCellNumber(anoFuite)) { message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit être un numérique." + Environment.NewLine; }
-								else
-										if ((Convert.ToUInt32(anoFuite) < 0) || (Convert.ToUInt32(anoFuite) > 100))
-								{ message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit être un numérique compris entre 0 et 100 y compris." + Environment.NewLine; }
+								if ((anoFuite.Length < 1) || (CheckCellNumber(anoFuite)) || (Convert.ToUInt32(anoFuite) < 0) || (Convert.ToUInt32(anoFuite) > 100))
+								{
+									message += $"Linha {i:00} - ANOMALIA VAZAMENTO: Valor inv�lido! Informe uma valor num�rico entre 0-100" + Environment.NewLine;
+								}
 
 								// X : ano bouchon
 								c = 23;
 								anoBouchon = strArray[c].ToString().Trim();  // DSO 3/2/15
-								if (anoBouchon.Length < 1) { message += "Cellule vide : " + (char)(65 + c) + i.ToString() + Environment.NewLine; }
-								else
-									if (CheckCellNumber(anoBouchon)) { message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit être un numérique." + Environment.NewLine; }
-								else
-										if ((Convert.ToUInt32(anoBouchon) < 0) || (Convert.ToUInt32(anoBouchon) > 100))
-								{ message += "Cellule : " + (char)(65 + c) + i.ToString() + " doit être un numérique compris entre 0 et 100 y compris." + Environment.NewLine; }
+								if ((anoBouchon.Length < 1) || (CheckCellNumber(anoBouchon)) || (Convert.ToUInt32(anoBouchon) < 0) || (Convert.ToUInt32(anoBouchon) > 100))
+								{
+									message += $"Linha {i:00} - ANOMALIA ENTUPIMENTO: Valor inv�lido! Informe uma valor num�rico entre 0-100" + Environment.NewLine;
+								}
 
 								// AA: group Id
 								c = 26;
@@ -4264,13 +4158,12 @@ namespace Project_Mint
 								//releaseObject(workbook);
 								//releaseObject(excelApp);
 								Info inf = new Info();
-								inf.Text = "Erreur lors de l'import du fichier XLS, veuillez corriger :";
+								inf.Text = "Erro ao importar o arquivo XLS. Corrija o erro:";
 								inf.textBoxContent.Text = message;
 								inf.ShowDialog();
 
 								return;
 							}
-
 
 							DeleteComponent();
 							DeleteMachine();
@@ -4287,12 +4180,12 @@ namespace Project_Mint
 							}
 
 							/* Ask the user whether he wants to keep group associations from the imported file (only done if it makes sense).
-                             * Note that if "keep" option is chosen, the group ID will be used whether or not this group exist in database !!!
-                             * This is due to the lack of referential integrity constraints in database, and to the lack of such checks in software.
-                             * Therefore, if a group ID does not exist (or is not automatically created "by chance"), corresponding
-                             * nipples (points de graissage) will appear as not grouped !
-                             * However it works well when loading data into the same database it was exported from.
-                             */
+							 * Note that if "keep" option is chosen, the group ID will be used whether or not this group exist in database !!!
+							 * This is due to the lack of referential integrity constraints in database, and to the lack of such checks in software.
+							 * Therefore, if a group ID does not exist (or is not automatically created "by chance"), corresponding
+							 * nipples (points de graissage) will appear as not grouped !
+							 * However it works well when loading data into the same database it was exported from.
+							 */
 							if (alreadyGroupedNipples > 0)
 							{
 								dialogResult = MessageBox.Show(RM.GetString("MsgKeepGroupingFromImport"), RM.GetString("MsgAttention"), MessageBoxButtons.YesNo);
@@ -4302,9 +4195,9 @@ namespace Project_Mint
 							// Load data from file into database
 							for (int i = 3; i <= usedRange.Rows.Count; i++)
 							{
-								range = newSheet.get_Range("A" + i.ToString(), "AA" + i.ToString());
-								myvalues = (System.Array)range.Cells.Value2;
-								strArray = ConvertToStringArray(myvalues);
+								strArray = ReadExcelRow(newSheet, i, "AA");
+								if (strArray.Length < 27)
+									break;
 								string ligne = "", section = "", machine = "", equip = "", comp = "", nomPoint = "", comment = "", typePoint = "", lub = "", Etat = "", UniteFrequ = "", infos = "", anoFuite = "", anoBouchon = "";
 								// A : ligne
 								c = 0;
@@ -4361,7 +4254,7 @@ namespace Project_Mint
 								c = 13;
 								Etat = strArray[c].ToString().Trim();
 
-								// S : unité fréquence
+								// S : unit� fr�quence
 								c = 18;
 								UniteFrequ = strArray[c].ToString().Trim();
 
@@ -4428,7 +4321,7 @@ namespace Project_Mint
 									if (strArray[18].ToString().ToUpper().Substring(0, 3).Equals("MOI"))
 										InterValUnit = "Mois";
 									if (strArray[18].ToString().ToUpper().Substring(0, 3).Equals("ANN"))
-										InterValUnit = "Année(s)";
+										InterValUnit = "Ann�e(s)";
 
 									//Insert Lub
 									if (LubExist(lub).Equals(false))
@@ -4448,9 +4341,7 @@ namespace Project_Mint
 
 										if (strArray[25].ToString().Trim().Equals("")) //RFID vide = Nouveau bloc  // DSO 3/2/15
 										{
-											taRFID.UpdateRFID();
-											taRFID.Fill(dtRFID);
-											rfidTmp = dtRFID[0].RFID.ToString();
+											rfidTmp = NextImportRfid(taRFID, dtRFID);
 
 											if (nomPoint.Equals(""))
 											{
@@ -4484,7 +4375,7 @@ namespace Project_Mint
 
 											taTrans.Insert(infos, nippleRef, nothing.Equals(true) ? nomGraisseur + "1" : nomGraisseur, 2, Convert.ToDouble(String.Format("{0:0.00}", strArray[14].ToString())), dtConfig[0].GreaseUnity.ToString(), Convert.ToInt32(strArray[17].ToString().Trim()), InterValUnit, Convert.ToInt32(strArray[21].ToString().Trim()), strArray[8].ToString().Trim().Equals("") ? 0 : Convert.ToDouble(String.Format("{0:0}", strArray[8].ToString())), strArray[9].ToString().Trim(), "ACTIVATED", pressionRef, 0, DateTime.Now,
 													   dtLub[0].LubricantID, groupId, rfidTmp, dtComp[0].ComponentID, machineStatus, dateGraissage, 0, Convert.ToInt32(strArray[20].ToString()), pressionTol, 255,
-													   Convert.ToInt32(anoBouchon), Convert.ToInt32(anoFuite)); // DSO à modifier 02/02/2015 );
+													   Convert.ToInt32(anoBouchon), Convert.ToInt32(anoFuite)); // DSO � modifier 02/02/2015 );
 											int IdParent = (int)taTrans.SelectMaxID();
 											taBlock.Insert(IdParent.ToString(), "-1");
 
@@ -4492,7 +4383,7 @@ namespace Project_Mint
 											{
 												taTrans.Insert(infos, nippleRef, nothing.Equals(true) ? nomGraisseur + (j + 2) : nomGraisseur, 2, Convert.ToDouble(String.Format("{0:0.00}", strArray[14].ToString())), dtConfig[0].GreaseUnity.ToString(), Convert.ToInt32(strArray[17].ToString()), InterValUnit, Convert.ToInt32(strArray[21].ToString()), strArray[8].ToString().Equals("") ? 0 : Convert.ToDouble(String.Format("{0:0}", strArray[8].ToString())), strArray[9].ToString().Trim(), "ACTIVATED", pressionRef, 0, DateTime.Now,
 														dtLub[0].LubricantID, groupId, rfidTmp, dtComp[0].ComponentID, machineStatus, dateGraissage, 0, Convert.ToInt32(strArray[20].ToString()), pressionTol, 255,
-														Convert.ToInt32(anoBouchon), Convert.ToInt32(anoFuite)); // DSO à modifier 02/02/2015 );
+														Convert.ToInt32(anoBouchon), Convert.ToInt32(anoFuite)); // DSO � modifier 02/02/2015 );
 
 												int maxId = (int)taTrans.SelectMaxID();
 												taBlock.Insert(maxId.ToString(), IdParent.ToString());
@@ -4544,7 +4435,7 @@ namespace Project_Mint
 
 													taTrans.Insert(infos, nippleRef, nothing.Equals(true) ? nomGraisseur + nbr.ToString() : nomGraisseur, 2, Convert.ToDouble(String.Format("{0:0.00}", strArray[14].ToString())), dtConfig[0].GreaseUnity.ToString(), Convert.ToInt32(strArray[17].ToString()), InterValUnit, Convert.ToInt32(strArray[21].ToString()), strArray[8].ToString().Equals("") ? 0 : Convert.ToDouble(String.Format("{0:0}", strArray[8].ToString())), strArray[9].ToString().Trim(), "ACTIVATED", pressionRef, 0, DateTime.Now,
 																											dtLub[0].LubricantID, groupId, rfidTmp, dtComp[0].ComponentID, machineStatus, dateGraissage, 0, Convert.ToInt32(strArray[20].ToString()), pressionTol,
-																											255, Convert.ToInt32(anoBouchon), Convert.ToInt32(anoFuite)); // DSO à modifier 02/02/2015 );
+																											255, Convert.ToInt32(anoBouchon), Convert.ToInt32(anoFuite)); // DSO � modifier 02/02/2015 );
 													int IdParent = (int)taTrans.SelectMaxID();
 													taBlock.Insert(IdParent.ToString(), "-1");
 												}
@@ -4552,7 +4443,7 @@ namespace Project_Mint
 												{
 													taTrans.Insert(infos, nippleRef, nothing.Equals(true) ? nomGraisseur + " " + nbr.ToString() : nomGraisseur, 2, Convert.ToDouble(String.Format("{0:0.00}", strArray[14].ToString())), dtConfig[0].GreaseUnity.ToString(), Convert.ToInt32(strArray[17].ToString()), InterValUnit, Convert.ToInt32(strArray[21].ToString()), strArray[8].ToString().Equals("") ? 0 : Convert.ToDouble(String.Format("{0:0}", strArray[8].ToString())), strArray[9].ToString(), "ACTIVATED", pressionRef, 0, DateTime.Now,
 															dtLub[0].LubricantID, 0, rfidTmp, dtComp[0].ComponentID, machineStatus, dateGraissage, groupId, Convert.ToInt32(strArray[20].ToString()), pressionTol, 255,
-															Convert.ToInt32(anoBouchon), Convert.ToInt32(anoFuite)); // DSO à modifier 02/02/2015 );
+															Convert.ToInt32(anoBouchon), Convert.ToInt32(anoFuite)); // DSO � modifier 02/02/2015 );
 													int maxId = (int)taTrans.SelectMaxID();
 													taBlock.Insert(maxId.ToString(), parentID.ToString());
 												}
@@ -4571,9 +4462,7 @@ namespace Project_Mint
 										{
 											if (strArray[25].ToString().Trim().Equals("")) // DSO 3/2/15
 											{
-												taRFID.UpdateRFID();
-												taRFID.Fill(dtRFID);
-												rfidTmp = dtRFID[0].RFID.ToString();
+												rfidTmp = NextImportRfid(taRFID, dtRFID);
 											}
 											else
 											{
@@ -4596,11 +4485,11 @@ namespace Project_Mint
 												dateGraissage = DateTime.Now;
 											else
 											{
-												double d = double.Parse(strArray[19].ToString());
+												//double d = double.Parse(strArray[19].ToString());
 												//DateTime.TryParse(lastLub, out parsedDate);
 												//lastLub = parsedDate.Month + "/" + parsedDate.Day + "/" + parsedDate.Year;
-												dateGraissage = DateTime.FromOADate(d);
-												//dateGraissage = Convert.ToDateTime(strArray[18].ToString());
+												//dateGraissage = DateTime.FromOADate(d);
+												dateGraissage = Convert.ToDateTime(strArray[19].ToString());
 											}
 											if (strArray[7].ToString().Equals("1"))
 												nippleRef = dtNipple[0].NumNipple.ToString();
@@ -4614,7 +4503,7 @@ namespace Project_Mint
 											//nomGraisseur = ModifName(nomGraisseur);
 											taTrans.Insert(infos, nippleRef, nothing.Equals(true) ? nomGraisseur + nbr.ToString() : nomGraisseur, 1, Convert.ToDouble(String.Format("{0:0.00}", strArray[14].ToString())), dtConfig[0].GreaseUnity.ToString(), Convert.ToInt32(strArray[17].ToString()), InterValUnit, Convert.ToInt32(strArray[21].ToString()), strArray[8].ToString().Equals("") ? 0 : Convert.ToDouble(String.Format("{0:0}", strArray[8].ToString())), strArray[9].ToString(), "ACTIVATED", pressionRef, 0, DateTime.Now,
 												dtLub[0].LubricantID, groupId, rfidTmp, dtComp[0].ComponentID, machineStatus, dateGraissage, 0, Convert.ToInt32(strArray[20].ToString()), pressionTol, 255,
-												Convert.ToInt32(anoBouchon), Convert.ToInt32(anoFuite)); // DSO à modifier 02/02/2015 );
+												Convert.ToInt32(anoBouchon), Convert.ToInt32(anoFuite)); // DSO � modifier 02/02/2015 );
 											cpt = cpt + 1;
 											nbr += 1;
 											//count += 1;
@@ -4717,8 +4606,10 @@ namespace Project_Mint
 
 					//workbook.Save();
 
-					wb.Close(true);
-					excelApp.Quit();
+					if (wb != null)
+						wb.Close(false);
+					if (excelApp != null)
+						excelApp.Quit();
 
 					//excelApp.Quit();
 					releaseObject(newSheet);
@@ -5054,8 +4945,8 @@ namespace Project_Mint
 						{
 							split = dr["TransponderName"].ToString().Split('/');
 							xlWorkSheet.Cells[ligne, 5] = split[0].ToString();
-							if (split[1].Contains("n°"))
-								xlWorkSheet.Cells[ligne, 6] = split[1].Substring(0, split[1].IndexOf("n°")).Trim();//,split[1].Length-split[1].IndexOf("n°"));
+							if (split[1].Contains("n�"))
+								xlWorkSheet.Cells[ligne, 6] = split[1].Substring(0, split[1].IndexOf("n�")).Trim();//,split[1].Length-split[1].IndexOf("n�"));
 							else
 								xlWorkSheet.Cells[ligne, 6] = split[1].ToString();
 							xlWorkSheet.Cells[ligne, 7] = "1";
@@ -5175,8 +5066,8 @@ namespace Project_Mint
 					//    {
 					//        split = dtTrans[0].TransponderName.ToString().Split('/');
 					//        xlWorkSheet.Cells[ligne, 5] = split[0].ToString();
-					//        if (split[1].Contains("n°"))
-					//            xlWorkSheet.Cells[ligne, 6] = split[1].Substring(0,split[1].IndexOf("n°"));//, split[1].Length - split[1].IndexOf("n°"));
+					//        if (split[1].Contains("n�"))
+					//            xlWorkSheet.Cells[ligne, 6] = split[1].Substring(0,split[1].IndexOf("n�"));//, split[1].Length - split[1].IndexOf("n�"));
 					//        else
 					//            xlWorkSheet.Cells[ligne, 6] = split[1].ToString();
 					//        xlWorkSheet.Cells[ligne, 7] = nbr.ToString();
@@ -5310,3 +5201,8 @@ namespace Project_Mint
 
 	}
 }
+
+
+
+
+

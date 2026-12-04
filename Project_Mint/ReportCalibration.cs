@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -23,6 +23,7 @@ namespace Project_Mint
             RM = new System.Resources.ResourceManager("Project_Mint.ReportCalibration", typeof(ReportCalibration).Assembly);
             
             InitializeComponent();
+            Project_Mint.Data.UiTranslation.TranslateGridValues(this);
             AfficherTexte();
         }
 
@@ -100,3 +101,4 @@ namespace Project_Mint
         }
     }
 }
+

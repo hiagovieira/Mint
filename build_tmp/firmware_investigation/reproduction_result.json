@@ -1,0 +1,36 @@
+{
+  "original": [
+    {
+      "index": 0,
+      "userCount": 1,
+      "visible": [
+        "A100000001"
+      ]
+    },
+    {
+      "index": 0,
+      "userCount": 1,
+      "visible": [
+        "B200000002"
+      ]
+    }
+  ],
+  "proposed": [
+    {
+      "index": 0,
+      "userCount": 1,
+      "visible": [
+        "A100000001"
+      ]
+    },
+    {
+      "index": 1,
+      "userCount": 2,
+      "visible": [
+        "A100000001",
+        "B200000002"
+      ]
+    }
+  ],
+  "result": "PASS"
+}

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -125,6 +125,7 @@ namespace Project_Mint
 		{
 			ListMachineCheck = new Dictionary<int, int>();
 			InitializeComponent();
+			UiTranslation.InitializeCombo(cbbEtatMachine, typeof(GroupTransponder), "Started", "Stopped");
 			CurrentUser = u;
 			IdGroup = _idGroup;
 			HideComponents();
@@ -415,7 +416,7 @@ namespace Project_Mint
 			ResetData();
 			MessageBox.Show(RM.GetString("DeleteComponent"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 			HideComponents();
-			//Ecrire dans la table log si le parametre est activé
+			//Ecrire dans la table log si le parametre est activ�
 			//if (FenPrincipal.logStatus.Equals("True"))
 			//{
 			//    FonctionGlobale fct = new FonctionGlobale();
@@ -469,7 +470,7 @@ namespace Project_Mint
 					}
 				}
 
-				taGroup.Insert(TxtNomGroup.Text, tmp2.ToString(), Convert.ToInt32(TxtNumLubrifiant.Text), 0, cbbEtatMachine.Text, "ACTIVATED");
+				taGroup.Insert(TxtNomGroup.Text, tmp2.ToString(), Convert.ToInt32(TxtNumLubrifiant.Text), 0, UiTranslation.ComboValue(cbbEtatMachine), "ACTIVATED");
 
 				string[] split = tmp2.Split(';');
 				int idGroup = (int)taGroup.SelectMax();
@@ -484,7 +485,7 @@ namespace Project_Mint
 				MessageBox.Show(RM.GetString("AddComponent"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 				HideComponents();
 				Fen.RefreshTreeViewGroupAndSelectGroup(idGroup.ToString());
-				//Ecrire dans le fichier log si le parametre est activé
+				//Ecrire dans le fichier log si le parametre est activ�
 				//if (FenPrincipal.logStatus.Equals("True"))
 				//{
 				//    FonctionGlobale fct = new FonctionGlobale();
@@ -577,7 +578,7 @@ namespace Project_Mint
 				//}
 				int idGroup = Convert.ToInt32(TxtIdRoute.Text);
 				taTrans.UpdateGroupByGroupID(0, idGroup);
-				taGroup.UpdateQuery(TxtNomGroup.Text, tmp2.ToString(), Convert.ToInt32(TxtNumLubrifiant.Text), 0, cbbEtatMachine.Text, idGroup);
+				taGroup.UpdateQuery(TxtNomGroup.Text, tmp2.ToString(), Convert.ToInt32(TxtNumLubrifiant.Text), 0, UiTranslation.ComboValue(cbbEtatMachine), idGroup);
 				string[] split = tmp2.Split(';');
 				foreach (string str in split)
 				{
@@ -588,7 +589,7 @@ namespace Project_Mint
 				//ResetData();
 				MessageBox.Show(RM.GetString("ModifComponent"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 				HideComponents();
-				//Ecrire dans le fichier log si le parametre est activé
+				//Ecrire dans le fichier log si le parametre est activ�
 				//if (FenPrincipal.logStatus.Equals("True"))
 				//{
 				//    FonctionGlobale fct = new FonctionGlobale();
@@ -658,7 +659,7 @@ namespace Project_Mint
 				TxtNumLubrifiant.Text = dr["NumLubrifiant"].ToString();
 				taLub.SelectByID(dtLub, Convert.ToInt32(dr["NumLubrifiant"].ToString()));
 				cbbNomLubrifiant.Text = dtLub[0].LubricantName;
-				cbbEtatMachine.Text = dr["EtatMachine"].ToString();
+				UiTranslation.SelectComboValue(cbbEtatMachine, dr["EtatMachine"].ToString());
 				CheckMachineList();
 				//split = dr["ListeNumMachine"].ToString().Split(';');
 
@@ -676,7 +677,7 @@ namespace Project_Mint
 
 		private void SetTmpData()
 		{
-			TmpEtat = cbbEtatMachine.Text;
+			TmpEtat = UiTranslation.ComboValue(cbbEtatMachine);
 			TmpId = TxtIdRoute.Text;
 			TmpListMach = new List<int>();
 			for (int i = 0; i < checkedListBoxMachine.Items.Count; i++)
@@ -691,7 +692,7 @@ namespace Project_Mint
 
 		private void GetTmpData()
 		{
-			cbbEtatMachine.Text = TmpEtat;
+			UiTranslation.SelectComboValue(cbbEtatMachine, TmpEtat);
 			TxtIdRoute.Text = TmpId;
 			checkedListBoxMachine.Items.Clear();
 			LoadMachineList();
@@ -728,3 +729,4 @@ namespace Project_Mint
 
 	}
 }
+

@@ -1,0 +1,108 @@
+SLI WEB - Auditoria da arvore versus legado - 04/12/2026
+Escopo: comparacao estatica do codigo atual e testes isolados. Sem DML no SQL,
+sem comandos ao modulo e sem validacao visual da sessao do usuario.
+Nao e certificacao de equivalencia integral.
+
+FONTES PRIMARIAS
+FenPrincipal.cs: CreateTreeview/CreateTreeviewGroup, AddSubComponentNodesToTreeView,
+AfterSelect, InsertNipple, InsertComponent, InsertGroup, GraisseurCompatibleWithGroup,
+InsertMachineInGroupe, menus de contexto e manipulacao das duas arvores.
+FenPrincipal.Designer.cs; Machinery.cs; Components.cs; Transponders.cs; Block.cs.
+Web: wwwroot/plant-tree.js; StorePlant.cs; SqlTreeWrites.cs; SqlPlant.cs;
+LegacyPermissions.cs; wwwroot/workflows.js.
+Documentacao anterior consultada apenas como apoio, nao como estado atual.
+
+EQUIVALENTES OU IMPLEMENTADOS
+- Empresa CONFIG.Company > MACHINERY > COMPONENTS > TRANSPONDERS.
+- Tipo individual e bloco pai (BLOCK parent=-1), filhos vinculados ao bloco.
+- Ordenacao por nome, selecionar e mostrar cadastro, busca, atualizar,
+  expandir/recolher global e por ramo, contexto por clique direito/Shift+F10.
+- Adicionar linha, equipamento, ponto, bloco e filho de bloco; editar.
+- Copiar equipamento com descendentes, bloco com filhos e ponto.
+  O legado anuncia Move no drag/drop mas efetua INSERT: nao e movimento.
+- Copia para bloco exige equipamento/lubrificante/estado compativeis no servidor.
+- Desativacao em cascata implementada. Reativacao e retirada de filho sao extras web.
+- Associar/retirar linha de grupo por formulario, sem duplicar IDs.
+- Servidor exige os direitos de consulta/inclusao/edicao/exclusao correspondentes,
+  inclusive descendentes; If-Match impede sobrescrever planta desatualizada.
+- Escrita SQL JA existe: transacao, IDs reais, BLOCK, ProgrammedRFID=255,
+  invalidacao de equipamentos/linhas e DATE_MODIF. Documentos antigos que dizem
+  que SQL e sempre somente leitura nao descrevem o estado atual.
+
+PENDENCIAS E DIFERENCAS CONFIRMADAS
+P1. Segunda arvore por grupos/rotas AUSENTE.
+Legado: empresa > grupo > linha > equipamento > pontos/blocos filtrados por RoadsID.
+Referencia: FenPrincipal.cs 1004-1159, 2861-3098.
+Web build() monta somente a arvore fisica; formulario de associacao nao substitui
+visao agrupada, selecao do grupo, totais, expandir/recolher e arrastar linha ao grupo.
+Cadastro de grupos existe, mas nao ha navegacao equivalente na arvore.
+
+P2. Inclusao de varios filhos de bloco em grade AUSENTE.
+Legado: Block.cs bEnreg_Click (125-183) valida e grava diversas linhas com nome,
+quantidade, intervalo, unidade, tolerancias e pressao.
+Web: Adicionar ponto ao bloco abre editor de um unico filho por vez.
+Nao ha grade/lote equivalente. Implementar lote atomico, sem copiar a fragilidade
+legada de confirmar parte do lote em caso de falha.
+
+P3. RFID nao equivalente na criacao/copia.
+Legado: InsertNipple/InsertComponent/InsertGroup usam contador da tabela RFID.
+Block.cs herda o RFID do pai nos filhos. Web ClonePoint deixa RFID nulo e
+na criacao de filho somente herda equipamento/lubrificante/estado; nao replica
+explicitamente RFID do pai. SqlTreeWrites marca ProgrammedRFID, mas isso NAO
+substitui alocacao/heranca de RFID. Nao confundir cadastro RFID com programacao
+fisica de tag. Necessaria revisao transacional/unicidade antes de alterar.
+
+P4. Desativacao nao reproduz todos os efeitos legados.
+Machinery.cs BokSupprimer_Click remove linha das listas dos grupos.
+Transponders.cs bokSupprimer_Click desativa bloco/filhos e apaga vinculos BLOCK.
+StorePlant.cs preserva ambos para permitir reativacao. Diferenca deliberada no
+projeto anterior, mas NAO equivalencia ao legado. A web tambem mantem os nos
+inativos na arvore; legado remove o no exibido imediatamente apos desativacao.
+Nao reproduzir bug legado que atualiza componente usando MachineryID errado.
+
+P5. Selecao apos incluir/copiar e renomeacao.
+Legado seleciona explicitamente novo no apos inserir/copiar e atualiza ambas as
+arvores. Web perform/saveEditor recarregam, mas nao usam result.entity/result.id
+para selecionar o novo registro; preservam no anterior. Se no selecionado deixar
+de existir/ser visivel, load() tambem nao resolve explicitamente o estado obsoleto.
+Nomes copiados ganham sufixos na web; legado preserva nome em InsertNipple,
+InsertComponent e InsertGroup. Datas e RoadsID sao recalculados na web, nao copia
+literal da origem. Estes efeitos devem ser especificados, nao declarados iguais.
+
+P6. Totais nao integralmente equivalentes.
+Legado Details conta registros nos adapters SQL. Web conta nos visiveis com IDs
+unicos e so exibe totais se item.children.length>0. Pai vazio nao recebe resumo
+com zeros. Contador lateral e filhos diretos, nao total de pontos descendentes.
+Perfis restritos e registros inconsistentes tambem alteram os totais visiveis.
+
+P7. Estado habilitado da interface pode divergir da autorizacao real.
+Servidor DemandPlant exige direitos adicionais nos descendentes/associacao.
+Botao da web usa entityAllowed para uma entidade; pode habilitar uma acao que
+sera recusada no servidor (por exemplo copiar equipamento sem NippleAjout ou
+associar grupo sem NippleModif). Nao e bypass: servidor bloqueia. Falta refletir
+matriz completa na disponibilidade dos botoes e destinos de arraste.
+
+P8. Importacao/exportacao hierarquica Excel continua AUSENTE.
+FenPrincipal.cs importationArborescenceToolStripMenuItem_Click e
+ExportArborescenceToolStripMenuItem_Click sao fluxos reais do legado.
+workflows.js implementa arquivos CSV por cadastro, nao Excel hierarquico com
+vinculos/blocos. Funcao adjacente a arvore, nao acao contextual faltante.
+
+OBSERVACOES
+- Quatro opcoes de contexto de bloco no Designer antigo nao possuem Click ligado
+  segundo inventario anterior: nao considerar texto sem handler funcao funcional.
+- Indicador verde web representa cadastro ativo, nao lubrificacao em dia.
+- Nao foi auditado campo a campo todo formulario do sistema nesta verificacao;
+  escopo e arvore e operacoes estruturais. Nao atesta protocolo/hardware.
+- Nenhum cadastro, vinculo SQL ou firmware foi alterado nesta auditoria.
+
+TESTES EXECUTADOS
+node web/tests/menus_web.test.cjs: PASS, 100 entradas unicas/99 rotas, DOM simulado.
+dotnet run --project tests/TreeAuthorization/TreeAuthorization.csproj --no-restore:
+PASS, 112 verificacoes sem banco (arvore/modulo).
+Esses testes nao exercitam integracao SQL real nem comprovam paridade acima.
+
+ORDEM RECOMENDADA
+1) RFID e regras de bloco; 2) matriz de direitos na interface; 3) efeitos da
+   desativacao; 4) arvore por grupo; 5) grade de filhos; 6) selecao/totais;
+7) Excel hierarquico como trabalho separado.

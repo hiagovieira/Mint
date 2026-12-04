@@ -1,0 +1,3918 @@
+{
+  "source": "MINTDataSet.xsd + *.Designer.cs",
+  "tables": [
+    {
+      "table": "GREASE_TYPE",
+      "fields": [
+        {
+          "name": "GreaseTypeID",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "GreaseName",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "DensityGrease",
+          "type": "xs:double",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "GROUPES",
+      "fields": [
+        {
+          "name": "GroupeID",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "GroupeName",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "LANGUAGES",
+      "fields": [
+        {
+          "name": "LanguageID",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "LanguageName",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "LOG",
+      "fields": [
+        {
+          "name": "LogID",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "LogDate",
+          "type": "xs:dateTime",
+          "nullable": true
+        },
+        {
+          "name": "LogFunction",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Comment",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "UserLog",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "LUBRICANTS",
+      "fields": [
+        {
+          "name": "LubricantID",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "LubricantName",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "LubricantStatus",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "LubricantDensity",
+          "type": "xs:double",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "MACHINERY",
+      "fields": [
+        {
+          "name": "MachineID",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "MachineNumber",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "MachineName",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "MachineDesc",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "MachineStatut",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "ProgrammedRFID",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "DangerLevel",
+          "type": "xs:int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "TRANSPONDERS",
+      "fields": [
+        {
+          "name": "TransponderID",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "DrawingNumber",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "NippleRef",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "TransponderName",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "PointType",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "GreaseQuantity",
+          "type": "xs:double",
+          "nullable": true
+        },
+        {
+          "name": "GreaseUnit",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Interval",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "IntervalUnit",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "IntervalTolerance",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "FirstFilling",
+          "type": "xs:double",
+          "nullable": true
+        },
+        {
+          "name": "Comment",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Status",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "RefPressure",
+          "type": "xs:double",
+          "nullable": true
+        },
+        {
+          "name": "RealPressure",
+          "type": "xs:double",
+          "nullable": true
+        },
+        {
+          "name": "CreationDate",
+          "type": "xs:dateTime",
+          "nullable": true
+        },
+        {
+          "name": "LubricantsID",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "RoadsID",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "RFID",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "ComponentID",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "MachineStatus",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "LastLubricationDate",
+          "type": "xs:dateTime",
+          "nullable": true
+        },
+        {
+          "name": "Categorie",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "GreaseTolerance",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "PressureTolerance",
+          "type": "xs:double",
+          "nullable": true
+        },
+        {
+          "name": "ProgrammedRFID",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "AnomalieFuite",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "AnomalieBouchon",
+          "type": "xs:int",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "table": "USERS",
+      "fields": [
+        {
+          "name": "Login",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "Password",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Status",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "GroupesID",
+          "type": "xs:int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "COMPONENTS",
+      "fields": [
+        {
+          "name": "ComponentID",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "ComponentName",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "ComponentDesc",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "MachineryID",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "ComponentStatus",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "DangerLevel",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "ProgrammedRFID",
+          "type": "xs:int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "NIPPLES",
+      "fields": [
+        {
+          "name": "NumNipple",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "ImgPath",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "GROUP_TRANSPONDERS",
+      "fields": [
+        {
+          "name": "Nom",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "ListeNumMachine",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "NumLubrifiant",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "NumNipple",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "NumGroupTransponder",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "EtatMachine",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Status",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "SCHEDULES",
+      "fields": [
+        {
+          "name": "PlanningID",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "PlannedDate",
+          "type": "xs:dateTime",
+          "nullable": true
+        },
+        {
+          "name": "PerformedDate",
+          "type": "xs:dateTime",
+          "nullable": true
+        },
+        {
+          "name": "SchedulesName",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "GroupTransponderID",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Status",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "IdPeriodicity",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "TypePlanning",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "Comment",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "HISTORY",
+      "fields": [
+        {
+          "name": "IdHistory",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "RFID",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "LubrifiantDate",
+          "type": "xs:dateTime",
+          "nullable": true
+        },
+        {
+          "name": "Type",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "QtyInjected",
+          "type": "xs:double",
+          "nullable": true
+        },
+        {
+          "name": "PressMeasured",
+          "type": "xs:double",
+          "nullable": true
+        },
+        {
+          "name": "QtyRef",
+          "type": "xs:double",
+          "nullable": true
+        },
+        {
+          "name": "PressRef",
+          "type": "xs:double",
+          "nullable": true
+        },
+        {
+          "name": "IdNipple",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "DureeGraissage",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "IdError",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "CommentError",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "PlannedDate",
+          "type": "xs:dateTime",
+          "nullable": true
+        },
+        {
+          "name": "StatutMach",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "IdComp",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "IdLub",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "IdReport",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "NbrConnect",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "TolGraisse",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "TolPression",
+          "type": "xs:double",
+          "nullable": true
+        },
+        {
+          "name": "Remarque",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "NomGraisseur",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Frequence",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "Anomalie",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "QtyFuite",
+          "type": "xs:double",
+          "nullable": true
+        },
+        {
+          "name": "QtyBouchon",
+          "type": "xs:double",
+          "nullable": true
+        },
+        {
+          "name": "LubricatorName",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "IdMach",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "NumSerieModule",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Comment",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "CONFIG",
+      "fields": [
+        {
+          "name": "TimeOutLogOut",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "LogStatus",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "LogPath",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "MsgLvl1",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "MsgLvl2",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "MsgLvl3",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "MsgLvl4",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "MsgLvl5",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Company",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "LanguageUsed",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "MsgDefault",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "TimeOutModule",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "NivMsgSecurite",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "TransfertAllData",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "GreaseUnity",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "MODULE",
+      "fields": [
+        {
+          "name": "IdModule",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "ModuleName",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "IdLubrifiant",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "RefNipple",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "Statut",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "NumSerie",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "IncremGrease",
+          "type": "xs:long",
+          "nullable": true
+        },
+        {
+          "name": "P0ref",
+          "type": "xs:long",
+          "nullable": true
+        },
+        {
+          "name": "PMAXref",
+          "type": "xs:long",
+          "nullable": true
+        },
+        {
+          "name": "PMAX",
+          "type": "xs:long",
+          "nullable": true
+        },
+        {
+          "name": "DateLastTransfert",
+          "type": "xs:dateTime",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "BLOCK",
+      "fields": [
+        {
+          "name": "BlockID",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "IdNipple",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "IdParentNipple",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "ERROR_MSG",
+      "fields": [
+        {
+          "name": "IdError",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "ErrorMsg",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "PERIODICITY",
+      "fields": [
+        {
+          "name": "IdPeriodicity",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "TypePeriodicity",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "StartPeriodicity",
+          "type": "xs:dateTime",
+          "nullable": true
+        },
+        {
+          "name": "Unlimited",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "FinishAfter",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "FinishAt",
+          "type": "xs:dateTime",
+          "nullable": true
+        },
+        {
+          "name": "HebdoWeekNumber",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "OtherType",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "CONFIG_PLANNING",
+      "fields": [
+        {
+          "name": "Quotidiennement",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Hebdo",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "DeuxHebdo",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Mensuel_Annuel",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "WeekMensuel_Annuel",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "IdConfigPlanning",
+          "type": "xs:int",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "table": "RFID",
+      "fields": [
+        {
+          "name": "RFID",
+          "type": "xs:long",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "table": "HISTORY_REPORT",
+      "fields": [
+        {
+          "name": "IdReport",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "DateReport",
+          "type": "xs:dateTime",
+          "nullable": true
+        },
+        {
+          "name": "IdReportHistory",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "NbrTotPoint",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "NomPlanification",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Comment",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "HISTORY_CALIBRATION",
+      "fields": [
+        {
+          "name": "IdCalibHistory",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "DateCalib",
+          "type": "xs:dateTime",
+          "nullable": true
+        },
+        {
+          "name": "DureeCalib",
+          "type": "xs:long",
+          "nullable": true
+        },
+        {
+          "name": "Status",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "Volume",
+          "type": "xs:long",
+          "nullable": true
+        },
+        {
+          "name": "PressNullADC",
+          "type": "xs:long",
+          "nullable": true
+        },
+        {
+          "name": "PressRefADC",
+          "type": "xs:long",
+          "nullable": true
+        },
+        {
+          "name": "PressRef",
+          "type": "xs:long",
+          "nullable": true
+        },
+        {
+          "name": "IdRaportCalib",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "NumSerieModule",
+          "type": "xs:long",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "HISTORY_SEND_DATA",
+      "fields": [
+        {
+          "name": "IdSendData",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "NumSerieModule",
+          "type": "xs:long",
+          "nullable": true
+        },
+        {
+          "name": "IdTagSend",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "IdPlanning",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "NomGraisseur",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "NomPlanification",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "HISTORY_SEARCH",
+      "fields": [
+        {
+          "name": "IdHist",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "SearchText",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "SearchDate",
+          "type": "xs:dateTime",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "USER_RIGHT",
+      "fields": [
+        {
+          "name": "UserRightID",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "GroupesID",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "MachConsult",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "MachAjout",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "MachSuppr",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "MachModif",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "CompConsult",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "CompAjout",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "CompSuppr",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "CompModif",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "GroupeConsult",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "GroupeAjout",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "GroupeSuppr",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "GroupeModif",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "NippleConsult",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "NippleAjout",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "NippleSuppr",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "NippleModif",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "ConfigSite",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "Import",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "Export",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "Backup",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "Restore",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "AdminPassword",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "PlanConsult",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "PlanAjout",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "PlanSuppr",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "PlanModif",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "RappConsult",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "ModLoadData",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "ModTranfert",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "ModCalib",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "ModSynch",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "ModDelTag",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "ModBootLoader",
+          "type": "xs:boolean",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "LUBRICATOR",
+      "fields": [
+        {
+          "name": "IdLubricator",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "LubricatorName",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Status",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "RFID",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "DATE_MODIF",
+      "fields": [
+        {
+          "name": "DateModifString",
+          "type": "xs:dateTime",
+          "nullable": true
+        },
+        {
+          "name": "DateModifArborescence",
+          "type": "xs:dateTime",
+          "nullable": true
+        },
+        {
+          "name": "DateModifGraisseurs",
+          "type": "xs:dateTime",
+          "nullable": true
+        },
+        {
+          "name": "IDDateModif",
+          "type": "xs:int",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "table": "DEBUG",
+      "fields": [
+        {
+          "name": "IdFct",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "DebugMode",
+          "type": "xs:boolean",
+          "nullable": true
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "HISTORY_LUBRICATOR",
+      "fields": [
+        {
+          "name": "IdHistLubricator",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "Rfid",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "NomGraisseur",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Changement",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "IdReport",
+          "type": "xs:int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "ReportView",
+      "fields": [
+        {
+          "name": "Id",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "IdGraisseur",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "LigneSection",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "MachineEquipement",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "ComposantGraisseur",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Raison",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Action",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "QtyGraisse",
+          "type": "xs:double",
+          "nullable": true
+        },
+        {
+          "name": "Pression",
+          "type": "xs:double",
+          "nullable": true
+        },
+        {
+          "name": "NomLubrifiant",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "EtatLigneSection",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Commentaire",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "REPORT_MANU_HISTORY",
+      "fields": [
+        {
+          "name": "Id",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "ReportRef",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "DateGenerate",
+          "type": "xs:dateTime",
+          "nullable": true
+        },
+        {
+          "name": "ListIdEff",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "ListIdNonEff",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "ListIdTemp",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "RapportTabEff",
+      "fields": [
+        {
+          "name": "Id",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "LigneSection",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "MachineEquip",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "CompGraisseur",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "QtyTotInj",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "QtyReelInj",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "QtyNominale",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "PressMax",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Duree",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Comment",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "RapportTabGraisseur",
+      "fields": [
+        {
+          "name": "Id",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "Identifiant",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "NomGraisseur",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "RapportTabTagProg",
+      "fields": [
+        {
+          "name": "Id",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "LigneSection",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "MachineEquip",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "CompGraisseur",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "RFID",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "CodeErr",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Err",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "NomGraisseur",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "INDEX_TRANSPONDER_AGENDA",
+      "fields": [
+        {
+          "name": "id",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "IdTransponder",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "IdPeriod",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "LastAgendaDate",
+          "type": "xs:dateTime",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "RapportTabNonEff",
+      "fields": [
+        {
+          "name": "Id",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "LigneSection",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "MachineEquip",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "CompGraisseur",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Raison",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "ActionCorr",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "QtyNominale",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "PressNominale",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "RapportTabAnomalie",
+      "fields": [
+        {
+          "name": "Id",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "LigneSection",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "MachineEquip",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "CompGraisseur",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Anomalie",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Raison",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "ActionCorr",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "QtyReelInj",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "QtyNominale",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "HISTORY_REPORT_COMMENT",
+      "fields": [
+        {
+          "name": "Id",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "IdReport",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "Remarque",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "RapportGraphAnomalie",
+      "fields": [
+        {
+          "name": "Id",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "Fuite",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "Bouchon",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "GraissHorsTournee",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "GraissIncomp",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "AbsenceTag",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "PeuGraisse",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "TropGraisse",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "GraisseVide",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "TagRfidInconnu",
+          "type": "xs:int",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "table": "RapportGraphEff",
+      "fields": [
+        {
+          "name": "Id",
+          "type": "xs:int",
+          "nullable": false
+        },
+        {
+          "name": "Eff",
+          "type": "xs:int",
+          "nullable": true
+        },
+        {
+          "name": "NonEff",
+          "type": "xs:int",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "source": "Analyse.cs",
+      "designer": "Analyse.Designer.cs",
+      "lines": 782,
+      "methods": [
+        "LoadMachinery",
+        "AfficherTexte",
+        "Analyse_Load",
+        "CreateDataTable",
+        "bSearch_Click",
+        "LoadGraphQuantite",
+        "LoadGraphPress",
+        "LoadGraphAnomalies",
+        "bMoreDetails_Click",
+        "tabControl1_SelectedIndexChanged",
+        "bActiverConfig_Click",
+        "bDesactiveConfig_Click",
+        "bMinusDetail_Click",
+        "dataGridViewHist_RowHeaderMouseClick",
+        "bVisuPDM_Click",
+        "Analyse_FormClosing",
+        "GraphQuantite_ZoomEvent",
+        "LoadGraphQuantite_Bis",
+        "LoadGraphPress_Bis",
+        "GraphPression_ZoomEvent",
+        "dataGridViewDetails_CellContentClick"
+      ],
+      "tableAdapters": [
+        "COMPONENTSTableAdapter",
+        "CONFIGTableAdapter",
+        "HISTORYTableAdapter",
+        "MACHINERYTableAdapter",
+        "MINTDataSetTableAdapter",
+        "TRANSPONDERSTableAdapter",
+        "mACHINERYTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "BackGround.cs",
+      "designer": "BackGround.Designer.cs",
+      "lines": 20,
+      "methods": [],
+      "tableAdapters": [],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "Block.cs",
+      "designer": "Block.Designer.cs",
+      "lines": 203,
+      "methods": [
+        "AfficherTexte",
+        "bEnreg_Click",
+        "bCancel_Click",
+        "Block_FormClosing",
+        "dataGridViewNipple_CellEnter"
+      ],
+      "tableAdapters": [
+        "BLOCKTableAdapter",
+        "MINTDataSetTableAdapter",
+        "TRANSPONDERSTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "Bootloader.cs",
+      "designer": "Bootloader.Designer.cs",
+      "lines": 696,
+      "methods": [
+        "Log",
+        "AfficherTexte",
+        "bActiveCalib_Click",
+        "Startup",
+        "FindMyDevice",
+        "Write_Paquet6",
+        "SendPaquet6",
+        "ReadPaquet6",
+        "GetRcvPaquet6",
+        "Paquet6",
+        "bFindDevice_Click",
+        "GetVendorAndProductIDsFromTextBoxes",
+        "FindTheHid",
+        "GetInputReportBufferSize",
+        "CloseCommunications",
+        "bOpenFile_Click",
+        "Bootloader_FormClosing",
+        "bLoadFirmware_Click",
+        "button1_Click",
+        "bSendProg_Click",
+        "ConfigureNewModuleFirmwareMode",
+        "NewModuleConnected",
+        "OpenNewModuleUpdatePage",
+        "UpdateNewModuleFirmware",
+        "UploadNewModuleOta",
+        "RebootNewModule",
+        "GetNewModuleFirmwareName"
+      ],
+      "tableAdapters": [],
+      "hardwareKeywords": {
+        "ota.api": 2,
+        "WebRequest": 12,
+        "Process.Start": 1
+      }
+    },
+    {
+      "source": "Calendar.cs",
+      "designer": "Calendar.Designer.cs",
+      "lines": 1668,
+      "methods": [
+        "AfficheTexte",
+        "Calendar_FormClosing",
+        "Calendar_Load",
+        "CreateGraphTemps",
+        "CreateGraph",
+        "SearchTimeGrease",
+        "SearchInfoSchedule",
+        "AddCalendarItems",
+        "CalculateAllPoints",
+        "CalculateAllPointsPrec",
+        "CalculatePoints",
+        "CheckFirstPlanif",
+        "GetLastDateFromNipple",
+        "CalculateCategorieGraph",
+        "CalculateCategorie",
+        "RefreshData",
+        "aiCalendar1_CalendarMonthChange",
+        "aiCalendar1_CalendarDayDayDoubleClick",
+        "aiCalendar1_CalendarDayClick",
+        "GraphMensuel_MouseDown",
+        "bLoadGraph_Click",
+        "bAddTimeLine_Click",
+        "bValid_Click",
+        "bCancel_Click",
+        "bAddEffDispo_Click",
+        "bPrint_Click",
+        "bPrint2_Click",
+        "bDeleteTimeLine_Click",
+        "bDeleteEff_Click",
+        "tabPage2_Click",
+        "dataGridViewEffectif_CellContentClick"
+      ],
+      "tableAdapters": [
+        "COMPONENTSTableAdapter",
+        "CONFIGTableAdapter",
+        "GROUP_TRANSPONDERSTableAdapter",
+        "HISTORYTableAdapter",
+        "HISTORY_REPORTTableAdapter",
+        "INDEX_TRANSPONDER_AGENDATableAdapter",
+        "LUBRICANTSTableAdapter",
+        "MACHINERYTableAdapter",
+        "MINTDataSetTableAdapter",
+        "PERIODICITYTableAdapter",
+        "SCHEDULESTableAdapter",
+        "TRANSPONDERSTableAdapter",
+        "tRANSPONDERSTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "Calibration.cs",
+      "designer": "Calibration.Designer.cs",
+      "lines": 1058,
+      "methods": [
+        "Log",
+        "AfficherTexte",
+        "Calibration_FormClosing",
+        "bActiveCalib_Click",
+        "Shutdown",
+        "Write_Paquet6",
+        "SendPaquet6",
+        "ReadPaquet6",
+        "GetRcvPaquet6",
+        "Paquet6",
+        "Write_Paquet5",
+        "SendPaquet5",
+        "ReadPaquet5",
+        "GetRcvPaquet5",
+        "Paquet5",
+        "Write_Paquet5Read",
+        "ConvertIntToByteTab3",
+        "ConvertIntToByteTab2",
+        "Paquet5Read",
+        "SendPaquet5Read",
+        "ReadPaquet5Read",
+        "GetRcvPaquet5Read",
+        "ReadLogPaquet5",
+        "FindMyDevice",
+        "Startup",
+        "bLoadData_Click",
+        "WorkData",
+        "WorkDataRead",
+        "ResetModule",
+        "Paquet3",
+        "SendPaquet3",
+        "Write_Paquet3",
+        "ReadPaquet3",
+        "GetRcvPaquet3",
+        "zone",
+        "SendZone",
+        "SendDataNew",
+        "ReadDataViaBulkTransferNew",
+        "GetReceivedBulkDataNew",
+        "ReadResult",
+        "GetResult",
+        "Write_Paquet4",
+        "SendPaquet4",
+        "ReadPaquet4",
+        "GetRcvPaquet4",
+        "Paquet4",
+        "ShowData",
+        "ConvertByteTab3ToInt",
+        "ConvertByteTab2ToInt",
+        "ConvertByteTab4ToInt",
+        "bSaveData_Click",
+        "Write_Paquet1",
+        "SendPaquet1",
+        "ReadPaquet1",
+        "GetRcvPaquet1"
+      ],
+      "tableAdapters": [
+        "CONFIGTableAdapter",
+        "HISTORY_CALIBRATIONTableAdapter",
+        "MINTDataSetTableAdapter",
+        "MODULETableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "ChangeNippleGroup.cs",
+      "designer": "ChangeNippleGroup.Designer.cs",
+      "lines": 183,
+      "methods": [
+        "ChangeNippleGroup_Load",
+        "AfficherTexte",
+        "RefreshGrid",
+        "RefreshGridTransponder",
+        "bEnreg_Click",
+        "bActiverConfig_Click",
+        "bDesactiveConfig_Click"
+      ],
+      "tableAdapters": [
+        "COMPONENTSTableAdapter",
+        "GROUP_TRANSPONDERSTableAdapter",
+        "MACHINERYTableAdapter",
+        "MINTDataSetTableAdapter",
+        "TRANSPONDERSTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "ChoixActionModule.cs",
+      "designer": "ChoixActionModule.Designer.cs",
+      "lines": 973,
+      "methods": [
+        "Log",
+        "AfficherTexte",
+        "DetectUserRights",
+        "Startup",
+        "ModuleConnected",
+        "FindMyDevice",
+        "Shutdown",
+        "NewModuleConnected",
+        "CreateClearModesControls",
+        "CreateConnectionControls",
+        "ArrangeConnectionPanel",
+        "ConfigureModuleActions",
+        "ArrangeModuleActions",
+        "bClearModes_Click",
+        "ClearNewModuleMode",
+        "ClearModuleUsersAsync",
+        "TryClearNewModuleApi",
+        "NewModuleCommandDone",
+        "NewModuleResultIs",
+        "IsNewModuleTagResponse",
+        "NewModuleGetApi",
+        "ReadNewModuleTagBeforeErase",
+        "FormatNewModuleTagResponse",
+        "AppendNewModuleJsonValue",
+        "NewModuleCommand",
+        "NewModuleCommand",
+        "ChoixActionModule_FormClosing",
+        "button1_Click",
+        "button4_Click",
+        "ResetModule",
+        "Write_Paquet2",
+        "SendPaquet2",
+        "ReadPaquet2",
+        "GetRcvPaquet2",
+        "Paquet2",
+        "button5_Click",
+        "Write_Paquet6",
+        "SendPaquet6",
+        "ReadPaquet6",
+        "GetRcvPaquet6",
+        "Paquet6",
+        "bTrans_Click",
+        "bCalibration_Click",
+        "bBootloader_Click",
+        "bExcelImport_Click"
+      ],
+      "tableAdapters": [
+        "LUBRICATORTableAdapter",
+        "MINTDataSetTableAdapter",
+        "USER_RIGHTTableAdapter"
+      ],
+      "hardwareKeywords": {
+        "erasetag.api": 1,
+        "getdatas.api": 2,
+        "WebRequest": 3,
+        "SerialPort": 1
+      }
+    },
+    {
+      "source": "Components.cs",
+      "designer": "Components.Designer.cs",
+      "lines": 758,
+      "methods": [
+        "IsNumeric",
+        "Components_Load",
+        "Components_Shown",
+        "Components_Resize",
+        "UpdateScrollableArea",
+        "DetectUserRights",
+        "ShowLevel0",
+        "HideComponents",
+        "ShowComponents",
+        "EnableComponents",
+        "DisableComponents",
+        "SetTmpData",
+        "GetTmpData",
+        "BAjouterComponents_Click",
+        "AfficheMsgWarning",
+        "ShowButtons",
+        "HiddeButtons",
+        "PushAdd",
+        "ResetData",
+        "bokSupprimer_Click",
+        "bokAjouter_Click",
+        "BokModifier_Click",
+        "GetDangerLvl",
+        "BCancelModif_Click",
+        "bCancelSupprimer_Click",
+        "bCancelAjout_Click",
+        "BSupprimerComponents_Click",
+        "PushDel",
+        "BModifierComponents_Click",
+        "CbbMachineList_SelectedIndexChanged",
+        "AfficherTexte",
+        "SetModifDate",
+        "Components_FormClosing",
+        "rbLvl0_CheckedChanged",
+        "rbLvl1_CheckedChanged",
+        "rbLvl2_CheckedChanged",
+        "rbLvl3_CheckedChanged",
+        "rbLvl4_CheckedChanged",
+        "rbLvl5_CheckedChanged",
+        "RefreshData"
+      ],
+      "tableAdapters": [
+        "COMPONENTSTableAdapter",
+        "DATE_MODIFTableAdapter",
+        "HISTORY_SEND_DATATableAdapter",
+        "MACHINERYTableAdapter",
+        "MINTDataSetTableAdapter",
+        "TRANSPONDERSTableAdapter",
+        "USER_RIGHTTableAdapter",
+        "cOMPONENTSTableAdapter",
+        "mACHINERYTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "Configurations.cs",
+      "designer": "Configurations.Designer.cs",
+      "lines": 2607,
+      "methods": [
+        "CreateNewModuleIpControls",
+        "AlignModuleInformationControls",
+        "TryApplyNewModuleIpFromText",
+        "txtNewModuleIp_Leave",
+        "bDetectNewModuleIp_Click",
+        "Configurations_Load",
+        "CheckData",
+        "AfficherTexte",
+        "RefreshGeneralTab",
+        "BSearch_Click",
+        "BAnnuler_Click",
+        "BEnreg_Click",
+        "ModifyGlobalValues",
+        "tabControl1_SelectedIndexChanged",
+        "RefreshPlanningTab",
+        "checkIfResteNeeded",
+        "checkedListBox1_ItemCheck",
+        "checkedListBox2_ItemCheck",
+        "bAnnulerPlanning_Click",
+        "bEnregPlanning_Click",
+        "GetStringFromCheckList",
+        "Configurations_FormClosing",
+        "RefreshUserTab",
+        "RefreshModuleTab",
+        "RefreshMsgTab",
+        "RefreshModule",
+        "RefreshMsg",
+        "RefreshUserInfo",
+        "ListUser_SelectedIndexChanged",
+        "BAjouterUser_Click",
+        "UserExist",
+        "BModifierUser_Click",
+        "BSupprimerUser_Click",
+        "RefreshGroupTab",
+        "RefreshInfoGroup",
+        "SetCbbRight",
+        "bActiverConfig_Click",
+        "SetNoToCbb",
+        "SetYesToCbb",
+        "bDesactiveConfig_Click",
+        "bAdminActive_Click",
+        "bAdminDesactive_Click",
+        "bPlannifActive_Click",
+        "bPlannifDesactive_Click",
+        "bRapportActive_Click",
+        "bRapportDesactive_Click",
+        "button3_Click",
+        "button4_Click",
+        "SetBackColorToCbb",
+        "ListGroup_SelectedIndexChanged",
+        "cbbConsultMachine_SelectedIndexChanged",
+        "cbbAjoutMachine_SelectedIndexChanged",
+        "cbbSuppMachine_SelectedIndexChanged",
+        "cbbModifMachine_SelectedIndexChanged",
+        "cbbConsultComposant_SelectedIndexChanged",
+        "cbbAjoutComposant_SelectedIndexChanged",
+        "cbbSupprComposant_SelectedIndexChanged",
+        "cbbModifComposant_SelectedIndexChanged",
+        "cbbConsultTransponder_SelectedIndexChanged",
+        "cbbAjoutTransponder_SelectedIndexChanged",
+        "cbbSupprTransponder_SelectedIndexChanged",
+        "cbbModifTransponder_SelectedIndexChanged",
+        "cbbConsultRoute_SelectedIndexChanged",
+        "cbbAjoutRoute_SelectedIndexChanged",
+        "cbbSupprRoute_SelectedIndexChanged",
+        "cbbModifRoute_SelectedIndexChanged",
+        "cbbPassword_SelectedIndexChanged",
+        "cbbConsultPlanif_SelectedIndexChanged",
+        "cbbAjoutPlanif_SelectedIndexChanged",
+        "cbbSupprPlanif_SelectedIndexChanged",
+        "cbbModifPlanif_SelectedIndexChanged",
+        "cbbConsultRapport_SelectedIndexChanged",
+        "RefreshLubrifiantTab",
+        "RefreshLubricatorTab",
+        "RefreshInfoLub",
+        "RefreshInfoGraisseur",
+        "NormalizeLubricatorRfid",
+        "IsNewModuleRfid",
+        "GenerateLubricatorRfid",
+        "SelectLastLubricatorId",
+        "UpdateLubricatorRfid",
+        "bAddLub_Click",
+        "ListLub_SelectedIndexChanged",
+        "bModifLub_Click",
+        "bDeleteLub_Click",
+        "BRemplaceLub_Click",
+        "RefreshNippleTab",
+        "RefreshInfoNipple",
+        "ListNipple_SelectedIndexChanged",
+        "bAddNipple_Click",
+        "bDelNipple_Click",
+        "listModule_SelectedIndexChanged",
+        "bAdd_Click",
+        "bModif_Click",
+        "bDel_Click",
+        "ListMsg_SelectedIndexChanged",
+        "bAjoutMsg_Click",
+        "bModifMsg_Click",
+        "bDesMsg_Click",
+        "Startup",
+        "button1_Click",
+        "CheckSerialNumber",
+        "ResetModule",
+        "Write_Paquet6",
+        "SendPaquet6",
+        "ReadPaquet6",
+        "GetRcvPaquet6",
+        "Paquet6",
+        "ModuleConnected",
+        "ConvertByteTab4ToInt",
+        "NewModuleConnected",
+        "FindMyDevice",
+        "Write_Paquet1",
+        "SendPaquet1",
+        "ReadPaquet1",
+        "GetRcvPaquet1",
+        "bActiveModule_Click",
+        "bDesactiveModule_Click",
+        "cbbImport_SelectedIndexChanged",
+        "cbbExport_SelectedIndexChanged",
+        "cbbBackup_SelectedIndexChanged",
+        "cbbRestore_SelectedIndexChanged",
+        "cbbLoadData_SelectedIndexChanged",
+        "cbbTransfertData_SelectedIndexChanged",
+        "cbbCalib_SelectedIndexChanged",
+        "cbbSynchro_SelectedIndexChanged",
+        "cbbDelTag_SelectedIndexChanged",
+        "bUpdateMod_Click",
+        "bAddGraisseur_Click",
+        "bModifGraisseur_Click",
+        "button3_Click_1",
+        "listGraisseurs_SelectedIndexChanged",
+        "bConvertData_Click",
+        "cbbBootloader_SelectedIndexChanged",
+        "txtMsgDefault_KeyDown",
+        "txtDensity_KeyPress",
+        "txtDensity_Leave",
+        "txtTimeOutModule_Leave",
+        "buttonDebug_Click"
+      ],
+      "tableAdapters": [
+        "BLOCKTableAdapter",
+        "COMPONENTSTableAdapter",
+        "CONFIGTableAdapter",
+        "CONFIG_PLANNINGTableAdapter",
+        "DATE_MODIFTableAdapter",
+        "ERROR_MSGTableAdapter",
+        "GROUPESTableAdapter",
+        "GROUP_TRANSPONDERSTableAdapter",
+        "HISTORYTableAdapter",
+        "HISTORY_CALIBRATIONTableAdapter",
+        "HISTORY_LUBRICATORTableAdapter",
+        "HISTORY_REPORTTableAdapter",
+        "HISTORY_SEARCHTableAdapter",
+        "HISTORY_SEND_DATATableAdapter",
+        "LUBRICANTSTableAdapter",
+        "LUBRICATORTableAdapter",
+        "MACHINERYTableAdapter",
+        "MINTDataSetTableAdapter",
+        "MODULETableAdapter",
+        "NIPPLESTableAdapter",
+        "PERIODICITYTableAdapter",
+        "SCHEDULESTableAdapter",
+        "TRANSPONDERSTableAdapter",
+        "USERSTableAdapter",
+        "USER_RIGHTTableAdapter",
+        "lANGUAGESTableAdapter",
+        "lUBRICANTSTableAdapter",
+        "nIPPLESTableAdapter"
+      ],
+      "hardwareKeywords": {
+        "getdatas.api": 1,
+        "WebRequest": 3
+      }
+    },
+    {
+      "source": "DataRead.cs",
+      "designer": "DataRead.Designer.cs",
+      "lines": 3781,
+      "methods": [
+        "Log",
+        "ApplyModernRouteReportLayout",
+        "ApplyModernTabPageLayout",
+        "ApplyModernGridOnlyLayout",
+        "ApplyModernFullGrid",
+        "StyleGrid",
+        "StyleSecondaryButton",
+        "SetColumnHeader",
+        "AfficherTexte",
+        "Write_Paquet5",
+        "Write_Paquet2",
+        "Startup",
+        "button1_Click",
+        "CheckErrorListInGrid",
+        "FindMyDevice",
+        "Shutdown",
+        "CompleteTab0",
+        "CompleteTab",
+        "AddString",
+        "ConvertStrToByteNbr",
+        "ConvertStrToByteNbr2",
+        "ConvertStrToByteAdr",
+        "ConvertStrToBytePression",
+        "ConvertStrToByte4",
+        "ConvertIntToByteTab4",
+        "ConvertIntToByteTab3",
+        "AddHexAdr",
+        "HexToDec",
+        "DecToHex",
+        "SetProgressBarMemory",
+        "ConvertByteTab4ToInt",
+        "JsonValue",
+        "JsonString",
+        "JsonInt",
+        "JsonDouble",
+        "JsonDoubleAny",
+        "NormalizeModuleId",
+        "CellText",
+        "CellDouble",
+        "CellInt",
+        "TryReadCompleteDataFromNewModule",
+        "ReadCompleteDataFromNewModule",
+        "ReadNewModuleSerial",
+        "AddNewModuleRegisterToGrid",
+        "FindTransponderByNewModuleTag",
+        "ResolveNewModuleUser",
+        "NewModuleUuid",
+        "ReadCompleteData",
+        "CheckDataFromModule",
+        "Write_Paquet1",
+        "SendPaquet1",
+        "ReadPaquet1",
+        "GetRcvPaquet1",
+        "Paquet2",
+        "SendPaquet2",
+        "ReadPaquet2",
+        "GetRcvPaquet2",
+        "Paquet5",
+        "SendPaquet5",
+        "ReadPaquet5",
+        "GetRcvPaquet5",
+        "ReadLogPaquet5",
+        "ReadInvoke",
+        "PrepareNewModuleDownloadScreen",
+        "AddNewModuleManualButton",
+        "bReadNewModule_Click",
+        "RunOnUi",
+        "ReadNewModuleSafeManual",
+        "SetProgressBar",
+        "IncreaseProgressBar",
+        "DataRead_Load",
+        "LoadCbbErrMsg",
+        "CheckDataFromNumSerieInHistory",
+        "CalculNewAdr",
+        "Convert4ByteToInt",
+        "Convert3ByteToInt",
+        "Convert2ByteToInt",
+        "WorkData",
+        "CheckProgTagInTreeview",
+        "AfficheNbrTotalPoint",
+        "MinimumGreaseQuantity",
+        "MaximumGreaseQuantity",
+        "PaintTolGreasePressure",
+        "PaintZeroQtyAndCopy",
+        "CheckTagsOubli",
+        "WorkPackage2",
+        "WorkPackage4",
+        "WorkPackage5",
+        "CheckInTournee",
+        "WorkPackage10",
+        "WorkPackage11",
+        "WorkPackageCA",
+        "WorkPackage12",
+        "WorkPackage20",
+        "bAdd_Click",
+        "dataGridViewAnomalies_RowHeaderMouseClick",
+        "PaintCheckError",
+        "PaintCheckErrorAddTag",
+        "tabControl1_SelectedIndexChanged",
+        "SaveHistoryInDB",
+        "GetAnomalie",
+        "GetFrequence",
+        "dataGridViewAddTag_RowHeaderMouseClick",
+        "RefreshGridTransponderEffectue",
+        "RefreshGridTransponderOublie",
+        "RefreshGridTransponderAnomalie",
+        "RefreshGridTransponderAjoutTag",
+        "RefreshAllGrid",
+        "listBoxAnomalie_DoubleClick",
+        "button1_Click_1",
+        "dataGridViewOublier_RowHeaderMouseClick",
+        "findWidthForDropDown",
+        "dataGridViewTagReconnu_CellContentClick",
+        "tabPage4_Click",
+        "buttonValidComment_Click",
+        "dataGridViewTagReconnu_SelectionChanged"
+      ],
+      "tableAdapters": [
+        "COMPONENTSTableAdapter",
+        "CONFIGTableAdapter",
+        "ERROR_MSGTableAdapter",
+        "HISTORYTableAdapter",
+        "HISTORY_CALIBRATIONTableAdapter",
+        "HISTORY_LUBRICATORTableAdapter",
+        "HISTORY_REPORTTableAdapter",
+        "HISTORY_REPORT_COMMENTTableAdapter",
+        "HISTORY_SEND_DATATableAdapter",
+        "LUBRICATORTableAdapter",
+        "MACHINERYTableAdapter",
+        "MINTDataSetTableAdapter",
+        "MODULETableAdapter",
+        "SCHEDULESTableAdapter",
+        "TRANSPONDERSTableAdapter",
+        "eRROR_MSGTableAdapter"
+      ],
+      "hardwareKeywords": {
+        "rpc.api": 1,
+        "getdatas.api": 2,
+        "SerialPort": 1
+      }
+    },
+    {
+      "source": "DataReadExcel.cs",
+      "designer": "DataReadExcel.Designer.cs",
+      "lines": 381,
+      "methods": [
+        "importInfoReport",
+        "LoadCbbErrMsg",
+        "findWidthForDropDown",
+        "AfficherTexte",
+        "ImportInfosExcel",
+        "dataGridViewOublier_RowHeaderMouseClick",
+        "bValid_Click",
+        "button1_Click",
+        "SaveHistoryInDB",
+        "GetFrequence"
+      ],
+      "tableAdapters": [
+        "COMPONENTSTableAdapter",
+        "ERROR_MSGTableAdapter",
+        "HISTORYTableAdapter",
+        "HISTORY_LUBRICATORTableAdapter",
+        "HISTORY_REPORTTableAdapter",
+        "HISTORY_SEND_DATATableAdapter",
+        "MACHINERYTableAdapter",
+        "MINTDataSetTableAdapter",
+        "REPORT_MANU_HISTORYTableAdapter",
+        "TRANSPONDERSTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "Debug.cs",
+      "designer": "Debug.Designer.cs",
+      "lines": 476,
+      "methods": [
+        "InitListBox",
+        "GetFileNames",
+        "buttonRefresh_Click",
+        "buttonSelectAll_Click",
+        "buttonExportXLS_Click",
+        "buttonImport_Click",
+        "gvResourceEditor_RowUpdating"
+      ],
+      "tableAdapters": [],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "DetailGraph.cs",
+      "designer": "DetailGraph.Designer.cs",
+      "lines": 167,
+      "methods": [
+        "LoadEffOubli",
+        "LoadGraphAnomalies",
+        "DetailGraph_Load",
+        "GraphEffOublie_Load"
+      ],
+      "tableAdapters": [
+        "HISTORYTableAdapter",
+        "MINTDataSetTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "Details.cs",
+      "designer": "Details.Designer.cs",
+      "lines": 27,
+      "methods": [],
+      "tableAdapters": [],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "FenPrincipal.cs",
+      "designer": "FenPrincipal.Designer.cs",
+      "lines": 5208,
+      "methods": [
+        "ResolveLanguageCulture",
+        "ApplyLanguage",
+        "IsNumeric",
+        "Log",
+        "AddNewlyCreatedTransponderUnderBlock",
+        "RefreshTreeViewGroupAndSelectGroup",
+        "SetBackGround",
+        "Startup",
+        "DetectUserRights",
+        "LogOutEvent",
+        "RemoveNodeFromBothTreeViewsByKey",
+        "FenPrincipal_Load",
+        "CreateToolTip",
+        "paramètreToolStripMenuItem_Click",
+        "quitterToolStripMenuItem_Click",
+        "planningToolStripMenuItem_Click",
+        "releaseObject",
+        "ChangeLangue",
+        "AddAndSelectNewlyCreatedComponent",
+        "AddAndSelectNewlyCreatedBlock",
+        "AddAndSelectNewlyCreatedTransponder",
+        "AfficherTexte",
+        "AddAndSelectNewlyCreatedMachine",
+        "RenameNodeInBothTreeViewsByKey",
+        "RefreshGroupNodes",
+        "FenPrincipal_FormClosing",
+        "RemoveTransponderFromGroupTreeViewByKey",
+        "ReadExcelRow",
+        "IsSimplifiedTreeHeader",
+        "NormalizeImportBaseTables",
+        "NextImportRfid",
+        "EnsureImportPrerequisites",
+        "MoveChildNodeToParentInBothTreeViewsByKey",
+        "SearchTransponderGroup",
+        "aideToolStripMenuItem1_Click",
+        "indexRapportsToolStripMenuItem_Click",
+        "UnselectTreeSelected",
+        "rapportToolStripMenuItem_Click",
+        "UpdateFirstNodeTV",
+        "UpdateFirstNodeTVGroupe",
+        "CreateTreeviewGroup",
+        "AddGroupNodesToGroupTreeView",
+        "AddSubGroupNodesToGroupTreeView",
+        "AddGroupNodeToGroupTreeView",
+        "AddComponentNodeToGroupTreeView",
+        "AddSubMachineNodesToGroupTreeView",
+        "AddMachineNodeToGroupTreeView",
+        "AddBlockNodeToGroupTreeView",
+        "AddSubComponentNodesToGroupTreeView",
+        "AddTransponderNodeToGroupTreeView",
+        "AddBlockChildNodesToGroupTreeView",
+        "CreateTreeview",
+        "AddMachineNodesToTreeView",
+        "AddSubMachineNodesToTreeView",
+        "AddBareMachineNode",
+        "AddMachineNodeToTreeView",
+        "AddSubComponentNodesToTreeView",
+        "AddBareComponentNode",
+        "AddComponentNodeToTreeView",
+        "AddBlockChildNodesToTreeView",
+        "AddBareTransponderNode",
+        "AddTransponderNodeToTreeView",
+        "AddBareBlockNode",
+        "AddBlockNodeToTreeView",
+        "moduleToolStripMenuItem_Click",
+        "OpenMachinery",
+        "OpenComponent",
+        "OpenNipple",
+        "OpenNippleWithId",
+        "OpenGroupe",
+        "button2_Click",
+        "testToolStripMenuItem_Click",
+        "afficherDétailsToolStripMenuItem_Click",
+        "ExpandNode",
+        "CollapseNode",
+        "expandToolStripMenuItem_Click",
+        "collapseToolStripMenuItem_Click",
+        "ajouterComposantToolStripMenuItem_Click",
+        "supprimerComposantToolStripMenuItem_Click",
+        "afficherDétailsToolStripMenuItem1_Click",
+        "etendreToolStripMenuItem_Click",
+        "masquerToolStripMenuItem_Click",
+        "ajouterGraisseurToolStripMenuItem_Click",
+        "supprimerGraisseurToolStripMenuItem_Click",
+        "afficherDétailsToolStripMenuItem2_Click",
+        "etendreToolStripMenuItem1_Click",
+        "masquerToolStripMenuItem1_Click",
+        "button1_Click",
+        "button3_Click",
+        "supprimerGraisseurToolStripMenuItem1_Click",
+        "ajouterNippleAuBlocToolStripMenuItem_Click",
+        "créationFichierTypeToolStripMenuItem1_Click",
+        "créationFichierTypeToolStripMenuItem2_Click",
+        "créationFichierTypeToolStripMenuItem3_Click",
+        "créationFichierTypeToolStripMenuItem4_Click",
+        "importationMachinesToolStripMenuItem_Click",
+        "DeleteMachine",
+        "composantsToolStripMenuItem3_Click",
+        "DeleteComponent",
+        "importationNipplesToolStripMenuItem_Click",
+        "DeleteTransponder",
+        "importationLubrifiantsToolStripMenuItem_Click",
+        "configToolStripMenuItem_Click",
+        "tabControl1_SelectedIndexChanged",
+        "bRefreshGroup_Click",
+        "bExpandGroup_Click",
+        "bCollapseGroup_Click",
+        "treeView_ItemDrag",
+        "treeView_DragEnter",
+        "treeView_DragDrop",
+        "InsertNipple",
+        "GraisseurCompatibleWithGroup",
+        "InsertComponent",
+        "CheckComponentExist",
+        "InsertGroup",
+        "treeView_DragOver",
+        "ChangeColor",
+        "Write_Paquet1",
+        "ThreadTestConnection",
+        "Shutdown",
+        "ModuleConnected",
+        "SendAndReceiveViaBulkTransfers",
+        "Write_Paquet5",
+        "FindMyDevice",
+        "SendData",
+        "ReadDataViaBulkTransfer",
+        "ReadData",
+        "GetData",
+        "GetReceivedBulkData",
+        "MyMarshalToForm",
+        "AccessForm",
+        "ajouterMachineAuGroupeToolStripMenuItem_Click",
+        "supprimerGroupeToolStripMenuItem_Click",
+        "afficherDétailsToolStripMenuItem4_Click",
+        "etendreToolStripMenuItem3_Click",
+        "masquerToolStripMenuItem3_Click",
+        "ajouterGroupeToolStripMenuItem_Click",
+        "afficherDétailsToolStripMenuItem5_Click",
+        "etendreToolStripMenuItem4_Click",
+        "masquerToolStripMenuItem4_Click",
+        "treeViewGroup_DragDrop",
+        "InsertMachineInGroupe",
+        "treeViewGroup_DragEnter",
+        "treeViewGroup_ItemDrag",
+        "supprimerToolStripMenuItem_Click",
+        "statistiqueToolStripMenuItem_Click",
+        "OpenBackGround",
+        "backupBaseDeDonnéesToolStripMenuItem_Click",
+        "calendarToolStripMenuItem_Click",
+        "planificationToolStripMenuItem1_Click",
+        "machinesToolStripMenuItem3_Click",
+        "composantsToolStripMenuItem4_Click",
+        "nipplesToolStripMenuItem_Click",
+        "lubrifiantsToolStripMenuItem3_Click",
+        "SearchNode",
+        "FindNodeInHierarchy",
+        "searchToolStripMenuItem_Click",
+        "treeView_AfterSelect",
+        "treeViewGroup_AfterSelect",
+        "FenPrincipal_FormClosed",
+        "restaurationBaseDeDonnéesToolStripMenuItem_Click",
+        "FenPrincipal_SizeChanged",
+        "helpToolStripMenuItem_Click",
+        "créationFichierTypeToolStripMenuItem_Click",
+        "CheckCellNumber",
+        "CheckCellString",
+        "importationArborescenceToolStripMenuItem_Click",
+        "ModifName",
+        "FoundParent",
+        "CheckIfExist",
+        "UpdateGroupNipples",
+        "LubExist",
+        "CompExist",
+        "MachineExist",
+        "DeleteAll",
+        "DeleteHistory",
+        "DeleteGroup",
+        "DeleteSchedule",
+        "DeleteLub",
+        "DeleteBloc",
+        "DeleteIndex",
+        "ExportArborescenceToolStripMenuItem_Click",
+        "testToolStripMenuItem1_Click",
+        "databaseToolStripMenuItem_Click",
+        "exportationDeDonnéesToolStripMenuItem_Click",
+        "menuStrip2_DoubleClick",
+        "menuStrip2_ItemClicked",
+        "LVersion_DoubleClick",
+        "treeView_NodeMouseClick"
+      ],
+      "tableAdapters": [
+        "BLOCKTableAdapter",
+        "COMPONENTSTableAdapter",
+        "CONFIGTableAdapter",
+        "DATE_MODIFTableAdapter",
+        "GROUP_TRANSPONDERSTableAdapter",
+        "HISTORYTableAdapter",
+        "HISTORY_CALIBRATIONTableAdapter",
+        "HISTORY_LUBRICATORTableAdapter",
+        "HISTORY_REPORTTableAdapter",
+        "HISTORY_REPORT_COMMENTTableAdapter",
+        "HISTORY_SEARCHTableAdapter",
+        "HISTORY_SEND_DATATableAdapter",
+        "INDEX_TRANSPONDER_AGENDATableAdapter",
+        "LUBRICANTSTableAdapter",
+        "MACHINERYTableAdapter",
+        "MINTDataSetTableAdapter",
+        "NIPPLESTableAdapter",
+        "PERIODICITYTableAdapter",
+        "QueriesTableAdapter",
+        "RFIDTableAdapter",
+        "SCHEDULESTableAdapter",
+        "TRANSPONDERSTableAdapter",
+        "USER_RIGHTTableAdapter"
+      ],
+      "hardwareKeywords": {
+        "Process.Start": 3,
+        "SerialPort": 1
+      }
+    },
+    {
+      "source": "FormLoading.cs",
+      "designer": "FormLoading.Designer.cs",
+      "lines": 20,
+      "methods": [],
+      "tableAdapters": [],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "GenerateKey.cs",
+      "designer": "GenerateKey.Designer.cs",
+      "lines": 385,
+      "methods": [
+        "ApplyConfiguredCulture",
+        "NormalizeLanguage",
+        "SendMail",
+        "bSendMail_Click",
+        "bSaveLicence_Click",
+        "GenerateKey_FormClosing",
+        "GenerateKey_Load",
+        "button1_Click",
+        "AfficherTexte"
+      ],
+      "tableAdapters": [
+        "CONFIGTableAdapter",
+        "MINTDataSetTableAdapter"
+      ],
+      "hardwareKeywords": {
+        "Process.Start": 1
+      }
+    },
+    {
+      "source": "GroupTransponder.cs",
+      "designer": "GroupTransponder.Designer.cs",
+      "lines": 732,
+      "methods": [
+        "LoadMachineList",
+        "CheckMachineList",
+        "GroupTransponder_Load",
+        "DetectUserRights",
+        "AfficherTexte",
+        "HideComponents",
+        "ResetData",
+        "GroupTransponder_FormClosing",
+        "BAjouterGroupe_Click",
+        "ShowButtons",
+        "HiddeButtons",
+        "PushAdd",
+        "EnableComponents",
+        "DisableComponents",
+        "BSupprimerGroupe_Click",
+        "PushDel",
+        "BModifierGroupe_Click",
+        "PushModif",
+        "bokSupprimer_Click",
+        "CountCheckedMachine",
+        "bokAjouter_Click",
+        "UpdateGroupNipples",
+        "BokModifier_Click",
+        "bCancelSupprimer_Click",
+        "bCancelAjout_Click",
+        "BCancelModif_Click",
+        "cbbNomLubrifiant_SelectedIndexChanged",
+        "RefreshData",
+        "SetTmpData",
+        "GetTmpData",
+        "bChangeGroup_Click",
+        "bActiverConfig_Click",
+        "bDesactiveConfig_Click"
+      ],
+      "tableAdapters": [
+        "COMPONENTSTableAdapter",
+        "GROUP_TRANSPONDERSTableAdapter",
+        "LUBRICANTSTableAdapter",
+        "MACHINERYTableAdapter",
+        "MINTDataSetTableAdapter",
+        "TRANSPONDERSTableAdapter",
+        "USER_RIGHTTableAdapter",
+        "gROUP_TRANSPONDERSTableAdapter",
+        "lUBRICANTSTableAdapter",
+        "mACHINERYTableAdapter",
+        "nIPPLESTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "Info.cs",
+      "designer": "Info.Designer.cs",
+      "lines": 25,
+      "methods": [
+        "button1_Click"
+      ],
+      "tableAdapters": [],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "Login.cs",
+      "designer": "Login.Designer.cs",
+      "lines": 487,
+      "methods": [
+        "NormalizeLanguage",
+        "ApplyCultureFromLanguage",
+        "Login_Load",
+        "BAnnuler_Click",
+        "AfficherTexte",
+        "CbbLangues_SelectedIndexChanged",
+        "BOk_Click",
+        "CheckLicense",
+        "Login_Activated",
+        "TxtPassword_KeyUp",
+        "TxtPassword_KeyDown",
+        "TxtLogin_KeyDown"
+      ],
+      "tableAdapters": [
+        "CONFIGTableAdapter",
+        "DATE_MODIFTableAdapter",
+        "MINTDataSetTableAdapter",
+        "lANGUESTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "Machinery.cs",
+      "designer": "Machinery.Designer.cs",
+      "lines": 699,
+      "methods": [
+        "IsNumeric",
+        "Machinery_Load",
+        "DetectUserRights",
+        "SetModifDate",
+        "AfficherTexte",
+        "HideComponents",
+        "ShowComponents",
+        "ResetData",
+        "EnableComponents",
+        "DisableComponents",
+        "BAjouterMachine_Click",
+        "AfficheMsgWarning",
+        "ShowButtons",
+        "HiddeButtons",
+        "PushAdd",
+        "BSupprimerMachine_Click",
+        "PushDel",
+        "BModifierMachine_Click",
+        "BokSupprimer_Click",
+        "GetDangerLvl",
+        "SetDangerLvl",
+        "BokModifier_Click",
+        "BokAjout_Click",
+        "BCancelAjout_Click",
+        "BCancelSuppr_Click",
+        "BCancelModif_Click",
+        "Machinery_FormClosing",
+        "RefreshData",
+        "rbLvl0_CheckedChanged",
+        "rbLvl1_CheckedChanged",
+        "rbLvl2_CheckedChanged",
+        "rbLvl3_CheckedChanged",
+        "rbLvl4_CheckedChanged",
+        "rbLvl5_CheckedChanged"
+      ],
+      "tableAdapters": [
+        "COMPONENTSTableAdapter",
+        "DATE_MODIFTableAdapter",
+        "GROUP_TRANSPONDERSTableAdapter",
+        "HISTORY_SEND_DATATableAdapter",
+        "MACHINERYTableAdapter",
+        "MINTDataSetTableAdapter",
+        "TRANSPONDERSTableAdapter",
+        "USER_RIGHTTableAdapter",
+        "mACHINERYTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "PDM_Visu.cs",
+      "designer": "PDM_Visu.Designer.cs",
+      "lines": 96,
+      "methods": [
+        "InitPDM",
+        "AfficheTexte"
+      ],
+      "tableAdapters": [
+        "COMPONENTSTableAdapter",
+        "CONFIGTableAdapter",
+        "LUBRICANTSTableAdapter",
+        "MACHINERYTableAdapter",
+        "MINTDataSetTableAdapter",
+        "NIPPLESTableAdapter",
+        "TRANSPONDERSTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "Planification.cs",
+      "designer": "Planification.Designer.cs",
+      "lines": 1905,
+      "methods": [
+        "Planification_Load",
+        "LoadGroupList",
+        "CheckGroupList",
+        "DetectUserRights",
+        "HideComponents",
+        "EnableComponents",
+        "DisableComponents",
+        "RefreshDataGrid",
+        "AfficherTexte",
+        "RefreshDataFromGrid",
+        "ResetData",
+        "ShowButtons",
+        "HiddeButtons",
+        "BAjouterPlanif_Click",
+        "BSupprimerPlanif_Click",
+        "BModifierPlanif_Click",
+        "bCancelAjout_Click",
+        "BCancelModif_Click",
+        "bCancelSupprimer_Click",
+        "bokSupprimer_Click",
+        "CountCheckedGroup",
+        "bokAjouter_Click",
+        "CreatePlanningAutre",
+        "CreatePlannigQuotidien",
+        "CheckDayofWeekInList",
+        "CreatePlanningHebdo",
+        "CreatePlanningMensuel",
+        "CreatePlanningAnnuel",
+        "GetMaxMonthday",
+        "PeriodIsChecked",
+        "BokModifier_Click",
+        "Planification_FormClosing",
+        "dataGridPlanif_RowHeaderMouseClick",
+        "ClearFields",
+        "cbPeriod_CheckedChanged",
+        "dateTimePlanif_ValueChanged",
+        "cbbHebdo_MouseClick",
+        "nudAutre_MouseClick",
+        "cbbAutre_MouseClick",
+        "numOccurences_MouseClick",
+        "dtFinLe_MouseDown",
+        "nudAutre_ValueChanged",
+        "numOccurences_ValueChanged",
+        "Planification_Enter",
+        "bActiverConfig_Click",
+        "bDesactiveConfig_Click",
+        "CheckCompatibleGroup",
+        "bSearch_Click",
+        "bAnnulerRecherche_Click",
+        "ApplicFiltre",
+        "rbPeriod_CheckedChanged",
+        "rbOccurence_CheckedChanged",
+        "GetTranslatedDay",
+        "dataGridPlanif_CellMouseClick",
+        "selectedItemInGrid"
+      ],
+      "tableAdapters": [
+        "CONFIG_PLANNINGTableAdapter",
+        "GROUP_TRANSPONDERSTableAdapter",
+        "INDEX_TRANSPONDER_AGENDATableAdapter",
+        "MINTDataSetTableAdapter",
+        "PERIODICITYTableAdapter",
+        "SCHEDULESTableAdapter",
+        "TRANSPONDERSTableAdapter",
+        "USER_RIGHTTableAdapter",
+        "gROUP_TRANSPONDERSTableAdapter",
+        "sCHEDULESTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "RapportConsommations.cs",
+      "designer": "RapportConsommations.Designer.cs",
+      "lines": 218,
+      "methods": [
+        "RapportConsommations_Load",
+        "AfficherTexte",
+        "SetDate",
+        "LoadGraphCons",
+        "RapportConsommations_FormClosing",
+        "cbbAnnee_SelectedIndexChanged",
+        "bSearch_Click"
+      ],
+      "tableAdapters": [
+        "COMPONENTSTableAdapter",
+        "CONFIGTableAdapter",
+        "HISTORYTableAdapter",
+        "LUBRICANTSTableAdapter",
+        "MACHINERYTableAdapter",
+        "MINTDataSetTableAdapter",
+        "mACHINERYTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "RapportMensuel.cs",
+      "designer": "RapportMensuel.Designer.cs",
+      "lines": 571,
+      "methods": [
+        "RapportMensuel_FormClosing",
+        "RefreshAllGraph",
+        "LoadMarcheBarGraph",
+        "RapportMensuel_Load",
+        "AfficherTexte",
+        "LoadMarcheCamGraph",
+        "LoadStopBarGraph",
+        "LoadStopCamGraph",
+        "cbbAnnee_SelectedIndexChanged",
+        "BImprimer_Click"
+      ],
+      "tableAdapters": [
+        "HISTORYTableAdapter",
+        "MINTDataSetTableAdapter",
+        "tRANSPONDERSTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "RapportNbrAnomalies.cs",
+      "designer": "RapportNbrAnomalies.Designer.cs",
+      "lines": 255,
+      "methods": [
+        "RapportNbrAnomalies_Load",
+        "AfficherTexte",
+        "SetDate",
+        "LoadGraphBar",
+        "RapportNbrAnomalies_FormClosing",
+        "cbbAnnee_SelectedIndexChanged",
+        "LoadMonthDays",
+        "LoadGraphAnomalies",
+        "bSearch_Click",
+        "button1_Click"
+      ],
+      "tableAdapters": [
+        "HISTORYTableAdapter",
+        "MINTDataSetTableAdapter",
+        "mACHINERYTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "RapportNipple.cs",
+      "designer": "RapportNipple.Designer.cs",
+      "lines": 103,
+      "methods": [
+        "RapportNipple_Load",
+        "RapportNipple_FormClosing",
+        "RefreshListComp",
+        "RefreshListNipple",
+        "RefreshDataList",
+        "ListMach_SelectedIndexChanged",
+        "ListComp_SelectedIndexChanged",
+        "ListNipple_SelectedIndexChanged",
+        "bRefreshList_Click"
+      ],
+      "tableAdapters": [
+        "COMPONENTSTableAdapter",
+        "HISTORYTableAdapter",
+        "MINTDataSetTableAdapter",
+        "TRANSPONDERSTableAdapter",
+        "cOMPONENTSTableAdapter",
+        "mACHINERYTableAdapter",
+        "tRANSPONDERSTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "ReportCalibration.cs",
+      "designer": "ReportCalibration.Designer.cs",
+      "lines": 104,
+      "methods": [
+        "AfficherTexte",
+        "ReportCalibration_Load",
+        "CreateModuleList",
+        "RefreshListRapport",
+        "cbbModule_SelectedIndexChanged",
+        "ReportCalibration_FormClosing"
+      ],
+      "tableAdapters": [
+        "HISTORY_CALIBRATIONTableAdapter",
+        "MINTDataSetTableAdapter",
+        "hISTORY_CALIBRATIONTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "ReportIndex.cs",
+      "designer": "ReportIndex.Designer.cs",
+      "lines": 211,
+      "methods": [
+        "AfficherTexte",
+        "ReportIndex_FormClosing",
+        "bReportMensuel_Click",
+        "bRapportCons_Click",
+        "bRapportAnomalie_Click",
+        "bRapportTournee_Click",
+        "bRapportCalib_Click",
+        "bReportNipple_Click"
+      ],
+      "tableAdapters": [],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "ReportingTournee.cs",
+      "designer": "ReportingTournee.Designer.cs",
+      "lines": 326,
+      "methods": [
+        "InitializeComponent2",
+        "ReportingTournee_Load",
+        "reportViewer1_Load"
+      ],
+      "tableAdapters": [
+        "HISTORYTableAdapter",
+        "HISTORY_REPORTTableAdapter",
+        "MINTDataSetTableAdapter",
+        "RapportGraphAnomalieTableAdapter",
+        "RapportGraphEffTableAdapter",
+        "RapportTabAnomalieTableAdapter",
+        "RapportTabEffTableAdapter",
+        "RapportTabGraisseurTableAdapter",
+        "RapportTabNonEffTableAdapter",
+        "RapportTabTagProgTableAdapter",
+        "ReportViewTableAdapter",
+        "TRANSPONDERSTableAdapter",
+        "hISTORYTableAdapter",
+        "hISTORY_REPORTTableAdapter",
+        "rapportGraphAnomalieTableAdapter",
+        "rapportGraphEffTableAdapter",
+        "rapportTabAnomalieTableAdapter",
+        "rapportTabEffTableAdapter",
+        "rapportTabGraisseurTableAdapter",
+        "rapportTabNonEffTableAdapter",
+        "rapportTabTagProgTableAdapter",
+        "tRANSPONDERSTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "ReportingView.cs",
+      "designer": "ReportingView.Designer.cs",
+      "lines": 63,
+      "methods": [
+        "ReportingView_Load"
+      ],
+      "tableAdapters": [
+        "ReportViewTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "ReportingViewAction.cs",
+      "designer": "ReportingViewAction.Designer.cs",
+      "lines": 62,
+      "methods": [
+        "ReportingViewAction_Load"
+      ],
+      "tableAdapters": [
+        "ReportViewTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "ReportManuAssociation.cs",
+      "designer": "ReportManuAssociation.Designer.cs",
+      "lines": 222,
+      "methods": [
+        "AfficherTexte",
+        "ReportManuAssociation_Load",
+        "bSearch_Click",
+        "ReportManuAssociation_FormClosing",
+        "bLeft_Click",
+        "bLeft2_Click",
+        "bRight_Click",
+        "bRight2_Click",
+        "bSave_Click"
+      ],
+      "tableAdapters": [
+        "COMPONENTSTableAdapter",
+        "MACHINERYTableAdapter",
+        "MINTDataSetTableAdapter",
+        "REPORT_MANU_HISTORYTableAdapter",
+        "TRANSPONDERSTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "ReportTournee.cs",
+      "designer": "ReportTournee.Designer.cs",
+      "lines": 2828,
+      "methods": [
+        "ReportTournee_Load",
+        "AfficherTexte",
+        "ReportTournee_FormClosing",
+        "ListRapport_SelectedIndexChanged",
+        "MinimumGreaseQuantity",
+        "MaximumGreaseQuantity",
+        "PaintTolGreasePressure",
+        "RefreshGridTransponderEffectue",
+        "RefreshGridTransponderOublie",
+        "RefreshGridTransponderAnomalie",
+        "RefreshGridTransponderAjoutTag",
+        "RefreshAllGrid",
+        "dataGridViewAnomalies_RowHeaderMouseClick",
+        "PaintCheckError",
+        "dataGridViewAddTag_RowHeaderMouseClick",
+        "listBoxAnomalie_DoubleClick",
+        "bExportExcel_Click",
+        "CreateExcelReport",
+        "releaseObject",
+        "AddBoldDateToMC",
+        "mcTournee_DateSelected",
+        "bSendEMail_Click",
+        "bDetailGraph_Click",
+        "dataGridViewOublier_RowHeaderMouseClick",
+        "FormatReportDecimal",
+        "button1_Click"
+      ],
+      "tableAdapters": [
+        "COMPONENTSTableAdapter",
+        "CONFIGTableAdapter",
+        "ERROR_MSGTableAdapter",
+        "HISTORYTableAdapter",
+        "HISTORY_LUBRICATORTableAdapter",
+        "HISTORY_REPORTTableAdapter",
+        "HISTORY_REPORT_COMMENTTableAdapter",
+        "LUBRICANTSTableAdapter",
+        "MACHINERYTableAdapter",
+        "MINTDataSetTableAdapter",
+        "RapportGraphAnomalieTableAdapter",
+        "RapportGraphEffTableAdapter",
+        "RapportTabAnomalieTableAdapter",
+        "RapportTabEffTableAdapter",
+        "RapportTabGraisseurTableAdapter",
+        "RapportTabNonEffTableAdapter",
+        "RapportTabTagProgTableAdapter",
+        "TRANSPONDERSTableAdapter",
+        "eRROR_MSGTableAdapter"
+      ],
+      "hardwareKeywords": {
+        "Process.Start": 1
+      }
+    },
+    {
+      "source": "Search.cs",
+      "designer": "Search.Designer.cs",
+      "lines": 101,
+      "methods": [
+        "Search_Load",
+        "AfficherTexte",
+        "bCancel_Click",
+        "bSearch_Click",
+        "CheckExistHistorySearch",
+        "Search_FormClosing"
+      ],
+      "tableAdapters": [
+        "HISTORY_SEARCHTableAdapter",
+        "MINTDataSetTableAdapter",
+        "hISTORY_SEARCHTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "SendMail.cs",
+      "designer": "SendMail.Designer.cs",
+      "lines": 20,
+      "methods": [],
+      "tableAdapters": [],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "Statistic.cs",
+      "designer": "Statistic.Designer.cs",
+      "lines": 253,
+      "methods": [
+        "AfficherTexte",
+        "Statistic_Load",
+        "CreateGraph_GradientByZBars",
+        "Statistic_FormClosing",
+        "GraphGroupe_MouseClick",
+        "ShowErrorFromMachine",
+        "CheckMachine",
+        "ListErreurSite_MouseDoubleClick",
+        "Statistic_Enter"
+      ],
+      "tableAdapters": [
+        "COMPONENTSTableAdapter",
+        "MACHINERYTableAdapter",
+        "MINTDataSetTableAdapter",
+        "TRANSPONDERSTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "TransfertData.cs",
+      "designer": "TransfertData.Designer.cs",
+      "lines": 4610,
+      "methods": [
+        "Log",
+        "TransfertData_Load",
+        "AfficherTexte",
+        "ListPlanif_SelectedIndexChanged",
+        "CheckColorPlanifPlus1",
+        "SelectRows",
+        "CheckPlanifUsedToDay",
+        "CheckFirstPlanif",
+        "SearchExecPointFromPreviousPlan",
+        "CalculateCategorie",
+        "CalculateNippleSum",
+        "CheckColorInGrid",
+        "CheckFirstExecPlanif",
+        "SetFalseToSelection",
+        "SortGrid",
+        "RefreshData",
+        "TransfertData_FormClosing",
+        "Shutdown",
+        "dataGridViewTransponder_CellContentClick",
+        "SearchRedRows",
+        "CheckModuleGrease",
+        "SetProgressBar",
+        "IncreaseProgressBar",
+        "CheckSerialNumberModule",
+        "LoadFileDebug",
+        "BTransfert_Click",
+        "ExecThreadTransfert",
+        "NewModuleConnected",
+        "TransfertNewModule",
+        "SendNewModuleUsers",
+        "SendNewModuleBaseData",
+        "SendNewModuleSelectedBaseData",
+        "FindNewModuleRow",
+        "NewModuleGetApi",
+        "NewModuleCommandDone",
+        "ClearNewModuleRoutesForTransfer",
+        "ValidateNewModuleRouteLimit",
+        "CountNewModuleSelectedRoutes",
+        "SendNewModuleRoute",
+        "InsertNewModuleRoute",
+        "TryInsertNewModuleRouteApi",
+        "ReadNewModuleRoute",
+        "NewModuleRouteContains",
+        "NormalizeModulePointName",
+        "UpdateNewModuleTransferDate",
+        "NewModuleCommand",
+        "TryNewModuleCommand",
+        "InsertNewModule",
+        "TryInsertNewModule",
+        "TryInsertNewModuleApi",
+        "NewModuleInsertApiPath",
+        "ValueText",
+        "NewModuleLog",
+        "EnsureNewModuleStillConnected",
+        "NewModuleRequestDelay",
+        "NormalizeNewModuleValues",
+        "NormalizeNewModuleTextAt",
+        "NewModuleText",
+        "NewModuleResultDone",
+        "NewModuleResultText",
+        "RowValue",
+        "RowString",
+        "GridString",
+        "RowInt",
+        "RowDouble",
+        "NewModuleUuid",
+        "NormalizeModuleId",
+        "IsNewModuleRfid",
+        "GenerateNewModuleUserRfid",
+        "NewModuleUserId",
+        "DelHistorySendData",
+        "CheckPlanifInModule",
+        "CheckPlanifIsFinished",
+        "CheckIsDataChecked",
+        "SaveHistory_Send_Data",
+        "AfficheMsgSecurite",
+        "CloseThread",
+        "TransfertInvoke",
+        "CloseWindow",
+        "ConvertByteTab4ToInt",
+        "Write_Paquet1",
+        "SendPaquet1",
+        "ReadPaquet1",
+        "GetRcvPaquet1",
+        "Transfert",
+        "CheckModExist",
+        "CheckLastTransfert",
+        "CreateSendArborescence",
+        "Write_Paquet6",
+        "SendPaquet6",
+        "ReadPaquet6",
+        "GetRcvPaquet6",
+        "Paquet6",
+        "CreateZoneValid",
+        "CreateZone1",
+        "StringToByteTab",
+        "CreateZone2",
+        "CreateZone3",
+        "CreateZone4",
+        "CreateZone5",
+        "CreateZone6",
+        "CreateZone8",
+        "CreateZone7",
+        "zone",
+        "SendZone",
+        "ReadSynchronous",
+        "SendDataNew",
+        "ReadDataViaBulkTransferNew",
+        "GetReceivedBulkDataNew",
+        "ReadResult",
+        "GetResult",
+        "GetPositionBloc",
+        "SearchTransInTournee",
+        "SearchCompInMachList",
+        "SearchMachInList",
+        "SearchNumOrdreMach",
+        "SearchNumOrdreMachTournee",
+        "SearchNumOrdreComp",
+        "SearchNumOrdreCompTournee",
+        "SearchNumOrdreNipple",
+        "SearchNumOrdreNippleTournee",
+        "CountMachInGrid",
+        "CountCheckedRows",
+        "CompleteTab",
+        "FindMyDevice",
+        "Startup",
+        "ConvertStrToByteAdr",
+        "CalculNewAdr",
+        "AddHexAdr",
+        "HexToDec",
+        "DecToHex",
+        "GetNbrPaquet",
+        "AddString",
+        "ConvertToISOString",
+        "ConvertIntToByteTab4",
+        "ConvertIntToByteTab3",
+        "ConvertIntToByteTab2",
+        "ConvertStrToByte1",
+        "ConvertStrToByteNbr2",
+        "ConvertStrToByte4",
+        "TransfertData_Shown",
+        "RefreshGridTransponder",
+        "ExecWaitBar",
+        "ExecBar",
+        "bActiverConfig_Click",
+        "bDesactiveConfig_Click",
+        "mcDatePlanif_DateSelected",
+        "AddBoldDateToMC",
+        "TransfertData_Enter",
+        "bEnregistrerRapport_Click",
+        "CheckManuReport",
+        "CreateExcelReport",
+        "releaseObject",
+        "button1_Click"
+      ],
+      "tableAdapters": [
+        "BLOCKTableAdapter",
+        "COMPONENTSTableAdapter",
+        "CONFIGTableAdapter",
+        "DATE_MODIFTableAdapter",
+        "DEBUGTableAdapter",
+        "ERROR_MSGTableAdapter",
+        "GROUP_TRANSPONDERSTableAdapter",
+        "HISTORYTableAdapter",
+        "HISTORY_SEND_DATATableAdapter",
+        "INDEX_TRANSPONDER_AGENDATableAdapter",
+        "LUBRICANTSTableAdapter",
+        "LUBRICATORTableAdapter",
+        "MACHINERYTableAdapter",
+        "MINTDataSetTableAdapter",
+        "MODULETableAdapter",
+        "REPORT_MANU_HISTORYTableAdapter",
+        "ReportViewTableAdapter",
+        "SCHEDULESTableAdapter",
+        "TRANSPONDERSTableAdapter",
+        "lUBRICATORTableAdapter",
+        "mODULETableAdapter",
+        "tRANSPONDERSTableAdapter"
+      ],
+      "hardwareKeywords": {
+        "rpc.api": 2,
+        "getdatas.api": 3,
+        "WebRequest": 3,
+        "SerialPort": 1
+      }
+    },
+    {
+      "source": "Transponders.cs",
+      "designer": "Transponders.Designer.cs",
+      "lines": 1974,
+      "methods": [
+        "Transponders_Load",
+        "Transponders_Shown",
+        "Transponders_Resize",
+        "ApplyResponsiveLayout",
+        "DetectUserRights",
+        "AfficherTexte",
+        "HideComponents",
+        "ShowComponents",
+        "EnableComponents",
+        "DisableComponents",
+        "ResetData",
+        "SetTmpData",
+        "GetTmpData",
+        "bCancelAjout_Click",
+        "bCancelSupprimer_Click",
+        "BCancelModif_Click",
+        "BokModifier_Click",
+        "bokSupprimer_Click",
+        "SetModifDate",
+        "bokAjouter_Click",
+        "BAjouterTransponder_Click",
+        "AfficheMsgWarning",
+        "ShowButtons",
+        "HiddeButtons",
+        "PushAdd",
+        "BSupprimerTransponder_Click",
+        "PushDel",
+        "BModifierTransponder_Click",
+        "cbbNipple_SelectedIndexChanged",
+        "RefreshNippleImg",
+        "Transponders_FormClosing",
+        "SearchMachineName",
+        "cbbComposant_SelectedIndexChanged",
+        "TxtPressRef_TextChanged",
+        "TxtGreaseQty_TextChanged",
+        "RefreshData",
+        "TxtPressRef_KeyPress",
+        "TxtGreaseQty_KeyPress",
+        "CheckToleranceValue",
+        "TxtPressRef_Leave",
+        "TxtGreaseQty_Leave",
+        "TxtFirstFilling_Leave",
+        "txtNippleName_TextChanged",
+        "TransTabControl_SelectedIndexChanged",
+        "RefreshHistorique",
+        "CreateDataTable",
+        "LoadGraphPress",
+        "LoadGraphAnomalies",
+        "LoadGraphQuantite",
+        "tabControlGraph_SelectedIndexChanged",
+        "dtDebut_ValueChanged",
+        "dtFin_ValueChanged",
+        "RefreshGraphics",
+        "TxtPressionMin_ValueChanged",
+        "TxtPressionMax_ValueChanged",
+        "Txt_KeyPress"
+      ],
+      "tableAdapters": [
+        "BLOCKTableAdapter",
+        "COMPONENTSTableAdapter",
+        "CONFIGTableAdapter",
+        "DATE_MODIFTableAdapter",
+        "ERROR_MSGTableAdapter",
+        "GROUP_TRANSPONDERSTableAdapter",
+        "HISTORYTableAdapter",
+        "HISTORY_SEND_DATATableAdapter",
+        "MACHINERYTableAdapter",
+        "MINTDataSetTableAdapter",
+        "RFIDTableAdapter",
+        "TRANSPONDERSTableAdapter",
+        "USER_RIGHTTableAdapter",
+        "bLOCKTableAdapter",
+        "cOMPONENTSTableAdapter",
+        "gROUP_TRANSPONDERSTableAdapter",
+        "lUBRICANTSTableAdapter",
+        "mACHINERYTableAdapter",
+        "nIPPLESTableAdapter",
+        "tRANSPONDERSTableAdapter"
+      ],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "Waiting.cs",
+      "designer": "Waiting.Designer.cs",
+      "lines": 36,
+      "methods": [
+        "timer1_Tick",
+        "Waiting_FormClosing"
+      ],
+      "tableAdapters": [],
+      "hardwareKeywords": {}
+    },
+    {
+      "source": "Warning.cs",
+      "designer": "Warning.Designer.cs",
+      "lines": 66,
+      "methods": [
+        "timer1_Tick",
+        "bOk_Click",
+        "AfficherTexte",
+        "Warning_FormClosing"
+      ],
+      "tableAdapters": [],
+      "hardwareKeywords": {}
+    }
+  ],
+  "reports": [
+    "Reporting\\ReportTournee.rdlc",
+    "Reporting\\ReportTourneeAction.rdlc",
+    "Reporting\\ReportTourneeAction_en.rdlc",
+    "Reporting\\ReportTourneeAction_fr.rdlc",
+    "Reporting\\ReportTourneeAction_pt.rdlc",
+    "Reporting\\ReportTourneeImport.rdlc",
+    "Reporting\\ReportTourneeImport_en.rdlc",
+    "Reporting\\ReportTourneeImport_fr.rdlc",
+    "Reporting\\ReportTourneeImport_pt.rdlc",
+    "Reporting\\ReportTournee_en.rdlc",
+    "Reporting\\ReportTournee_fr.rdlc",
+    "Reporting\\ReportTournee_pt.rdlc"
+  ],
+  "adapterCommands": {
+    "DeleteCommand": 81,
+    "InsertCommand": 48,
+    "SelectCommand": 170,
+    "UpdateCommand": 91
+  },
+  "xsdConstraints": [
+    {
+      "name": "Constraint1",
+      "fields": [
+        "mstns:GreaseTypeID"
+      ],
+      "selector": ".//mstns:GREASE_TYPE"
+    },
+    {
+      "name": "GROUPES_Constraint1",
+      "fields": [
+        "mstns:GroupeID"
+      ],
+      "selector": ".//mstns:GROUPES"
+    },
+    {
+      "name": "LANGUAGES_Constraint1",
+      "fields": [
+        "mstns:LanguageID"
+      ],
+      "selector": ".//mstns:LANGUAGES"
+    },
+    {
+      "name": "LOG_Constraint1",
+      "fields": [
+        "mstns:LogID"
+      ],
+      "selector": ".//mstns:LOG"
+    },
+    {
+      "name": "LUBRICANTS_Constraint1",
+      "fields": [
+        "mstns:LubricantID"
+      ],
+      "selector": ".//mstns:LUBRICANTS"
+    },
+    {
+      "name": "MACHINERY_Constraint1",
+      "fields": [
+        "mstns:MachineID"
+      ],
+      "selector": ".//mstns:MACHINERY"
+    },
+    {
+      "name": "TRANSPONDERS_Constraint1",
+      "fields": [
+        "mstns:TransponderID"
+      ],
+      "selector": ".//mstns:TRANSPONDERS"
+    },
+    {
+      "name": "USERS_Constraint1",
+      "fields": [
+        "mstns:Login"
+      ],
+      "selector": ".//mstns:USERS"
+    },
+    {
+      "name": "COMPONENTS_Constraint1",
+      "fields": [
+        "mstns:ComponentID"
+      ],
+      "selector": ".//mstns:COMPONENTS"
+    },
+    {
+      "name": "NIPPLES_Constraint1",
+      "fields": [
+        "mstns:NumNipple"
+      ],
+      "selector": ".//mstns:NIPPLES"
+    },
+    {
+      "name": "GROUP_TRANSPONDERS_Constraint1",
+      "fields": [
+        "mstns:NumGroupTransponder"
+      ],
+      "selector": ".//mstns:GROUP_TRANSPONDERS"
+    },
+    {
+      "name": "SCHEDULES_Constraint1",
+      "fields": [
+        "mstns:PlanningID"
+      ],
+      "selector": ".//mstns:SCHEDULES"
+    },
+    {
+      "name": "HISTORY_Constraint1",
+      "fields": [
+        "mstns:IdHistory"
+      ],
+      "selector": ".//mstns:HISTORY"
+    },
+    {
+      "name": "MODULE_Constraint1",
+      "fields": [
+        "mstns:IdModule"
+      ],
+      "selector": ".//mstns:MODULE"
+    },
+    {
+      "name": "BLOCK_Constraint1",
+      "fields": [
+        "mstns:BlockID"
+      ],
+      "selector": ".//mstns:BLOCK"
+    },
+    {
+      "name": "ERROR_MSG_Constraint1",
+      "fields": [
+        "mstns:IdError"
+      ],
+      "selector": ".//mstns:ERROR_MSG"
+    },
+    {
+      "name": "PERIODICITY_Constraint1",
+      "fields": [
+        "mstns:IdPeriodicity"
+      ],
+      "selector": ".//mstns:PERIODICITY"
+    },
+    {
+      "name": "CONFIG_PLANNING_Constraint1",
+      "fields": [
+        "mstns:IdConfigPlanning"
+      ],
+      "selector": ".//mstns:CONFIG_PLANNING"
+    },
+    {
+      "name": "RFID_Constraint1",
+      "fields": [
+        "mstns:RFID"
+      ],
+      "selector": ".//mstns:RFID"
+    },
+    {
+      "name": "HISTORY_REPORT_Constraint1",
+      "fields": [
+        "mstns:IdReport"
+      ],
+      "selector": ".//mstns:HISTORY_REPORT"
+    },
+    {
+      "name": "HISTORY_CALIBRATION_Constraint1",
+      "fields": [
+        "mstns:IdCalibHistory"
+      ],
+      "selector": ".//mstns:HISTORY_CALIBRATION"
+    },
+    {
+      "name": "HISTORY_SEND_DATA_Constraint1",
+      "fields": [
+        "mstns:IdSendData"
+      ],
+      "selector": ".//mstns:HISTORY_SEND_DATA"
+    },
+    {
+      "name": "HISTORY_SEARCH_Constraint1",
+      "fields": [
+        "mstns:IdHist"
+      ],
+      "selector": ".//mstns:HISTORY_SEARCH"
+    },
+    {
+      "name": "USER_RIGHT_Constraint1",
+      "fields": [
+        "mstns:UserRightID"
+      ],
+      "selector": ".//mstns:USER_RIGHT"
+    },
+    {
+      "name": "LUBRICATOR_Constraint1",
+      "fields": [
+        "mstns:IdLubricator"
+      ],
+      "selector": ".//mstns:LUBRICATOR"
+    },
+    {
+      "name": "DATE_MODIF_Constraint1",
+      "fields": [
+        "mstns:IDDateModif"
+      ],
+      "selector": ".//mstns:DATE_MODIF"
+    },
+    {
+      "name": "DEBUG_Constraint1",
+      "fields": [
+        "mstns:IdFct"
+      ],
+      "selector": ".//mstns:DEBUG"
+    },
+    {
+      "name": "HISTORY_LUBRICATOR_Constraint1",
+      "fields": [
+        "mstns:IdHistLubricator"
+      ],
+      "selector": ".//mstns:HISTORY_LUBRICATOR"
+    },
+    {
+      "name": "ReportView_Constraint1",
+      "fields": [
+        "mstns:Id"
+      ],
+      "selector": ".//mstns:ReportView"
+    },
+    {
+      "name": "REPORT_MANU_HISTORY_Constraint1",
+      "fields": [
+        "mstns:Id"
+      ],
+      "selector": ".//mstns:REPORT_MANU_HISTORY"
+    },
+    {
+      "name": "RapportTabEff_Constraint1",
+      "fields": [
+        "mstns:Id"
+      ],
+      "selector": ".//mstns:RapportTabEff"
+    },
+    {
+      "name": "RapportTabGraisseur_Constraint1",
+      "fields": [
+        "mstns:Id"
+      ],
+      "selector": ".//mstns:RapportTabGraisseur"
+    },
+    {
+      "name": "RapportTabTagProg_Constraint1",
+      "fields": [
+        "mstns:Id"
+      ],
+      "selector": ".//mstns:RapportTabTagProg"
+    },
+    {
+      "name": "INDEX_TRANSPONDER_AGENDA_Constraint1",
+      "fields": [
+        "mstns:id"
+      ],
+      "selector": ".//mstns:INDEX_TRANSPONDER_AGENDA"
+    },
+    {
+      "name": "RapportTabNonEff_Constraint1",
+      "fields": [
+        "mstns:Id"
+      ],
+      "selector": ".//mstns:RapportTabNonEff"
+    },
+    {
+      "name": "RapportTabAnomalie_Constraint1",
+      "fields": [
+        "mstns:Id"
+      ],
+      "selector": ".//mstns:RapportTabAnomalie"
+    },
+    {
+      "name": "HISTORY_REPORT_COMMENT_Constraint1",
+      "fields": [
+        "mstns:Id"
+      ],
+      "selector": ".//mstns:HISTORY_REPORT_COMMENT"
+    },
+    {
+      "name": "RapportGraphEff_Constraint1",
+      "fields": [
+        "mstns:Id"
+      ],
+      "selector": ".//mstns:RapportGraphEff"
+    }
+  ]
+}

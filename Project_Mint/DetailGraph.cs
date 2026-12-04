@@ -1,4 +1,4 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -64,7 +64,7 @@ namespace Project_Mint
                 if (!myPane.CurveList.Count.Equals(0))
                     myPane.CurveList.Clear();
                 // Set the GraphPane title
-                myPane.Title.Text = RM.GetString("TradTitreEffOubli");  //"Nipples Ã©ffectuÃ©s/oubliÃ©s";
+                myPane.Title.Text = RM.GetString("TradTitreEffOubli");  //"Nipples éffectués/oubliés";
                 string TradNippleeffectues = RM.GetString("TradNippleeffectues");
                 string TradNippleoublies = RM.GetString("TradNippleoublies");
 
@@ -113,7 +113,7 @@ namespace Project_Mint
                 string TradPeugraisse = RM.GetString("TradPeugraisse");
                 string TradTropgraisse = RM.GetString("TradTropgraisse");
                 string TradGraissagedansvide = RM.GetString("TradGraissagedansvide");
-                //myPane.Title.Text = "DÃ©tails des anomalies";
+                //myPane.Title.Text = "Détails des anomalies";
 
                 // Fill the pane background with a color gradient
                 myPane.Fill = new Fill(Color.FromArgb(250, 250, 255));
@@ -144,7 +144,7 @@ namespace Project_Mint
                 if (TabAnom[7] > 0)
                     myPane.AddPieSlice(TabAnom[7], Color.Gold, Color.White, 45f, 0, TradGraissagedansvide + TabAnom[7]);
                 //if (TabAnom[8] > 0)
-                //    myPane.AddPieSlice(TabAnom[8], Color.Yellow, Color.White, 45f, 0, "Graissage dans le vide/Pas RFID installÃ© : " + TabAnom[8]);
+                //    myPane.AddPieSlice(TabAnom[8], Color.Yellow, Color.White, 45f, 0, "Graissage dans le vide/Pas RFID installé : " + TabAnom[8]);
 
                 // Calculate the Axis Scale Ranges
                 GraphAnomalie.AxisChange();
@@ -164,3 +164,4 @@ namespace Project_Mint
         }
     }
 }
+

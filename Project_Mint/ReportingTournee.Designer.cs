@@ -1,4 +1,4 @@
-﻿namespace Project_Mint
+namespace Project_Mint
 {
     partial class ReportingTournee
     {
@@ -231,7 +231,7 @@
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "ReportingTournee";
             this.ShowIcon = false;
-            this.Text = "ReportingTournee";
+            this.Text = Project_Mint.Data.UiTranslation.Text("ReportingTournee", "Relatório de rota");
             this.Load += new System.EventHandler(this.ReportingTournee_Load);
             ((System.ComponentModel.ISupportInitialize)(this.ReportViewBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.MINTDataSet)).EndInit();

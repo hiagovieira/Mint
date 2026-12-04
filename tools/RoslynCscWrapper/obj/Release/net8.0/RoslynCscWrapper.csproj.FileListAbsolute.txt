@@ -1,0 +1,15 @@
+C:\Users\Theo\Desktop\Mint\tools\RoslynCscWrapper\bin\Release\net8.0\RoslynCscWrapper.exe
+C:\Users\Theo\Desktop\Mint\tools\RoslynCscWrapper\bin\Release\net8.0\RoslynCscWrapper.deps.json
+C:\Users\Theo\Desktop\Mint\tools\RoslynCscWrapper\bin\Release\net8.0\RoslynCscWrapper.runtimeconfig.json
+C:\Users\Theo\Desktop\Mint\tools\RoslynCscWrapper\bin\Release\net8.0\RoslynCscWrapper.dll
+C:\Users\Theo\Desktop\Mint\tools\RoslynCscWrapper\bin\Release\net8.0\RoslynCscWrapper.pdb
+C:\Users\Theo\Desktop\Mint\tools\RoslynCscWrapper\obj\Release\net8.0\RoslynCscWrapper.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Theo\Desktop\Mint\tools\RoslynCscWrapper\obj\Release\net8.0\RoslynCscWrapper.AssemblyInfoInputs.cache
+C:\Users\Theo\Desktop\Mint\tools\RoslynCscWrapper\obj\Release\net8.0\RoslynCscWrapper.AssemblyInfo.cs
+C:\Users\Theo\Desktop\Mint\tools\RoslynCscWrapper\obj\Release\net8.0\RoslynCscWrapper.csproj.CoreCompileInputs.cache
+C:\Users\Theo\Desktop\Mint\tools\RoslynCscWrapper\obj\Release\net8.0\RoslynCscWrapper.sourcelink.json
+C:\Users\Theo\Desktop\Mint\tools\RoslynCscWrapper\obj\Release\net8.0\RoslynCscWrapper.dll
+C:\Users\Theo\Desktop\Mint\tools\RoslynCscWrapper\obj\Release\net8.0\refint\RoslynCscWrapper.dll
+C:\Users\Theo\Desktop\Mint\tools\RoslynCscWrapper\obj\Release\net8.0\RoslynCscWrapper.pdb
+C:\Users\Theo\Desktop\Mint\tools\RoslynCscWrapper\obj\Release\net8.0\RoslynCscWrapper.genruntimeconfig.cache
+C:\Users\Theo\Desktop\Mint\tools\RoslynCscWrapper\obj\Release\net8.0\ref\RoslynCscWrapper.dll

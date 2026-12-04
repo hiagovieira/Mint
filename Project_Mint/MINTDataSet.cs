@@ -1,4 +1,4 @@
-﻿namespace Project_Mint
+namespace Project_Mint
 {
 
 
@@ -74,3 +74,4 @@ namespace Project_Mint.MINTDataSetTableAdapters
     public partial class SCHEDULESTableAdapter {
     }
 }
+

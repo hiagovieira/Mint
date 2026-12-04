@@ -1,0 +1,14 @@
+﻿2026-10-14 12:54:07.305 Lubrificadores a enviar: 2
+2026-10-14 12:54:07.308 SEND user.api?name=Hiago%20Henrique&uuid=6000000001&password=
+2026-10-14 12:54:07.431 RECV {"jsonrpc":"2.0.0","result":{"User":"Done"}}
+2026-10-14 12:54:07.835 SEND user.api?name=Lucas&uuid=6000000002&password=
+2026-10-14 12:54:07.920 RECV {"jsonrpc":"2.0.0","result":{"User":"Done"}}
+2026-10-14 12:54:08.333 SEND users.api
+2026-10-14 12:54:08.391 RECV {"jsonrpc":"2.0.0","result":{"UserQtd":1,"Users":[["Lucas","6000000002"]]}}
+2026-10-14 12:55:15.599 Lubrificadores a enviar: 2
+2026-10-14 12:55:15.599 SEND user.api?name=Hiago%20Henrique&uuid=6000000001&password=
+2026-10-14 12:55:15.722 RECV {"jsonrpc":"2.0.0","result":{"User":"Done"}}
+2026-10-14 12:55:16.131 SEND user.api?name=Lucas&uuid=6000000002&password=
+2026-10-14 12:55:16.227 RECV {"jsonrpc":"2.0.0","result":{"User":"Done"}}
+2026-10-14 12:55:16.635 SEND users.api
+2026-10-14 12:55:16.689 RECV {"jsonrpc":"2.0.0","result":{"UserQtd":1,"Users":[["Lucas","6000000002"]]}}

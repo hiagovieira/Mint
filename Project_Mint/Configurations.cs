@@ -10,6 +10,8 @@ using Project_Mint.Data;
 using System.Globalization;
 using System.Collections;
 using System.Threading;
+using System.Net;
+using System.Data.SqlClient;
 
 namespace Project_Mint
 {
@@ -23,14 +25,16 @@ namespace Project_Mint
 		private CultureInfo PortugueseCulture = new CultureInfo("pt-BR");
 
 		Users currentUser = null;
-
-		private WinUsbDevice myWinUsbDevice = new WinUsbDevice();
 		private Boolean myDeviceDetected = false;
-		private const String WINUSB_DEMO_GUID_STRING = "{D7904AE3-1693-435c-932D-0EAF8C5FE251}";
-		private DeviceManagement myDeviceManagement = new DeviceManagement();
 		private String myDevicePathName;
 		internal Configurations frmMy;
 		private IntPtr deviceNotificationHandle;
+
+		// VID/PID (ajuste conforme hardware)
+		private const int NEW_MODULE_SERIAL = 2606282;
+		private System.Windows.Forms.Label LNewModuleIp;
+		private System.Windows.Forms.TextBox txtNewModuleIp;
+		private System.Windows.Forms.Button bDetectNewModuleIp;
 
 		List<byte[]> ListBuffer;
 		#endregion
@@ -65,10 +69,150 @@ namespace Project_Mint
 			CurrentUser = u;
 			Fen = _fen;
 			ListBuffer = new List<byte[]>();
+			txtRFIDGraisseur.Enabled = true;
+			txtRFIDGraisseur.ReadOnly = true;
 
 			buttonDebug.Visible = Fen.debug;
+			CreateNewModuleIpControls();
+			AlignModuleInformationControls();
 		}
 
+		private void CreateNewModuleIpControls()
+		{
+			if (txtNewModuleIp != null)
+				return;
+
+			int labelX = LNumSerie.Left;
+			int fieldX = txtNumSerie.Left;
+			int rowY = txtNumSerie.Bottom + 18;
+
+			LNewModuleIp = new System.Windows.Forms.Label();
+			LNewModuleIp.Name = "LNewModuleIp";
+			LNewModuleIp.Text = "IP do módulo novo:";
+			LNewModuleIp.AutoSize = false;
+			LNewModuleIp.Size = new Size(Math.Max(LLubModule.Width, 175), txtNumSerie.Height);
+			LNewModuleIp.Location = new Point(labelX, rowY + 3);
+			LNewModuleIp.Font = LNumSerie.Font;
+			LNewModuleIp.TextAlign = ContentAlignment.MiddleRight;
+
+			txtNewModuleIp = new System.Windows.Forms.TextBox();
+			txtNewModuleIp.Name = "txtNewModuleIp";
+			txtNewModuleIp.Text = NewModuleNetwork.Ip;
+			txtNewModuleIp.Size = new Size(txtNumSerie.Width, txtNumSerie.Height);
+			txtNewModuleIp.Location = new Point(fieldX, rowY);
+			txtNewModuleIp.Leave += new EventHandler(txtNewModuleIp_Leave);
+
+			bDetectNewModuleIp = new System.Windows.Forms.Button();
+			bDetectNewModuleIp.Name = "bDetectNewModuleIp";
+			bDetectNewModuleIp.Text = "Detectar módulo";
+			bDetectNewModuleIp.BackColor = Color.White;
+			bDetectNewModuleIp.UseVisualStyleBackColor = false;
+			bDetectNewModuleIp.Size = new Size(130, bNumSerie.Height);
+			bDetectNewModuleIp.Location = new Point(txtNewModuleIp.Right + 8, rowY - 6);
+			bDetectNewModuleIp.Click += new EventHandler(bDetectNewModuleIp_Click);
+
+			grbInfoModule.Controls.Add(LNewModuleIp);
+			grbInfoModule.Controls.Add(txtNewModuleIp);
+			grbInfoModule.Controls.Add(bDetectNewModuleIp);
+			LNewModuleIp.BringToFront();
+			txtNewModuleIp.BringToFront();
+			bDetectNewModuleIp.BringToFront();
+		}
+
+
+		private void AlignModuleInformationControls()
+		{
+			if (txtNewModuleIp == null)
+				return;
+
+			Label[] labels = { LIdModule, LNomModule, LLubModule, LNumSerie,
+				LNewModuleIp, Lval1, Lval2, Lval3, Lval4 };
+			Control[] fields = { txtIdModule, txtNomModule, cbbLub, txtNumSerie,
+				txtNewModuleIp, txtVolum, txtADCPressNull, txtADCPressRef, txtPressRef };
+
+			// Measure translated captions and reserve a gap before each input.
+			float scale = txtIdModule.Height / 20f;
+			int gap = (int)Math.Ceiling(12 * scale);
+			int rowSpacing = (int)Math.Ceiling(40 * scale);
+			int labelX = LIdModule.Left;
+			int labelWidth = 0;
+			foreach (Label label in labels)
+				labelWidth = Math.Max(labelWidth, TextRenderer.MeasureText(label.Text, label.Font).Width);
+
+			int fieldX = labelX + labelWidth + gap;
+			int rowY = txtIdModule.Top;
+			int buttonX = fieldX + txtNumSerie.Width + gap;
+			grbInfoModule.SuspendLayout();
+			try
+			{
+				for (int i = 0; i < fields.Length; i++)
+				{
+					Control field = fields[i];
+					Button button = field == txtNumSerie ? bNumSerie :
+						(field == txtNewModuleIp ? bDetectNewModuleIp : null);
+					int rowHeight = button == null ? field.Height : Math.Max(field.Height, button.Height);
+					field.Location = new Point(fieldX, rowY + (rowHeight - field.Height) / 2);
+					labels[i].AutoSize = false;
+					labels[i].TextAlign = ContentAlignment.MiddleLeft;
+					labels[i].Bounds = new Rectangle(labelX, field.Top, labelWidth, field.Height);
+					if (button != null)
+					{
+						button.Width = bNumSerie.Width;
+						button.Location = new Point(buttonX, rowY + (rowHeight - button.Height) / 2);
+					}
+					rowY += Math.Max(rowSpacing, rowHeight + gap);
+				}
+			}
+			finally
+			{
+				grbInfoModule.ResumeLayout();
+			}
+		}
+
+		private bool TryApplyNewModuleIpFromText()
+		{
+			try
+			{
+				if (txtNewModuleIp == null)
+					return true;
+
+				NewModuleNetwork.Ip = txtNewModuleIp.Text;
+				txtNewModuleIp.Text = NewModuleNetwork.Ip;
+				return true;
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show(ex.Message, RM != null ? RM.GetString("Information") : "Informação", MessageBoxButtons.OK, MessageBoxIcon.Error);
+				if (txtNewModuleIp != null)
+					txtNewModuleIp.Focus();
+				return false;
+			}
+		}
+
+		private void txtNewModuleIp_Leave(object sender, EventArgs e)
+		{
+			TryApplyNewModuleIpFromText();
+		}
+
+		private void bDetectNewModuleIp_Click(object sender, EventArgs e)
+		{
+			if (!TryApplyNewModuleIpFromText())
+				return;
+
+			if (TryApplyNewModuleIpFromText() && NewModuleConnected())
+			{
+				if (string.IsNullOrWhiteSpace(txtNumSerie.Text))
+					txtNumSerie.Text = NEW_MODULE_SERIAL.ToString();
+				if (string.IsNullOrWhiteSpace(txtNomModule.Text) || txtNomModule.Text.Equals("A MODIFIER"))
+					txtNomModule.Text = Project_Mint.Data.UiTranslation.Text("Modulo novo", "Módulo novo");
+
+				MessageBox.Show("Módulo novo conectado em " + NewModuleNetwork.Ip + ".", RM != null ? RM.GetString("Information") : "Informação", MessageBoxButtons.OK, MessageBoxIcon.Information);
+			}
+			else
+			{
+				MessageBox.Show((RM != null ? RM.GetString("ModuleNotConnected") : "O m�dulo n�o est� conectado...") + " (" + NewModuleNetwork.Ip + ")", RM != null ? RM.GetString("Information") : "Informação", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			}
+		}
 		private void Configurations_Load(object sender, EventArgs e)
 		{
 			// TODO: This line of code loads data into the 'mINTDataSet.NIPPLES' table. You can move, or remove it, as needed.
@@ -295,6 +439,7 @@ namespace Project_Mint
 			this.Lval2.Text = RM.GetString("Lval2");
 			this.Lval3.Text = RM.GetString("Lval3");
 			this.Lval4.Text = RM.GetString("Lval4");
+			AlignModuleInformationControls();
 			this.bAdd.Text = RM.GetString("add");
 			this.bModif.Text = RM.GetString("change");
 			this.bDel.Text = RM.GetString("del");
@@ -344,7 +489,7 @@ namespace Project_Mint
 						cbbStatus.Text = RM.GetString("ComboACTIVATED");
 					else
 						cbbStatus.Text = RM.GetString("ComboDISABLED");
-					//if (dr["TransfertAllData"].ToString().Equals("True"))  // DSO 10 nov 2016 -> doit tj être activé !
+					//if (dr["TransfertAllData"].ToString().Equals("True"))  // DSO 10 nov 2016 -> doit tj �tre activ� !
 					cbbTransfert.Checked = true;
 					//else
 					//    cbbTransfert.Checked = false;
@@ -411,10 +556,10 @@ namespace Project_Mint
 							niv = 1;
 						else
 							niv = 2;
-						taConfig.UpdateQuery(Convert.ToInt32(TxtTmpsLogout.Text), cbbStatus.Text.Substring(0, 1).Equals("A") ? true : false, TxtPath.Text, TxtMsgLvl1.Text, TxtMsgLvl2.Text, TxtMsgLvl3.Text, TxtMsgLvl4.Text, TxtMsgLvl5.Text, txtCompanyName.Text, cbbLangue.Text, txtMsgDefault.Text, Convert.ToInt32(txtTimeOutModule.Text), niv, cbbTransfert.Checked.Equals(true) ? true : false, cbbGreaseUnity.Text);
+						taConfig.UpdateQuery(Convert.ToInt32(TxtTmpsLogout.Text), cbbStatus.Text.StartsWith("A", StringComparison.OrdinalIgnoreCase) ? true : false, TxtPath.Text, TxtMsgLvl1.Text, TxtMsgLvl2.Text, TxtMsgLvl3.Text, TxtMsgLvl4.Text, TxtMsgLvl5.Text, txtCompanyName.Text, cbbLangue.Text, txtMsgDefault.Text, Convert.ToInt32(txtTimeOutModule.Text), niv, cbbTransfert.Checked.Equals(true) ? true : false, cbbGreaseUnity.Text);
 						MessageBox.Show(RM.GetString("Enreg"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 						//ChangeLangue(cbbLangue.Text);
-						//Ecrire dans la table log si le parametre est activé
+						//Ecrire dans la table log si le parametre est activ�
 						//if (FenPrincipal.logStatus.Equals("True"))
 						//{
 						//    FonctionGlobale fct = new FonctionGlobale();
@@ -440,7 +585,7 @@ namespace Project_Mint
 		private void ModifyGlobalValues()
 		{
 			FenPrincipal.TimeOutValue = Convert.ToInt32(TxtTmpsLogout.Text);
-			if (cbbStatus.Text.Substring(0, 1).Equals("A"))
+			if (cbbStatus.Text.StartsWith("A", StringComparison.OrdinalIgnoreCase))
 				FenPrincipal.logStatus = "ACTIVATED";
 			else
 				FenPrincipal.logStatus = "DISABLED";
@@ -705,7 +850,7 @@ namespace Project_Mint
 
 					taConfig.UpdateQuery(quotidien, hebdo, deuxHebdo, mensuelAnnuel, week, 1);
 
-					//Ecrire dans la table log si le parametre est activé
+					//Ecrire dans la table log si le parametre est activ�
 					//if (FenPrincipal.logStatus.Equals("True"))
 					//{
 					//    FonctionGlobale fct = new FonctionGlobale();
@@ -846,24 +991,19 @@ namespace Project_Mint
 				TxtUserName.Text = dr["Login"].ToString();
 				txtPass.Text = dr["Password"].ToString();
 				txtOldNameUser.Text = dr["Login"].ToString();
-				taGroupe.SelectByIdGroupe(dtGroupe, Convert.ToInt32(dr["GroupesID"].ToString()));
-				if (dtGroupe[0].GroupeName.ToString().Equals("Administrator"))
-					rbAdmin.Checked = true;
-				if (dtGroupe[0].GroupeName.ToString().Equals("Managers"))
-					rbManager.Checked = true;
-				if (dtGroupe[0].GroupeName.ToString().Equals("Operator"))
-					rbOperator.Checked = true;
 
-				if (dr["Status"].ToString().Substring(0, 1).Equals("A"))
-				{
-					cbbStatusUser.Text = RM.GetString("ComboACTIVATED");
-					cbbStatusUser.BackColor = Color.Green;
-				}
-				else
-				{
-					cbbStatusUser.Text = RM.GetString("ComboDISABLED");
-					cbbStatusUser.BackColor = Color.Red;
-				}
+				int groupId = Convert.ToInt32(dr["GroupesID"]);
+
+				rbAdmin.Checked = false;
+				rbManager.Checked = false;
+				rbOperator.Checked = false;
+
+				if (groupId == 1)
+					rbAdmin.Checked = true;
+				else if (groupId == 2)
+					rbManager.Checked = true;
+				else if (groupId == 3)
+					rbOperator.Checked = true;
 			}
 		}
 
@@ -893,31 +1033,32 @@ namespace Project_Mint
 			//taUser.Insert(TxtUserName.Text, txtPass.Text, cbbStatus.Text, group);
 
 			string Status = "ACTIVATED";
-			if (cbbStatusUser.Text.Substring(0, 1).Equals("D"))
+			if (cbbStatusUser.Text.StartsWith("D", StringComparison.OrdinalIgnoreCase))
 			{
 				Status = "DISABLED";
 			}
-			MINTDataSetTableAdapters.GROUPESTableAdapter taGroupe = new Project_Mint.MINTDataSetTableAdapters.GROUPESTableAdapter();
-			MINTDataSet.GROUPESDataTable dtGroupe = new MINTDataSet.GROUPESDataTable();
 			int group = 0;
-			if (rbOperator.Checked.Equals(true))
+
+			if (rbAdmin.Checked)
+				group = 1;
+			else if (rbManager.Checked)
+				group = 2;
+			else if (rbOperator.Checked)
+				group = 3;
+			else
 			{
-				taGroupe.SelectByName(dtGroupe, "Operator");
-				group = dtGroupe[0].GroupeID;
-			}
-			if (rbManager.Checked.Equals(true))
-			{
-				taGroupe.SelectByName(dtGroupe, "Managers");
-				group = dtGroupe[0].GroupeID;
-			}
-			if (rbAdmin.Checked.Equals(true))
-			{
-				taGroupe.SelectByName(dtGroupe, "Administrator");
-				group = dtGroupe[0].GroupeID;
+				MessageBox.Show(
+					"Selecione um grupo para o usuário.",
+					"Informação",
+					MessageBoxButtons.OK,
+					MessageBoxIcon.Warning
+				);
+
+				return;
 			}
 
 			DataRow[] dr = dtUser.Select("Login LIKE 'A_MODIFIER%'");
-			taUser.Insert("A_MODIFIER_" + (dr.Count() + 1).ToString(), "CMI", Status, 1);
+			taUser.Insert("A_MODIFIER_" + (dr.Count() + 1).ToString(),"CMI",Status,group);
 			MessageBox.Show(RM.GetString("AddUser"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 
 			RefreshUserTab();
@@ -959,22 +1100,25 @@ namespace Project_Mint
 				MINTDataSetTableAdapters.GROUPESTableAdapter taGroupe = new Project_Mint.MINTDataSetTableAdapters.GROUPESTableAdapter();
 				MINTDataSet.GROUPESDataTable dtGroupe = new MINTDataSet.GROUPESDataTable();
 
-				int group = 0;
-				if (rbOperator.Checked.Equals(true))
-				{
-					taGroupe.SelectByName(dtGroupe, "Operator");
-					group = dtGroupe[0].GroupeID;
-				}
-				if (rbManager.Checked.Equals(true))
-				{
-					taGroupe.SelectByName(dtGroupe, "Managers");
-					group = dtGroupe[0].GroupeID;
-				}
-				if (rbAdmin.Checked.Equals(true))
-				{
-					taGroupe.SelectByName(dtGroupe, "Administrator");
-					group = dtGroupe[0].GroupeID;
-				}
+					int group = 0;
+
+					if (rbAdmin.Checked)
+						group = 1;
+					else if (rbManager.Checked)
+						group = 2;
+					else if (rbOperator.Checked)
+						group = 3;
+					else
+					{
+						MessageBox.Show(
+							"Selecione um grupo para o usuário.",
+							"Informação",
+							MessageBoxButtons.OK,
+							MessageBoxIcon.Warning
+						);
+
+						return;
+					}
 
 				taUser.Fill(dtUser);
 
@@ -987,7 +1131,7 @@ namespace Project_Mint
 					}
 
 				string Status = "ACTIVATED";
-				if (cbbStatusUser.Text.Substring(0, 1).Equals("D"))
+				if (cbbStatusUser.Text.StartsWith("D", StringComparison.OrdinalIgnoreCase))
 				{
 					Status = "DISABLED";
 				}
@@ -998,7 +1142,7 @@ namespace Project_Mint
 				//Refresh du datagrid
 
 
-				//Ecrire dans la table log si le parametre est activé
+				//Ecrire dans la table log si le parametre est activ�
 				//if (FenPrincipal.logStatus.Equals("True"))
 				//{
 				//    FonctionGlobale fct = new FonctionGlobale();
@@ -1049,11 +1193,11 @@ namespace Project_Mint
 				//Refresh du datagrid
 
 
-				//Ecrire dans la table log si le parametre est activé
+				//Ecrire dans la table log si le parametre est activ�
 				//if (FenPrincipal.logStatus.Equals("True"))
 				//{
 				//    FonctionGlobale fct = new FonctionGlobale();
-				//    fct.WriteLog(CurrentUser, "Désactivation User", "");
+				//    fct.WriteLog(CurrentUser, "D�sactivation User", "");
 				//}
 				RefreshUserTab();
 			}
@@ -1101,7 +1245,7 @@ namespace Project_Mint
 		{
 			int cpt = 0;
 
-			List<string> rightsList = new List<string>//Liste des champs de la base de donnée
+			List<string> rightsList = new List<string>//Liste des champs de la base de donn�e
             {
 				"MachConsult","MachAjout","MachSuppr","MachModif","CompConsult","CompAjout","CompSuppr","CompModif",
 				"GroupeConsult","GroupeAjout","GroupeSuppr","GroupeModif",
@@ -1248,7 +1392,7 @@ namespace Project_Mint
 				//Refresh du datagrid
 				MessageBox.Show(RM.GetString("ChangeGroup"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-				//Ecrire dans la table log si le parametre est activé
+				//Ecrire dans la table log si le parametre est activ�
 				//if (FenPrincipal.logStatus.Equals("True"))
 				//{
 				//    FonctionGlobale fct = new FonctionGlobale();
@@ -1472,6 +1616,52 @@ namespace Project_Mint
 			}
 		}
 
+		private string NormalizeLubricatorRfid(string value)
+		{
+			return (value ?? string.Empty).Trim().Replace(" ", string.Empty).Replace("-", string.Empty).ToUpperInvariant();
+		}
+
+		private bool IsNewModuleRfid(string value)
+		{
+			value = NormalizeLubricatorRfid(value);
+			if (value.Length != 10)
+				return false;
+			foreach (char c in value)
+			{
+				if (!Uri.IsHexDigit(c))
+					return false;
+			}
+			return true;
+		}
+
+		private string GenerateLubricatorRfid(int idLubricator)
+		{
+			long value = 0x6000000000L + Math.Max(0, idLubricator);
+			return value.ToString("X10");
+		}
+
+		private int SelectLastLubricatorId()
+		{
+			using (SqlConnection connection = new SqlConnection(Project_Mint.Properties.Settings.Default.MINTConnectionString))
+			using (SqlCommand command = new SqlCommand("SELECT ISNULL(MAX(IdLubricator), 0) FROM LUBRICATOR", connection))
+			{
+				connection.Open();
+				return Convert.ToInt32(command.ExecuteScalar());
+			}
+		}
+
+		private void UpdateLubricatorRfid(string rfid, int idLubricator)
+		{
+			using (SqlConnection connection = new SqlConnection(Project_Mint.Properties.Settings.Default.MINTConnectionString))
+			using (SqlCommand command = new SqlCommand("UPDATE LUBRICATOR SET RFID = @RFID WHERE IdLubricator = @ID", connection))
+			{
+				command.Parameters.Add("@RFID", SqlDbType.NVarChar, 50).Value = (object)rfid ?? DBNull.Value;
+				command.Parameters.Add("@ID", SqlDbType.Int).Value = idLubricator;
+				connection.Open();
+				command.ExecuteNonQuery();
+			}
+		}
+
 		private void bAddLub_Click(object sender, EventArgs e)
 		{
 			FenPrincipal.FlagChangeEvent = true;
@@ -1484,7 +1674,7 @@ namespace Project_Mint
 			taLubrifiant.Insert("A MODIFIER", "ACTIVATED", 0.9);
 			MessageBox.Show(RM.GetString("AddLub"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-			//Ecrire dans la table log si le parametre est activé
+			//Ecrire dans la table log si le parametre est activ�
 			//if (FenPrincipal.logStatus.Equals("True"))
 			//{
 			//    FonctionGlobale fct = new FonctionGlobale();
@@ -1509,13 +1699,13 @@ namespace Project_Mint
 			{
 				if (TxtNomLub.Text != "")
 				{
-					// KPU 17-11-2016 Vérifier si i lexiste déjà 
+					// KPU 17-11-2016 V�rifier si i lexiste d�j� 
 					MINTDataSetTableAdapters.LUBRICANTSTableAdapter taLubrifiant = new Project_Mint.MINTDataSetTableAdapters.LUBRICANTSTableAdapter();
 					MINTDataSet.LUBRICANTSDataTable dtLubrifiant = new MINTDataSet.LUBRICANTSDataTable();
 
 					dtLubrifiant = taLubrifiant.SelectAll();
 					DataRow[] dtRowLub = dtLubrifiant.Select();
-					//On vérifie si il existe deja
+					//On v�rifie si il existe deja
 					bool trouve = false;
 					foreach (MINTDataSet.LUBRICANTSRow row in dtRowLub)
 					{
@@ -1529,7 +1719,7 @@ namespace Project_Mint
 						taLubrifiant.UpdateQuery(TxtNomLub.Text, Convert.ToDouble(txtDensity.Text), Int32.Parse(TxtIdLub.Text));
 
 						MessageBox.Show(RM.GetString("ChangeLub"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-						//Ecrire dans la table log si le parametre est activé
+						//Ecrire dans la table log si le parametre est activ�
 						//if (FenPrincipal.logStatus.Equals("True"))
 						//{
 						//    FonctionGlobale fct = new FonctionGlobale();
@@ -1555,7 +1745,7 @@ namespace Project_Mint
 
 			MessageBox.Show(RM.GetString("DelLub"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-			//Ecrire dans la table log si le parametre est activé
+			//Ecrire dans la table log si le parametre est activ�
 			//if (FenPrincipal.logStatus.Equals("True"))
 			//{
 			//    FonctionGlobale fct = new FonctionGlobale();
@@ -1587,13 +1777,13 @@ namespace Project_Mint
 					{
 						tmpid = Convert.ToInt32(dr["LubricantID"].ToString());
 					}
-					//Update des points de graissage à remplacer par le nouveau lubrifiant
+					//Update des points de graissage � remplacer par le nouveau lubrifiant
 					taTransponder.UpdateLubrificantID(tmpid, Convert.ToInt32(TxtIdLub.Text));
 					taLubrifiant.UpdateStatus("DISABLED", Convert.ToInt32(TxtIdLub.Text));
 					taModule.UpdateQuery(tmpid, Convert.ToInt32(TxtIdLub.Text));
 					MessageBox.Show(RM.GetString("ReplaceLub"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-					//Ecrire dans la table log si le parametre est activé
+					//Ecrire dans la table log si le parametre est activ�
 					//if (FenPrincipal.logStatus.Equals("True"))
 					//{
 					//    FonctionGlobale fct = new FonctionGlobale();
@@ -1659,7 +1849,7 @@ namespace Project_Mint
 			{
 				taNipple.Insert(OfdImg.FileName);
 				RefreshNippleTab();
-				//Ecrire dans la table log si le parametre est activé
+				//Ecrire dans la table log si le parametre est activ�
 				//if (FenPrincipal.logStatus.Equals("True"))
 				//{
 				//    FonctionGlobale fct = new FonctionGlobale();
@@ -1682,7 +1872,7 @@ namespace Project_Mint
 				RefreshNippleTab();
 
 				MessageBox.Show(RM.GetString("DelNipple"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				//Ecrire dans la table log si le parametre est activé
+				//Ecrire dans la table log si le parametre est activ�
 				//if (FenPrincipal.logStatus.Equals("True"))
 				//{
 				//    FonctionGlobale fct = new FonctionGlobale();
@@ -1710,7 +1900,7 @@ namespace Project_Mint
 
 				MessageBox.Show(RM.GetString("AddModule"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-				//Ecrire dans la table log si le parametre est activé
+				//Ecrire dans la table log si le parametre est activ�
 				//if (FenPrincipal.logStatus.Equals("True"))
 				//{
 				//    FonctionGlobale fct = new FonctionGlobale();
@@ -1726,16 +1916,34 @@ namespace Project_Mint
 		{
 			FenPrincipal.FlagChangeEvent = true;
 			//Tester les champs vide
-			if (txtNomModule.Text != "")
+			if (FenPrincipal.IsNumeric(txtIdModule.Text) == false)
+			{
+				MessageBox.Show("Selecione um m�dulo existente ou adicione um novo", RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+			}
+			else if (string.IsNullOrEmpty(txtNomModule.Text))
+			{
+				MessageBox.Show("Nome do m�dulo obrigat�rio", RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+				txtNomModule.Focus();
+			}
+			else if (string.IsNullOrEmpty(cbbLub.SelectedValue.ToString()))
+			{
+				MessageBox.Show("Lubrificante obrigat�rio", RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+				cbbLub.Focus();
+			}
+			//Convert.ToInt64(txtVolum.Text), Convert.ToInt64(txtADCPressNull.Text), Convert.ToInt64(txtADCPressRef.Text), Convert.ToInt64(txtPressRef.Text)
+			else if (!(FenPrincipal.IsNumeric(txtVolum.Text) && FenPrincipal.IsNumeric(txtADCPressNull.Text) && FenPrincipal.IsNumeric(txtADCPressRef.Text) && FenPrincipal.IsNumeric(txtPressRef.Text)))
+			{
+				MessageBox.Show("Os campos num�ricos s�o obrigat�rios e preenchidos com valores inteiros", RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+			}
+			else
 			{
 				MINTDataSetTableAdapters.MODULETableAdapter taModule = new Project_Mint.MINTDataSetTableAdapters.MODULETableAdapter();
 				MINTDataSet.MODULEDataTable dtModule = new MINTDataSet.MODULEDataTable();
 
-
 				taModule.UpdateFromId(txtNomModule.Text, Convert.ToInt32(cbbLub.SelectedValue.ToString()), 1, "ACTIVATED", txtNumSerie.Text, Convert.ToInt64(txtVolum.Text), Convert.ToInt64(txtADCPressNull.Text), Convert.ToInt64(txtADCPressRef.Text), Convert.ToInt64(txtPressRef.Text), Convert.ToInt32(txtIdModule.Text));
 
 				MessageBox.Show(RM.GetString("ChangeLub"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				//Ecrire dans la table log si le parametre est activé
+				//Ecrire dans la table log si le parametre est activ�
 				//if (FenPrincipal.logStatus.Equals("True"))
 				//{
 				//    FonctionGlobale fct = new FonctionGlobale();
@@ -1743,8 +1951,8 @@ namespace Project_Mint
 				//}
 				RefreshModuleTab();
 			}
-			else
-				MessageBox.Show(RM.GetString("CompleteFields"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+			//else
+			//	MessageBox.Show(RM.GetString("CompleteFields"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 
 		private void bDel_Click(object sender, EventArgs e)
@@ -1757,7 +1965,7 @@ namespace Project_Mint
 
 			MessageBox.Show(RM.GetString("DelModule"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-			//Ecrire dans la table log si le parametre est activé
+			//Ecrire dans la table log si le parametre est activ�
 			//if (FenPrincipal.logStatus.Equals("True"))
 			//{
 			//    FonctionGlobale fct = new FonctionGlobale();
@@ -1785,7 +1993,7 @@ namespace Project_Mint
 			taMsg.Insert("A MODIFIER");
 			MessageBox.Show(RM.GetString("AddMsg"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-			//Ecrire dans la table log si le parametre est activé
+			//Ecrire dans la table log si le parametre est activ�
 			//if (FenPrincipal.logStatus.Equals("True"))
 			//{
 			//    FonctionGlobale fct = new FonctionGlobale();
@@ -1809,7 +2017,7 @@ namespace Project_Mint
 				taMsg.UpdateFromID(txtMsg.Text, Convert.ToInt32(txtIdMsg.Text));
 
 				MessageBox.Show(RM.GetString("ChangeMsg"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				//Ecrire dans la table log si le parametre est activé
+				//Ecrire dans la table log si le parametre est activ�
 				//if (FenPrincipal.logStatus.Equals("True"))
 				//{
 				//    FonctionGlobale fct = new FonctionGlobale();
@@ -1831,7 +2039,7 @@ namespace Project_Mint
 
 			MessageBox.Show(RM.GetString("DelMsg"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-			//Ecrire dans la table log si le parametre est activé
+			//Ecrire dans la table log si le parametre est activ�
 			//if (FenPrincipal.logStatus.Equals("True"))
 			//{
 			//    FonctionGlobale fct = new FonctionGlobale();
@@ -1842,16 +2050,7 @@ namespace Project_Mint
 
 		private void Startup()
 		{
-			try
-			{
-				myWinUsbDevice = new WinUsbDevice();
-			}
-			catch (Exception ex)
-			{
-				ex.ToString();
-				throw;
-			}
-		}
+}
 
 		private void button1_Click(object sender, EventArgs e)
 		{
@@ -1860,6 +2059,21 @@ namespace Project_Mint
 
 			if (txtNumSerie.Text.Equals(""))
 			{
+				if (TryApplyNewModuleIpFromText() && NewModuleConnected())
+				{
+					if (CheckSerialNumber(NEW_MODULE_SERIAL).Equals(false))
+					{
+						txtNumSerie.Text = NEW_MODULE_SERIAL.ToString();
+						if (string.IsNullOrWhiteSpace(txtNomModule.Text) || txtNomModule.Text.Equals("A MODIFIER"))
+							txtNomModule.Text = Project_Mint.Data.UiTranslation.Text("Modulo novo", "Módulo novo");
+					}
+					else
+					{
+						MessageBox.Show(RM.GetString("ModuleExist"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+					}
+					return;
+				}
+
 				frmMy = this;
 				Startup();
 				if (ModuleConnected().Equals(true))
@@ -1930,64 +2144,11 @@ namespace Project_Mint
 
 		private void SendPaquet6(byte b)
 		{
-			try
-			{
-				Boolean success;
-				UInt32 bytesToSend;
-				Byte[] databuffer;
-				System.Text.ASCIIEncoding myEncoder = new System.Text.ASCIIEncoding();
-
-				databuffer = Write_Paquet6(b); ;
-				bytesToSend = Convert.ToUInt32(databuffer.Length);
-
-				myDeviceDetected = FindMyDevice();
-
-				if (myDeviceDetected)
-				{
-					success = myWinUsbDevice.SendViaBulkTransfer
-						(ref databuffer,
-						bytesToSend);
-					ReadPaquet6();
-					//ReadDataViaBulkTransfer();
-				}
-				//else
-				//    MessageBox.Show("Device not detected");
-			}
-			catch (Exception ex)
-			{
-				ex.ToString();
-				throw;
-			}
-		}
+}
 
 		private void ReadPaquet6()
 		{
-			IAsyncResult ar = null;
-			Byte[] buffer = new Byte[64];
-			UInt32 bytesRead = 0;
-			UInt32 bytesToRead = System.Convert.ToUInt32(64);
-			Boolean success = false;
-
-			ReadFromDeviceDelegate MyReadFromDeviceDelegate =
-				new ReadFromDeviceDelegate(myWinUsbDevice.ReadViaBulkTransfer);
-
-			try
-			{
-				ar = MyReadFromDeviceDelegate.BeginInvoke
-					(System.Convert.ToByte(myWinUsbDevice.myDevInfo.bulkInPipe),
-					bytesToRead,
-					ref buffer,
-					ref bytesRead,
-					ref success,
-					new AsyncCallback(GetRcvPaquet6),
-					MyReadFromDeviceDelegate);
-			}
-			catch (Exception ex)
-			{
-				ex.ToString();
-				throw;
-			}
-		}
+}
 
 		private void GetRcvPaquet6(IAsyncResult ar)
 		{
@@ -2050,12 +2211,8 @@ namespace Project_Mint
 
 		public bool ModuleConnected()
 		{
-			myDeviceDetected = false;
-			if ((bool)this.Invoke(new Find(FindMyDevice)).Equals(true))
-				return true;
-			else
-				return false;
-		}
+			return NewModuleConnected();
+}
 
 		private int ConvertByteTab4ToInt(byte[] tab)
 		{
@@ -2067,96 +2224,32 @@ namespace Project_Mint
 			return nbr;
 		}
 
-		private Boolean FindMyDevice()
+		private bool NewModuleConnected()
 		{
-			Boolean deviceFound;
-			String devicePathName = "";
-			//Boolean lastDevice;
-			Boolean success;
-
 			try
 			{
-				if (!(myDeviceDetected))
+				HttpWebRequest request = (HttpWebRequest)WebRequest.Create(NewModuleNetwork.BaseUrl + "getdatas.api");
+				request.Method = "GET";
+				request.KeepAlive = false;
+				request.ProtocolVersion = HttpVersion.Version10;
+				request.Timeout = 2000;
+				request.ReadWriteTimeout = 2000;
+				using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
 				{
-
-					//  Convert the device interface GUID String to a GUID object: 
-
-					System.Guid winUsbDemoGuid =
-						new System.Guid(WINUSB_DEMO_GUID_STRING);
-
-					// Fill an array with the device path names of all attached devices with matching GUIDs.
-
-					deviceFound = myDeviceManagement.FindDeviceFromGuid
-						(winUsbDemoGuid,
-						ref devicePathName);
-
-					if (deviceFound == true)
-					{
-						success = myWinUsbDevice.GetDeviceHandle(devicePathName);
-
-						if (success)
-						{
-							//LEtatModule.Text = "CONNECTED";
-							//LEtatModule.BackColor = Color.Green;
-
-							myDeviceDetected = true;
-
-							// Save DevicePathName so OnDeviceChange() knows which name is my device.
-
-							myDevicePathName = devicePathName;
-						}
-						else
-						{
-							// There was a problem in retrieving the information.
-
-							myDeviceDetected = false;
-							myWinUsbDevice.CloseDeviceHandle();
-						}
-					}
-
-					if (myDeviceDetected)
-					{
-
-						// The device was detected.
-						// Register to receive notifications if the device is removed or attached.
-
-						success = myDeviceManagement.RegisterForDeviceNotifications
-							(myDevicePathName,
-							frmMy.Handle,
-							winUsbDemoGuid,
-							ref deviceNotificationHandle);
-
-						if (success)
-						{
-							myWinUsbDevice.InitializeDevice();
-
-							//Commented out due to unreliable response from WinUsb_QueryDeviceInformation.                            
-							//DisplayDeviceSpeed(); 
-						}
-					}
-					else
-					{
-						//LEtatModule.Text = "DISCONNECTED";
-						//LEtatModule.BackColor = Color.Red;
-					}
+					return response.StatusCode == HttpStatusCode.OK;
 				}
-				else
-				{
-					//LEtatModule.Text = "CONNECTED";
-					//LEtatModule.BackColor = Color.Green;
-				}
-
-				return myDeviceDetected;
-
 			}
-			catch (Exception ex)
+			catch
 			{
-				ex.ToString();
-				throw;
+				return false;
 			}
 		}
 
-		#region paquet 1
+		private Boolean FindMyDevice()
+		{
+			return false;
+}
+
 		private byte[] Write_Paquet1()
 		{
 			byte[] tab = new byte[1];
@@ -2169,64 +2262,11 @@ namespace Project_Mint
 
 		private void SendPaquet1()
 		{
-			try
-			{
-				Boolean success;
-				UInt32 bytesToSend;
-				Byte[] databuffer;
-				System.Text.ASCIIEncoding myEncoder = new System.Text.ASCIIEncoding();
-
-				databuffer = Write_Paquet1(); ;
-				bytesToSend = Convert.ToUInt32(databuffer.Length);
-
-				myDeviceDetected = FindMyDevice();
-
-				if (myDeviceDetected)
-				{
-					success = myWinUsbDevice.SendViaBulkTransfer
-						(ref databuffer,
-						bytesToSend);
-					ReadPaquet1();
-					//ReadDataViaBulkTransfer();
-				}
-				//else
-				//    MessageBox.Show("Device not detected");
-			}
-			catch (Exception ex)
-			{
-				ex.ToString();
-				throw;
-			}
-		}
+}
 
 		private void ReadPaquet1()
 		{
-			IAsyncResult ar = null;
-			Byte[] buffer = new Byte[64];
-			UInt32 bytesRead = 0;
-			UInt32 bytesToRead = System.Convert.ToUInt32(64);
-			Boolean success = false;
-
-			ReadFromDeviceDelegate MyReadFromDeviceDelegate =
-				new ReadFromDeviceDelegate(myWinUsbDevice.ReadViaBulkTransfer);
-
-			try
-			{
-				ar = MyReadFromDeviceDelegate.BeginInvoke
-					(System.Convert.ToByte(myWinUsbDevice.myDevInfo.bulkInPipe),
-					bytesToRead,
-					ref buffer,
-					ref bytesRead,
-					ref success,
-					new AsyncCallback(GetRcvPaquet1),
-					MyReadFromDeviceDelegate);
-			}
-			catch (Exception ex)
-			{
-				ex.ToString();
-				throw;
-			}
-		}
+}
 
 		private void GetRcvPaquet1(IAsyncResult ar)
 		{
@@ -2266,7 +2306,6 @@ namespace Project_Mint
 			}
 		}
 
-		#endregion
 
 		private void bActiveModule_Click(object sender, EventArgs e)
 		{
@@ -2355,16 +2394,14 @@ namespace Project_Mint
 		{
 			MINTDataSetTableAdapters.LUBRICATORTableAdapter taGraisseur = new Project_Mint.MINTDataSetTableAdapters.LUBRICATORTableAdapter();
 			MINTDataSet.LUBRICATORDataTable dtGraisseur = new MINTDataSet.LUBRICATORDataTable();
-			MINTDataSetTableAdapters.RFIDTableAdapter taRFID = new Project_Mint.MINTDataSetTableAdapters.RFIDTableAdapter();
-			MINTDataSet.RFIDDataTable dtRFID = new MINTDataSet.RFIDDataTable();
 			MINTDataSetTableAdapters.DATE_MODIFTableAdapter taDateModif = new Project_Mint.MINTDataSetTableAdapters.DATE_MODIFTableAdapter();
 
-			taRFID.UpdateRFID();
-			taRFID.Fill(dtRFID);
-			taGraisseur.Insert("A MODIFIER", "ACTIVATED", dtRFID[0].RFID.ToString());
+			taGraisseur.Insert("A MODIFIER", "ACTIVATED", "");
+			int idLubricator = SelectLastLubricatorId();
+			UpdateLubricatorRfid(GenerateLubricatorRfid(idLubricator), idLubricator);
 			MessageBox.Show(RM.GetString("AddUser"), RM.GetString("Information"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-			//Ecrire dans la table log si le parametre est activé
+			//Ecrire dans la table log si le parametre est activ�
 			//if (FenPrincipal.logStatus.Equals("True"))
 			//{
 			//    FonctionGlobale fct = new FonctionGlobale();
@@ -2384,9 +2421,12 @@ namespace Project_Mint
 				MINTDataSetTableAdapters.LUBRICATORTableAdapter taGraisseur = new Project_Mint.MINTDataSetTableAdapters.LUBRICATORTableAdapter();
 				MINTDataSet.LUBRICATORDataTable dtGraisseur = new MINTDataSet.LUBRICATORDataTable();
 				MINTDataSetTableAdapters.DATE_MODIFTableAdapter taDateModif = new Project_Mint.MINTDataSetTableAdapters.DATE_MODIFTableAdapter();
-				taGraisseur.UpdateQuery(textGraisseurName.Text, Int32.Parse(txtIdGraisseur.Text));
+				int idLubricator = Int32.Parse(txtIdGraisseur.Text);
+				txtRFIDGraisseur.Text = IsNewModuleRfid(txtRFIDGraisseur.Text) ? NormalizeLubricatorRfid(txtRFIDGraisseur.Text) : GenerateLubricatorRfid(idLubricator);
+				taGraisseur.UpdateQuery(textGraisseurName.Text, idLubricator);
+				UpdateLubricatorRfid(txtRFIDGraisseur.Text, idLubricator);
 
-				//Ecrire dans la table log si le parametre est activé
+				//Ecrire dans la table log si le parametre est activ�
 				//if (FenPrincipal.logStatus.Equals("True"))
 				//{
 				//    FonctionGlobale fct = new FonctionGlobale();
@@ -2407,7 +2447,7 @@ namespace Project_Mint
 			MINTDataSetTableAdapters.DATE_MODIFTableAdapter taDateModif = new Project_Mint.MINTDataSetTableAdapters.DATE_MODIFTableAdapter();
 			taGraisseur.UpdateStatus("DISABLED", Int32.Parse(txtIdGraisseur.Text));
 
-			//Ecrire dans la table log si le parametre est activé
+			//Ecrire dans la table log si le parametre est activ�
 			//if (FenPrincipal.logStatus.Equals("True"))
 			//{
 			//    FonctionGlobale fct = new FonctionGlobale();
@@ -2424,7 +2464,7 @@ namespace Project_Mint
 
 		private void bConvertData_Click(object sender, EventArgs e)
 		{
-			DialogResult reply = MessageBox.Show("Attention, vous allez convertir toutes les quantités de graissage! Continuer ?", RM.GetString("Information"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+			DialogResult reply = MessageBox.Show(Project_Mint.Data.UiTranslation.Text("Attention, vous allez convertir toutes les quantit�s de graissage! Continuer ?", "Atenção, todas as quantidades de lubrificação serão convertidas! Continuar?"), RM.GetString("Information"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 			try
 			{
 				if (reply.Equals(DialogResult.Yes))
@@ -2442,9 +2482,9 @@ namespace Project_Mint
 					{
 						if (cbbGreaseUnity.Text.Equals("gr"))
 						{
-							if (dr["GreaseUnit"].ToString().Equals("cm³"))
+							if (dr["GreaseUnit"].ToString().Equals("cm�"))
 							{
-								//Convertir cm³ en gr
+								//Convertir cm� en gr
 								taLub.SelectByID(dtLub, Convert.ToInt32(dr["LubricantsID"].ToString()));
 								double tmp = Convert.ToDouble(dr["GreaseQuantity"].ToString()) * Convert.ToDouble(dtLub[0].LubricantDensity);
 								taTransUpdate.UpdateGreaseQtyUnitFromID(Math.Round(tmp, 2), "gr", Convert.ToInt32(dr["TransponderID"].ToString()));
@@ -2454,10 +2494,10 @@ namespace Project_Mint
 						{
 							if (dr["GreaseUnit"].ToString().Equals("gr"))
 							{
-								//Convertir gr en cm³
+								//Convertir gr en cm�
 								taLub.SelectByID(dtLub, Convert.ToInt32(dr["LubricantsID"].ToString()));
 								double tmp2 = Convert.ToDouble(dr["GreaseQuantity"].ToString()) / Convert.ToDouble(dtLub[0].LubricantDensity);
-								taTransUpdate.UpdateGreaseQtyUnitFromID(Math.Round(tmp2, 2), "cm³", Convert.ToInt32(dr["TransponderID"].ToString()));
+								taTransUpdate.UpdateGreaseQtyUnitFromID(Math.Round(tmp2, 2), "cm�", Convert.ToInt32(dr["TransponderID"].ToString()));
 							}
 						}
 						taConfig.Fill(dtConfig);
@@ -2482,7 +2522,7 @@ namespace Project_Mint
 			DialogResult result;
 			if (e.Control && e.KeyCode == Keys.D)
 			{
-				result = MessageBox.Show("Attention, vous allez supprimer toutes les données! Poursuivre ?", "Suppression", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+				result = MessageBox.Show(Project_Mint.Data.UiTranslation.Text("Attention, vous allez supprimer toutes les donn�es! Poursuivre ?", "Atenção, todos os dados serão excluídos! Continuar?"), Project_Mint.Data.UiTranslation.Text("Suppression", "Exclusão"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 				if (result.Equals(DialogResult.Yes))
 				{
 					try
@@ -2513,7 +2553,7 @@ namespace Project_Mint
 						taPeriod.DeleteAll();
 						taSched.DeleteAll();
 						taTrans.DeleteAll();
-						MessageBox.Show("Suppression terminée...");
+						MessageBox.Show(Project_Mint.Data.UiTranslation.Text("Suppression termin�e...", "Exclusão concluída..."));
 					}
 					catch (Exception ex) { MessageBox.Show(ex.ToString()); }
 				}
@@ -2558,3 +2598,10 @@ namespace Project_Mint
 
 	}
 }
+
+
+
+
+
+
+

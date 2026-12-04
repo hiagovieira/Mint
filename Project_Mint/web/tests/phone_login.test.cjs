@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const fields=new Map(),storage=new Map();
+const el=id=>{if(!fields.has(id))fields.set(id,{value:''});return fields.get(id);};
+const ctx={window:{},navigator:{userAgent:'iPhone',maxTouchPoints:5},document:{getElementById:el},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},crypto:{randomUUID:()=> '12345678-1234-1234-1234-123456789abc'}};
+vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../wwwroot/phone-pairing.js'),'utf8'),ctx);
+const phone=ctx.window.mintPhone;
+phone.configure({phoneLinked:false});assert(!el('phone-link-field').hidden&&el('phone-link-code').required);
+el('phone-link-code').value='01234567';assert.equal(phone.loginFields().pairingCode,'01234567');assert.equal(storage.size,1);assert(![...storage.values()].includes('01234567'));
+phone.configure({phoneLinked:true,phoneBinding:{deviceId:'aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa'}});assert(el('phone-link-field').hidden&&!el('phone-link-code').required);assert(!('pairingCode' in phone.loginFields()));assert.equal(phone.loginFields().deviceId,'aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa');
+phone.configure({phoneLinked:false});assert(el('phone-link-code').required,'Revocation restores enrollment input');
+ctx.navigator.userAgent='Desktop';ctx.navigator.maxTouchPoints=0;phone.configure({phoneLinked:false});assert(el('phone-link-field').hidden);assert.equal(Object.keys(phone.loginFields()).length,0);
+ctx.navigator.userAgent='Macintosh';ctx.navigator.maxTouchPoints=5;assert(phone.mobile(),'iPad desktop user-agent');
+console.log('PASS: mobile login enrollment, remembered device, revocation, desktop and iPad detection. No code/token in localStorage.');

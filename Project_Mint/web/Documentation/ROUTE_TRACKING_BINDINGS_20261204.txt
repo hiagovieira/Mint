@@ -1,0 +1,49 @@
+SLI WEB - Sistema, modulo, telefone e painel desktop - 04/12/2026
+
+VINCULO
+Cada instalacao/armazenamento do servidor SLI recebe uma identidade UUID persistida
+em RouteTracking/system.json. O mesmo servidor pode acompanhar varios modulos.
+Cada rota registra sistema, cadastro e serie do modulo, operador e snapshot de pontos.
+Cada navegador coletor tem identificador privado persistente e nome configuravel.
+O link compartilhado identifica a rota E o sistema. Nao e senha nem concede direitos.
+O telefone entra no mesmo SLI, autoriza GPS e usa o usuario que iniciou a rota.
+Ao conectar, vincula telefone/modulo/rota. Serie lida diferente continua bloqueada.
+Botao Vincular este telefone ao modulo permite compartilhar o GPS antes de ler a
+placa: nao exige informar IP nem inicia comunicacao fisica. Conectar e iniciar
+coleta e uma acao separada. A serie cadastrada so e confirmada por leitura real.
+Um coletor ativo por modulo e um modulo ativo por telefone, dentro da mesma fonte.
+A troca exige interromper o anterior e aguardar o lease de ate 60 segundos.
+Sessao/usuario e permissoes existentes continuam obrigatorios.
+
+DESKTOP
+- Mapa com telefone selecionado e marcadores dos outros modulos deste sistema.
+- Ver todos os telefones enquadra as posicoes; clicar num marcador abre sua rota.
+- Cartoes identificam sistema, modulo, telefone, estado GPS e progresso.
+- Exibe um vinculo por modulo, priorizando o coletor ativo; historicos permanecem
+  no seletor de acompanhamentos, sem duplicar os cartoes do mesmo modulo.
+- Sequencia de equipamentos e pontos abaixo do mapa. Primeiro equipamento ainda
+  nao concluido recebe Proximo na sequencia. Pontos pendentes, concluidos e com
+  ocorrencia sao diferenciados. A indicacao e ordem prevista, NAO um sinal fisico
+  de que a placa iniciou a injecao. A conclusao depende dos registros recebidos.
+- Atualiza rota selecionada e resumo dos vinculos a cada 5 segundos em primeiro plano.
+- Sem GPS do computador: ele observa apenas as posicoes autorizadas dos telefones.
+
+API E ISOLAMENTO
+GET /tracking/fleet devolve os ate 50 acompanhamentos recentemente atualizados,
+com resumo de vinculo, ultima posicao e progresso. Mesmos direitos de consulta.
+Identificador privado do navegador e dados brutos de execucao nao sao incluidos.
+POST bind rejeita systemId diferente. Rotas de outro sistema sao rejeitadas.
+Fontes local/sqlserver e diretorios de diferentes servidores permanecem isolados.
+Nao ha agregador federado entre servidores diferentes nem publicacao automatica.
+Instalacao nova deve usar armazenamento proprio. Para restaurar a mesma instalacao,
+preservar system.json junto aos acompanhamentos; nao copiar so rotas entre sistemas.
+Rotas antigas sem systemId assumem a identidade da instalacao atual ao consultar.
+
+VALIDACAO
+90 verificacoes principais de API, mais servidor independente em diretorio isolado.
+189 verificacoes de direitos. Build sem avisos/erros. Testes de DOM e mapa simulados
+cobrem dois marcadores, selecao correta de equipamentos, vinculo de sistema,
+enquadramento de telefones e consentimento/negacao de GPS.
+Sem QA visual real, sem GPS fisico validado, sem comandos de gravacao na placa
+e sem DML SQL. Nao declarar sincronizacao fisica no iPhone como comprovada.
+O problema de autorizacao do iPhone continua dependendo da confirmacao no aparelho.

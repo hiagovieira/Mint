@@ -139,7 +139,7 @@
     <value>Detalhe das anomalias:</value>
   </data>
   <data name="NoGroup" xml:space="preserve">
-    <value>Não há grupo atribuido</value>
+    <value>Não há grupo atribuído</value>
   </data>
   <data name="NoInterval" xml:space="preserve">
     <value>Intervalo faltando</value>
@@ -253,5 +253,26 @@
         k6i9QL2mfrci7xsJeFy/N/DkCxOPa+YbcT+pgCcV8ORrc0++N/hY68BjDf7J9waffG/wyVdnn3x3+O+I
         148yzpqS7QAAAABJRU5ErkJggg==
 </value>
+  </data>
+  <data name="LListe.Text" xml:space="preserve">
+    <value>Lista das anomalias na planta:</value>
+  </data>
+  <data name="LMachOK.Text" xml:space="preserve">
+    <value>Linha/seção OK:</value>
+  </data>
+  <data name="LError.Text" xml:space="preserve">
+    <value>Erros na linha/seção:</value>
+  </data>
+  <data name="grbLegend.Text" xml:space="preserve">
+    <value>Legenda</value>
+  </data>
+  <data name="LTitleError.Text" xml:space="preserve">
+    <value>Lista das anomalias da linha/seção</value>
+  </data>
+  <data name="LTitle.Text" xml:space="preserve">
+    <value>ESTATISTICAS</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Estatísticas</value>
   </data>
 </root>

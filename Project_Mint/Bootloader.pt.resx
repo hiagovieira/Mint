@@ -1084,7 +1084,7 @@
     <value>Achar o módulo</value>
   </data>
   <data name="bLoadFirmware" xml:space="preserve">
-    <value>Carregamento fimware</value>
+    <value>Carregamento firmware</value>
   </data>
   <data name="bOpenFile" xml:space="preserve">
     <value>Abrir arquivo</value>
@@ -1112,5 +1112,29 @@
   </data>
   <data name="bUpdate" xml:space="preserve">
     <value>A atualização do Firmware</value>
+  </data>
+  <data name="lTitle.Text" xml:space="preserve">
+    <value>Módulo - Atualização</value>
+  </data>
+  <data name="bActiveCalib.Text" xml:space="preserve">
+    <value>Ativar o modo  Bootloader</value>
+  </data>
+  <data name="bFindDevice.Text" xml:space="preserve">
+    <value>Achar o módulo</value>
+  </data>
+  <data name="lInfo.Text" xml:space="preserve">
+    <value>Informações</value>
+  </data>
+  <data name="bOpenFile.Text" xml:space="preserve">
+    <value>Abrir arquivo</value>
+  </data>
+  <data name="bLoadFirmware.Text" xml:space="preserve">
+    <value>Carregamento firmware</value>
+  </data>
+  <data name="bUpdate.Text" xml:space="preserve">
+    <value>A atualização do Firmware</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Atualização do módulo</value>
   </data>
 </root>

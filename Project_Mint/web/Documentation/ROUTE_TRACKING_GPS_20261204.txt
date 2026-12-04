@@ -1,0 +1,95 @@
+SLI WEB - Mapa e consentimento de localizacao - 04/12/2026
+
+ENTREGA
+- Mapa na propria Rota em campo, acima do percurso de equipamentos/pontos.
+- Posicao do telefone, margem de precisao, horario, ultimo trecho recebido e
+  botao para centralizar. Sem coordenadas ficticias para os equipamentos.
+- PC observa a posicao compartilhada, consultando o servidor a cada 5 segundos.
+- A execucao de pontos continua dependendo dos registros do modulo, nao do GPS.
+
+CONSENTIMENTO NO TELEFONE
+Antes de carregar as opcoes/rota, apresenta explicacao e o botao Compartilhar
+localizacao e abrir rota. So libera depois da primeira posicao valida autorizada
+pelo navegador. Nao solicita GPS automaticamente ao entrar no SLI.
+Negar, revogar, interromper ou deixar a tela em segundo plano bloqueia esta tela
+no telefone, para a coleta e interrompe o compartilhamento remoto.
+Voltar exige nova acao explicita. Vincular e conectar novamente retoma o envio.
+Deteccao de celular/tablet usa sinais do navegador; nao constitui autenticacao
+do dispositivo nem comprovacao antifraude de coordenadas.
+O computador nao solicita seu proprio GPS para visualizar o telefone.
+
+VINCULO E SERVIDOR
+O vinculo do coletor do telefone inclui consentimento e uma posicao atual.
+POST /tracking/run/{id}/location: aceita apenas o operador e dispositivo vinculados,
+consentimento explicito, latitude/longitude numericas validas, precisao e horario.
+POST /tracking/run/{id}/location/stop: revoga; requisicoes atrasadas nao reativam.
+Sem nova posicao por 90 segundos, o servidor rejeita registros do coletor que
+exige GPS. O cliente bloqueia apos 60 segundos sem posicao e tenta obter novas
+posicoes atuais, alem de acompanhar watchPosition. Posicoes antigas nao substituem
+uma mais recente. Uma nova vinculacao explicita e necessaria apos revogacao.
+PC distingue posicao ao vivo de ultima posicao conhecida/compartilhamento parado.
+Permissoes de leitura existentes protegem coordenadas; nao existe link publico.
+
+DADOS
+Ultima posicao e trilha ficam no JSON privado do acompanhamento, fora do SQL
+HISTORY. Trilha limitada a 1.000 amostras, espacadas pelo menos 15 segundos; durante
+atualizacoes remove amostras com mais de 24 horas. API retorna no maximo 300.
+Rotas encerradas conservam a ultima posicao e historico no arquivo da rota;
+interromper compartilhamento nao apaga o historico. IDs do dispositivo nao sao
+expostos aos observadores. Latitude/longitude nao sao colocadas em URLs da API.
+GPS nao tem fila offline: no retorno envia a posicao atual, sem prometer um percurso
+completo durante falta de internet. A fila dos registros do modulo e preservada.
+GPS em ambientes internos pode ter baixa precisao: a margem e sempre exibida.
+
+MAPA E SEGURANCA
+Leaflet 1.9.4 hospedado localmente, com LICENSE, sem scripts remotos.
+Tiles HTTPS OpenStreetMap, credito visivel, referrerPolicy origin apenas nos tiles;
+sem prefetch, proxy, downloads em massa ou alteracoes dos cabecalhos de cache.
+CSP permite somente o dominio de imagens dos tiles, mantendo scripts/connect self.
+Permissions-Policy geolocation=(self). O mapa externo recebe pedidos da regiao
+exibida, conforme explicado antes da autorizacao. Internet e necessaria para tiles.
+
+VALIDACAO E PENDENCIAS
+API isolada: 83 verificacoes, incluindo consentimento, coordenadas invalidas,
+vinculo, revogacao, GPS antigo, reinicio e preservacao dos checkpoints.
+Testes JS: gate antes de APIs, recusa/revogacao, retomada, segundo plano,
+limpeza ao navegar, mapa simulado e observador PC. Nao leem GPS real.
+Compilacao sem avisos/erros. Nao houve gravacao fisica no modulo nem DML SQL.
+O host de automacao do navegador estava indisponivel; sem conferencia visual real.
+Ainda requer teste fisico no celular, HTTPS acessivel aos dois dispositivos,
+permissoes de GPS e validacao do Wi-Fi/CORS do modulo. Nao houve publicacao,
+abertura de firewall nem troca do listener loopback padrao.
+
+FONTES TECNICAS CONSULTADAS
+https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/watchPosition
+https://leafletjs.com/reference-1.9.4.html
+https://operations.osmfoundation.org/policies/tiles/
+Leaflet JS SHA256: DB49D009C841F5CA34A888C96511AE936FD9F5533E90D8B2C4D57596F4E5641A
+
+CORRECAO DO FLUXO DE AUTORIZACAO - REVISAO 6
+- Permissions.query e opcional: uma falha nao cancela watchPosition.
+- A janela nativa de permissao pode ocultar a pagina temporariamente: nao cancela
+  a primeira autorizacao, nao libera a rota nem envia dados enquanto esta oculta.
+- Uma falha no mapa nao impede a liberacao da rota apos GPS valido.
+- Mensagem junto ao botao, diagnostico de contexto seguro/API/endereco/permissao
+  e tempo limite de 45 segundos para navegador sem resposta. Sem bypass de HTTPS.
+- Testes simulados cobrem esses casos. Causa no telefone do usuario ainda nao
+  comprovada: nao foi informado endereco, navegador nem erro do dispositivo.
+
+REVISAO 7 - IPHONE
+Usuario informou iPhone 14/iOS. Diagnostico enviado mostrava contexto seguro e
+Permissions API denied em HTTPS devtunnels. Cabecalho local geolocation=(self).
+Consulta HEAD anonima ao tunel retornou 401: politica do destino autenticado nao
+foi confirmada; nao foi alterada a autenticacao do tunel.
+Primeira solicitacao agora usa getCurrentPosition diretamente no gesto do botao;
+watchPosition de alta precisao inicia somente apos uma posicao real autorizada.
+A primeira posicao pode ter menor precisao, sempre exibida. Permissions.query e
+diagnostica na primeira solicitacao: nao cancela o pedido por um estado antigo.
+Erro efetivo da API continua bloqueando acesso; revogacao denied apos inicio para
+o compartilhamento. Acrescentado erro nativo, politica efetiva e frame ao diagnostico.
+Testes simulam estado de permissao inconsistente, negacao real e frame bloqueado.
+Ainda nao houve teste fisico no iPhone: nao declarar a causa individual comprovada.
+Referencias adicionais:
+https://bugs.webkit.org/show_bug.cgi?id=275950
+https://bugs.webkit.org/show_bug.cgi?id=275268
+https://support.apple.com/en-us/102647

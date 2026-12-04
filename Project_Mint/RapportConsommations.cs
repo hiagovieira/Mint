@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -101,73 +101,73 @@ namespace Project_Mint
                       RM.GetString("4"), RM.GetString("5"),RM.GetString("6"),RM.GetString("7"),RM.GetString("8"),RM.GetString("9"),RM.GetString("10"),RM.GetString("11"),RM.GetString("12")};
             double[] y = new double[12];
 
-            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime("01/01/" + cbbAnnee.Text), Convert.ToDateTime("31/01/" + cbbAnnee.Text), Convert.ToInt32(listMachines.SelectedValue));
+            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime($"{cbbAnnee.Text}-01-01 00:00:00"), Convert.ToDateTime($"{cbbAnnee.Text}-01-31"), Convert.ToInt32(listMachines.SelectedValue));
             //y[0] = dtHist.Count;
             foreach (DataRow dr in dtHist)
             {
                 y[0] += Convert.ToDouble(dr["QtyInjected"].ToString());
             }
-            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime("01/02/" + cbbAnnee.Text), Convert.ToDateTime("28/02/" + cbbAnnee.Text), Convert.ToInt32(listMachines.SelectedValue));
+            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime($"{cbbAnnee.Text}-02-01 00:00:00"), Convert.ToDateTime($"{cbbAnnee.Text}-02-28"), Convert.ToInt32(listMachines.SelectedValue));
             //y[1] = dtHist.Count;
             foreach (DataRow dr in dtHist)
             {
                 y[1] += Convert.ToDouble(dr["QtyInjected"].ToString());
             }
-            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime("01/03/" + cbbAnnee.Text), Convert.ToDateTime("31/03/" + cbbAnnee.Text), Convert.ToInt32(listMachines.SelectedValue));
+            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime($"{cbbAnnee.Text}-03-01 00:00:00"), Convert.ToDateTime($"{cbbAnnee.Text}-03-31"), Convert.ToInt32(listMachines.SelectedValue));
             //y[2] = dtHist.Count;
             foreach (DataRow dr in dtHist)
             {
                 y[2] += Convert.ToDouble(dr["QtyInjected"].ToString());
             }
-            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime("01/04/" + cbbAnnee.Text), Convert.ToDateTime("30/04/" + cbbAnnee.Text), Convert.ToInt32(listMachines.SelectedValue));
+            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime($"{cbbAnnee.Text}-04-01 00:00:00"), Convert.ToDateTime($"{cbbAnnee.Text}-04-30"), Convert.ToInt32(listMachines.SelectedValue));
             //y[3] = dtHist.Count;
             foreach (DataRow dr in dtHist)
             {
                 y[3] += Convert.ToDouble(dr["QtyInjected"].ToString());
             }
-            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime("01/05/" + cbbAnnee.Text), Convert.ToDateTime("31/05/" + cbbAnnee.Text), Convert.ToInt32(listMachines.SelectedValue));
+            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime($"{cbbAnnee.Text}-05-01 00:00:00"), Convert.ToDateTime($"{cbbAnnee.Text}-05-31"), Convert.ToInt32(listMachines.SelectedValue));
             //y[4] = dtHist.Count;
             foreach (DataRow dr in dtHist)
             {
                 y[4] += Convert.ToDouble(dr["QtyInjected"].ToString());
             }
-            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime("01/06/" + cbbAnnee.Text), Convert.ToDateTime("30/06/" + cbbAnnee.Text), Convert.ToInt32(listMachines.SelectedValue));
+            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime($"{cbbAnnee.Text}-06-01 00:00:00"), Convert.ToDateTime($"{cbbAnnee.Text}-06-30"), Convert.ToInt32(listMachines.SelectedValue));
             //y[5] = dtHist.Count;
             foreach (DataRow dr in dtHist)
             {
                 y[5] += Convert.ToDouble(dr["QtyInjected"].ToString());
             }
-            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime("01/07/" + cbbAnnee.Text), Convert.ToDateTime("31/07/" + cbbAnnee.Text), Convert.ToInt32(listMachines.SelectedValue));
+            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime($"{cbbAnnee.Text}-07-01 00:00:00"), Convert.ToDateTime($"{cbbAnnee.Text}-07-31"), Convert.ToInt32(listMachines.SelectedValue));
             //y[6] = dtHist.Count;
             foreach (DataRow dr in dtHist)
             {
                 y[6] += Convert.ToDouble(dr["QtyInjected"].ToString());
             }
-            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime("01/08/" + cbbAnnee.Text), Convert.ToDateTime("31/08/" + cbbAnnee.Text), Convert.ToInt32(listMachines.SelectedValue));
+            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime($"{cbbAnnee.Text}-08-01 00:00:00"), Convert.ToDateTime($"{cbbAnnee.Text}-08-31"), Convert.ToInt32(listMachines.SelectedValue));
             //y[7] = dtHist.Count;
             foreach (DataRow dr in dtHist)
             {
                 y[7] += Convert.ToDouble(dr["QtyInjected"].ToString());
             }
-            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime("01/09/" + cbbAnnee.Text), Convert.ToDateTime("30/09/" + cbbAnnee.Text), Convert.ToInt32(listMachines.SelectedValue));
+            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime($"{cbbAnnee.Text}-09-01 00:00:00"), Convert.ToDateTime($"{cbbAnnee.Text}-09-30"), Convert.ToInt32(listMachines.SelectedValue));
             //y[8] = dtHist.Count;
             foreach (DataRow dr in dtHist)
             {
                 y[8] += Convert.ToDouble(dr["QtyInjected"].ToString());
             }
-            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime("01/10/" + cbbAnnee.Text), Convert.ToDateTime("31/10/" + cbbAnnee.Text), Convert.ToInt32(listMachines.SelectedValue));
+            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime($"{cbbAnnee.Text}-10-01 00:00:00"), Convert.ToDateTime($"{cbbAnnee.Text}-10-31"), Convert.ToInt32(listMachines.SelectedValue));
             //y[9] = dtHist.Count;
             foreach (DataRow dr in dtHist)
             {
                 y[9] += Convert.ToDouble(dr["QtyInjected"].ToString());
             }
-            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime("01/11/" + cbbAnnee.Text), Convert.ToDateTime("30/11/" + cbbAnnee.Text), Convert.ToInt32(listMachines.SelectedValue));
+            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime($"{cbbAnnee.Text}-11-01 00:00:00"), Convert.ToDateTime($"{cbbAnnee.Text}-11-30"), Convert.ToInt32(listMachines.SelectedValue));
             //y[10] = dtHist.Count;
             foreach (DataRow dr in dtHist)
             {
                 y[10] += Convert.ToDouble(dr["QtyInjected"].ToString());
             }
-            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime("01/12/" + cbbAnnee.Text), Convert.ToDateTime("31/12/" + cbbAnnee.Text), Convert.ToInt32(listMachines.SelectedValue));
+            taHist.SelectByDateIdMach(dtHist, Convert.ToDateTime($"{cbbAnnee.Text}-12-01 00:00:00"), Convert.ToDateTime($"{cbbAnnee.Text}-12-31"), Convert.ToInt32(listMachines.SelectedValue));
             //y[11] = dtHist.Count;
             foreach (DataRow dr in dtHist)
             {
@@ -215,3 +215,4 @@ namespace Project_Mint
 
     }
 }
+

@@ -1,0 +1,90 @@
+﻿2026-10-15 11:27:55.071 Lubrificadores a enviar: 2
+2026-10-15 11:27:55.094 SEND users.api
+2026-10-15 11:27:55.167 RECV {"jsonrpc":"2.0.0","result":{"UserQtd":0,"Users":[]}}
+2026-10-15 11:27:55.169 Lubrificadores 1/2: Hiago Henrique
+2026-10-15 11:27:55.170 SEND user.api?name=Hiago%20Henrique&uuid=6000000001&password=
+2026-10-15 11:27:55.291 RECV {"jsonrpc":"2.0.0","result":{"User":"Done"}}
+2026-10-15 11:27:57.707 SEND users.api
+2026-10-15 11:27:57.840 RECV {"jsonrpc":"2.0.0","result":{"UserQtd":1,"Users":[["Hiago Henrique","6000000001"]]}}
+2026-10-15 11:27:57.840 Lubrificadores confirmados: 1/2
+2026-10-15 11:27:57.859 Lubrificadores 2/2: Lucas
+2026-10-15 11:27:57.861 SEND user.api?name=Lucas&uuid=6000000002&password=
+2026-10-15 11:27:58.017 RECV {"jsonrpc":"2.0.0","result":{"User":"Done"}}
+2026-10-15 11:28:00.437 SEND users.api
+2026-10-15 11:28:00.509 RECV {"jsonrpc":"2.0.0","result":{"UserQtd":2,"Users":[["Hiago Henrique","6000000001"],["Lucas","6000000002"]]}}
+2026-10-15 11:28:00.510 Lubrificadores confirmados: 2/2
+2026-10-15 11:28:00.510 SEND users.api
+2026-10-15 11:28:00.585 RECV {"jsonrpc":"2.0.0","result":{"UserQtd":2,"Users":[["Hiago Henrique","6000000001"],["Lucas","6000000002"]]}}
+2026-10-15 11:28:00.586 Todos os lubrificadores confirmados: 2/2
+2026-10-15 11:28:00.586 Lubrificadores conferidos no módulo: 2
+2026-10-15 11:28:01.104 SEND plant.api?name=PLTCM%2FENTRADA&uuid=10000000-0000-4000-8000-000000000001
+2026-10-15 11:28:01.230 RECV {"jsonrpc":"2.0.0","result":{"Plant":"Done"}}
+2026-10-15 11:28:01.647 SEND lubrificant.api?name=TUTELA%20KP2K&uuid=40000000-0000-4000-8000-000000000003&density=0.9&viscosity=0
+2026-10-15 11:28:01.783 RECV {"jsonrpc":"2.0.0","result":{"Lubrificant":"Done"}}
+2026-10-15 11:28:02.192 SEND machine.api?name=DESEMPENAD%2FROL%20PUXA%202&uuid=10000000-0000-4000-8000-000000000001&plant=10000000-0000-4000-8000-000000000001
+2026-10-15 11:28:02.326 RECV {"jsonrpc":"2.0.0","result":{"Machine":"Done"}}
+2026-10-15 11:28:02.736 SEND component.api?name=MACACO%20MEC%2FJACK%20DS%20EN&uuid=10000000-0000-4000-8000-000000000001&machine=10000000-0000-4000-8000-000000000001
+2026-10-15 11:28:02.870 RECV {"jsonrpc":"2.0.0","result":{"Component":"Done"}}
+2026-10-15 11:28:03.278 SEND point.api?name=MACACO%20MEC%2FJACK%20DS%20EN&uuid=50000000-0000-4000-8000-000000000005&lubrificant=40000000-0000-4000-8000-000000000003&component=10000000-0000-4000-8000-000000000001&amount=60&pressure=35
+2026-10-15 11:28:03.423 RECV {"jsonrpc":"2.0.0","result":{"LubrificationPoint":"Done"}}
+2026-10-15 11:28:03.825 SEND point.api?name=MACACO%20MEC%2FJACK%20WS%20EN&uuid=50000000-0000-4000-8000-000000000006&lubrificant=40000000-0000-4000-8000-000000000003&component=10000000-0000-4000-8000-000000000001&amount=60&pressure=35
+2026-10-15 11:28:03.942 RECV {"jsonrpc":"2.0.0","result":{"LubrificationPoint":"Done"}}
+2026-10-15 11:28:04.352 SEND point.api?name=MACACO%20MEC%2FJACK%20DS%20SA&uuid=50000000-0000-4000-8000-000000000007&lubrificant=40000000-0000-4000-8000-000000000003&component=10000000-0000-4000-8000-000000000001&amount=60&pressure=35
+2026-10-15 11:28:04.465 RECV {"jsonrpc":"2.0.0","result":{"LubrificationPoint":"Done"}}
+2026-10-15 11:28:04.881 SEND point.api?name=MACACO%20MEC%2FJACK%20WS%20SA&uuid=50000000-0000-4000-8000-000000000008&lubrificant=40000000-0000-4000-8000-000000000003&component=10000000-0000-4000-8000-000000000001&amount=60&pressure=35
+2026-10-15 11:28:04.988 RECV {"jsonrpc":"2.0.0","result":{"LubrificationPoint":"Done"}}
+2026-10-15 11:28:05.959 SEND clearroute.api
+2026-10-15 11:28:06.107 RECV {"jsonrpc":"2.0.0","result":{"ClearRoutes":"Done"}}
+2026-10-15 11:28:06.518 SEND route.api?uuid=50000000-0000-4000-8000-000000000005
+2026-10-15 11:28:06.639 RECV {"jsonrpc":"2.0.0","result":{"Route":"Done"}}
+2026-10-15 11:28:07.045 SEND route.api?uuid=50000000-0000-4000-8000-000000000006
+2026-10-15 11:28:07.149 RECV {"jsonrpc":"2.0.0","result":{"Route":"Done"}}
+2026-10-15 11:28:07.558 SEND route.api?uuid=50000000-0000-4000-8000-000000000007
+2026-10-15 11:28:07.665 RECV {"jsonrpc":"2.0.0","result":{"Route":"Done"}}
+2026-10-15 11:28:08.069 SEND route.api?uuid=50000000-0000-4000-8000-000000000008
+2026-10-15 11:28:08.175 RECV {"jsonrpc":"2.0.0","result":{"Route":"Done"}}
+2026-10-15 11:29:19.518 Lubrificadores a enviar: 2
+2026-10-15 11:29:19.519 SEND users.api
+2026-10-15 11:29:19.604 RECV {"jsonrpc":"2.0.0","result":{"UserQtd":0,"Users":[]}}
+2026-10-15 11:29:19.604 Lubrificadores 1/2: Hiago Henrique
+2026-10-15 11:29:19.605 SEND user.api?name=Hiago%20Henrique&uuid=6000000001&password=
+2026-10-15 11:29:19.733 RECV {"jsonrpc":"2.0.0","result":{"User":"Done"}}
+2026-10-15 11:29:22.143 SEND users.api
+2026-10-15 11:29:22.205 RECV {"jsonrpc":"2.0.0","result":{"UserQtd":1,"Users":[["Hiago Henrique","6000000001"]]}}
+2026-10-15 11:29:22.205 Lubrificadores confirmados: 1/2
+2026-10-15 11:29:22.205 Lubrificadores 2/2: Lucas
+2026-10-15 11:29:22.206 SEND user.api?name=Lucas&uuid=6000000002&password=
+2026-10-15 11:29:22.338 RECV {"jsonrpc":"2.0.0","result":{"User":"Done"}}
+2026-10-15 11:29:24.762 SEND users.api
+2026-10-15 11:29:24.805 RECV {"jsonrpc":"2.0.0","result":{"UserQtd":2,"Users":[["Hiago Henrique","6000000001"],["Lucas","6000000002"]]}}
+2026-10-15 11:29:24.805 Lubrificadores confirmados: 2/2
+2026-10-15 11:29:24.806 SEND users.api
+2026-10-15 11:29:24.904 RECV {"jsonrpc":"2.0.0","result":{"UserQtd":2,"Users":[["Hiago Henrique","6000000001"],["Lucas","6000000002"]]}}
+2026-10-15 11:29:24.904 Todos os lubrificadores confirmados: 2/2
+2026-10-15 11:29:24.905 Lubrificadores conferidos no módulo: 2
+2026-10-15 11:29:25.424 SEND plant.api?name=PLTCM%2FENTRADA&uuid=10000000-0000-4000-8000-000000000001
+2026-10-15 11:29:25.532 RECV {"jsonrpc":"2.0.0","result":{"Plant":"Done"}}
+2026-10-15 11:29:25.947 SEND lubrificant.api?name=TUTELA%20KP2K&uuid=40000000-0000-4000-8000-000000000003&density=0.9&viscosity=0
+2026-10-15 11:29:26.034 RECV {"jsonrpc":"2.0.0","result":{"Lubrificant":"Done"}}
+2026-10-15 11:29:26.447 SEND machine.api?name=DESEMPENAD%2FROL%20PUXA%202&uuid=10000000-0000-4000-8000-000000000001&plant=10000000-0000-4000-8000-000000000001
+2026-10-15 11:29:26.536 RECV {"jsonrpc":"2.0.0","result":{"Machine":"Done"}}
+2026-10-15 11:29:26.945 SEND component.api?name=MACACO%20MEC%2FJACK%20DS%20EN&uuid=10000000-0000-4000-8000-000000000001&machine=10000000-0000-4000-8000-000000000001
+2026-10-15 11:29:27.036 RECV {"jsonrpc":"2.0.0","result":{"Component":"Done"}}
+2026-10-15 11:29:27.446 SEND point.api?name=MACACO%20MEC%2FJACK%20DS%20EN&uuid=50000000-0000-4000-8000-000000000005&lubrificant=40000000-0000-4000-8000-000000000003&component=10000000-0000-4000-8000-000000000001&amount=60&pressure=35
+2026-10-15 11:29:27.534 RECV {"jsonrpc":"2.0.0","result":{"LubrificationPoint":"Done"}}
+2026-10-15 11:29:27.947 SEND point.api?name=MACACO%20MEC%2FJACK%20WS%20EN&uuid=50000000-0000-4000-8000-000000000006&lubrificant=40000000-0000-4000-8000-000000000003&component=10000000-0000-4000-8000-000000000001&amount=60&pressure=35
+2026-10-15 11:29:28.041 RECV {"jsonrpc":"2.0.0","result":{"LubrificationPoint":"Done"}}
+2026-10-15 11:29:28.451 SEND point.api?name=MACACO%20MEC%2FJACK%20DS%20SA&uuid=50000000-0000-4000-8000-000000000007&lubrificant=40000000-0000-4000-8000-000000000003&component=10000000-0000-4000-8000-000000000001&amount=60&pressure=35
+2026-10-15 11:29:28.536 RECV {"jsonrpc":"2.0.0","result":{"LubrificationPoint":"Done"}}
+2026-10-15 11:29:28.945 SEND point.api?name=MACACO%20MEC%2FJACK%20WS%20SA&uuid=50000000-0000-4000-8000-000000000008&lubrificant=40000000-0000-4000-8000-000000000003&component=10000000-0000-4000-8000-000000000001&amount=60&pressure=35
+2026-10-15 11:29:29.035 RECV {"jsonrpc":"2.0.0","result":{"LubrificationPoint":"Done"}}
+2026-10-15 11:29:29.933 SEND clearroute.api
+2026-10-15 11:29:30.067 RECV {"jsonrpc":"2.0.0","result":{"ClearRoutes":"Done"}}
+2026-10-15 11:29:30.483 SEND route.api?uuid=50000000-0000-4000-8000-000000000005
+2026-10-15 11:29:30.538 RECV {"jsonrpc":"2.0.0","result":{"Route":"Done"}}
+2026-10-15 11:29:30.949 SEND route.api?uuid=50000000-0000-4000-8000-000000000006
+2026-10-15 11:29:31.039 RECV {"jsonrpc":"2.0.0","result":{"Route":"Done"}}
+2026-10-15 11:29:31.447 SEND route.api?uuid=50000000-0000-4000-8000-000000000007
+2026-10-15 11:29:31.538 RECV {"jsonrpc":"2.0.0","result":{"Route":"Done"}}
+2026-10-15 11:29:31.943 SEND route.api?uuid=50000000-0000-4000-8000-000000000008
+2026-10-15 11:29:32.034 RECV {"jsonrpc":"2.0.0","result":{"Route":"Done"}}

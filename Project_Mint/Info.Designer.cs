@@ -1,4 +1,4 @@
-﻿namespace Project_Mint
+namespace Project_Mint
 {
     partial class Info
     {
@@ -52,7 +52,7 @@
             this.buttonClose.Name = "buttonClose";
             this.buttonClose.Size = new System.Drawing.Size(75, 23);
             this.buttonClose.TabIndex = 1;
-            this.buttonClose.Text = "Fermer";
+            this.buttonClose.Text = Project_Mint.Data.UiTranslation.Text("Fermer", "Fechar");
             this.buttonClose.UseVisualStyleBackColor = true;
             this.buttonClose.Click += new System.EventHandler(this.button1_Click);
             // 
@@ -68,7 +68,7 @@
             this.ShowIcon = false;
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Info";
+            this.Text = Project_Mint.Data.UiTranslation.Text("Info", "Informações");
             this.ResumeLayout(false);
             this.PerformLayout();
 

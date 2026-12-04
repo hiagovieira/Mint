@@ -1,0 +1,27 @@
+CONFIGURACOES > VINCULACAO — 04/12/2026
+
+Nova decima aba, apos Anomalias do relatorio. A configuracao de coleta fica
+separada da execucao: area/modulo/planejamento, atribuicao de rota, IP privado,
+origem da coleta no computador, teste de identidade no dispositivo atual,
+numero vinculador de uso unico e revogacao do telefone. Abrir a aba nao acessa
+o equipamento. Atribuir rota cria somente acompanhamento, nunca carga fisica.
+
+Rota em campo mantem selecao de acompanhamento, mapa, progresso, checklist,
+teste operacional do celular e Iniciar rota/Pausar. Nao possui os editores
+de IP/origem, criacao de acompanhamento ou geracao/revogacao de vinculo.
+
+IP/origem sao persistidos no servidor em PhonePairings/{fonte}/{modulo}.json,
+connection, e recebidos em GET tracking/run/{id}. Gerar/revogar numero nao
+apaga a configuracao de conexao. Celular sempre usa origem browser, mesmo
+quando computador configurado para servidor de teste. Configuracao e aplicada
+ao abrir a rota; coleta em andamento nao troca IP silenciosamente.
+
+Permissoes: acesso a Configuracoes continua exigindo ConfigSite. Consultas e
+alteracoes de tracking preservam os direitos existentes; salvar conexao e
+gerar/revogar vinculo exigem o autor da rota. O teste usa somente get NS_IOT.
+Nao altera SQL, firmware ou dados fisicos do modulo.
+
+Validacao: compilacao sem erros/avisos, 131 verificacoes HTTP tracking e suite
+JS completa. DOM simulado cobre nova aba, atribuicao, IP compartilhado, codigo,
+revogacao, serie divergente e encerramento de listeners. Sem QA visual real
+ou teste fisico iPhone/modulo. Restricao HTTPS/HTTP do Safari permanece.
