@@ -8,41 +8,142 @@ window.mintTracking=(()=>{
   function summary(run){const events=run.events||[],equipment=new Map();for(const p of run.points||[]){let e=equipment.get(p.equipmentId);if(!e){e={id:p.equipmentId,name:p.equipment,area:p.area,points:[]};equipment.set(p.equipmentId,e);}const history=events.filter(event=>event.pointId===p.pointId);const latest=history.at(-1);e.points.push({...p,status:latest?.status||'pending',event:latest});}
     return [...equipment.values()].map(e=>({...e,status:e.points.every(p=>p.status==='done')?'done':e.points.some(p=>p.status==='issue')?'issue':e.points.some(p=>p.event)?'partial':'pending'}));
   }
+  // MACHINERY is the line/section (and phone-binding scope), not the execution area.
+  // The direct COMPONENTS parent of TRANSPONDERS is the operational area.
+  function routeAreas(run){
+    const areas=new Map(),states=new Map(summary(run).flatMap(e=>e.points).map(p=>[p.pointId,p]));
+    for(const planned of run.points||[]){
+      const point=states.get(planned.pointId);
+      const id=point.equipmentId!=null?'component:'+point.equipmentId:'unassigned:'+point.pointId;
+      if(!areas.has(id))areas.set(id,{id,name:point.equipment||'Equipamento não informado',points:[]});
+      areas.get(id).points.push(point);
+    }
+    return [...areas.values()].map(a=>({...a,done:a.points.filter(p=>p.status==='done').length,status:a.points.every(p=>p.status==='done')?'done':a.points.some(p=>p.status==='issue')?'issue':'pending'}));
+  }
+  function icon(kind){
+    const paths={route:'M4 18l5-6 6 3 5-10M4 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6M9 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4M20 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6',layers:'M3 7l9-5 9 5-9 5-9-5M3 12l9 5 9-5M3 17l9 5 9-5',list:'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1',settings:'M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1 1-3M16 12a4 4 0 1 0-8 0 4 4 0 0 0 8 0',play:'M9 7l8 5-8 5V7M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0',check:'M7 12l3 3 7-7M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0',clock:'M12 6v6l4 2M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0',pin:'M12 22s8-7 8-13a8 8 0 0 0-16 0c0 6 8 13 8 13M15 9a3 3 0 1 0-6 0 3 3 0 0 0 6 0',clipboard:'M9 3H5v19h14V3h-4M9 2h6v4H9zM8 11h8M8 16h8',note:'M8 10h1M12 10h1M16 10h1M4 18l-2 4 6-3h10a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v8a4 4 0 0 0 2 3',info:'M12 11v6M12 7h.01M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0',pulse:'M2 12h4l3-9 5 18 3-9h5',calendar:'M3 5h18v17H3zM7 2v6M17 2v6M3 10h18M7 14h2M13 14h2M7 18h2'};
+    const wrap=node('span',undefined,'execution-icon');wrap.setAttribute('aria-hidden','true');
+    if(typeof document!=='undefined'&&document.createElementNS){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');for(const [k,v]of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.7','stroke-linecap':'round','stroke-linejoin':'round'}))svg.setAttribute(k,v);const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',paths[kind]||paths.layers);svg.append(p);wrap.append(svg);}return wrap;
+  }
+  function renderHeader(header){header.replaceChildren();const text=node('div');text.append(node('h2','Execução de Rota'),node('p','Acompanhe em tempo real a execução da rota de lubrificação por áreas e pontos.'));header.append(icon('route'),text);}
+  const monotonic=()=>typeof performance!=='undefined'?performance.now():Date.now();
+  function formatDuration(seconds){if(typeof seconds!=='number'||!Number.isFinite(seconds)||seconds<0)return '--:--:--';const s=Math.floor(seconds);return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(v=>String(v).padStart(2,'0')).join(':');}
+  function updateClocks(host){
+    const now=host.clockAnchor?host.clockAnchor.server+monotonic()-host.clockAnchor.local:Date.now();
+    for(const {value,timing} of host.clockBindings||[]){let seconds=timing?.seconds;
+      if(timing?.startedAt&&!timing.completedAt&&timing.classification==='real'){const start=Date.parse(timing.startedAt);seconds=Number.isFinite(start)&&now>=start?(now-start)/1000:null;}
+      value.textContent=formatDuration(seconds);
+    }
+    if(host.freshness){const last=Date.parse(host.lastValidCollection||'');host.freshness.textContent=!Number.isFinite(last)?'Sem leitura válida do módulo':now-last>15000?'Dados operacionais desatualizados; isso não pausa nem conclui a rota.':'Dados operacionais atualizados';}
+  }
+  function clock(host,label,timing,cls=''){
+    const wrap=node('div',undefined,'execution-duration '+cls),value=node('strong');wrap.append(icon('clock'),node('span',label),value);
+    wrap.title=timing?.reason||timing?.source||'Tempo indisponível';wrap.setAttribute('aria-label',label);
+    if(timing?.classification==='estimated')wrap.append(node('small','Estimado'));
+    host.clockBindings.push({value,timing});return wrap;
+  }
+  const timeLabel=value=>value&&Number.isFinite(Date.parse(value))?new Date(value).toLocaleString('pt-BR'):'Não disponível';
+  function drawLiveRoute(host,run){
+    const server=Date.parse(run?.timing?.serverNow||'');if(Number.isFinite(server))host.clockAnchor={server,local:monotonic()};
+    host.lastValidCollection=run?.lastCollectedAt;
+    updateClocks(host);
+    // No DOM replacement for identical polling snapshots: accordion and scroll survive.
+    if(host.collectionTime)host.collectionTime.textContent=run?.lastCollectedAt?'Última coleta: '+new Date(run.lastCollectedAt).toLocaleString('pt-BR'):'Aguardando primeira coleta';
+    const signature=JSON.stringify(run&&{id:run.id,name:run.name,serial:run.serial,areaId:run.areaId,areaName:run.areaName,baseline:run.baseline,points:run.points,events:run.events,timing:run.timing&&{...run.timing,serverNow:undefined}});
+    if(host.routeSignature===signature)return;
+    host.routeSignature=signature;
+    const expanded=host.routeRun===run?.id?(host.routeExpanded??new Map()):new Map();host.routeExpanded=expanded;host.routeRun=run?.id;
+    const oldTimeline=host.querySelector?.('.execution-timeline'),scrollTop=oldTimeline?.scrollTop||0;
+    host.replaceChildren();
+    host.clockBindings=[];const timing=run?.timing||{},routeTime=timing.route;
+    const areas=run?routeAreas(run):[],points=areas.flatMap(a=>a.points),done=points.filter(p=>p.status==='done').length;
+    const current=areas.find(a=>a.status!=='done'),point=current?.points.find(p=>p.status!=='done'),percent=points.length?Math.round(done/points.length*100):0;
+    const started=!!run?.baseline||!!run?.events?.length;
+    const status=!run?'Nenhuma rota em andamento':!points.length?'Rota sem pontos':!current?'Rota concluída':started?'Rota em andamento':'Aguardando primeira coleta';
+    const card=(title,cls,kind)=>{const el=node('section',undefined,cls+' execution-card'),heading=node('h3',undefined,'execution-card-title');heading.append(icon(kind),node('span',title));el.append(heading);host.append(el);return el;};
+    const badge=(text,kind)=>node('span',text,'execution-badge '+kind);
+    const summaryCard=card('Resumo da rota','execution-summary','route');
+    const dl=node('dl');
+    for(const [label,value,kind] of [['Status da rota',status,'play'],['Total de áreas',areas.length,'layers'],['Áreas concluídas',areas.filter(a=>a.status==='done').length,'check'],['Total de pontos',points.length,'pin'],['Pontos concluídos',done,'check'],['Pontos pendentes',points.length-done,'clock'],['Módulo',run?.serial||'—','layers']]){const dt=node('dt');dt.append(icon(kind),node('span',label));const dd=node('dd');dd.append(label==='Status da rota'?badge(value,current&&started?'active':'neutral'):node('strong',value));dl.append(dt,dd);}
+    summaryCard.append(dl);
+    summaryCard.append(clock(host,'Duração total',routeTime,'is-total'));
+    summaryCard.append(clock(host,'Duração média por ponto',{seconds:timing.averagePointSeconds,reason:'Média de '+(timing.completedWithDuration||0)+' pontos concluídos com duração válida.'},'execution-average-clock'));
+    const audit=node('details',undefined,'execution-time-audit');audit.open=host.auditExpanded||false;audit.addEventListener('toggle',()=>host.auditExpanded=audit.open);audit.append(node('summary','Horários e origem dos tempos'));
+    const timeSummary=node('dl');for(const [label,value]of [['Início da rota',timeLabel(routeTime?.startedAt)],['Conclusão da rota',timeLabel(routeTime?.completedAt)],['Tempo acumulado dos pontos',formatDuration(timing.accumulatedPointSeconds)],['Amostra da média',(timing.completedWithDuration||0)+' pontos com duração válida'],['Restante estimado',timing.remainingSeconds==null?'Não disponível':formatDuration(timing.remainingSeconds)]])timeSummary.append(node('dt',label),node('dd',value));audit.append(timeSummary);
+    audit.append(node('p',routeTime?.reason||'Sem eventos de tempo disponíveis.','execution-timing-note'));summaryCard.append(audit);
+    host.freshness=node('p',undefined,'execution-timing-note');summaryCard.append(host.freshness);
+    const progress=node('div',undefined,'execution-map-progress');progress.append(badge(status,current&&started?'active':'neutral'));const identity=node('strong',undefined,'execution-map-identity');identity.append(icon('layers'),node('span',run?'Lubrificação · '+run.name+' · Módulo '+run.serial:'Selecione um acompanhamento'));progress.append(identity);
+    const meter=node('div',undefined,'execution-map-meter');meter.append(node('span',done+'/'+points.length+' pontos concluídos'),node('strong',percent+'%'));const bar=node('progress');bar.max=Math.max(points.length,1);bar.value=done;bar.setAttribute('aria-label','Progresso geral da rota');meter.append(bar);progress.append(meter);host.append(progress);
+    progress.append(clock(host,'Duração total',routeTime,'execution-map-clock'));
+    const timeline=card('Áreas da rota','execution-areas','list');timeline.append(node('span',areas.length+' '+(areas.length===1?'área':'áreas'),'execution-area-count'));
+    const path=node('ol',undefined,'execution-timeline');path.setAttribute('aria-label','Áreas e pontos da rota');
+    for(const [i,area] of areas.entries()){
+      const isCurrent=area===current,item=node('li',undefined,'execution-area is-'+area.status+(isCurrent?' is-current':'')),details=node('details',undefined,'execution-area-expansion'),title=node('summary');
+      const areaTitle=node('div',undefined,'execution-area-name');areaTitle.append(node('strong',area.name),node('small',area.status==='done'?'Área concluída':isCurrent?'Área em acompanhamento':'Próxima área na sequência'));
+      title.append(node('span',String(i+1),'execution-number'),icon('layers'),areaTitle,clock(host,'Duração da área',timing.areas?.[area.id],'execution-area-clock'),badge(isCurrent?'Área atual':area.status==='done'?'Concluída':area.status==='issue'?'Com ocorrência':'Aguardando execução',isCurrent?'active':area.status));
+      details.open=expanded.has(area.id)?expanded.get(area.id):isCurrent;
+      if(isCurrent&&host.currentArea!==area.id)details.open=true;
+      details.addEventListener('toggle',()=>expanded.set(area.id,details.open));details.append(title);
+      const areaProgress=node('progress');areaProgress.max=area.points.length||1;areaProgress.value=area.done;areaProgress.setAttribute('aria-label','Progresso da área '+area.name);details.append(areaProgress);
+      const list=node('ul',undefined,'execution-points');
+      for(const p of area.points){const next=p===point,row=node('li',undefined,'tracking-live-point is-'+p.status+(next?' is-current':''));row.append(node('span',p.status==='done'?'✓':p.status==='issue'?'!':'●','tracking-live-dot'),node('strong',p.name),node('span',p.status==='done'?'Concluído':p.status==='issue'?'Com ocorrência':next?'Aguardando coleta':'Pendente','tracking-live-point-status'));if(next)row.append(badge('▶ Próximo ponto','current'));else if(p.status==='done')row.append(badge('Ponto concluído','done'));list.append(row);}
+      details.append(node('small',area.done+'/'+area.points.length+' pontos concluídos','execution-area-progress'),list);item.append(details);path.append(item);
+      for(const [j,row] of [...list.children].entries()){const p=area.points[j],pt=timing.points?.[p.pointId];row.append(clock(host,'Duração do ponto',pt,'execution-point-clock'));row.title=(pt?.source||pt?.reason||'Sem duração disponível')+' · Conclusão: '+timeLabel(pt?.completedAt);}
+    }
+    host.currentArea=current?.id;timeline.append(path);path.scrollTop=scrollTop;
+    if(!areas.length)timeline.append(node('p',run?'Nenhum ponto cadastrado nesta rota.':'Nenhuma rota em andamento.','tracking-note'));
+    const detail=card('Detalhes da área e ponto atual','execution-details','settings');
+    for(const [label,value,kind] of [['Área atual',current?.name||(!current&&points.length?'Todas as áreas concluídas':'—'),'area'],['Próximo ponto',point?.name||(!current&&points.length?'Rota concluída':'Aguardando pontos'),'point']]){const strip=node('div',undefined,'execution-current '+kind),text=node('div');text.append(node('small',label),node('strong',value));strip.append(icon(kind==='area'?'layers':'pin'),text);if(kind==='area'&&current){const p=node('progress');p.max=current.points.length||1;p.value=current.done;p.setAttribute('aria-label','Progresso da área atual');strip.append(p);}detail.append(strip);}
+    const body=node('div',undefined,'execution-detail-body'),data=node('dl');
+    for(const [label,value,kind] of [['Área',current?.name||'—','layers'],['Próximo ponto',point?.name||'—','pin'],['Status',point?.status==='issue'?'Com ocorrência':point?'Aguardando coleta':status,'pulse'],['Posição na sequência',point?(current.points.indexOf(point)+1)+'º ponto de '+current.points.length:'—','calendar'],['Módulo',run?.serial||'—','route']]){const dt=node('dt');dt.append(icon(kind),node('span',label));data.append(dt,node('dd',value));}
+    const notes=node('aside'),instructions=node('h4'),observations=node('h4');instructions.append(icon('clipboard'),node('span','Orientações da rota'));observations.append(icon('note'),node('span','Observações'));notes.append(instructions,node('p',point?.instructions||'A conclusão depende dos registros validados do módulo. O GPS não conclui pontos.'),observations,node('p',point?.observations||'Nenhuma observação disponível.','execution-observations'));
+    body.append(data,notes);detail.append(body);
+    const currentAreaTime=timing.areas?.[current?.id],currentPointTime=timing.points?.[point?.pointId];
+    const pointAudit=node('details',undefined,'execution-time-audit execution-point-audit');pointAudit.open=host.pointAuditExpanded||false;pointAudit.addEventListener('toggle',()=>host.pointAuditExpanded=pointAudit.open);pointAudit.append(node('summary','Horários e planejamento do ponto'));const pointData=node('dl');
+    for(const [label,value]of [['Início da área',timeLabel(currentAreaTime?.startedAt)],['Início do ponto',timeLabel(currentPointTime?.startedAt)],['Conclusão do ponto',timeLabel(currentPointTime?.completedAt)],['Tempo previsto','Não disponível'],['Origem da duração',currentPointTime?.source||'Não disponível']])pointData.append(node('dt',label),node('dd',value));pointAudit.append(pointData);
+    const times=node('div',undefined,'execution-detail-times');times.append(clock(host,'Duração do ponto',currentPointTime),clock(host,'Duração acumulada da área',currentAreaTime),clock(host,'Duração total da rota',routeTime,'is-total'));body.append(times);detail.append(pointAudit);
+    const foot=node('div',undefined,'execution-footer');foot.append(icon('info'),node('span','A execução é realizada por áreas. Conclua todos os pontos da área atual para avançar para a próxima área da rota.'));
+    host.collectionTime=node('small',run?.lastCollectedAt?'Última coleta: '+new Date(run.lastCollectedAt).toLocaleString('pt-BR'):'Aguardando primeira coleta');foot.append(host.collectionTime);host.append(foot);
+    updateClocks(host);
+  }
   function validIp(value){const p=String(value).trim().split('.');if(p.length!==4||p.some(n=>!/^(0|[1-9]\d{0,2})$/.test(n)||Number(n)>255))return false;const [a,b,,d]=p.map(Number);return d>0&&d<255&&(a===10||a===192&&b===168||a===172&&b>=16&&b<=31);}
   function fleetBindings(rows){const modules=new Map(),priority=r=>r.locationSharing?.live?3:r.collector?.online?2:r.collector?1:0;for(const r of rows){const key=r.systemId+'|'+r.serial,previous=modules.get(key);if(!previous||priority(r)>priority(previous))modules.set(key,r);}return [...modules.values()];}
   async function open(route,token){clear();const gen=generation,source=state.source,alive=()=>gen===generation&&token===state.request&&source===state.source;if(!allowed())throw new Error('Seu perfil não permite acompanhar a rota.');
     document.body?.classList?.add('tracking-active');const page=$('workflows-page');page.replaceChildren();$('page-title').textContent='Rota em campo';$('page-title').hidden=true;document.title='SLI | Rota em campo';
-    const header=node('header',undefined,'tracking-header');header.append(node('span','ACOMPANHAMENTO OPERACIONAL','eyebrow'),node('h2','Rota em campo'),node('p','Mapa do telefone e percurso do planejamento. A execução dos pontos continua sendo confirmada pelos registros do módulo.'));page.append(header);
-    const workspace=node('div');workspace.hidden=true;let lock=()=>{workspace.hidden=true;},unlock=()=>{workspace.hidden=false;};
-    const geo=window.mintTrackingGeo.create({host:page,alive,onBlocked:()=>lock(),onAccess:()=>unlock(),send:(path,body)=>api(path,'POST',body,{'X-Mint-Source':source})});
-    if(geo.required)document.body?.classList?.add('tracking-mobile');stop=()=>geo.destroy();page.append(workspace);if(!await geo.enter()||!alive())return;workspace.hidden=false;
+    const header=node('header',undefined,'tracking-header');renderHeader(header);page.append(header);
+    const execution=node('div',undefined,'tracking-execution');page.append(execution);const workspace=node('details',undefined,'tracking-operation');workspace.append(node('summary','Controles de acompanhamento e coleta'));workspace.hidden=true;const liveRoute=node('section',undefined,'tracking-live-route');liveRoute.setAttribute('aria-label','Lubrifica\u00e7\u00e3o em andamento');liveRoute.hidden=true;drawLiveRoute(liveRoute,null);let lock=()=>{workspace.hidden=liveRoute.hidden=true;},unlock=()=>{workspace.hidden=liveRoute.hidden=false;};
+    const geo=window.mintTrackingGeo.create({host:execution,alive,onBlocked:()=>lock(),onAccess:()=>unlock(),send:(path,body)=>api(path,'POST',body,{'X-Mint-Source':source})});
+    execution.append(liveRoute);if(geo.required)document.body?.classList?.add('tracking-mobile');stop=()=>geo.destroy();page.append(workspace);if(!await geo.enter()||!alive())return;workspace.hidden=liveRoute.hidden=false;
     const areaView=node('select'),areaViewLabel=node('label','Visualizar no desktop');areaViewLabel.className='tracking-area-filter';areaViewLabel.append(areaView);areaViewLabel.hidden=geo.required;areaView.setAttribute('aria-label','Filtrar acompanhamento por área');const allAreas=node('option','Todas as áreas');allAreas.value='all';areaView.append(allAreas);areaView.value='all';const fleetPanel=node('section',undefined,'tracking-fleet');workspace.append(areaViewLabel,fleetPanel);
     const controls=node('section',undefined,'tracking-controls'),runs=node('select'),view=node('button','Abrir acompanhamento','quiet');
     runs.setAttribute('aria-label','Acompanhamentos salvos');const routeLabel=node('label',geo.required?'Rota atribu\u00edda':'Acompanhamentos salvos');routeLabel.append(runs);controls.append(routeLabel,view);view.disabled=true;workspace.append(controls);
     const settingsLink=node('a','Configura\u00e7\u00f5es de vincula\u00e7\u00e3o','tracking-settings-link');settingsLink.href='#legacy/config-linking';settingsLink.hidden=geo.required;workspace.append(settingsLink);
-    const feedback=node('p',undefined,'tracking-feedback');feedback.setAttribute('role','status');const collector=node('section',undefined,'tracking-connection'),content=node('section',undefined,'tracking-content');workspace.append(feedback,collector,content);
+    const feedback=node('p',undefined,'tracking-feedback');feedback.setAttribute('role','status');const collector=node('section',undefined,'tracking-connection'),content=node('section',undefined,'tracking-content');page.append(feedback);workspace.append(collector,content);
     const deviceName=node('input');deviceName.type='text';deviceName.maxLength=80;deviceName.setAttribute('aria-label','Nome deste dispositivo');
     function newDeviceId(){if(typeof crypto.randomUUID==='function')return crypto.randomUUID();const bytes=crypto.getRandomValues(new Uint8Array(16));bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;const h=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);}
     let deviceId;try{deviceId=localStorage.getItem('sli-tracking-device');if(!/^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i.test(deviceId||'')){deviceId=newDeviceId();localStorage.setItem('sli-tracking-device',deviceId);}deviceName.value=localStorage.getItem('sli-tracking-device-name')||(matchMedia('(pointer:coarse)').matches?'Telefone de campo':'Computador de teste');}catch{deviceId=newDeviceId();deviceName.value='Coletor temporário';}
     const mode=node('select');for(const [value,title] of [['browser','Neste telefone / navegador (Wi-Fi)'],['server','Servidor local de teste (conexão salva no F8)']]){const o=node('option',title);o.value=value;mode.append(o);}mode.value=matchMedia('(pointer:coarse)').matches?'browser':'server';
     const ip=node('input');ip.type='text';ip.placeholder='Ex.: 192.168.25.33';ip.setAttribute('aria-label','IP Wi-Fi do módulo');const testConnection=node('button','Testar conexão','quiet');testConnection.type='button';testConnection.hidden=!geo.required;const connect=node('button',geo.required?'Iniciar rota':'Conectar e iniciar coleta'),pause=node('button','Pausar coleta','quiet'),connectionState=node('p','Selecione uma rota. A vinculação é configurada em Configurações.','tracking-note'),frameHost=node('div'),queueState=node('p','Fila local: aguardando.','tracking-note');
-    if(geo.required)mode.value='browser';ip.inputMode='decimal';collector.append(node('h3','Conexão com o módulo'),testConnection,connect,pause,connectionState,frameHost,queueState,node('p','Mantenha esta tela aberta. O navegador pode suspender a coleta com a tela bloqueada. A primeira leitura é a referência inicial: registros antigos não concluem checkpoints.','tracking-note'));connect.disabled=pause.disabled=true;
-    let run=null,timer=null,poll=null,frame=null,collecting=false,testing=false,busy=false,flushing=false,baselineStaged=false,selection=0,collectorEpoch=0,systemId=null,fleetRows=[],fleetBusy=false;
+    const moduleInfo=node('div',undefined,'tracking-module-info');moduleInfo.hidden=true;
+    if(geo.required)mode.value='browser';ip.inputMode='decimal';collector.append(node('h3','Conexão com o módulo'),moduleInfo,testConnection,connect,pause,connectionState,frameHost,queueState,node('p','Mantenha esta tela aberta. O navegador pode suspender a coleta com a tela bloqueada. A primeira leitura é a referência inicial: registros antigos não concluem checkpoints.','tracking-note'));connect.disabled=pause.disabled=true;
+    function showModuleInfo(loaded){
+      moduleInfo.replaceChildren();moduleInfo.hidden=!geo.required||!loaded;if(moduleInfo.hidden)return;
+      moduleInfo.append(node('h4','Módulo cadastrado no desktop'),node('p','Dados recebidos do servidor para conferir o vínculo.','tracking-note'));
+      const details=node('dl');for(const [label,value] of [['Módulo',loaded.moduleName||'Não informado'],['Número de série',loaded.serial],['Empresa / planta',loaded.company||'Não informada'],['Área',loaded.areaName||'Não informada'],['Planejamento / rota',loaded.name],['IP Wi-Fi cadastrado',loaded.connectionSettings?.moduleIp||'Não configurado no desktop']])details.append(node('dt',label),node('dd',value));moduleInfo.append(details);
+      if(!loaded.connectionSettings?.moduleIp)moduleInfo.append(node('p','Salve o IP em Configurações > Vinculação no computador e reabra a rota.','tracking-warning'));
+    }
+    let run=null,timer=null,poll=null,frame=null,collecting=false,testing=false,busy=false,flushing=false,baselineStaged=false,selection=0,collectorEpoch=0,systemId=null,fleetRows=[],fleetBusy=false,pollBusy=false;
     const operator=state.session?.login||state.session?.username||state.session?.userName||'local';
     const key=()=>operator+'|'+source+'|'+run.id;
     const pairedRun=()=>{const p=state.session?.phoneBinding;return p&&run&&p.systemId===run.systemId&&p.source===source&&p.moduleId===run.moduleId&&p.areaId===run.areaId;};
     const ownsRun=()=>canCollect()&&(geo.required?pairedRun():run?.actor===operator);
     function stopCollection(){collectorEpoch++;collecting=false;testing=false;testConnection.disabled=!run||!ownsRun();clearInterval(timer);timer=null;frame?.remove();frame=null;frameHost.replaceChildren();pause.disabled=true;connect.disabled=!run||!ownsRun();}
-    lock=()=>{workspace.hidden=true;stopCollection();connect.disabled=true;};
-    unlock=()=>{workspace.hidden=false;if(!collecting)connect.disabled=!run||!ownsRun();};
-    stop=()=>{stopCollection();geo.destroy();clearInterval(poll);window.removeEventListener('message',receive);document.removeEventListener('visibilitychange',visibility);};
-    function draw(){if(!alive()||!run)return;const equipment=summary(run),completed=equipment.filter(e=>e.status==='done').length,done=equipment.flatMap(e=>e.points).filter(p=>p.status==='done').length;content.replaceChildren();geo.render(run);testConnection.disabled=!ownsRun()||collecting||testing||!geo.ready();
-      const heading=node('div',undefined,'tracking-summary');heading.append(node('h3',run.name),node('p',(run.company||'Planta')+' · Área: '+(run.areaName||'não informada')),node('p','Módulo associado: '+run.serial+' · '+(run.serialVerified?'Série confirmada na leitura. ':'Série ainda não confirmada na coleta. ')+(run.baseline?'Referência inicial registrada':'Aguardando primeira leitura (referência inicial)')),node('strong',completed+'/'+equipment.length+' equipamentos · '+done+'/'+run.points.length+' pontos concluídos'));
-      const progress=node('progress');progress.max=run.points.length;progress.value=done;progress.setAttribute('aria-label','Progresso dos pontos');heading.append(progress);if(run.lastCollectedAt)heading.append(node('p','Última coleta recebida no servidor: '+new Date(run.lastCollectedAt).toLocaleString('pt-BR')));content.append(heading);
-      content.append(node('p','INÍCIO DA ROTA','tracking-note'));const path=node('ol',undefined,'tracking-path');let nextMarked=false;for(const [index,e] of equipment.entries()){const item=node('li',undefined,'tracking-stop is-'+e.status),details=node('details'),title=node('summary');const labels={done:'Concluído',partial:'Parcial',issue:'Com ocorrência',pending:'Pendente'};if(!nextMarked&&e.status!=='done'){title.append(node('span','Próximo na sequência','tracking-next'));nextMarked=true;}title.append(node('span',String(index+1).padStart(2,'0'),'tracking-checkpoint'),node('strong',e.name),node('span',labels[e.status],'tracking-badge'));details.append(title,node('p',e.area+' · '+e.points.filter(p=>p.status==='done').length+'/'+e.points.length+' pontos'));details.open=geo.required||e.status==='partial'||e.status==='issue';
-        for(const p of e.points){const row=node('div',undefined,'tracking-point is-'+p.status);row.append(node('strong',p.name),node('span',(p.status==='done'?'✓ ':p.status==='issue'?'! ':'○ ')+(labels[p.status]||'Pendente')));if(p.event&&!geo.required)row.append(node('small','Recebido: '+new Date(p.event.receivedAt).toLocaleString('pt-BR')+' · Quantidade: '+p.event.quantity+' '+p.unit));details.append(row);}item.append(details);path.append(item);}content.append(path,node('p','FIM DA ROTA','tracking-note'));
-      const unmatchedCount=run.unmatchedCount??(run.events||[]).filter(e=>e.status==='unmatched').length;if(unmatchedCount)content.append(node('p',unmatchedCount+' registro(s) sem correspondência única na rota. Nenhum checkpoint foi concluído por esses registros.','tracking-warning'));
-      content.append(node('p','Os horários mostrados são de recebimento, não um horário de execução comprovado pela placa. A associação ao planejamento é a escolhida nesta sessão.','tracking-note'));
+    lock=()=>{workspace.hidden=liveRoute.hidden=true;stopCollection();connect.disabled=true;};
+    unlock=()=>{const resuming=workspace.hidden;workspace.hidden=liveRoute.hidden=false;if(!collecting)connect.disabled=!run||!ownsRun();if(resuming&&geo.required&&run&&ownsRun())sharePhoneLocation();};
+    const visualClock=setInterval(()=>{if(alive())updateClocks(liveRoute);},1000);
+    stop=()=>{stopCollection();geo.destroy();clearInterval(poll);clearInterval(visualClock);window.removeEventListener('message',receive);document.removeEventListener('visibilitychange',visibility);};
+    function draw(){if(!alive()||!run)return;content.replaceChildren();drawLiveRoute(liveRoute,run);geo.render(run);testConnection.disabled=!ownsRun()||collecting||testing||!geo.ready();
+
     }
     function drawFleet(rows){fleetRows=rows;rows=fleetBindings(rows).filter(r=>areaView.value==='all'||String(r.areaId)===areaView.value);fleetPanel.replaceChildren();if(geo.required){fleetPanel.hidden=true;return;}fleetPanel.hidden=false;fleetPanel.append(node('h3','Módulos e telefones vinculados'),node('p','Cada cartão identifica o sistema, o módulo e o telefone. Selecione para acompanhar os equipamentos e pontos desta rota.','tracking-note'));
       const grid=node('div',undefined,'tracking-fleet-grid');for(const r of rows.filter(r=>r.collector||r.id===run?.id)){const card=node('article',undefined,'tracking-fleet-card'+(r.id===run?.id?' is-selected':''));card.append(node('small',(r.company||'SLI')+' · Área: '+(r.areaName||'não informada')),node('h4','Módulo '+r.serial+(r.moduleName?' · '+r.moduleName:'')),node('p','Telefone/coletor: '+(r.collector?.name||'Aguardando vínculo')),node('p',r.locationSharing?.live?'Localização sendo compartilhada':r.location?'Última posição conhecida':'Sem localização recebida'),node('strong',(r.done||0)+'/'+(r.total||0)+' pontos concluídos'),node('p',r.nextPoint?'Próximo na sequência: '+r.nextEquipment+' · '+r.nextPoint:'Rota concluída'));
@@ -64,7 +165,7 @@ window.mintTracking=(()=>{
         if(String(data.serial)!==String(run.serial)){stopCollection();connectionState.textContent='Módulo diferente do vinculado: esperado '+run.serial+', recebido '+data.serial+'. Confira o IP.';return;}
         try{localStorage.setItem('sli-module-ip-'+run.moduleId,ip.value.trim());}catch{}
         if(testing){stopCollection();connectionState.textContent='Módulo '+data.serial+' conectado. Teste concluído; toque em Iniciar rota para começar.';return;}
-        if(data.type==='records'&&Array.isArray(data.records)){connectionState.textContent='Módulo '+data.serial+' conectado ? Rota em andamento ? Consulta a cada 5 segundos.';stage(data.records,data.serial);}
+        if(data.type==='records'&&Array.isArray(data.records)){connectionState.textContent='Módulo '+data.serial+' conectado · Rota em andamento · Consulta a cada 5 segundos.';stage(data.records,data.serial);}
       }else if(data.type==='error'){if(testing)stopCollection();connectionState.textContent=data.message;}
     }
     function visibility(){if(document.hidden)connectionState.textContent='Tela em segundo plano: a coleta pode estar suspensa. Ao retornar, os registros serão consultados novamente.';else if(collecting&&mode.value==='server')serverCollect();}
@@ -75,23 +176,30 @@ window.mintTracking=(()=>{
       const bound=await api('/tracking/run/'+selected+'/bind','POST',{deviceId,systemId,...(run.areaId?{areaId:run.areaId}:{}),deviceName:deviceName.value.trim(),requiresLocation:geo.required,...(geo.sample()||{})});
       if(!alive()||run?.id!==selected||request!==selection)return false;run=bound;geo.link(run.id,deviceId);try{localStorage.setItem('sli-tracking-device-name',deviceName.value.trim());}catch{}draw();return true;
     }
+    // GPS consent is independent from starting module hardware collection.
+    async function sharePhoneLocation(){
+      if(!geo.required||!run||!ownsRun()||!geo.ready())return;
+      const id=run.id,request=selection;
+      try{if(await bindDevice())feedback.textContent='Localiza??o do telefone compartilhada. A coleta do módulo s? come?a ao tocar em Iniciar rota.';}
+      catch(e){if(alive()&&run?.id===id&&request===selection)feedback.textContent='GPS autorizado, mas não enviado ao computador: '+e.message;}
+    }
     connect.addEventListener('click',async()=>{if(!run||!ownsRun())return;if(!geo.ready()){connectionState.textContent='Compartilhe a localizacao atual do telefone para continuar.';return;}if(mode.value==='browser'&&window.isSecureContext===false){connectionState.textContent='A coleta pelo telefone exige o SLI em HTTPS e um navegador compatível com acesso à rede local.';return;}
       if(mode.value==='browser'&&!validIp(ip.value)){connectionState.textContent='Configure o IP em Configurações > Vinculação e reabra a rota.';return;}
       connect.disabled=true;
       try{if(!await bindDevice())return;}catch(e){if(alive()){connect.disabled=!run||!ownsRun();connectionState.textContent=e.message;}return;}
       stopCollection();collecting=true;testConnection.disabled=true;connect.disabled=true;pause.disabled=false;if(mode.value==='server'){serverCollect();timer=setInterval(serverCollect,5000);}else{if(!validIp(ip.value)){stopCollection();connectionState.textContent='Informe um IPv4 privado válido do módulo.';return;}createFrame('collect');connectionState.textContent=geo.required?'Rota iniciada. Conectando ao módulo pelo telefone…':'Clique em autorizar dentro do coletor para iniciar as consultas locais.';}});
     pause.addEventListener('click',()=>{stopCollection();if(geo.required)geo.unlink();connectionState.textContent='Coleta pausada. Registros já recebidos permanecem guardados.';});mode.addEventListener('change',stopCollection);ip.addEventListener('change',stopCollection);
-    async function load(id){const request=++selection;geo.unlink();stopCollection();run=null;connect.disabled=true;const loaded=await api('/tracking/run/'+encodeURIComponent(id));if(!alive()||request!==selection)return;run=loaded;ip.value=run.connectionSettings?.moduleIp||'';if(!geo.required)mode.value=run.connectionSettings?.mode||'server';if(geo.required){connectionState.textContent='Módulo '+run.serial+' · '+run.areaName+'. Teste a conexão e toque em Iniciar rota.';try{ip.value=run.connectionSettings?.moduleIp||localStorage.getItem('sli-module-ip-'+run.moduleId)||'';}catch{}}runs.value=run.id;baselineStaged=false;draw();if(fleetRows.length)drawFleet(fleetRows);connect.disabled=!ownsRun();await flush();}
+    async function load(id){const request=++selection;geo.unlink();stopCollection();run=null;drawLiveRoute(liveRoute,null);showModuleInfo(null);testConnection.disabled=connect.disabled=true;const loaded=await api('/tracking/run/'+encodeURIComponent(id));if(!alive()||request!==selection)return;run=loaded;ip.value=run.connectionSettings?.moduleIp||'';showModuleInfo(loaded);if(!geo.required)mode.value=run.connectionSettings?.mode||'server';if(geo.required)connectionState.textContent='Módulo '+run.serial+' · '+run.areaName+'. Teste a conexão e toque em Iniciar rota.';runs.value=run.id;baselineStaged=false;draw();if(fleetRows.length)drawFleet(fleetRows);connect.disabled=!ownsRun();if(geo.required)await sharePhoneLocation();await flush();}
     areaView.addEventListener('change',async()=>{if(geo.required)return;const areaId=areaView.value;const visible=fleetRows.filter(r=>areaId==='all'||String(r.areaId)===areaId);runs.replaceChildren();for(const r of visible){const o=node('option',(r.areaName||'Area')+' · '+r.name+' · '+r.serial);o.value=r.id;runs.append(o);}view.disabled=!visible.length;
-      try{if(run&&visible.some(r=>r.id===run.id)){drawFleet(fleetRows);return;}if(visible.length){await load(visible[0].id);}else{selection++;stopCollection();geo.unlink();run=null;content.replaceChildren();feedback.textContent='Nenhum módulo acompanhado nesta área.';connect.disabled=true;}if(alive())drawFleet(fleetRows);}catch(e){if(alive())feedback.textContent=e.message;}
+      try{if(run&&visible.some(r=>r.id===run.id)){drawFleet(fleetRows);return;}if(visible.length){await load(visible[0].id);}else{selection++;stopCollection();geo.unlink();run=null;drawLiveRoute(liveRoute,null);content.replaceChildren();feedback.textContent='Nenhum módulo acompanhado nesta área.';connect.disabled=true;}if(alive())drawFleet(fleetRows);}catch(e){if(alive())feedback.textContent=e.message;}
     });
     view.addEventListener('click',async()=>{if(runs.value)try{await load(runs.value);}catch(e){if(alive())feedback.textContent=e.message;}});
     try{const data=await api('/tracking/bootstrap');if(!alive())return;if(geo.required){const p=state.session?.phoneBinding;if(!p)throw new Error('Entre novamente no celular com o n\u00famero vinculador gerado no computador.');data.runs=data.runs.filter(r=>r.moduleId===p.moduleId&&r.areaId===p.areaId&&r.systemId===p.systemId);}systemId=data.system?.id||null;const parts=route.split('/');if(parts[2]==='system'&&parts[3]!==systemId)throw new Error('Este link pertence a outro sistema SLI. Solicite o link no computador correto.');for(const a of data.areas||[]){const v=node('option',a.name);v.value=String(a.id);areaView.append(v);}for(const r of data.runs){const o=node('option',r.name+' · '+r.serial);o.value=r.id;runs.append(o);}const id=route.split('/')[1];if(id&&(!geo.required||data.runs.some(r=>r.id===id)))await load(id);else if(data.runs.length)await load(data.runs[0].id);
       view.disabled=!data.runs.length;if(geo.required&&!data.runs.length)feedback.textContent='Nenhuma rota atribuída a este módulo e área. Crie o acompanhamento no computador.';drawFleet(data.runs);
-      poll=setInterval(async()=>{if(!alive()||document.hidden)return;if(run){await flush();if(!alive())return;try{const id=run.id,data=await api('/tracking/run/'+id);if(alive()&&run?.id===id){run=data;draw();}}catch(e){if(alive())feedback.textContent=e.message;}}await refreshFleet();},5000);
+      poll=setInterval(async()=>{if(!alive()||document.hidden||pollBusy)return;pollBusy=true;try{if(run){await flush();if(!alive())return;try{const id=run.id,data=await api('/tracking/run/'+id);if(alive()&&run?.id===id){run=data;feedback.textContent='';draw();}}catch(e){if(alive())feedback.textContent='Dados desatualizados. ?ltimo estado preservado: '+e.message;}}await refreshFleet();}finally{pollBusy=false;}},5000);
     }catch(e){if(alive())feedback.textContent=e.message;}
   }
-  return {allowed,summary,validIp,fleetBindings,open,clear,canOpen:route=>route==='tracking'||route.startsWith('tracking/')};
+  return {allowed,summary,routeAreas,drawLiveRoute,updateClocks,formatDuration,renderHeader,validIp,fleetBindings,open,clear,canOpen:route=>route==='tracking'||route.startsWith('tracking/')};
 })();
 
 window.mintShell?.sync?.();

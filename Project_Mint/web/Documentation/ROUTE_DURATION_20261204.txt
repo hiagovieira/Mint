@@ -1,0 +1,113 @@
+SLI WEB — CONTROLE DE DURAÇÃO — 04/12/2026
+RESULTADO GLOBAL: PENDENTE (implementação parcial sustentada pelos dados disponíveis)
+
+1. AUDITORIA REAL / ORIGEM
+PASS — SELECT somente leitura no SQL Server configurado no app.config.
+HISTORY: 0 registros; 0 durações; sem datas mínima/máxima.
+Colunas confirmadas: LubrifiantDate (datetime), DureeGraissage (int), IdNipple,
+IdComp, IdMach, IdReport, NumSerieModule. Não há início/fim individual explícito.
+HISTORY_REPORT: DateReport não comprova início físico da rota.
+HISTORY_SEND_DATA: contexto de envio; não comprova início da execução.
+SqlModuleOperations.cs grava LubrifiantDate com a data de importação: portanto,
+não pode representar automaticamente o horário histórico da coleta no dispositivo.
+Os 4 acompanhamentos existentes em App_Data/RouteTracking/sqlserver têm 0 eventos.
+Contrato local ESTADO_ATUAL_MODULO_NOVO_2026-07-27.md, seções 5.2 e 6:
+Tempo = duração da lubrificação em segundos. Aliases documentados são aceitos.
+Analyse.cs / ReportTournee.cs também interpretam DureeGraissage em segundos.
+Não foi encontrado contrato confiável de timestamp de início/fim no módulo atual.
+
+PENDENTE — leitura física atual. Primeira tentativa no executável de teste sem
+dependência transitiva de runtime serial falhou; adicionada a referência já usada
+pelo projeto. Segunda tentativa: a porta USB COM6 salva não está disponível.
+Nenhuma limpeza, commit de registros, transferência ou alteração de conexão.
+PENDENTE — imagem obrigatória não fornecida no anexo. Solicitada ao usuário.
+
+2. IMPLEMENTAÇÃO E CÁLCULOS
+PASS — RouteTracking.View expõe timing calculado no backend dos registros reais
+persistidos. O frontend não cria horários nem durações e não precisa de storage
+para recuperar os tempos. Nenhum dado SQL ou arquivo operacional foi alterado.
+Ponto com evento: duração = Tempo/alias válido do raw original do módulo.
+Ausência, negativo, conteúdo inválido, valor excessivo ou aliases conflitantes:
+classification=unavailable; seconds=null; motivo explícito.
+Ponto pendente: --:--:--; não há contagem antecipada pelo GPS ou pela sequência.
+Média = soma das durações válidas de pontos atualmente concluídos / quantidade
+desses pontos. Amostra exibida. Tempo acumulado é separado da duração da rota.
+Maior/menor duração disponíveis no payload para extensões restritas ao painel.
+Rota e área: indisponíveis sem âncoras reais. Não se usa soma dos pontos.
+Início/conclusão: indisponíveis; nunca deduzidos da duração e do recebimento.
+Tempo entre coletas, restante, previsto, desvio, produtividade/hora e tempo não
+atribuído: indisponíveis porque não há âncoras/histórico confiável suficiente.
+
+PASS — atualização visual independente a cada 1 segundo; consultas mantidas em
+5 segundos. Relógio ancorado em serverNow com avanço monotônico, sem incrementar
+contador local. Não há consulta SQL/módulo por segundo. Timer limpo ao navegar.
+O cálculo visual com início/fim foi testado com âncoras CONTROLADAS; não está
+habilitado por um adaptador físico inexistente. Não se afirma que o módulo atual
+produza início/fim de ponto, área ou rota.
+Dados operacionais com leitura anterior a 15 s são marcados desatualizados;
+desconexão não pausa/conclui a rota. Sem leitura: mensagem explícita.
+DOM e expansão das áreas preservados quando só o relógio do servidor muda.
+Indicadores de relógio no mapa, resumo, áreas, pontos e três faixas de detalhes.
+CSS restrito a .tracking-execution; nenhum estilo global/menus foi editado nesta tarefa.
+
+3. PERSISTÊNCIA / PROPOSTA PARA AUTORIZAÇÃO (NÃO EXECUTADA)
+PASS — duração medida é recuperável do raw em RouteTracking/<source>/<id>.json,
+que já era persistido atomicamente no servidor; não depende da sessão do browser.
+Nenhuma mudança de schema e nenhum novo evento de execução inventado.
+Para os cronômetros reais de rota/área/ponto é necessário obter eventos do firmware
+ou confirmação operacional EXPLÍCITA com semântica aprovada, diferente de conexão.
+Proposta de contrato/persistência a aprovar:
+- executionId e planningId; identidade do sistema e módulo/série;
+- nível route/area/point e IDs de rota, COMPONENTS e TRANSPONDERS;
+- eventId estável e sequência/bootId para idempotência e reinício do módulo;
+- evento started/completed; occurredAt UTC/offset explícito e receivedAt separados;
+- início/fim normalizados, durationSeconds nullable;
+- origem, classificação real/estimated/unavailable, versão do contrato e motivo;
+- duração planejada separada, quando houver planejamento ou histórico aprovado.
+Priorizar eventos existentes caso um novo contrato os revele. Somente se necessário,
+propor tabela específica RouteExecutionEvents no SQL Server, com unicidade por
+executionId/moduleId/eventId e índice por executionId/occurredAt. Aprovar retenção,
+backup, fonte de relógio, sincronização e migração antes de DDL em produção.
+Intervalos estimados exigem timestamps reais de coletas e cobertura validada;
+nunca usar receivedAt como substituto. Duplicidade/reordenação e ambiguidades de
+buffer continuam protegidas pelas regras existentes de ingestão.
+
+4. ARQUIVOS DESTA TAREFA
+web/RouteTiming.cs — normalização, cálculos e classificação.
+web/RouteTracking.cs — integração do payload temporal na leitura existente.
+web/wwwroot/tracking.js — indicadores e atualização visual independente.
+web/wwwroot/tracking.css — estilos locais dos indicadores.
+web/wwwroot/index.html — somente versão de cache de tracking.css e tracking.js.
+tests/RouteDurations/RouteDurations.csproj e Program.cs — testes backend isolados.
+web/tests/tracking_duration.test.cjs — testes do relógio e apresentação.
+web/tests/tracking_duration_visual.cjs — QA visual autenticado isolado.
+web/tests/tracking_web.py — excluir apenas serverNow volátil das comparações de
+estado persistido, validando seu formato ISO; mantém todas as demais verificações.
+Este relatório e evidence/route-duration/ — evidências desta tarefa.
+Havia alterações anteriores em outros arquivos ao iniciar. Foram preservadas.
+
+5. VALIDAÇÃO
+PASS — dotnet build web/Mint.Web.csproj -o web/build-validation: 0 erros/avisos.
+PASS — 26 verificações backend em RouteDurations: duração medida, inválidos,
+ausência de eventos, fuso/meia-noite, duplicados, buffer reordenado, média correta,
+pendentes, não confundir soma com área/rota, API sem raw e reconstrução do servidor.
+PASS — 20 suítes JavaScript (node --test web/tests/*.test.cjs).
+PASS — integração HTTP tracking_web.py: 131 verificações sem hardware.
+A primeira execução apontou comparação incompatível com serverNow volátil;
+o teste foi ajustado para comparar o estado operacional, e a repetição passou.
+PASS — QA com Chrome headless autenticado em cópia isolada do snapshot salvo:
+desktop 1920 e celular 390, sem overflow horizontal; fontes 26/18/14 px e mapa 310 px.
+Screenshots em evidence/route-duration/saved-snapshot/.
+Capturas com registros CONTROLADOS, não execução física, ficam separadas em
+evidence/route-duration/controlled-registers/.
+
+6. CRITÉRIOS / PENDÊNCIAS
+PASS: duração medida por ponto, média correta, persistência, reabertura, repetição
+idempotente, navegação/expansão, GPS sem concluir pontos, estados pendentes honestos,
+separação consulta/timer e regressões automatizadas das outras telas.
+PENDENTE: início/fim físicos, cronômetros reais de rota/área/ponto em andamento,
+estimativa entre coletas, restante e comparação previsto/realizado.
+PENDENTE: teste físico com registros reais e reinício/reconexão do dispositivo.
+PENDENTE: fidelidade à imagem obrigatória, pois a imagem não está disponível.
+Os testes de intervalos com início/fim são unitários/controlados, não evidência
+de integração de eventos físicos. Não há afirmação de atendimento integral.

@@ -1,0 +1,88 @@
+CORREÇÃO DA EXECUÇÃO DE ROTA — 04/12/2026
+
+ESCOPO
+Alterações desta execução: wwwroot/tracking.js, wwwroot/tracking.css,
+wwwroot/index.html (somente versões de cache dos dois assets),
+tests/tracking_dom.test.cjs, tests/tracking_execution.test.cjs,
+tests/tracking_visual.cjs, tests/tracking_visual_app.cjs e estas evidências.
+Havia alterações anteriores em styles.css, plant-tree.css, tracking-geo.js
+e outros testes. Foram preservadas; não foram revertidas ou ampliadas.
+Nenhum cabeçalho global, menu, tela externa, banco ou módulo foi alterado.
+
+CAUSAS
+1. O bloco anterior fixava pontos em 11px, status em 10px e cards em 16px.
+   O mapa era 230px abaixo do breakpoint de 1800px. Aumentar a janela não
+   corrigia a tipografia. Não havia zoom/transform na execução.
+2. O header global usava distribuição space-between. Agora a execução
+   tem header próprio em flex com subtítulo sob o título.
+3. Seletores #workspace h2/h3 têm maior especificidade que classes simples.
+   A tipografia local agora prevalece sem mudar os estilos compartilhados.
+4. O agrupamento selecionava areaId/area, que representam MACHINERY
+   (linha/seção), não o pai direto dos pontos (COMPONENTS).
+5. O primeiro ponto pendente era chamado de 'Em execução' sem evidência.
+
+HIERARQUIA
+O snapshot real já contém equipmentId/equipment, derivados do relacionamento
+TRANSPONDERS.ComponentID -> COMPONENTS.ComponentID. A timeline agrupa por
+'component:' + equipmentId. Os nomes não participam da chave.
+Assim, PLTCM/ENTRADA continua sendo a linha/seção do vínculo original,
+e DESEMPENAD/ROL PUXA 2 aparece como área operacional de seus quatro pontos.
+Não houve migração de snapshots, alteração de SQL, mudança de areaId de
+segurança ou afrouxamento dos vínculos de telefone/módulo.
+Vários equipamentos na mesma linha são áreas independentes na timeline.
+Ausência de equipmentId é exibida como equipamento não informado, sem
+inferir o pai por texto ou profundidade.
+
+VISUAL
+Título 26px, subtítulo 14px, cards 18px, áreas 16px, pontos 14px.
+Mapa 310px, cards com raio 14px, espaçamento 18px, grid 75/25 e 48/52.
+Ícones SVG locais, timeline vertical, progresso geral e por área,
+resumo operacional com ícones e detalhes em duas regiões.
+Sem zoom CSS. Próximo ponto não implica execução confirmada.
+Baseline ou evento recebido permite indicar rota em andamento;
+nenhum deles, sozinho, confirma execução de um ponto específico.
+Estado inicial real: 0/4, uma área, aguardando primeira coleta.
+Não foram copiados os números fictícios de progresso da referência.
+
+VALIDAÇÃO
+dotnet build web/Mint.Web.csproj --no-restore -o <TEMP>/mint-fidelity-build
+Resultado: sucesso, 0 erros, 0 avisos.
+Seis suítes JS de tracking: todas passaram (coletor, DOM, execução,
+GPS, fila persistente e contratos da interface).
+node web/tests/visual_contract.test.cjs: 101 verificações passaram.
+python web/tests/tracking_web.py: 131 verificações HTTP passaram.
+Inclui consentimento GPS, revogação, coleta validada, isolamento de áreas,
+baseline, duplicatas e independência das rotas. Sem acesso ao hardware.
+Teste de execução inclui múltiplos equipamentos, nomes iguais, progressão,
+preservação da expansão e ausência de falso estado 'Em execução'.
+
+CAPTURAS E MÉTODO
+before-1920.png: componentes antes da correção, snapshot real.
+after-1920.png: componentes após correção, viewport 1920x1080, DPR 1.
+after-mobile.png: layout estreito em 390px, sem overflow horizontal.
+after-app-1920.png: aplicação completa iniciada e autenticada em instância
+isolada, viewport 1920x1080, Chrome headless, escala 100%.
+Esta última usa cópia do snapshot real em armazenamento temporário local,
+senha efêmera e SQL desabilitado. O servidor de produção não foi reiniciado.
+As capturas foram inspecionadas visualmente e houve nova iteração para
+corrigir ancoragem dos indicadores, cantos, especificidade e quebra mobile.
+Métricas calculadas estão nos arquivos *metrics.json.
+
+LIMITAÇÕES
+Não foi executada uma coleta física nem uma nova sessão SQL de produção.
+A instância isolada confirma a tela completa e os componentes reais,
+mas não substitui homologação operacional com telefone/módulo físicos.
+Não há localização no snapshot selecionado: o mapa mostra visão geral,
+não coordenadas inventadas para imitar as ruas da imagem de referência.
+Somente a referência visual embutida foi fornecida nesta solicitação;
+a captura anterior foi produzida a partir do projeto existente.
+Comparação visual humana; não foi calculada igualdade pixel a pixel.
+
+REPRODUÇÃO
+Os scripts visuais exigem Playwright e Chrome. Playwright foi instalado
+em <TEMP>/mint-visual-tools, sem alterar dependências do projeto.
+NODE_PATH=<TEMP>/mint-visual-tools/node_modules
+node web/tests/tracking_visual.cjs after
+node web/tests/tracking_visual_app.cjs
+MINT_VISUAL_RUN permite escolher outro snapshot; MINT_TEST_DLL permite
+escolher o build para o teste autenticado isolado.

@@ -1,0 +1,27 @@
+﻿PASS documented module seconds
+PASS explicit zero is not missing
+PASS invalid/missing/conflicting duration {}
+PASS invalid/missing/conflicting duration {"Tempo":-1}
+PASS invalid/missing/conflicting duration {"Tempo":"NaN"}
+PASS invalid/missing/conflicting duration {"Tempo":12,"Duracao":13}
+PASS invalid/missing/conflicting duration {"Tempo":999999999999}
+PASS fractional seconds
+PASS midnight and explicit timezone
+PASS running interval from absolute anchor
+PASS inconsistent timestamps rejected
+PASS inconsistent timestamps rejected
+PASS inconsistent timestamps rejected
+PASS completed requires end
+PASS baseline never becomes physical route start
+PASS real module register integrated
+PASS pending point has no fictional timer
+PASS mean excludes planned pending points
+PASS point sum is not area duration
+PASS duplicate replay idempotent
+PASS out-of-order buffer and mean of valid completed durations
+PASS no arbitrary forecast
+PASS durations survive server reconstruction/browser reload
+PASS receipt times never substitute execution events
+PASS completed measured durations accumulated separately
+PASS public API gets timing without raw register
+PASS 26 checks. Isolated evidence retained: C:\Users\Theo\AppData\Local\Temp\sli-duration-0d0ce9234e264cda82047206f322a818

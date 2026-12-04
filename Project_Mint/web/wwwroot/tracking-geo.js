@@ -2,14 +2,16 @@
 window.mintTrackingGeo=(()=>{
   const isPhone=()=>navigator.userAgentData?.mobile===true||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'')||/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1;
   function validPosition(p){return p&&Number.isFinite(p.latitude)&&Math.abs(p.latitude)<=90&&Number.isFinite(p.longitude)&&Math.abs(p.longitude)<=180&&Number.isFinite(p.accuracy)&&p.accuracy>=0&&p.accuracy<=100000&&Number.isFinite(Date.parse(p.capturedAt))&&Date.now()-Date.parse(p.capturedAt)<90000&&Date.parse(p.capturedAt)<=Date.now()+10000;}
-  function create({host,alive,onBlocked=()=>{},onAccess=()=>{},send}){
+  function create({host,routePanel,alive,onBlocked=()=>{},onAccess=()=>{},send}){
     const required=isPhone(),section=node('section',undefined,'tracking-geo'),gate=node('div',undefined,'tracking-geo-gate'),status=node('p',required?'Autorize a localização para abrir a rota neste telefone.':'Aguardando localização compartilhada pelo telefone.','tracking-geo-status');status.setAttribute('role','status');
     const authorize=node('button','Compartilhar localização e abrir rota'),end=node('button','Interromper compartilhamento','quiet'),center=node('button','Centralizar no telefone','quiet'),mapHost=node('div',undefined,'tracking-geo-map'),coordinates=node('p',undefined,'tracking-note');mapHost.setAttribute('aria-label','Mapa da localização compartilhada do telefone');mapHost.hidden=true;end.hidden=true;center.disabled=true;
     const showAll=node('button','Ver todos os telefones','quiet');showAll.type='button';showAll.disabled=true;showAll.hidden=required;
     authorize.type=end.type=center.type='button';
     const gateStatus=node('p',undefined,'tracking-geo-result');gateStatus.setAttribute('role','alert');gateStatus.hidden=true;
     const diagnostics=node('details',undefined,'tracking-geo-diagnostics'),diagnosticText=node('p');diagnostics.append(node('summary','Diagnóstico da localização'),diagnosticText);
-    section.append(node('h3','Localização do telefone'),status,gate,mapHost,coordinates);
+    section.append(node('h3','Localização do telefone'),status,gate,mapHost);
+    if(routePanel)section.append(routePanel);
+    section.append(coordinates);
     gate.append(node('p','Ao aceitar, sua posição, precisão e horário serão enviados ao servidor desta rota e vistos pelos usuários autorizados no computador. O percurso ficará no histórico deste acompanhamento. Você pode interromper a qualquer momento.'),authorize,gateStatus,diagnostics);
     if(!required)gate.hidden=true;
     const toolbar=node('div',undefined,'tracking-geo-toolbar');toolbar.append(center,showAll,end);section.append(toolbar,node('p','Marcador: telefone · Círculo: margem de precisão · Linha verde: percurso recebido. GPS não comprova a posição de cada equipamento nem conclui pontos de lubrificação. Em ambientes internos, a precisão pode diminuir.','tracking-note'),node('p','Mapa: OpenStreetMap. O provedor recebe solicitações da região exibida. Sem internet, o mapa de fundo pode não carregar. Mantenha a tela aberta; ao sair dela, o compartilhamento será pausado.','tracking-note'));host.append(section);
@@ -19,17 +21,32 @@ window.mintTrackingGeo=(()=>{
     function policyAllows(){try{const p=document.permissionsPolicy||document.featurePolicy;return p?.allowsFeature?p.allowsFeature('geolocation'):null;}catch{return null;}}
     function diagnose(){const origin=typeof location==='object'?location.origin:'endereço não informado',policy=policyAllows();let embedded=false;try{embedded=window.top!==undefined&&window.top!==window.self;}catch{embedded=true;}diagnosticText.textContent='SLI GPS v7 · '+origin+' · Contexto seguro: '+(window.isSecureContext===true?'sim':window.isSecureContext===false?'não':'não informado')+' · API de localização: '+(navigator.geolocation?'disponível':'indisponível')+' · Permissão consultada: '+permissionState+' · Política da página: '+(policy===true?'permitida':policy===false?'bloqueada':'não informada')+' · Página incorporada: '+(embedded?'sim':'não')+' · Navegador: '+(/CriOS/.test(navigator.userAgent||'')?'Chrome no iOS':/FxiOS/.test(navigator.userAgent||'')?'Firefox no iOS':/iPhone|iPad|iPod/.test(navigator.userAgent||'')?'iOS':/Android/.test(navigator.userAgent||'')?'Android':'outro')+(lastError?' · Erro da API: '+lastError:'');}
     diagnose();
+    function ensureMap(){
+      if(!current()||!admitted)return false;
+      mapHost.hidden=false;
+      if(!window.L){status.textContent='Mapa indisponível. A posição continua disponível nas coordenadas quando recebida.';return false;}
+      if(!map){
+        // Overview only: this center is not a phone or equipment position.
+        map=window.L.map(mapHost,{scrollWheelZoom:false}).setView([-14.235,-51.9253],4);map.attributionControl.setPrefix(false);
+        window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'origin',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'}).on('tileerror',()=>{if(current())status.textContent='O fundo do mapa não carregou. Verifique a internet. Coordenadas e sincronização continuam disponíveis.';}).addTo(map);
+        map.on('dragstart',()=>follow=false);
+      }
+      map.invalidateSize();return true;
+    }
+    function clearLocation(){
+      if(map){if(marker)map.removeLayer(marker);if(radius)map.removeLayer(radius);if(trail)map.removeLayer(trail);}
+      marker=radius=trail=null;remote=null;fleetLayer?.clearLayers();coordinates.textContent='';center.disabled=true;
+    }
     function paint(p,live,history=[],local=false){
-      if(!current()||!admitted||!p)return;remote=p;mapHost.hidden=false;center.disabled=false;
+      if(!current()||!admitted||!p)return;remote=p;center.disabled=false;
       coordinates.textContent=p.latitude.toFixed(6)+', '+p.longitude.toFixed(6)+' · Precisão aproximada: ±'+Math.round(p.accuracy)+' m · '+(local?'GPS deste telefone: ':'Última posição: ')+new Date(p.capturedAt).toLocaleString('pt-BR');
-      if(required)return; // Mobile keeps the GPS indicator; the operational map is on desktop.
-      if(!window.L){status.textContent='Mapa indisponível. A posição continua disponível nas coordenadas acima.';return;}
+      if(!ensureMap())return;
       const latlng=[p.latitude,p.longitude];
-      if(!map){map=window.L.map(mapHost,{scrollWheelZoom:false}).setView(latlng,17);map.attributionControl.setPrefix(false);
-        window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'origin',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'}).on('tileerror',()=>{if(current())status.textContent='O fundo do mapa não carregou. Coordenadas e sincronização continuam disponíveis.';}).addTo(map);
+      if(!marker){
         radius=window.L.circle(latlng,{radius:p.accuracy,color:'#087bc1',weight:1,fillOpacity:0.08}).addTo(map);
         marker=window.L.circleMarker(latlng,{radius:9,color:'#fff',weight:3,fillOpacity:1,fillColor:'#087bc1'}).addTo(map);
-        trail=window.L.polyline([],{color:'#00a876',weight:4,opacity:0.8}).addTo(map);map.on('dragstart',()=>follow=false);
+        trail=window.L.polyline([],{color:'#00a876',weight:4,opacity:0.8}).addTo(map);
+        if(follow)map.setView(latlng,17);
       }
       marker.setLatLng(latlng).setStyle({fillColor:live?'#087bc1':'#8191a0'});radius.setLatLng(latlng).setRadius(p.accuracy);
       trail.setLatLngs(history.filter(p=>Number.isFinite(p.latitude)&&Number.isFinite(p.longitude)).map(p=>[p.latitude,p.longitude]));
@@ -85,20 +102,20 @@ window.mintTrackingGeo=(()=>{
     document.addEventListener('visibilitychange',visibility);
     return {
       required,
-      enter:()=>!required?Promise.resolve(true):new Promise(resolve=>accessResolve=resolve),
+      enter:()=>{if(!required){ensureMap();return Promise.resolve(true);}return new Promise(resolve=>accessResolve=resolve);},
       sample:()=>admitted&&position&&validPosition(position)?{locationConsent:true,location:{...position}}:null,
       ready:()=>!required||admitted&&position&&validPosition(position),
       link(id,deviceId){if(link?.id===id&&link?.deviceId===deviceId){transmit();return;}stopRemote();if(required&&admitted&&position){link={id,deviceId};lastSent=0;transmit();}},
       unlink:stopRemote,
-      render(run){if(!current()||required&&!admitted)return;if(run?.location){const live=run.locationSharing?.live===true;status.textContent=live?'Telefone compartilhando localização · '+(run.location.deviceName||'Coletor'):run.locationSharing?.active?'Última posição conhecida — sem atualização recente.':'Compartilhamento interrompido — exibindo a última posição conhecida.';paint(run.location,live,run.locationTrail||[]);}else if(!position)status.textContent='Aguardando localização compartilhada pelo telefone.';},
+      render(run){if(!current()||required&&!admitted)return;if(run?.location){const live=run.locationSharing?.live===true;status.textContent=live?'Telefone compartilhando localização · '+(run.location.deviceName||'Coletor'):run.locationSharing?.active?'Última posição conhecida — sem atualização recente.':'Compartilhamento interrompido — exibindo a última posição conhecida.';paint(run.location,live,run.locationTrail||[]);}else if(!position){clearLocation();ensureMap();status.textContent='Mapa disponível. Aguardando localização compartilhada pelo telefone para mostrar o marcador e o percurso.';}},
       renderFleet(rows,selected,onSelect){
         if(required||!current())return;
         const located=rows.filter(r=>r.location&&Number.isFinite(r.location.latitude)&&Number.isFinite(r.location.longitude));
         fleetPoints=located.map(r=>[r.location.latitude,r.location.longitude]);showAll.disabled=!fleetPoints.length;
-        if(!located.length){fleetLayer?.clearLayers();map?.remove();map=null;marker=radius=trail=fleetLayer=null;mapHost.hidden=true;coordinates.textContent='';center.disabled=true;status.textContent='Nenhum telefone com localização recebida nesta área.';return;}
+        if(!located.length){clearLocation();if(ensureMap())map.setView([-14.235,-51.9253],4);follow=true;status.textContent='Nenhum telefone com localização recebida nesta área. O mapa será atualizado quando o telefone compartilhar o GPS.';return;}
         const selectedRow=located.find(r=>r.id===selected),focus=selectedRow||located[0];
         if(!window.L){paint(focus.location,focus.locationSharing?.live===true,[]);return;}
-        if(!map||!selectedRow){paint(focus.location,focus.locationSharing?.live===true,[]);status.textContent=selectedRow?'Telefone do módulo '+focus.serial:'Mapa geral dos telefones · selecione um módulo para ver seus pontos.';}
+        if(!map||!marker||!selectedRow){paint(focus.location,focus.locationSharing?.live===true,[]);status.textContent=selectedRow?'Telefone do módulo '+focus.serial:'Mapa geral dos telefones · selecione um módulo para ver seus pontos.';}
         if(!window.L.layerGroup)return;
         if(!fleetLayer)fleetLayer=window.L.layerGroup().addTo(map);fleetLayer.clearLayers();
         for(const r of located){

@@ -1,0 +1,48 @@
+﻿Cadastros: 17 PASS (coverage, canonical editors, unique routes, SQL/local and permissions).
+✔ web\tests\catalog_menu.test.cjs (145.0513ms)
+PASSOU: 39 botões legados classificados: 37 migrados, 2 adaptado; IP dinâmico e teste USB serial atual integrados; limpeza oculta e calibração WinUSB antiga excluídas.
+✔ web\tests\configuration_legacy_coverage.test.cjs (156.1766ms)
+PASSOU: 9 abas, 6 subabas de perfis, envio tipado, confirmação, permissões, imagens e resposta obsoleta. DOM simulado.
+✔ web\tests\configuration_web.test.cjs (590.255ms)
+Dashboard DOM: 23 verificações PASS (renderização, filtros, detalhes, geração, autorização e conectividade real).
+✔ web\tests\dashboard_dom.test.cjs (304.438ms)
+Dashboard: 54 verificações PASS (agregação real, escopos, permissões, datas, paginação e ausência de hardware).
+✔ web\tests\dashboard_web.test.cjs (229.8824ms)
+PASS: Vinculação tab: assignment, shared connection, one-time code, revoke, identity mismatch, no automatic hardware and cleanup. Simulated DOM.
+✔ web\tests\linking_web.test.cjs (236.865ms)
+PASSOU: 100 entradas únicas; 99 rotas renderizadas; atalhos e navegação. DOM simulado, não QA visual.
+✔ web\tests\menus_web.test.cjs (926.0926ms)
+PASSOU: calendário marcado, múltiplos planejamentos, bissexto, teclado, foco, navegação anual, atualização e bloqueio durante operação. DOM simulado.
+✔ web\tests\module_calendar_web.test.cjs (315.1099ms)
+PASSOU: detecção USB, alertas únicos, reconexão, direitos, falha HTTP e encerramento do monitor. Transporte simulado.
+✔ web\tests\module_monitor_web.test.cjs (150.2262ms)
+PASSOU: F8 sem acesso automático, conexão compartilhada, seleção, prévias, confirmações, direitos, tag protegida, descarga, bloqueio duplicado e resposta obsoleta. DOM simulado.
+✔ web\tests\module_web.test.cjs (542.9155ms)
+PASS: mobile login enrollment, remembered device, revocation, desktop and iPad detection. No code/token in localStorage.
+✔ web\tests\phone_login.test.cjs (146.2903ms)
+PASSOU: idioma do runtime, aviso após timeout, permanência explícita e logout após 10 segundos. Relógio simulado.
+✔ web\tests\runtime_web.test.cjs (157.6158ms)
+PASS: browser collector: explicit start, bulk/RPC fallback, identity, incomplete data, CORS failure and read-only protocol. Mocked hardware.
+✔ web\tests\tracking_collector.test.cjs (171.1507ms)
+PASS: tracking dashboard DOM, explicit read, save-before-send, ack, visibility, navigation races and observer mode. Not visual QA.
+✔ web\tests\tracking_dom.test.cjs (248.5986ms)
+PASS duration formatting, >24h, missing events, monotonic clock, throttling, server resync, stale communication and final durations.
+✔ web\tests\tracking_duration.test.cjs (201.1918ms)
+PASS: execution areas, 9-point progression, duplicates, GPS isolation, DOM stability, manual expansion, transition, completion and empty state.
+✔ web\tests\tracking_execution.test.cjs (234.2291ms)
+PASS: GPS consent gate, denial/revocation, fresh position, foreground, pairing, map, PC observer and cleanup. Simulated GPS/map; not physical or visual QA.
+✔ web\tests\tracking_geo.test.cjs (231.3039ms)
+PASS: durable queue contract: FIFO, baseline retention, identity isolation, exact acknowledgements, reload and capacity. Simulated IndexedDB.
+✔ web\tests\tracking_queue.test.cjs (191.3542ms)
+PASS: tracking states, permissions, private addresses and read-only collector contracts. Not visual QA.
+✔ web\tests\tracking_ui.test.cjs (108.3656ms)
+Visual contracts: 101 PASS (assets, IDs, CSP, cache, logo, tokens and integration). Not visual QA.
+✔ web\tests\visual_contract.test.cjs (113.1492ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1015.4573

@@ -150,6 +150,6 @@ sealed partial class RouteTracking(string directory)
         view["locationTrail"]=new JsonArray((run["locations"] as JsonArray??new JsonArray()).TakeLast(300).Select(p=>p?.DeepClone()).ToArray());
         view["eventCount"]=all.Length;view["unmatchedCount"]=all.Count(e=>e["pointId"] is null);
         var latest=all.Where(e=>e["pointId"] is not null).GroupBy(e=>Int(e,"pointId")).Select(g=>g.Last()).ToHashSet();
-        var unmatched=all.Where(e=>e["pointId"] is null).TakeLast(20).ToHashSet();var compact=new JsonArray();foreach(var e in all.Where(e=>latest.Contains(e)||unmatched.Contains(e))){var item=(JsonObject)e.DeepClone();item.Remove("raw");compact.Add(item);}view["events"]=compact;return view;
+        var unmatched=all.Where(e=>e["pointId"] is null).TakeLast(20).ToHashSet();var compact=new JsonArray();foreach(var e in all.Where(e=>latest.Contains(e)||unmatched.Contains(e))){var item=(JsonObject)e.DeepClone();item.Remove("raw");compact.Add(item);}view["timing"]=RouteTiming.Build(run,compact);view["events"]=compact;return view;
     }
 }

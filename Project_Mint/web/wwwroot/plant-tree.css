@@ -16,11 +16,11 @@
 #plant-sidebar .plant-node:hover,#plant-sidebar .plant-node:focus-visible{background:#ffffff17;outline-color:#739c88}
 #plant-sidebar .plant-count{color:#9ebdad;margin-left:.3rem}
 @media(min-width:701px){
-  aside{width:250px;padding:2rem .95rem 1.1rem;background:#103a2e}
+  #plant-explorer{width:250px;padding:2rem .95rem 1.1rem;background:#103a2e}
   main{margin-left:250px}
-  aside .brand{font-size:1.85rem;padding:0 .8rem;margin-bottom:.5rem;flex-shrink:0}
-  aside .brand small{font-size:.47rem;letter-spacing:1.3px;line-height:1.6;margin-top:.5rem;white-space:normal;max-width:195px}
-  aside .nav-label{display:none}
+  #plant-explorer .brand{font-size:1.85rem;padding:0 .8rem;margin-bottom:.5rem;flex-shrink:0}
+  #plant-explorer .brand small{font-size:.47rem;letter-spacing:1.3px;line-height:1.6;margin-top:.5rem;white-space:normal;max-width:195px}
+  #plant-explorer .nav-label{display:none}
   #navigation{margin-top:0;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#52766a transparent}
   #navigation>a{font-size:.75rem;padding:.8rem .65rem;border-radius:5px;margin:0;gap:.55rem}
   #navigation>a .nav-icon{font-size:.85rem;width:17px}
@@ -89,7 +89,7 @@ main>header:has(#page-title[hidden]){display:none}
 .brand-lockup .brand-copy{display:block;min-width:0}
 .brand.brand-lockup .brand-name{display:block;color:#f2f8f4;font-size:1.85rem;line-height:1;font-weight:650;letter-spacing:.08em}
 .brand.brand-lockup .brand-copy small{display:block;color:#abc6b7;font-size:.625rem;font-weight:400;line-height:1.5;letter-spacing:.015em;margin-top:.45rem;white-space:normal;max-width:none}
-aside .brand.brand-lockup{padding:.1rem .55rem .9rem;margin-bottom:1rem;flex-shrink:0}
+#plant-explorer .brand.brand-lockup{padding:.1rem .55rem .9rem;margin-bottom:1rem;flex-shrink:0}
 .login-card>.brand.brand-lockup{margin-bottom:1.5rem}
 .login-card .brand-lockup .brand-symbol{width:42px;height:52px;flex-basis:42px}
 .login-card .brand.brand-lockup .brand-name{font-size:2.1rem}

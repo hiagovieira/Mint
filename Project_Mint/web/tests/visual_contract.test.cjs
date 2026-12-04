@@ -23,4 +23,9 @@ check(!shell.includes('innerHTML'),'No dynamic HTML injection');
 check(css.includes('#workspace #desktop-menu>details:nth-last-child(-n+3)>.menu-options'),'Right-edge anchoring is scoped to legacy menus');
 check(!css.includes('#workspace .desktop-menu>details:nth-last-child(-n+3)>.menu-options'),'Cadastros is not accidentally right-anchored behind the rail');
 check(css.includes('#workspace .desktop-menu>details>.menu-options{left:0;right:auto;'),'Dropdowns default to their trigger left edge');
+for(const name of ['styles.css','plant-tree.css']){
+  const stylesheet=read(name);
+  check(!/(?:^|[{},])\s*aside\b/.test(stylesheet),'Legacy sidebar rules never target nested route notes: '+name);
+  check(stylesheet.includes('#plant-explorer{'),'Legacy sidebar styles target the explorer explicitly: '+name);
+}
 console.log(`Visual contracts: ${checks} PASS (assets, IDs, CSP, cache, logo, tokens and integration). Not visual QA.`);

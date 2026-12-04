@@ -11,7 +11,11 @@ def create(entity,body):
 def ingest(run,records,expected=200,**extra):
     return t.expect(t.request('POST',f'/api/tracking/run/{run}/records',dict(records=records,deviceId=device,**extra)),expected,'ingest '+str(expected))
 def get(run):
-    return t.expect(t.request('GET','/api/tracking/run/'+run),200,'tracking snapshot')
+    result=t.expect(t.request('GET','/api/tracking/run/'+run),200,'tracking snapshot')
+    # Response clock is deliberately volatile; immutable operational state is not.
+    if 'timing' in result:
+        datetime.datetime.fromisoformat(result['timing'].pop('serverNow'))
+    return result
 try:
     t.start()
     t.expect(t.request('GET','/api/tracking/bootstrap'),401,'authenticated tracking')
