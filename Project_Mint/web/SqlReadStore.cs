@@ -1,7 +1,6 @@
 using System.Data;
 using System.Globalization;
 using System.Text.Json.Nodes;
-using System.Xml.Linq;
 using Microsoft.Data.SqlClient;
 
 interface IReadStore
@@ -30,26 +29,10 @@ sealed partial class SqlReadStore : IReadStore
         databaseSettingsFile=SettingsFile(contentRoot);
         var saved=string.IsNullOrWhiteSpace(supplied)?ReadDatabaseSettings(databaseSettingsFile):null;
         if(saved!=null)supplied=saved;
-        var legacy=Environment.GetEnvironmentVariable("MINT_SQL_USE_LEGACY_CONFIG")=="true";
-        ConfigurationSource=saved!=null?"web-settings":!string.IsNullOrWhiteSpace(supplied)?"environment":legacy?"legacy-config":"none";
-        if(string.IsNullOrWhiteSpace(supplied) && legacy)
-        {
-            var file=Environment.GetEnvironmentVariable("MINT_SQL_LEGACY_CONFIG") ?? Path.GetFullPath(Path.Combine(contentRoot,"..","app.config"));
-            var document=XDocument.Load(file);
-            supplied=document.Descendants("connectionStrings").Elements("add").FirstOrDefault(x=>(string?)x.Attribute("name")=="Project_Mint.Properties.Settings.MINTConnectionString")?.Attribute("connectionString")?.Value;
-            if(string.IsNullOrWhiteSpace(supplied))throw new InvalidOperationException("Configuração SQL legada não encontrada.");
-        }
+        ConfigurationSource=saved!=null?"web-settings":!string.IsNullOrWhiteSpace(supplied)?"environment":"none";
         if(string.IsNullOrWhiteSpace(supplied))return;
         var b=new SqlConnectionStringBuilder(supplied){ConnectTimeout=5,ApplicationName="SLI Web",ApplicationIntent=ApplicationIntent.ReadWrite,PersistSecurityInfo=false};
-        // Compatibilidade com o desktop LOCAL: IPC explícito, sem tráfego TCP ou alteração no SQL Server.
-        // Configurações fornecidas por variável de ambiente mantêm a política TLS do driver/usuário.
-        if(ConfigurationSource=="legacy-config" && OperatingSystem.IsWindows()
-            && (b.DataSource.Equals(Environment.MachineName,StringComparison.OrdinalIgnoreCase)
-                || b.DataSource.StartsWith(Environment.MachineName+"\\",StringComparison.OrdinalIgnoreCase)))
-        {
-            b.DataSource="lpc:"+b.DataSource;
-            if(!b.ContainsKey("Encrypt"))b.Encrypt=SqlConnectionEncryptOption.Optional;
-        }
+        // Transport and TLS policy are explicitly supplied by the protected configuration or environment.
         connectionString=b.ConnectionString;
     }
     SqlConnection Connection()=>Configured?new SqlConnection(connectionString):throw new ApiError(503,"Conexão SQL não configurada. Use o iniciador com -Banco.");

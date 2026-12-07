@@ -5,7 +5,7 @@ window.mintLinking=(()=>{
   async function open(host,current){
     clear();const gen=generation,source=state.source,alive=()=>gen===generation&&current()&&state.source===source;
     const rights=['PlanConsult','MachConsult','CompConsult','NippleConsult','ModLoadData'];
-    if(state.session?.mode==='legado'&&!rights.every(r=>state.session.permissions?.includes(r))){host.append(node('p','Seu perfil não permite configurar a vinculação e coleta dos módulos.','config-message config-error'));return;}
+    if(state.session?.mode==='sqlserver'&&!rights.every(r=>state.session.permissions?.includes(r))){host.append(node('p','Seu perfil não permite configurar a vinculação e coleta dos módulos.','config-message config-error'));return;}
     const actor=state.session?.login||state.session?.username||'local';
     const root=node('div',undefined,'linking-settings'),status=node('p',undefined,'config-message');status.setAttribute('role','status');host.append(root);
     function card(title,description){const c=node('section',undefined,'linking-card');c.append(node('h3',title),node('p',description));root.append(c);return c;}

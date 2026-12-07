@@ -71,7 +71,7 @@ static class ModuleApi
         api.MapPost("/module/read",async Task<IResult>(HttpContext c)=>{
             var body=await read(c);var action=Text(body,"action");
             var mapped=action switch{"probe"=>"probe","serial"=>"serial","tag"=>"readTag","download"=>"registers","routes"=>"route",_=>throw new ApiError(400,"Consulta de módulo inválida.")};
-            LegacyPermissions.DemandModuleRead(c.User,action);
+            AccessPolicy.DemandModuleRead(c.User,action);
             return Results.Ok(await operations.Read(mapped));
         });
         api.MapPost("/module/transfer/preview",async Task<IResult>(HttpContext c)=>{
@@ -146,7 +146,7 @@ static class ModuleApi
             return Results.Ok(await sql.ModuleDownloadCommit(Text(body,"token"),Actor(c),comment,body["adjustments"] as JsonArray,licenseGuard));
         });
         api.MapPost("/module/action",async Task<IResult>(HttpContext c)=>{
-            var body=await read(c);var action=Text(body,"action");LegacyPermissions.DemandModuleAction(c.User,action);
+            var body=await read(c);var action=Text(body,"action");AccessPolicy.DemandModuleAction(c.User,action);
             var mapped=action switch{"clear-routes"=>"clearRoutes","clear-plant"=>"clearPlant","clear-users"=>"clearUsers","erase-tag"=>"eraseTag",_=>throw new ApiError(400,"Ação de módulo inválida.")};
             if(!body.ContainsKey("_connectionVersion"))body["_connectionVersion"]=body["connectionVersion"]?.DeepClone();
             return Results.Ok(await operations.Execute(mapped,Text(body,"confirmation"),Actor(c),body));

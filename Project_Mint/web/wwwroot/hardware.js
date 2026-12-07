@@ -9,7 +9,7 @@
   }
   function attachMaintenance(host,conn,options={}){
     conn=conn??window.mintModule.attachConnection(host,null,options);const box=node('fieldset',undefined,'config-fieldset module-maintenance');box.append(node('legend','Firmware OTA e reinício'));
-    const tools=node('div',undefined,'config-actions module-maintenance-actions'),status=node('p',undefined,'module-maintenance-feedback');status.setAttribute('role','status');status.setAttribute('aria-live','polite');const permitted=state.session?.mode!=='legado'||state.session.permissions?.includes('ModBootLoader');let busy=false;
+    const tools=node('div',undefined,'config-actions module-maintenance-actions'),status=node('p',undefined,'module-maintenance-feedback');status.setAttribute('role','status');status.setAttribute('aria-live','polite');const permitted=state.session?.mode!=='sqlserver'||state.session.permissions?.includes('ModBootLoader');let busy=false;
     const firmware=node('input');firmware.type='file';firmware.accept='.ota';firmware.name='firmwareFile';const typed=node('input');typed.type='text';typed.autocomplete='off';typed.name='firmwareConfirmation';
     const hint=node('p','Operações exclusivas Wi-Fi. Para enviar, digite ENVIAR FIRMWARE PARA seguido do IP da conexão salva. A resposta HTTP confirma aceitação, não instalação do firmware.','module-firmware-hint');
     const availability=node('p',undefined,'module-maintenance-availability');

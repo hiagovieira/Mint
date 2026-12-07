@@ -45,7 +45,7 @@ bool SqlSource(HttpContext c)=>c.Request.Headers["X-Mint-Source"].ToString()=="s
 IReadStore Reader(HttpContext c)=>SqlSource(c)?sqlStore:store;
 var password = Environment.GetEnvironmentVariable("MINT_WEB_PASSWORD");
 var sessionWarning=new SessionWarningSettings(builder.Environment.ContentRootPath);
-var legacyAuth = new LegacyAuth(sqlStore,sessionWarning);
+var legacyAuth = new UserSessions(sqlStore,sessionWarning);
 var authEnabled = sqlStore.Configured || password is { Length: >= 12 };
 var passwordHash = SHA256.HashData(Encoding.UTF8.GetBytes(password ?? ""));
 var app = builder.Build();
@@ -150,11 +150,11 @@ app.UseAuthorization();
 app.MapGet("/api/session", async (HttpContext c) => {var phone=await phonePairings.Status(c.Request.Cookies[PhonePairings.CookieName]);return Results.Ok(new
 {
     authenticated = c.User.Identity?.IsAuthenticated == true,
-    loginEnabled = authEnabled, mode = sqlStore.Configured ? "legado" : "demonstracao",
+    loginEnabled = authEnabled, mode = sqlStore.Configured ? "sqlserver" : "demonstracao",
     username = c.User.Identity?.Name, group = c.User.FindFirst("group")?.Value,
     permissions = c.User.FindAll("right").Select(x=>x.Value).ToArray(), notice = Schema.Notice
-    ,menuRights = LegacyPermissions.MenuRights,
-    entityAccess = sqlStore.Configured?Schema.Entities.ToDictionary(e=>e.Name,e=>LegacyPermissions.Access(c.User,e.Name)):null,
+    ,menuRights = AccessPolicy.MenuRights,
+    entityAccess = sqlStore.Configured?Schema.Entities.ToDictionary(e=>e.Name,e=>AccessPolicy.Access(c.User,e.Name)):null,
     phoneLinked=phone!=null,phoneDeviceId=phone?["deviceId"]?.ToString(),phoneBinding=c.User.Identity?.IsAuthenticated==true?phone:null
 });});
 app.MapPost("/api/session/login", async Task<IResult> (HttpContext c) =>
@@ -189,7 +189,7 @@ app.MapPost("/api/session/login", async Task<IResult> (HttpContext c) =>
     string? phoneCookie=null;JsonObject? binding=null;
     try{
         if(mobile){
-            if(sqlStore.Configured)LegacyPermissions.DemandPhoneCollector(principal);
+            if(sqlStore.Configured)AccessPolicy.DemandPhoneCollector(principal);
             binding=await phonePairings.Status(c.Request.Cookies[PhonePairings.CookieName]);
             var code=body["pairingCode"]?.ToString().Trim()??"";
             if(binding==null){
@@ -208,7 +208,7 @@ var api = app.MapGroup("/api").RequireAuthorization();
 api.AddEndpointFilter(async(context,next)=>
 {
     var reportAvailability=HttpMethods.IsGet(context.HttpContext.Request.Method)&&context.HttpContext.Request.Path=="/api/module/reports/dashboard";
-    if(!reportAvailability&&(context.HttpContext.Request.Path.Value??"").StartsWith("/api/module/",StringComparison.Ordinal)&&(!SqlSource(context.HttpContext)||!sqlStore.Configured))return Results.Json(new{error="As operações do módulo exigem a fonte SQL Server do legado."},statusCode:403);
+    if(!reportAvailability&&(context.HttpContext.Request.Path.Value??"").StartsWith("/api/module/",StringComparison.Ordinal)&&(!SqlSource(context.HttpContext)||!sqlStore.Configured))return Results.Json(new{error="As operações do módulo exigem a fonte SQL Server do SLI."},statusCode:403);
     if((context.HttpContext.Request.Path.Value??"").StartsWith("/api/module/",StringComparison.Ordinal)&&!HttpMethods.IsGet(context.HttpContext.Request.Method)&&!sqlStore.TreeWritesEnabled)return Results.Json(new{error="As operações do módulo estão desabilitadas no servidor."},statusCode:403);
     if(context.HttpContext.Request.Path.StartsWithSegments("/api/configuration")&&!HttpMethods.IsGet(context.HttpContext.Request.Method)&&(!SqlSource(context.HttpContext)||!sqlStore.TreeWritesEnabled))return Results.Json(new{error="Esta operação exige a fonte SQL e edição habilitada no servidor."},statusCode:403);
     if(SqlSource(context.HttpContext) && !HttpMethods.IsGet(context.HttpContext.Request.Method)
@@ -220,7 +220,7 @@ api.AddEndpointFilter(async(context,next)=>
         return Results.Json(new{error="Esta operação SQL está em somente leitura. Utilize as ações da árvore para alterar a planta."},statusCode:403);
     if(SqlSource(context.HttpContext) && context.HttpContext.Request.Path=="/api/files/backup")
         return Results.Json(new{error="Backup SQL não implementado. Este download é exclusivo do armazenamento local."},statusCode:409);
-    if(sqlStore.Configured) LegacyPermissions.Demand(context.HttpContext);
+    if(sqlStore.Configured) AccessPolicy.Demand(context.HttpContext);
     return await next(context);
 });
 ModuleApi.Map(api,sqlStore,moduleOperations,ReadObject,moduleGateway,DemandModuleWifi,moduleLicensing.Demand);
@@ -254,7 +254,7 @@ api.MapPost("/tracking/run/{id}/records",async Task<IResult>(string id,HttpConte
     var size=c.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>();if(size is{IsReadOnly:false})size.MaxRequestBodySize=16777216;
     var body=await ReadObject(c);return Results.Ok(await routeTracking.Ingest(TrackingSource(c),id,c.User.Identity?.Name??"local",body,await PhoneProof(c,id,body),SqlSource(c)?await sqlStore.TrackingLubricators():null));
 });
-api.MapPost("/tracking/read",async Task<IResult>(HttpContext c)=>{if(!SqlSource(c)||!sqlStore.Configured)throw new ApiError(409,"O coletor do servidor exige a fonte SQL do legado.");LegacyPermissions.DemandModuleRead(c.User,"download");return Results.Ok(await moduleOperations.Read("registers"));});
+api.MapPost("/tracking/read",async Task<IResult>(HttpContext c)=>{if(!SqlSource(c)||!sqlStore.Configured)throw new ApiError(409,"O coletor do servidor exige a fonte SQL do SLI.");AccessPolicy.DemandModuleRead(c.User,"download");return Results.Ok(await moduleOperations.Read("registers"));});
 api.MapGet("/tracking/collector",IResult(HttpContext c)=>{
     var ip=ModuleGateway.ValidateIp(c.Request.Query["ip"].ToString());
     c.Response.Headers["Content-Security-Policy"]="default-src 'none'; script-src 'self'; style-src 'self'; connect-src http://"+ip+"; frame-ancestors 'self'; base-uri 'none'; form-action 'none'";
@@ -266,9 +266,9 @@ api.MapGet("/database/status",async()=>
     catch(Microsoft.Data.SqlClient.SqlException e)
     {app.Logger.LogWarning("Teste SQL recusado/indisponível. Código {Number}.",e.Number);return Results.Ok(new{configured=sqlStore.Configured,connected=false,readOnly=true,error="SQL Server indisponível. Confira a configuração no servidor web.",sqlCode=e.Number});}
 });
-void DemandDatabaseSettings(HttpContext c)=>LegacyPermissions.DemandDatabaseConnection(c.User);
-api.MapGet("/licensing",(HttpContext c)=>{LegacyPermissions.DemandDatabaseConnection(c.User);return Results.Ok(moduleLicensing.Status());});
-api.MapPost("/licensing/import",async Task<IResult>(HttpContext c)=>{LegacyPermissions.DemandDatabaseConnection(c.User);var b=await ReadObject(c);return Results.Ok(moduleLicensing.Import(b["license"]?.ToJsonString()??""));});
+void DemandDatabaseSettings(HttpContext c)=>AccessPolicy.DemandDatabaseConnection(c.User);
+api.MapGet("/licensing",(HttpContext c)=>{AccessPolicy.DemandDatabaseConnection(c.User);return Results.Ok(moduleLicensing.Status());});
+api.MapPost("/licensing/import",async Task<IResult>(HttpContext c)=>{AccessPolicy.DemandDatabaseConnection(c.User);var b=await ReadObject(c);return Results.Ok(moduleLicensing.Import(b["license"]?.ToJsonString()??""));});
 api.MapGet("/database/connection",(HttpContext c)=>{DemandDatabaseSettings(c);return Results.Ok(sqlStore.DatabaseSettings());});
 api.MapPost("/database/connection/test",async Task<IResult>(HttpContext c)=>{DemandDatabaseSettings(c);return Results.Ok(await sqlStore.TestDatabaseSettings(await ReadObject(c)));});
 api.MapPost("/database/connection",async Task<IResult>(HttpContext c)=>{DemandDatabaseSettings(c);return Results.Ok(await sqlStore.SaveDatabaseSettings(await ReadObject(c)));});
@@ -278,7 +278,7 @@ api.MapPost("/session/logout", async Task<IResult> (HttpContext c) =>
     await c.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
     return Results.Ok(new { authenticated = false });
 });
-api.MapGet("/catalog", (HttpContext c) => Results.Ok(new { mode = SqlSource(c)?"sqlserver":"demonstracao",readOnly=SqlSource(c),notice = SqlSource(c)?"Dados reais do SQL Server, em modo somente leitura.":Schema.Notice, entities = Schema.Entities.Where(e=>!sqlStore.Configured || LegacyPermissions.CanRead(c.User,e.Name)) }));
+api.MapGet("/catalog", (HttpContext c) => Results.Ok(new { mode = SqlSource(c)?"sqlserver":"demonstracao",readOnly=SqlSource(c),notice = SqlSource(c)?"Dados reais do SQL Server, em modo somente leitura.":Schema.Notice, entities = Schema.Entities.Where(e=>!sqlStore.Configured || AccessPolicy.CanRead(c.User,e.Name)) }));
 api.MapPost("/session/activity",()=>Results.Ok(new{active=true}));
 api.MapGet("/runtime",async Task<IResult> (HttpContext c)=>{
     if(!sqlStore.Configured)return Results.Ok(new{idleSeconds=0,warningSeconds=sessionWarning.Seconds,locale=locales.Dictionary("Português"),logEnabled=false});
@@ -307,30 +307,30 @@ api.MapPost("/configuration/hardware/firmware",async Task<IResult> (HttpContext 
 });
 api.MapGet("/configuration",async Task<IResult> (HttpContext c)=>
 {
-    if(!SqlSource(c))throw new ApiError(409,"As configurações do legado precisam da conexão com o banco SQL Server.");
+    if(!SqlSource(c))throw new ApiError(409,"As configurações do SLI precisam da conexão com o banco SQL Server.");
     return Results.Ok(await sqlStore.ConfigurationSnapshot());
 });
 api.MapGet("/configuration/image/{id:int}",async Task<IResult> (int id,HttpContext c)=>
 {
-    if(!sqlStore.Configured)throw new ApiError(409,"Imagem disponível apenas no banco do legado.");
+    if(!sqlStore.Configured)throw new ApiError(409,"Imagem disponível apenas no banco do SLI.");
     var image=await sqlStore.ConfigurationImage(id);return Results.File(image.Bytes,image.Mime);
 });
 api.MapPost("/configuration/action",async Task<IResult> (HttpContext c)=>
 {
-    if(!SqlSource(c)||!sqlStore.Configured)throw new ApiError(409,"Selecione o banco SQL Server para configurar o legado.");
+    if(!SqlSource(c)||!sqlStore.Configured)throw new ApiError(409,"Selecione o banco SQL Server para configurar o SLI.");
     var body=await c.Request.ReadFromJsonAsync<JsonObject>()??throw new ApiError(400,"Informe a operação.");
     return Results.Ok(await sqlStore.ConfigurationAction(body,c.Request.Headers.IfMatch,c.User,c.Request.Query["preview"]=="true",moduleLicensing.DemandRegistration));
 });
 api.MapGet("/plant-tree",async Task<IResult> (HttpContext c)=>
 {
-    if(!SqlSource(c))return Results.Ok(await store.PlantSnapshot(name=>!sqlStore.Configured||LegacyPermissions.CanRead(c.User,name)));
-    if(sqlStore.TreeWritesEnabled)return Results.Ok(await sqlStore.WritableTreeSnapshot(name=>LegacyPermissions.CanRead(c.User,name)));
+    if(!SqlSource(c))return Results.Ok(await store.PlantSnapshot(name=>!sqlStore.Configured||AccessPolicy.CanRead(c.User,name)));
+    if(sqlStore.TreeWritesEnabled)return Results.Ok(await sqlStore.WritableTreeSnapshot(name=>AccessPolicy.CanRead(c.User,name)));
     var names=new[]{"MACHINERY","COMPONENTS","TRANSPONDERS"};
     var tables=new Dictionary<string,JsonArray>();var restricted=new List<string>();
     foreach(var name in names)
     {
         var rows=new JsonArray();tables[name]=rows;
-        if(sqlStore.Configured && !LegacyPermissions.CanRead(c.User,name)){restricted.Add(name);continue;}
+        if(sqlStore.Configured && !AccessPolicy.CanRead(c.User,name)){restricted.Add(name);continue;}
         for(var skip=0;;)
         {
             var page=JsonSerializer.SerializeToNode(await Reader(c).List(name,skip,1000))!.AsObject();
@@ -346,7 +346,7 @@ api.MapGet("/plant-tree",async Task<IResult> (HttpContext c)=>
         var metadata=await sqlStore.PlantMetadata(restricted.Count==0);
         company=metadata.Company;blocks=metadata.Blocks;
     }
-    var groups=(!sqlStore.Configured||LegacyPermissions.CanRead(c.User,"GROUP_TRANSPONDERS"))?(await Reader(c).Snapshot())["GROUP_TRANSPONDERS"].Select(r=>r.DeepClone()).ToArray():[];
+    var groups=(!sqlStore.Configured||AccessPolicy.CanRead(c.User,"GROUP_TRANSPONDERS"))?(await Reader(c).Snapshot())["GROUP_TRANSPONDERS"].Select(r=>r.DeepClone()).ToArray():[];
     return Results.Ok(new{company,source=SqlSource(c)?"sqlserver":"local",tables,blocks,restricted,groups});
 });
 api.MapGet("/plant-tree/lookups",async Task<IResult> (HttpContext c)=>
@@ -367,7 +367,7 @@ api.MapPost("/plant-tree/action",async Task<IResult> (HttpContext c)=>
     foreach(var key in new[]{"id","parentId"})
         if(body[key] is not null && (body[key] is not JsonValue v || !v.TryGetValue<int>(out var n)||n<0))throw new ApiError(400,"Identificador inválido: "+key);
     if(body["cascade"] is not null && (body["cascade"] is not JsonValue cascade||!cascade.TryGetValue<bool>(out _)))throw new ApiError(400,"Confirmação inválida.");
-    if(sqlStore.Configured)LegacyPermissions.DemandPlant(c.User,body);
+    if(sqlStore.Configured)AccessPolicy.DemandPlant(c.User,body);
     if(SqlSource(c))return Results.Ok(await sqlStore.WritePlant(body,c.Request.Headers.IfMatch.ToString(),c.User.Identity?.Name??"",c.Request.Query["preview"]=="true"));
     return Results.Ok(await store.PlantAction(body,c.Request.Headers.IfMatch.ToString()));
 });
@@ -375,7 +375,7 @@ api.MapGet("/summary", async Task<IResult> (HttpContext c) =>
 {
     var counts=JsonSerializer.SerializeToNode(await Reader(c).Counts())!.AsObject();
     if(sqlStore.Configured)foreach(var key in counts.Select(x=>x.Key).ToArray())
-        if(!LegacyPermissions.CanRead(c.User,key))counts.Remove(key);
+        if(!AccessPolicy.CanRead(c.User,key))counts.Remove(key);
     return Results.Ok(new { mode = SqlSource(c)?"sqlserver":"demonstracao",notice = SqlSource(c)?"SQL Server: somente leitura.":Schema.Notice, counts });
 });
 api.MapGet("/workflows/calendar", async (string month,HttpContext c) => Results.Ok(WebReports.Calendar(await Reader(c).Snapshot(),month)));

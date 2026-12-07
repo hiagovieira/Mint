@@ -14,7 +14,7 @@ function New-SliDatabase {
     $manifest=Get-Content -LiteralPath (Join-Path $SchemaDirectory 'schema-manifest.json') -Raw|ConvertFrom-Json
     $script=Join-Path $SchemaDirectory '001-baseline.sql'
     if((Get-FileHash -LiteralPath $script -Algorithm SHA256).Hash -ne $manifest.sha256){throw 'Checksum do esquema invalido.'}
-    $b=New-Object System.Data.SqlClient.SqlConnectionStringBuilder($ConnectionString);$b.InitialCatalog='master'
+    $b=New-Object System.Data.SqlClient.SqlConnectionStringBuilder($ConnectionString);$b['Initial Catalog']='master'
     $cn=New-Object System.Data.SqlClient.SqlConnection($b.ConnectionString);$cn.Open()
     try{
         $existing=Invoke-SliSql $cn 'SELECT DB_ID(@name)' @{'@name'=$Database}

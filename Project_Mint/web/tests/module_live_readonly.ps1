@@ -1,4 +1,4 @@
-param([string]$Base='http://127.0.0.1:5080')
+﻿param([string]$Base='http://127.0.0.1:5080')
 $ErrorActionPreference='Stop'
 $workspace=Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $session=New-Object Microsoft.PowerShell.Commands.WebRequestSession
@@ -17,8 +17,9 @@ function Call($method,$path,$body=$null){
 function Record($operation,$r){$safe=[ordered]@{operation=$operation;http=$r.code};if($r.data.error){$safe.error=$r.data.error};if($r.data.serial){$safe.serial=$r.data.serial};if($r.data.target){$safe.target=$r.data.target};if($null -ne $r.data.total){$safe.records=$r.data.total};$evidence.Add($safe);Write-Output ($safe|ConvertTo-Json -Compress)}
 $cn=$null
 try{
-    [xml]$cfg=Get-Content (Join-Path $workspace 'app.config');$entry=@($cfg.configuration.connectionStrings.add)|Where-Object {$_.name -eq 'Project_Mint.Properties.Settings.MINTConnectionString'}
-    $builder=[System.Data.SqlClient.SqlConnectionStringBuilder]::new($entry.connectionString);$builder['Connect Timeout']=5
+    . (Join-Path $PSScriptRoot 'Read-TestSqlConfiguration.ps1')
+    $connection=Read-TestSqlConfiguration $workspace
+    $builder=[System.Data.SqlClient.SqlConnectionStringBuilder]::new($connection);$builder['Connect Timeout']=5
     $cn=[System.Data.SqlClient.SqlConnection]::new($builder.ConnectionString);$cn.Open();$cmd=$cn.CreateCommand()
     $cmd.CommandText="SELECT TOP(1) u.Login,u.Password FROM dbo.USERS u JOIN dbo.USER_RIGHT r ON r.GroupesID=u.GroupesID WHERE RTRIM(u.Status)='ACTIVATED' AND r.ConfigSite=1 AND r.ModLoadData=1 AND (SELECT COUNT(*) FROM dbo.USERS v WHERE v.Login=u.Login)=1"
     $reader=$cmd.ExecuteReader();if(-not $reader.Read()){throw 'Nenhuma conta ativa autorizada disponivel para validar o modulo.'}

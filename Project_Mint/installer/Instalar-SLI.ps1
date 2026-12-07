@@ -27,7 +27,7 @@ foreach($entry in $package){
 $port=Get-NetTCPConnection -LocalPort 5080 -State Listen -ErrorAction SilentlyContinue
 if($port){throw 'Porta 5080 ocupada. Nenhum servico foi interrompido.'}
 $b=New-Object System.Data.SqlClient.SqlConnectionStringBuilder
-$b.DataSource=$Servidor;$b.InitialCatalog=$Banco;$b.ConnectTimeout=15;$b.ApplicationName='VIJA SLI';$b.PersistSecurityInfo=$false
+$b['Data Source']=$Servidor;$b['Initial Catalog']=$Banco;$b['Connect Timeout']=15;$b['Application Name']='VIJA SLI';$b['Persist Security Info']=$false
 if($Modo -eq 'Local'){
     if($Servidor -cne ('lpc:'+$env:COMPUTERNAME+'\SLI')){throw 'Modo Local cria apenas a instancia dedicada SLI desta maquina.'}
     if(-not $Empresa){$Empresa=Read-Host 'Nome da planta do novo cliente'}
@@ -37,13 +37,13 @@ if($Modo -eq 'Local'){
     if($password -cne [Net.NetworkCredential]::new('',$repeat).Password -or $password.Length -lt 12 -or $password.Length -gt 200){throw 'Senhas diferentes ou fora do limite de 12 a 200 caracteres.'}
     # All DB text columns use the existing legacy varchar schema. Do not silently corrupt a password.
     if($password.ToCharArray()|Where-Object {[int]$_ -lt 33 -or [int]$_ -gt 126}){throw 'Nesta versao legada use caracteres ASCII visiveis na senha inicial.'}
-    $b.IntegratedSecurity=$true;$b.Encrypt=$false
+    $b['Integrated Security']=$true;$b['Encrypt']=$false
 }else{
     if($Servidor.StartsWith('lpc:',[StringComparison]::OrdinalIgnoreCase)){throw 'Modo Online exige servidor remoto com TLS.'}
-    $b.IntegratedSecurity=$false;$b.Encrypt=$true;$b.TrustServerCertificate=$false
-    $b.UserID=Read-Host 'Usuario SQL da aplicacao, previamente provisionado no servidor remoto'
+    $b['Integrated Security']=$false;$b['Encrypt']=$true;$b['TrustServerCertificate']=$false
+    $b['User ID']=Read-Host 'Usuario SQL da aplicacao, previamente provisionado no servidor remoto'
     $secret=Read-Host 'Senha SQL (nao sera exibida nem gravada em texto)' -AsSecureString
-    $b.Password=[Net.NetworkCredential]::new('',$secret).Password
+    $b['Password']=[Net.NetworkCredential]::new('',$secret).Password
     Test-SliDatabase $b.ConnectionString (Join-Path $PSScriptRoot 'database')
 }
 if((Read-Host 'Digite SIM para executar a instalacao descrita acima') -cne 'SIM'){Write-Host 'Instalacao cancelada sem alteracoes.';return}
@@ -99,7 +99,7 @@ if($Modo -eq 'Local'){
 }
 Start-Service VijaSLI
 $ready=$false
-for($i=0;$i -lt 40;$i++){Start-Sleep -Milliseconds 500;try{$r=Invoke-WebRequest -UseBasicParsing 'http://127.0.0.1:5080/api/session' -TimeoutSec 2;if($r.StatusCode -eq 200){$session=$r.Content|ConvertFrom-Json;if($session.mode -eq 'legado'){$ready=$true;break}}}catch{}}
+for($i=0;$i -lt 40;$i++){Start-Sleep -Milliseconds 500;try{$r=Invoke-WebRequest -UseBasicParsing 'http://127.0.0.1:5080/api/session' -TimeoutSec 2;if($r.StatusCode -eq 200){$session=$r.Content|ConvertFrom-Json;if($session.mode -eq 'sqlserver'){$ready=$true;break}}}catch{}}
 if(-not $ready){throw 'Servico nao confirmou inicializacao. Verifique o Visualizador de Eventos; nao reinstale apagando os dados.'}
 $shell=New-Object -ComObject WScript.Shell;$shortcut=$shell.CreateShortcut((Join-Path ([Environment]::GetFolderPath('CommonDesktopDirectory')) 'SLI.lnk'));$shortcut.TargetPath='http://127.0.0.1:5080';$shortcut.Save()
 Write-Host 'Instalacao concluida. Abra http://127.0.0.1:5080. Modo local: entre como ADMIN com a senha definida.'

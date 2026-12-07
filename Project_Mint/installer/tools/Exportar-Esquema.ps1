@@ -1,4 +1,4 @@
-﻿param([Parameter(Mandatory=$true)][string]$LegacyConfigPath,[string]$OutputDirectory)
+﻿param([Parameter(Mandatory=$true)][string]$ConfiguracaoProtegida,[string]$OutputDirectory)
 $ErrorActionPreference='Stop'
 if(-not $OutputDirectory){$OutputDirectory=Join-Path $PSScriptRoot '..\database'}
 # Developer tool: metadata only. Never exports table contents or credentials.
@@ -6,8 +6,8 @@ $sdk='C:\Program Files\Microsoft SQL Server\110\SDK\Assemblies'
 foreach($name in @('Microsoft.SqlServer.ConnectionInfo','Microsoft.SqlServer.Management.Sdk.Sfc','Microsoft.SqlServer.Smo','Microsoft.SqlServer.SqlEnum','Microsoft.SqlServer.SmoExtended')){
     [void][Reflection.Assembly]::LoadFrom((Join-Path $sdk ($name+'.dll')))
 }
-[xml]$xml=Get-Content -LiteralPath $LegacyConfigPath
-$raw=($xml.configuration.connectionStrings.add|Where-Object name -eq 'Project_Mint.Properties.Settings.MINTConnectionString').connectionString
+Add-Type -AssemblyName System.Security
+$raw=[Text.Encoding]::UTF8.GetString([Security.Cryptography.ProtectedData]::Unprotect([IO.File]::ReadAllBytes($ConfiguracaoProtegida),$null,[Security.Cryptography.DataProtectionScope]::CurrentUser))
 $cn=New-Object System.Data.SqlClient.SqlConnection($raw)
 $server=New-Object Microsoft.SqlServer.Management.Smo.Server (New-Object Microsoft.SqlServer.Management.Common.ServerConnection($cn))
 try{

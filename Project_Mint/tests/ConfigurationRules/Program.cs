@@ -35,7 +35,7 @@ try{ConfigurationSchema.ConvertQuantity(9999999999999999m,2m,"gr");throw new Exc
 foreach(var path in new[]{"/api/configuration","/api/configuration/action","/api/configuration/image/1"})
 {
     var c=new DefaultHttpContext();c.Request.Path=path;c.Request.Method="GET";
-    try{LegacyPermissions.Demand(c);throw new Exception("ConfigSite ausente aceito");}catch(ApiError e){Check(e.Status==403,"ConfigSite exigido: "+path);}
-    c.User=new ClaimsPrincipal(new ClaimsIdentity(new[]{new Claim("right","ConfigSite")},"test"));LegacyPermissions.Demand(c);count++;
+    try{AccessPolicy.Demand(c);throw new Exception("ConfigSite ausente aceito");}catch(ApiError e){Check(e.Status==403,"ConfigSite exigido: "+path);}
+    c.User=new ClaimsPrincipal(new ClaimsIdentity(new[]{new Claim("right","ConfigSite")},"test"));AccessPolicy.Demand(c);count++;
 }
 Console.WriteLine($"PASSOU: {count} verificações das configurações, tipos, limites e permissões.");

@@ -3,7 +3,7 @@
   const rights=['ConfigSite','ModLoadData','ModTranfert','ModSynch','ModDelTag','ModBootLoader'];
   let active=false,generation=0,timer=null,notice=null,noticeTimer=null,current=null;
   const listeners=new Set();
-  const allowed=()=>typeof state!=='undefined'&&state.session&&(state.session.mode!=='legado'||rights.some(r=>state.session.permissions?.includes(r)));
+  const allowed=()=>typeof state!=='undefined'&&state.session&&(state.session.mode!=='sqlserver'||rights.some(r=>state.session.permissions?.includes(r)));
   function clearNotice(){if(noticeTimer)clearTimeout(noticeTimer);noticeTimer=null;notice?.remove();notice=null;}
   function notify(text,connected){
     clearNotice();notice=node('div',undefined,'module-device-notice');notice.dataset.state=connected?'connected':'disconnected';notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');

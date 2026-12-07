@@ -6,7 +6,7 @@ using System.Xml.Linq;
 if(!args.Contains("--isolated")){Console.WriteLine("Use --isolated: teste cria e remove somente schema aleatório, nunca cadastros dbo.");return;}
 var root=Directory.GetCurrentDirectory();var schema="SLI_ModuleTest_"+Guid.NewGuid().ToString("N");var scratch=Path.Combine(Path.GetTempPath(),schema);Directory.CreateDirectory(scratch);
 Environment.SetEnvironmentVariable("MINT_SQL_USE_LEGACY_CONFIG","true");Environment.SetEnvironmentVariable("MINT_SQL_TREE_WRITES","true");Environment.SetEnvironmentVariable("MINT_SQL_CHANGE_DIR",scratch);
-var xml=XDocument.Load(Path.Combine(root,"app.config"));var raw=xml.Descendants("connectionStrings").Elements("add").Single(x=>(string?)x.Attribute("name")=="Project_Mint.Properties.Settings.MINTConnectionString").Attribute("connectionString")!.Value;
+var raw=SqlTestConnection.Read(root);
 var b=new SqlConnectionStringBuilder(raw){Encrypt=SqlConnectionEncryptOption.Optional,ConnectTimeout=5,ApplicationName="SLI isolated module tests"};if(b.DataSource.StartsWith(Environment.MachineName,StringComparison.OrdinalIgnoreCase))b.DataSource="lpc:"+b.DataSource;
 await using var cn=new SqlConnection(b.ConnectionString);await cn.OpenAsync();
 string[] tables=["MACHINERY","COMPONENTS","LUBRICANTS","TRANSPONDERS","LUBRICATOR","MODULE","HISTORY","HISTORY_REPORT","HISTORY_REPORT_COMMENT","HISTORY_SEND_DATA","SCHEDULES","GROUP_TRANSPONDERS","ERROR_MSG"];

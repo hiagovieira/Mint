@@ -8,7 +8,7 @@ if(!args.Contains("--isolated")){Console.WriteLine("Use --isolated para criar/ex
 var root=Directory.GetCurrentDirectory();var web=Path.Combine(root,"web");var schema="SLI_ConfigTest_"+Guid.NewGuid().ToString("N");
 var scratch=Path.Combine(Path.GetTempPath(),schema);Directory.CreateDirectory(scratch);
 Environment.SetEnvironmentVariable("MINT_SQL_USE_LEGACY_CONFIG","true");Environment.SetEnvironmentVariable("MINT_SQL_TREE_WRITES","true");Environment.SetEnvironmentVariable("MINT_SQL_CHANGE_DIR",Path.Combine(scratch,"changes"));
-var xml=XDocument.Load(Path.Combine(root,"app.config"));var raw=xml.Descendants("connectionStrings").Elements("add").Single(e=>(string?)e.Attribute("name")=="Project_Mint.Properties.Settings.MINTConnectionString").Attribute("connectionString")!.Value;
+var raw=SqlTestConnection.Read(root);
 var builder=new SqlConnectionStringBuilder(raw){Encrypt=SqlConnectionEncryptOption.Optional,ApplicationName="SLI isolated configuration tests",ConnectTimeout=5};
 if(builder.DataSource.StartsWith(Environment.MachineName,StringComparison.OrdinalIgnoreCase))builder.DataSource="lpc:"+builder.DataSource;
 await using var cn=new SqlConnection(builder.ConnectionString);await cn.OpenAsync();

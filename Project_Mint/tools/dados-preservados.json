@@ -1,0 +1,22 @@
+[
+    {
+        "sha256":  "BFFEE6D766E13F634F392F3DF09AAC264972942A351FA73E34606719262D744F",
+        "path":  "web\\App_Data\\RouteTracking\\system.json"
+    },
+    {
+        "sha256":  "18CD0F20B3631F2249F426654389C2A006C09DD98E2378B965940B1A56B69E7F",
+        "path":  "web\\App_Data\\database-connection.protected"
+    },
+    {
+        "sha256":  "D611B0B8D804258736DC3221A6AA55AF2C967C0D3EC5442D5A301F32644E9361",
+        "path":  "web\\App_Data\\vija-public-key.pem"
+    },
+    {
+        "sha256":  "A35B8ED8BB444C942AB56CEEB48567088CD6A7DA88643C5210FB8EEF416A8721",
+        "path":  "vija-admin\\App_Data\\issuer-key.protected"
+    },
+    {
+        "sha256":  "421C88B07B58E440E34601752FA550B86B8D68E7240C054254869600A699FEC3",
+        "path":  "vija-admin\\App_Data\\registry.json"
+    }
+]

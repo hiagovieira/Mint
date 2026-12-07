@@ -12,7 +12,8 @@ for(const [,url]of html.matchAll(/(?:src|href)="(\/[^"#]+)"/g)){const filename=u
 check(!/\son\w+\s*=/.test(html),'No CSP-blocked inline event handlers');
 check(!/<script[^>]*>\s*[^<\s]/.test(html),'No inline scripts');
 check(html.includes('viewBox="310 340 405 205"'),'Official legacy logo viewport');
-check(fs.readFileSync(path.join(root,'assets/sli-legacy.png')).equals(fs.readFileSync(path.join(root,'../../Resources/BackGround.png'))),'Official source asset unmodified');
+const crypto=require('node:crypto'),branding=JSON.parse(fs.readFileSync(path.join(root,'../../tests/fixtures/branding.json'),'utf8'));
+check(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'assets/sli-logo.png'))).digest('hex')===branding.sliLogoSha256,'Approved product logo preserved independently');
 for(const color of ['#0D2C48','#164B75','#087BC1','#00B894','#00B8AD','#F4F7FA','#10243A'])check(css.includes(color),'Central palette '+color);
 check(css.includes('@media print'),'Print isolation');
 check(!/(?:min-)?height:\s*var\(--menu-height\)/.test(css),'Menu measurement has no height feedback loop');

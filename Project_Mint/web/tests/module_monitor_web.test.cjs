@@ -4,7 +4,7 @@ class Element{
  append(...items){this.children.push(...items);}setAttribute(key,value){this[key]=value;}addEventListener(key,fn){this.events[key]=fn;}remove(){this.removed=true;}
 }
 const body=new Element('body'),timers=new Map(),requests=[];let id=0,response={state:'disconnected',port:'COM6',connectionVersion:'v1'},failure=false,pending;
-const state={session:{mode:'legado',permissions:['ModLoadData']}};
+const state={session:{mode:'sqlserver',permissions:['ModLoadData']}};
 const context=vm.createContext({state,window:{},document:{body},node:(...args)=>new Element(...args),
  setTimeout:(fn,ms)=>{timers.set(++id,{fn,ms});return id;},clearTimeout:key=>timers.delete(key),
  api:async path=>{requests.push(path);if(pending)return new Promise(resolve=>pending=resolve);if(failure)throw Error('HTTP failed');return {...response};}

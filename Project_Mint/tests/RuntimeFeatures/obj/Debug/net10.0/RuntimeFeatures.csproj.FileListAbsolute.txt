@@ -64,3 +64,5 @@ C:\Users\Theo\Pictures\Mint\Project_Mint\tests\RuntimeFeatures\obj\Debug\net10.0
 C:\Users\Theo\Pictures\Mint\Project_Mint\tests\RuntimeFeatures\obj\Debug\net10.0\RuntimeFeatures.genruntimeconfig.cache
 C:\Users\Theo\Pictures\Mint\Project_Mint\tests\RuntimeFeatures\obj\Debug\net10.0\ref\RuntimeFeatures.dll
 C:\Users\Theo\Pictures\Mint\Project_Mint\tests\RuntimeFeatures\bin\Debug\net10.0\System.IO.Ports.dll
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\RuntimeFeatures\bin\Debug\net10.0\Microsoft.Extensions.Hosting.WindowsServices.dll
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\RuntimeFeatures\bin\Debug\net10.0\System.ServiceProcess.ServiceController.dll

@@ -7,7 +7,7 @@ class Element{
  append(...children){this.children.push(...children);}prepend(...children){this.children.unshift(...children);}replaceChildren(...children){this.children=children;}setAttribute(n,v){this[n]=v;}addEventListener(n,f){(this.events[n]||=[]).push(f);}
  querySelectorAll(selector){return flatten(this.children).filter(n=>selector.split(',').includes(n.tag));}
 }
-const elements=new Map(),requests=[],state={request:1,source:'sqlserver',session:{mode:'legado',permissions:['ModTranfert','ModLoadData','ModDelTag','ConfigSite']}};
+const elements=new Map(),requests=[],state={request:1,source:'sqlserver',session:{mode:'sqlserver',permissions:['ModTranfert','ModLoadData','ModDelTag','ConfigSite']}};
 const settings={transport:'Wi-Fi',ip:'192.168.25.33',port:'COM4',ports:['COM4'],baudRate:115200,connectionVersion:'conn1',confirmations:{transfer:'ENVIAR CARGA',eraseTag:'APAGAR TAG',clearRoutes:'LIMPAR ROTAS',clearPlant:'LIMPAR PLANTA',clearUsers:'LIMPAR USUARIOS'}};
 let multiPoints=false,acceptTransfer=true;
 let prompt=null,pending=null,probeFailure=false,promptCalls=0,emptyDownload=false,modules=[{id:1,name:'Module fixture',serial:'777'}];
@@ -21,7 +21,7 @@ vm.runInContext(fs.readFileSync(path.join(__dirname,'../wwwroot/module.js'),'utf
 vm.runInContext(fs.readFileSync(path.join(__dirname,'../wwwroot/hardware.js'),'utf8'),context);
 const moduleUi=context.window.mintModule,nodes=()=>flatten(elements.get('module-page').children),find=text=>nodes().find(e=>e.textContent===text),click=async text=>{const el=find(text);assert(el,text);await el.events.click[0]();};
 async function run(){
- assert(moduleUi.canOpen('legacy/moduleToolStripMenuItem',{id:'moduleToolStripMenuItem'}));await moduleUi.open('module',null,1);
+ assert(moduleUi.canOpen('app/moduleToolStripMenuItem',{id:'moduleToolStripMenuItem'}));await moduleUi.open('module',null,1);
  assert.deepEqual(requests.map(r=>r.p),['/module/settings','/module/choices'],'Abrir F8 não acessa hardware.');assert.equal(nodes().filter(n=>n.tag==='legend'&&n.textContent==='Conexão com o módulo').length,1);
  assert(!nodes().some(n=>['modulePort','moduleBaud'].includes(n.name)),'USB port and baud remain internal, not user fields');
  const cards=nodes().filter(n=>n.className==='module-card');assert.equal(cards.length,5);assert.deepEqual(cards.map(c=>c.dataset.operation),['transfer','download','cleanup','inspect','firmware']);

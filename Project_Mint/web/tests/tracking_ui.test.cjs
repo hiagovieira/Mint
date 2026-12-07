@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
-const ctx={window:{},state:{session:{mode:'legado',permissions:['PlanConsult','MachConsult','CompConsult','NippleConsult']}}};
+const ctx={window:{},state:{session:{mode:'sqlserver',permissions:['PlanConsult','MachConsult','CompConsult','NippleConsult']}}};
 vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../wwwroot/tracking.js'),'utf8'),ctx);
 const ui=ctx.window.mintTracking;
 assert(ui.allowed());ctx.state.session.permissions.pop();assert(!ui.allowed());

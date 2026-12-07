@@ -29,7 +29,7 @@ window.mintReports=(()=>{
  function card(title,subtitle,cls=''){const box=node('section',undefined,'reports-card '+cls),h=node('header');h.append(node('h3',title),node('p',subtitle));box.append(h);return box;}
  function heatmap(rows,start,end){const box=node('div',undefined,'reports-heatmap'),counts=new Map();for(const r of rows){const d=String(r.date||'').slice(0,10);counts.set(d,(counts.get(d)||0)+1);}const first=new Date(start+'T12:00:00'),last=new Date(end+'T12:00:00');let days=0;for(const d=new Date(first);d<=last;d.setDate(d.getDate()+1)){const date=localDate(d),count=counts.get(date)||0,tile=node('span',String(d.getDate()),'reports-day level-'+(count?Math.min(3,Math.ceil(count/2)):0));tile.title=date+': '+count+' anomalia(s)';tile.setAttribute('aria-label',tile.title);box.append(tile);days++;}if(!days)box.append(node('p','Selecione um período válido.'));return box;}
  function localDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
- const allowed=()=>state.session?.mode!=='legado'||state.session.permissions?.includes('RappConsult');
+ const allowed=()=>state.session?.mode!=='sqlserver'||state.session.permissions?.includes('RappConsult');
  const reportIds=new Set(['rapportToolStripMenuItem','ReportIndex-LRapportMens','ReportIndex-LRapportCons','ReportIndex-LRapportAnom']);
  async function open(route,item,token){
   if(!allowed())throw Error('Seu perfil não permite consultar relatórios.');

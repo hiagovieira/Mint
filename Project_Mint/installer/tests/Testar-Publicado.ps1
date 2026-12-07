@@ -16,7 +16,7 @@ try{
     for($i=0;$i -lt 60;$i++){Start-Sleep -Milliseconds 250;try{$session=Invoke-WebRequest -UseBasicParsing ($url+'/api/session') -TimeoutSec 2;if($session.StatusCode -eq 200){$ready=$true;break}}catch{}}
     if(-not $ready){throw 'Executavel publicado nao iniciou.'}
     $info=$session.Content|ConvertFrom-Json
-    if($info.mode -ne 'legado' -or $info.authenticated){throw 'Modo de autenticacao incorreto.'}
+    if($info.mode -ne 'sqlserver' -or $info.authenticated){throw 'Modo de autenticacao incorreto.'}
     $page=Invoke-WebRequest -UseBasicParsing ($url+'/') -TimeoutSec 3
     if($page.StatusCode -ne 200 -or $page.Content -notmatch 'login-form'){throw 'Arquivos estaticos nao carregaram do diretorio de binarios.'}
     if(-not (Test-Path -LiteralPath (Join-Path $runtime 'App_Data\RouteTracking\system.json'))){throw 'Identidade da instalacao nao foi gerada na pasta de dados.'}

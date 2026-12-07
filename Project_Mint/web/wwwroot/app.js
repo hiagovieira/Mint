@@ -17,11 +17,11 @@ let legacy = { menus: [], contexts: [] };
 let legacyIndex = new Map();
 let routeRights = new Map();
 function entityAllowed(action, entity=state.current?.name) {
-  return state.session?.mode!=='legado' || !entity || state.session.entityAccess?.[entity]?.[action]===true;
+  return state.session?.mode!=='sqlserver' || !entity || state.session.entityAccess?.[entity]?.[action]===true;
 }
 function menuAllowed(item) {
-  if(item?.id==='moduleToolStripMenuItem')return window.mintModule?.allowed?.()??(state.session?.mode!=='legado'||['ConfigSite','ModLoadData','ModTranfert','ModSynch','ModDelTag','ModBootLoader'].some(r=>state.session.permissions?.includes(r)));
-  return state.session?.mode!=='legado' || (routeRights.get(item?.route)||[]).every(right=>state.session.permissions?.includes(right));
+  if(item?.id==='moduleToolStripMenuItem')return window.mintModule?.allowed?.()??(state.session?.mode!=='sqlserver'||['ConfigSite','ModLoadData','ModTranfert','ModSynch','ModDelTag','ModBootLoader'].some(r=>state.session.permissions?.includes(r)));
+  return state.session?.mode!=='sqlserver' || (routeRights.get(item?.route)||[]).every(right=>state.session.permissions?.includes(right));
 }
 function protectMenuLink(link,item) {
   if(menuAllowed(item))return;
@@ -39,6 +39,8 @@ async function api(path, method = 'GET', body, headers = {}) {
     ...(body === undefined ? {} : { body: JSON.stringify(body) })
   });
   const result = await response.json().catch(() => ({}));
+  // Aceita o identificador da API ainda em execução durante a atualização.
+  if (path === '/session' && result.mode === 'legado') result.mode = 'sqlserver';
   if (!response.ok) {
     if(typeof result.error==='string'&&result.error.startsWith('Esse módulo não tem licença válida.'))showModuleLicenseNotice(result.error);
     if(dataRead&&requestedSource==='sqlserver'&&state.source===requestedSource&&response.status===503){state.databaseStatus={...state.databaseStatus,connected:false};window.mintShell?.sync();}
@@ -84,7 +86,7 @@ function showLogin() {
   $('workflows-page').replaceChildren();$('global-results').replaceChildren();
   $('workspace').hidden = true; $('login-screen').hidden = false;
     $('password').value = ''; $('username').value = '';
-    (state.session?.mode==='legado'?$('username'):$('password')).focus();
+    (state.session?.mode==='sqlserver'?$('username'):$('password')).focus();
 }
 async function loadData(entity) {
   const source=state.source;
@@ -113,8 +115,8 @@ function sourceNotice() {
   $('database-status').textContent=db?.connected?'Conectado: '+db.database+' · '+db.server:(db?.configured?'SQL configurado, mas indisponível.':'SQL não configurado');
   $('environment-top').textContent=writable?'Banco real · edição da planta':state.readOnly?'Banco real · somente leitura':'Ambiente isolado';
   $('sql-source-option').textContent=writable?'SQL Server · edição da planta':'SQL Server · somente leitura';
-  $('global-search-description').textContent=state.readOnly?'Pesquisa nos oito cadastros do SQL Server. Histórico operacional ainda não integrado.':'Pesquisa nos oito cadastros locais isolados. Nada é consultado no SQL Server nesta fonte.';
-  $('source-footer').textContent=writable?'SQL Server · edição da planta':state.readOnly?'SQL Server · consulta dos dados legados':'Dados locais independentes do desktop';
+  $('global-search-description').textContent=state.readOnly?'Pesquisa nos cadastros do SQL Server.':'Pesquisa nos cadastros locais isolados. Nada é consultado no SQL Server nesta fonte.';
+  $('source-footer').textContent=writable?'SQL Server · edição da planta':state.readOnly?'SQL Server · consulta':'Dados locais isolados';
 }
 function recordLabel(entity, record) {
   const field = entity.fields.find(f => f.name.endsWith('Name')) || entity.fields.find(f => f.type === 'text');
@@ -161,7 +163,7 @@ function renderNavigation() {
     link.append(node('span', icons[i] || '▤', 'nav-icon'), node('span', entityLabel(entity)));
       shortcuts.append(link);
   });
-    const structure = node('a', 'Menus da estrutura'); structure.href = '#legacy/structure'; shortcuts.append(structure);
+    const structure = node('a', 'Menus da estrutura'); structure.href = '#app/structure'; shortcuts.append(structure);
     $('navigation').append(toggle,shortcuts);
 }
 function renderDesktopMenu() {
@@ -190,7 +192,7 @@ function actionCard(item, description) {
 }
 function renderLegacy(route) {
   $('legacy-page').hidden = false; $('legacy-actions').replaceChildren();
-  if(route==='legacy/catalogs'){
+  if(route==='app/catalogs'){
     $('page-title').textContent='Cadastros';$('legacy-description').hidden=true;
     const entries=window.mintShell?.catalogEntries?.()??state.catalog.filter(e=>entityAllowed('read',e.name)).map(e=>({route:e.name,label:entityLabel(e)}));
     for(const entry of entries)$('legacy-actions').append(actionCard({...entry.item,route:entry.route,label:entry.label},'Abrir cadastro'));
@@ -198,18 +200,18 @@ function renderLegacy(route) {
     return;
   }
   const item = legacyIndex.get(route);
-  $('page-title').textContent = item?.label || (route === 'legacy/structure' ? 'Menus da estrutura' : 'Opção não encontrada');
+  $('page-title').textContent = item?.label || (route === 'app/structure' ? 'Menus da estrutura' : 'Opção não encontrada');
   const help = item?.id === 'helpToolStripMenuItem';
-  $('legacy-description').textContent = help ? 'Os menus e suas opções foram preservados do desktop. Cadastros disponíveis usam dados locais isolados. As demais operações estão identificadas como pendentes e não acionam banco nem equipamento. Atalhos F1, F2 e F4–F10 mantêm os destinos originais; Escape fecha menus. Os rótulos da estrutura seguem a tradução do desktop.'
-    : item?.children?.length || route === 'legacy/structure' ? ''
-    : 'Esta opção foi mantida no menu original, mas sua operação ainda não foi migrada. Nenhuma alteração no banco ou equipamento foi executada.';
+  $('legacy-description').textContent = help ? 'SLI - Sistema de Lubrificação Inteligente. Organize a planta, planeje rotas, acompanhe execuções e consulte o histórico. O acesso às funções depende das permissões do usuário. Escape fecha os menus.'
+    : item?.children?.length || route === 'app/structure' ? ''
+    : 'Selecione uma das funções disponíveis no menu do SLI.';
   $('legacy-description').hidden=!$('legacy-description').textContent;
-  const children = route === 'legacy/structure' ? legacy.contexts : item?.children || [];
+  const children = route === 'app/structure' ? legacy.contexts : item?.children || [];
   for (const child of children) if (!child.separator) $('legacy-actions').append(actionCard(child));
   if (item?.id === 'planificationToolStripMenuItem1') $('legacy-actions').append(actionCard({label:'Cadastros de agendamentos',route:'SCHEDULES'}, 'Cadastro simples disponível; recorrência e execução de rotas pendentes'));
   if (item?.id === 'moduleToolStripMenuItem') $('legacy-actions').prepend(actionCard({label:'Cadastro de módulos',route:'MODULE'}, 'Cadastro disponível; sem comunicação com equipamento'));
   if (item?.id === 'statistiqueToolStripMenuItem') $('legacy-actions').append(actionCard({label:'Visão geral dos cadastros',route:'overview'}, 'Contagens locais; cálculos e gráficos legados ainda pendentes'));
-  if(item?.id==='rapportToolStripMenuItem'&&(state.session?.mode!=='legado'||state.session.permissions?.includes('RappConsult')))$('legacy-actions').prepend(actionCard({label:'Relatórios de execução',route:'module-reports'},'Consultar e imprimir descargas já validadas no SQL Server'));
+  if(item?.id==='rapportToolStripMenuItem'&&(state.session?.mode!=='sqlserver'||state.session.permissions?.includes('RappConsult')))$('legacy-actions').prepend(actionCard({label:'Relatórios de execução',route:'module-reports'},'Consultar e imprimir descargas já validadas no SQL Server'));
 }
 async function navigate() {
   if (!$('login-screen').hidden) return;
@@ -219,7 +221,7 @@ async function navigate() {
   const token = ++state.request;
   $('workflows-page').classList.remove('reports-page');
   let name;
-  try { name = decodeURIComponent(location.hash.slice(1)); } catch { name = 'legacy/invalid'; }
+  try { name = decodeURIComponent(location.hash.slice(1)); } catch { name = 'app/invalid'; }
   const legacyItem = legacyIndex.get(name);
   $('page-title').hidden=false;
   if(legacyItem && !menuAllowed(legacyItem)) {
@@ -285,7 +287,7 @@ async function navigate() {
   if (legacyItem?.id === 'testToolStripMenuItem1') { await logout(); return; }
   const searchPage = legacyItem?.id === 'searchToolStripMenuItem';
   const entity = state.catalog.find(e => e.name === name || e.name === legacyEntities[legacyItem?.id]);
-  const legacyPage = name.startsWith('legacy/') && !entity && !searchPage;
+  const legacyPage = name.startsWith('app/') && !entity && !searchPage;
   $('page-title').hidden=!entity&&!legacyPage&&!searchPage;
   state.current = entity || null;
   $('search').value = ''; $('status').textContent = '';
@@ -293,7 +295,7 @@ async function navigate() {
   $('legacy-page').hidden = !legacyPage; $('global-search-page').hidden = !searchPage;
   $('page-title').textContent = entity ? entityLabel(entity) : 'Visão geral';
   document.title = `SLI | ${entity ? entityLabel(entity) : 'Visão geral'}`;
-  for (const link of $('navigation').querySelectorAll('a')) link.classList.toggle('active', link.hash === '#' + (entity?.name || (name === 'legacy/structure' ? name : 'overview')));
+  for (const link of $('navigation').querySelectorAll('a')) link.classList.toggle('active', link.hash === '#' + (entity?.name || (name === 'app/structure' ? name : 'overview')));
   if (legacyPage) { renderLegacy(name); document.title = 'SLI | ' + $('page-title').textContent; return; }
   try {
     if (searchPage) {
@@ -419,11 +421,11 @@ function configureLogin(session) {
     $('session-avatar').textContent=Array.from(session.username||'O')[0].toLocaleUpperCase('pt-BR');
     $('session-user').title=(session.username||'Operador local')+(session.group?' · '+session.group:'');
     window.mintShell?.sync();
-    const legacy=session.mode==='legado';
+    const legacy=session.mode==='sqlserver';
     $('username-field').hidden=!legacy;$('username').required=legacy;
     $('password').minLength=legacy?0:12;
     $('password-label').textContent=legacy?'Senha':'Senha de acesso local';
-    $('login-description').textContent=legacy?'Entre com seu usuário e senha do sistema legado.':'Entre com a senha local definida no iniciador.';
+    $('login-description').textContent=legacy?'Entre com seu usuário e senha do SLI.':'Entre com a senha local definida no iniciador.';
     $('login-help').textContent=legacy?'Somente usuários ACTIVATED. Permissões do grupo verificadas no servidor.':'Ambiente local isolado. Não há senha padrão.';
     if(!loginSubmitting)$('login-submit').disabled=session.loginEnabled===false;
   }
@@ -433,7 +435,7 @@ function configureLogin(session) {
   state.databaseStatus=await api('/database/status');
   state.source=state.session.phoneBinding?.source||(state.databaseStatus.connected?'sqlserver':'local');state.readOnly=state.source==='sqlserver';sourceNotice();
   const catalog = await api('/catalog'); state.catalog = catalog.entities;
-  const menus = await fetch('/legacy-menus.json', { cache: 'no-cache' });
+  const menus = await fetch('/navigation.json', { cache: 'no-cache' });
   if (!menus.ok) throw new Error('Não foi possível carregar os menus originais.');
   legacy = await menus.json(); legacyIndex = new Map();routeRights=new Map();
   function index(items,inherited=[]) { for (const item of items) {
@@ -454,7 +456,7 @@ let loginSubmitting=false;
 $('login-form').addEventListener('submit', async event => {
   event.preventDefault();if(loginSubmitting)return;
   const button=$('login-submit'),form=$('login-form');loginSubmitting=true;button.disabled=true;button.textContent='Entrando…';form.setAttribute('aria-busy','true');$('login-error').textContent='';$('password').removeAttribute('aria-invalid');
-  try { const login=await api('/session/login', 'POST', {...(state.session?.mode==='legado'?{ username:$('username').value,password:$('password').value }:{ password:$('password').value }),...window.mintPhone?.loginFields()});window.mintPhone?.accept(login.phoneBinding); $('password').value = ''; await enterWorkspace(); }
+  try { const login=await api('/session/login', 'POST', {...(state.session?.mode==='sqlserver'?{ username:$('username').value,password:$('password').value }:{ password:$('password').value }),...window.mintPhone?.loginFields()});window.mintPhone?.accept(login.phoneBinding); $('password').value = ''; await enterWorkspace(); }
   catch (error) { $('login-error').textContent = error.message;$('password').setAttribute('aria-invalid','true');try{configureLogin(await api('/session'));}catch{}if(!$('login-screen').hidden)$('password').focus({preventScroll:true}); }
   finally { loginSubmitting=false;button.disabled=state.session?.loginEnabled===false;button.textContent='Entrar no SLI';form.setAttribute('aria-busy','false'); }
 });
@@ -520,6 +522,6 @@ window.addEventListener('hashchange', navigate);
       if(document.readyState==='loading')await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
     const session = await api('/session');configureLogin(session);
     if (session.authenticated) await enterWorkspace();
-    else {if (!session.loginEnabled) $('login-error').textContent = 'Login desabilitado: execute iniciar-web.ps1 e configure uma senha de pelo menos 12 caracteres.';if(document.activeElement===document.body)$(session.mode==='legado'?'username':'password').focus({preventScroll:true});}
+    else {if (!session.loginEnabled) $('login-error').textContent = 'Login desabilitado: execute iniciar-web.ps1 e configure uma senha de pelo menos 12 caracteres.';if(document.activeElement===document.body)$(session.mode==='sqlserver'?'username':'password').focus({preventScroll:true});}
   } catch (error) { $('login-error').textContent = error.message; }
 })();

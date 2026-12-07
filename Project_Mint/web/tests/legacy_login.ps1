@@ -33,16 +33,16 @@ try{
     $process=Start-Process dotnet -ArgumentList @('"'+$dll+'"') -WorkingDirectory $web -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $dir 'server.log') -RedirectStandardError (Join-Path $dir 'error.log')
     $script:session=New-Object Microsoft.PowerShell.Commands.WebRequestSession
     for($i=0;$i -lt 80;$i++){try{$r=Request GET '/api/session';break}catch{Start-Sleep -Milliseconds 250}}
-    Check ($r.Data.mode -eq 'legado' -and -not $r.Data.authenticated) 'Modo legado sem autenticar'
+    Check ($r.Data.mode -eq 'sqlserver' -and -not $r.Data.authenticated) 'Modo legado sem autenticar'
     Check ((Request GET '/api/catalog').Code -eq 401) 'API anonima bloqueada'
     Check ((Request POST '/api/session/login' @{password=$env:MINT_WEB_PASSWORD}).Code -eq 400) 'Senha local nao substitui usuario legado'
     Check ((Request POST '/api/session/login' @{username="inexistente-$([Guid]::NewGuid())";password='incorreta'}).Code -eq 401) 'Credenciais invalidas rejeitadas'
     if($UsarCredencialExistente){
         # Teste explicitamente solicitado: reutiliza uma conta local somente em memoria.
         # Nao imprime, grava ou modifica login/senha/usuarios.
-        [xml]$cfg=Get-Content (Join-Path (Split-Path $web -Parent) 'app.config')
-        $entry=@($cfg.configuration.connectionStrings.add)|Where-Object {$_.name -eq 'Project_Mint.Properties.Settings.MINTConnectionString'}
-        $b=New-Object System.Data.SqlClient.SqlConnectionStringBuilder($entry.connectionString)
+        . (Join-Path $PSScriptRoot 'Read-TestSqlConfiguration.ps1')
+        $connection=Read-TestSqlConfiguration (Split-Path $web -Parent)
+        $b=New-Object System.Data.SqlClient.SqlConnectionStringBuilder($connection)
         $b['Connect Timeout']=5
         $cn=New-Object System.Data.SqlClient.SqlConnection($b.ConnectionString);$cn.Open()
         $cmd=$cn.CreateCommand();$cmd.CommandText="SELECT TOP(1) [Login],[Password] FROM dbo.USERS u WHERE RTRIM([Status])='ACTIVATED' AND (SELECT COUNT(*) FROM dbo.USERS v WHERE v.Login=u.Login)=1"

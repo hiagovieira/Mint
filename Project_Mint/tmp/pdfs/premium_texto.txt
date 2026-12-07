@@ -1,0 +1,87 @@
+GESTÃO DA LUBRIFICAÇÃO INDUSTRIAL
+INTELIGÊNCIA PARA A MANUTENÇÃO
+Cada ponto
+importa.
+Transforme a rotina de lubrificação em informação para a sua manutenção.
+
+SLI Sistema de Lubrificação Inteligente
+Planejamento, execução e histórico em uma visão integrada.
+CONTROLE DO PLANO AO REGISTRO
+
+Planeje
+Organize rotas, pontos e periodicidades de lubrificação.
+
+Acompanhe
+Registre o realizado e acompanhe o andamento das rotas.
+
+Analise
+Consulte históricos e relatórios para apoiar a manutenção.
+
+A informação certa.
+No ponto certo da sua operação.
+ORGANIZAÇÃO / RASTREABILIDADE / VISIBILIDADE
+Imagem de manutenção ilustrativa, gerada por IA. Equipamento genérico, sem associação a um modelo de módulo SLI.
+SLI Sistema de Lubrificação Inteligente
+
+VIJA | FRENTE
+
+DA ESTRUTURA DA PLANTA AO HISTÓRICO
+
+UMA ROTINA MAIS CONECTADA
+Do plano ao registro.
+Uma visão de toda a rotina.
+
+Centralize a estrutura da planta, organize as rotas e transforme os registros da execução em informação consultável.
+SLI
+
+PLANTA INDUSTRIAL Visão geral Linha 01
+Máquina 01 Componentes Pontos de lub.
+
+Visão geral da planta
+Informações para acompanhar sua rotina
+
+PLANEJAMENTO
+Rotas e agendas
+
+EXECUÇÃO
+Registros por ponto
+
+Acompanhamento de rota Ponto A Ponto B Ponto C
+
+HISTÓRICO
+Consulta organizada
+Realizado Pendente Em rota
+
+Rota em campo
+Linha 01
+Pontos da rota Ponto A Ponto B Ponto C
+
+Representação ilustrativa da interface. Recursos e acesso conforme configuração da implantação.
+
+01
+Estruture a planta Linhas, máquinas, componentes e pontos.
+
+02
+Defina as rotas Periodicidades e agendas para a rotina.
+
+03
+Registre a execução Andamento, registros e anomalias.
+
+04
+Consulte o histórico Execuções e relatórios para análise.
+
+Banco local ou remoto
+Conecte o SLI ao banco adequado à estrutura da sua operação.
+
+Acesso por perfil
+Permissões por usuário para organizar quem consulta, cadastra e opera.
+
+Acesso pelo navegador, com conexão de banco e permissões conforme a implantação.
+
+Mais do que executar. É saber o que foi feito.
+
+SLI Sistema de Lubrificação Inteligente
+
+VIJA | VERSO
+
+

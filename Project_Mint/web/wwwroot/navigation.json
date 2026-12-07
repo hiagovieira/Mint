@@ -1,0 +1,678 @@
+{
+  "menus": [
+    {
+      "id": "testToolStripMenuItem1",
+      "label": "F1 - Sair",
+      "route": "app/testToolStripMenuItem1",
+      "children": []
+    },
+    {
+      "id": "configToolStripMenuItem",
+      "label": "F2 - Config.",
+      "route": "app/configToolStripMenuItem",
+      "children": [
+        {
+          "id": "config-tabPage1",
+          "label": "Geral",
+          "route": "app/config-tabPage1",
+          "children": []
+        },
+        {
+          "id": "config-tabPage2",
+          "label": "Planejado",
+          "route": "app/config-tabPage2",
+          "children": []
+        },
+        {
+          "id": "config-tabPage3",
+          "label": "Usuários",
+          "route": "app/config-tabPage3",
+          "children": []
+        },
+        {
+          "id": "config-Groupes",
+          "label": "Grupos de usuários",
+          "route": "app/config-Groupes",
+          "children": [
+            {
+              "id": "rights-GroupeInfo",
+              "label": "Informação de grupo",
+              "route": "app/rights-GroupeInfo",
+              "children": []
+            },
+            {
+              "id": "rights-Configuration",
+              "label": "Direitos árvore",
+              "route": "app/rights-Configuration",
+              "children": []
+            },
+            {
+              "id": "rights-Administration",
+              "label": "Direitos administração",
+              "route": "app/rights-Administration",
+              "children": []
+            },
+            {
+              "id": "rights-Planification",
+              "label": "Direitos planejamento",
+              "route": "app/rights-Planification",
+              "children": []
+            },
+            {
+              "id": "rights-Rapports",
+              "label": "Direitos relatório de dados",
+              "route": "app/rights-Rapports",
+              "children": []
+            },
+            {
+              "id": "rights-module",
+              "label": "Direitos módulo",
+              "route": "app/rights-module",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "config-tabGreaseUser",
+          "label": "Lubrificadores",
+          "route": "app/config-tabGreaseUser",
+          "children": []
+        },
+        {
+          "id": "config-tabPage4",
+          "label": "Lubrificantes",
+          "route": "app/config-tabPage4",
+          "children": []
+        },
+        {
+          "id": "config-tabPage5",
+          "label": "Tipo de componente/ponto de lub.",
+          "route": "app/config-tabPage5",
+          "children": []
+        },
+        {
+          "id": "config-tabPage6",
+          "label": "Módulo",
+          "route": "app/config-tabPage6",
+          "children": []
+        },
+        {
+          "id": "config-tabPage7",
+          "label": "Lista das anomalias - Relatório",
+          "route": "app/config-tabPage7",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "databaseToolStripMenuItem",
+      "label": "Banco",
+      "route": "app/databaseToolStripMenuItem",
+      "children": [
+        {
+          "id": "importationDonnéesToolStripMenuItem",
+          "label": "Importação de dados",
+          "route": "app/importationDonnéesToolStripMenuItem",
+          "children": [
+            {
+              "id": "machinesToolStripMenuItem2",
+              "label": "Linha/seção",
+              "route": "app/machinesToolStripMenuItem2",
+              "children": [
+                {
+                  "id": "créationFichierTypeToolStripMenuItem1",
+                  "label": "Criação de tipo de arquivo",
+                  "route": "app/créationFichierTypeToolStripMenuItem1",
+                  "children": []
+                },
+                {
+                  "id": "importationMachinesToolStripMenuItem",
+                  "label": "Importação linha/seção",
+                  "route": "app/importationMachinesToolStripMenuItem",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "composantsToolStripMenuItem2",
+              "label": "Máquina/equipamento",
+              "route": "app/composantsToolStripMenuItem2",
+              "children": [
+                {
+                  "id": "créationFichierTypeToolStripMenuItem2",
+                  "label": "Criação de tipo de arquivo",
+                  "route": "app/créationFichierTypeToolStripMenuItem2",
+                  "children": []
+                },
+                {
+                  "id": "composantsToolStripMenuItem3",
+                  "label": "Importação máquina/equipamento",
+                  "route": "app/composantsToolStripMenuItem3",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "nippleToolStripMenuItem",
+              "label": "Componente/ponto de lub.",
+              "route": "app/nippleToolStripMenuItem",
+              "children": [
+                {
+                  "id": "créationFichierTypeToolStripMenuItem3",
+                  "label": "Criação de tipo de arquivo",
+                  "route": "app/créationFichierTypeToolStripMenuItem3",
+                  "children": []
+                },
+                {
+                  "id": "importationNipplesToolStripMenuItem",
+                  "label": "Importação componente/ponto de lub.",
+                  "route": "app/importationNipplesToolStripMenuItem",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "lubrifiantsToolStripMenuItem2",
+              "label": "Lubrificante",
+              "route": "app/lubrifiantsToolStripMenuItem2",
+              "children": [
+                {
+                  "id": "créationFichierTypeToolStripMenuItem4",
+                  "label": "Criação de tipo de arquivo",
+                  "route": "app/créationFichierTypeToolStripMenuItem4",
+                  "children": []
+                },
+                {
+                  "id": "importationLubrifiantsToolStripMenuItem",
+                  "label": "Importação lubrificantes",
+                  "route": "app/importationLubrifiantsToolStripMenuItem",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "importationSimplifiéeToolStripMenuItem",
+          "label": "Importação de dados",
+          "route": "app/importationSimplifiéeToolStripMenuItem",
+          "children": [
+            {
+              "id": "créationFichierTypeToolStripMenuItem",
+              "label": "Criação de tipo de arquivo",
+              "route": "app/créationFichierTypeToolStripMenuItem",
+              "children": []
+            },
+            {
+              "id": "importationArborescenceToolStripMenuItem",
+              "label": "Importação árvore Excel",
+              "route": "app/importationArborescenceToolStripMenuItem",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "exportationDeDonnéesToolStripMenuItem",
+          "label": "Exportação de dados",
+          "route": "app/exportationDeDonnéesToolStripMenuItem",
+          "children": [
+            {
+              "id": "machinesToolStripMenuItem3",
+              "label": "Linha/seção",
+              "route": "app/machinesToolStripMenuItem3",
+              "children": []
+            },
+            {
+              "id": "composantsToolStripMenuItem4",
+              "label": "Máquina/equipamento",
+              "route": "app/composantsToolStripMenuItem4",
+              "children": []
+            },
+            {
+              "id": "nipplesToolStripMenuItem",
+              "label": "Componente/ponto de lub.",
+              "route": "app/nipplesToolStripMenuItem",
+              "children": []
+            },
+            {
+              "id": "lubrifiantsToolStripMenuItem3",
+              "label": "Lubrificante",
+              "route": "app/lubrifiantsToolStripMenuItem3",
+              "children": []
+            },
+            {
+              "id": "ExportArborescenceToolStripMenuItem",
+              "label": "Exportar árvore",
+              "route": "app/ExportArborescenceToolStripMenuItem",
+              "children": []
+            }
+          ]
+        },
+        {
+          "separator": true,
+          "id": "toolStripSeparator11"
+        },
+        {
+          "id": "backupBaseDeDonnéesToolStripMenuItem",
+          "label": "Backup banco de dados",
+          "route": "app/backupBaseDeDonnéesToolStripMenuItem",
+          "children": []
+        },
+        {
+          "id": "restaurationBaseDeDonnéesToolStripMenuItem",
+          "label": "Restaurar base de dados",
+          "route": "app/restaurationBaseDeDonnéesToolStripMenuItem",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "rapportToolStripMenuItem",
+      "label": "F4 - Relatórios",
+      "route": "app/rapportToolStripMenuItem",
+      "children": [
+        {
+          "id": "ReportIndex-LRapportMens",
+          "label": "Relatório mensal",
+          "route": "app/ReportIndex-LRapportMens",
+          "children": []
+        },
+        {
+          "id": "ReportIndex-LRapportCons",
+          "label": "Relatório de consumos",
+          "route": "app/ReportIndex-LRapportCons",
+          "children": []
+        },
+        {
+          "id": "ReportIndex-LRapportAnom",
+          "label": "Relatório de anomalias",
+          "route": "app/ReportIndex-LRapportAnom",
+          "children": []
+        },
+        {
+          "id": "ReportIndex-LRapportData",
+          "label": "Relatório de rota",
+          "route": "app/ReportIndex-LRapportData",
+          "children": []
+        },
+        {
+          "id": "ReportIndex-LRapportCalib",
+          "label": "Relatório das calibrações",
+          "route": "app/ReportIndex-LRapportCalib",
+          "children": []
+        },
+        {
+          "id": "ReportIndex-LAnalyse",
+          "label": "Análise dos KPI",
+          "route": "app/ReportIndex-LAnalyse",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "statistiqueToolStripMenuItem",
+      "label": "F5 - Estatísticas",
+      "route": "app/statistiqueToolStripMenuItem",
+      "children": []
+    },
+    {
+      "id": "planificationToolStripMenuItem1",
+      "label": "F6 - Planejamento",
+      "route": "app/planificationToolStripMenuItem1",
+      "children": []
+    },
+    {
+      "id": "calendarToolStripMenuItem",
+      "label": "F7 - Agenda",
+      "route": "app/calendarToolStripMenuItem",
+      "children": []
+    },
+    {
+      "id": "moduleToolStripMenuItem",
+      "label": "F8 - Módulo",
+      "route": "app/moduleToolStripMenuItem",
+      "children": [
+        {
+          "id": "ChoixActionModule-LTransfertdata",
+          "label": "Carregamento dos dados para o módulo",
+          "route": "app/ChoixActionModule-LTransfertdata",
+          "children": []
+        },
+        {
+          "id": "ChoixActionModule-LLoadData",
+          "label": "Descarregamento dos dados para o computador",
+          "route": "app/ChoixActionModule-LLoadData",
+          "children": []
+        },
+        {
+          "id": "ChoixActionModule-LSynchro",
+          "label": "Sincronização do módulo",
+          "route": "app/ChoixActionModule-LSynchro",
+          "children": []
+        },
+        {
+          "id": "ChoixActionModule-LDelTag",
+          "label": "Apagamento do tag",
+          "route": "app/ChoixActionModule-LDelTag",
+          "children": []
+        },
+        {
+          "id": "ChoixActionModule-lMiseAJour",
+          "label": "Atualização do módulo",
+          "route": "app/ChoixActionModule-lMiseAJour",
+          "children": []
+        },
+        {
+          "id": "ChoixActionModule-labelModeManu",
+          "label": "Carregando do relatório - Modo manual",
+          "route": "app/ChoixActionModule-labelModeManu",
+          "children": []
+        },
+        {
+          "id": "module-clean",
+          "label": "Limpeza do módulo",
+          "route": "app/module-clean",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "searchToolStripMenuItem",
+      "label": "F9 - Pesquisa",
+      "route": "app/searchToolStripMenuItem",
+      "children": []
+    },
+    {
+      "id": "helpToolStripMenuItem",
+      "label": "F10 - Ajuda",
+      "route": "app/helpToolStripMenuItem",
+      "children": []
+    }
+  ],
+  "contexts": [
+    {
+      "id": "MenuMachine",
+      "label": "Planta",
+      "children": [
+        {
+          "id": "testToolStripMenuItem",
+          "label": "Adicionar linha/seção",
+          "route": "app/testToolStripMenuItem",
+          "children": []
+        },
+        {
+          "separator": true,
+          "id": "toolStripSeparator1"
+        },
+        {
+          "id": "afficherDétailsToolStripMenuItem",
+          "label": "Mostrar detalhes",
+          "route": "app/afficherDétailsToolStripMenuItem",
+          "children": []
+        },
+        {
+          "separator": true,
+          "id": "toolStripSeparator4"
+        },
+        {
+          "id": "expandToolStripMenuItem",
+          "label": "Estender",
+          "route": "app/expandToolStripMenuItem",
+          "children": []
+        },
+        {
+          "id": "collapseToolStripMenuItem",
+          "label": "Esconder",
+          "route": "app/collapseToolStripMenuItem",
+          "children": []
+        }
+      ],
+      "route": "app/MenuMachine"
+    },
+    {
+      "id": "MenuComposant",
+      "label": "Linha / seção",
+      "children": [
+        {
+          "id": "ajouterComposantToolStripMenuItem",
+          "label": "Adicionar Máquina/Equipamento",
+          "route": "app/ajouterComposantToolStripMenuItem",
+          "children": []
+        },
+        {
+          "id": "supprimerComposantToolStripMenuItem",
+          "label": "Remover linha/seção",
+          "route": "app/supprimerComposantToolStripMenuItem",
+          "children": []
+        },
+        {
+          "separator": true,
+          "id": "toolStripSeparator5"
+        },
+        {
+          "id": "afficherDétailsToolStripMenuItem1",
+          "label": "Mostrar detalhes",
+          "route": "app/afficherDétailsToolStripMenuItem1",
+          "children": []
+        },
+        {
+          "separator": true,
+          "id": "toolStripSeparator6"
+        },
+        {
+          "id": "etendreToolStripMenuItem",
+          "label": "Estender",
+          "route": "app/etendreToolStripMenuItem",
+          "children": []
+        },
+        {
+          "id": "masquerToolStripMenuItem",
+          "label": "Esconder",
+          "route": "app/masquerToolStripMenuItem",
+          "children": []
+        }
+      ],
+      "route": "app/MenuComposant"
+    },
+    {
+      "id": "MenuGraisseur",
+      "label": "Máquina / equipamento",
+      "children": [
+        {
+          "id": "ajouterGraisseurToolStripMenuItem",
+          "label": "Adicionar componente/lubrificador",
+          "route": "app/ajouterGraisseurToolStripMenuItem",
+          "children": []
+        },
+        {
+          "id": "supprimerGraisseurToolStripMenuItem",
+          "label": "Remover Máquina/Equipamento",
+          "route": "app/supprimerGraisseurToolStripMenuItem",
+          "children": []
+        },
+        {
+          "separator": true,
+          "id": "toolStripSeparator7"
+        },
+        {
+          "id": "afficherDétailsToolStripMenuItem2",
+          "label": "Mostrar detalhes",
+          "route": "app/afficherDétailsToolStripMenuItem2",
+          "children": []
+        },
+        {
+          "separator": true,
+          "id": "toolStripSeparator8"
+        },
+        {
+          "id": "etendreToolStripMenuItem1",
+          "label": "Estender",
+          "route": "app/etendreToolStripMenuItem1",
+          "children": []
+        },
+        {
+          "id": "masquerToolStripMenuItem1",
+          "label": "Esconder",
+          "route": "app/masquerToolStripMenuItem1",
+          "children": []
+        }
+      ],
+      "route": "app/MenuGraisseur"
+    },
+    {
+      "id": "MenuDelGraisseur",
+      "label": "Componente / ponto de lubrificação",
+      "children": [
+        {
+          "id": "supprimerGraisseurToolStripMenuItem1",
+          "label": "Remover Componente/lubrificador",
+          "route": "app/supprimerGraisseurToolStripMenuItem1",
+          "children": []
+        }
+      ],
+      "route": "app/MenuDelGraisseur"
+    },
+    {
+      "id": "contextMenuBloc",
+      "label": "Bloco",
+      "children": [
+        {
+          "id": "ajouterNippleAuBlocToolStripMenuItem",
+          "label": "Adicionar componente/ponto de lubrificação",
+          "route": "app/ajouterNippleAuBlocToolStripMenuItem",
+          "children": []
+        },
+        {
+          "id": "supprimerBlocToolStripMenuItem",
+          "label": "Excluir bloco",
+          "route": "app/supprimerBlocToolStripMenuItem",
+          "children": []
+        },
+        {
+          "separator": true,
+          "id": "toolStripSeparator9"
+        },
+        {
+          "id": "afficherDétailsToolStripMenuItem3",
+          "label": "Mostrar detalhes",
+          "route": "app/afficherDétailsToolStripMenuItem3",
+          "children": []
+        },
+        {
+          "separator": true,
+          "id": "toolStripSeparator10"
+        },
+        {
+          "id": "etendreToolStripMenuItem2",
+          "label": "Expandir",
+          "route": "app/etendreToolStripMenuItem2",
+          "children": []
+        },
+        {
+          "id": "masquerToolStripMenuItem2",
+          "label": "Ocultar",
+          "route": "app/masquerToolStripMenuItem2",
+          "children": []
+        }
+      ],
+      "route": "app/contextMenuBloc"
+    },
+    {
+      "id": "MenuAddGroupe",
+      "label": "Grupos",
+      "children": [
+        {
+          "id": "ajouterGroupeToolStripMenuItem",
+          "label": "Adicionar grupo",
+          "route": "app/ajouterGroupeToolStripMenuItem",
+          "children": []
+        },
+        {
+          "separator": true,
+          "id": "toolStripSeparator12"
+        },
+        {
+          "id": "afficherDétailsToolStripMenuItem5",
+          "label": "Mostrar detalhes",
+          "route": "app/afficherDétailsToolStripMenuItem5",
+          "children": []
+        },
+        {
+          "separator": true,
+          "id": "toolStripSeparator13"
+        },
+        {
+          "id": "etendreToolStripMenuItem4",
+          "label": "Estender",
+          "route": "app/etendreToolStripMenuItem4",
+          "children": []
+        },
+        {
+          "id": "masquerToolStripMenuItem4",
+          "label": "Esconder",
+          "route": "app/masquerToolStripMenuItem4",
+          "children": []
+        }
+      ],
+      "route": "app/MenuAddGroupe"
+    },
+    {
+      "id": "MenuGroupe",
+      "label": "Grupo selecionado",
+      "children": [
+        {
+          "id": "ajouterMachineAuGroupeToolStripMenuItem",
+          "label": "Adicionar máquina no grupo",
+          "route": "app/ajouterMachineAuGroupeToolStripMenuItem",
+          "children": []
+        },
+        {
+          "id": "supprimerGroupeToolStripMenuItem",
+          "label": "Remover grupo",
+          "route": "app/supprimerGroupeToolStripMenuItem",
+          "children": []
+        },
+        {
+          "separator": true,
+          "id": "toolStripSeparator2"
+        },
+        {
+          "id": "afficherDétailsToolStripMenuItem4",
+          "label": "Mostrar detalhes",
+          "route": "app/afficherDétailsToolStripMenuItem4",
+          "children": []
+        },
+        {
+          "separator": true,
+          "id": "toolStripSeparator3"
+        },
+        {
+          "id": "etendreToolStripMenuItem3",
+          "label": "Estender",
+          "route": "app/etendreToolStripMenuItem3",
+          "children": []
+        },
+        {
+          "id": "masquerToolStripMenuItem3",
+          "label": "Esconder",
+          "route": "app/masquerToolStripMenuItem3",
+          "children": []
+        }
+      ],
+      "route": "app/MenuGroupe"
+    },
+    {
+      "id": "MenuDelMach",
+      "label": "Máquina no grupo",
+      "children": [
+        {
+          "id": "supprimerToolStripMenuItem",
+          "label": "Remover máquina no grupo",
+          "route": "app/supprimerToolStripMenuItem",
+          "children": []
+        }
+      ],
+      "route": "app/MenuDelMach"
+    }
+  ]
+}

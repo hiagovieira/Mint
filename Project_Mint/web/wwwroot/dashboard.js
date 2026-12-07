@@ -95,7 +95,7 @@
     base.append(svgElement('path',{d:'M137 74h95m-95 15h95M133 70v39m103-39v39M244 71h94m-94 15h94',stroke:'#00b8ad'}));svg.append(base);return svg;
   }
   async function loadEntity(name,signal,source){
-    if(typeof state!=='undefined'&&state.session?.mode==='legado'&&state.session.entityAccess?.[name]?.read!==true)
+    if(typeof state!=='undefined'&&state.session?.mode==='sqlserver'&&state.session.entityAccess?.[name]?.read!==true)
       return {error:'Seu perfil não permite consultar este cadastro.'};
     const items=[];let total=null;
     try{

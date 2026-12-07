@@ -1,7 +1,6 @@
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using System.Xml.Linq;
 
 sealed record LocaleEntry(string File,string Key,string Pt,string En,string Fr);
 sealed class WebLocales(string contentRoot)
@@ -9,12 +8,9 @@ sealed class WebLocales(string contentRoot)
     readonly string file=Path.Combine(contentRoot,"App_Data","web-locales.json");readonly SemaphoreSlim gate=new(1,1);
     public List<LocaleEntry> Entries(bool includeOverrides=true)
     {
-        var result=new List<LocaleEntry>();var root=Path.GetFullPath(Path.Combine(contentRoot,".."));
-        Dictionary<string,string> Read(string path)=>File.Exists(path)?XDocument.Load(path).Root!.Elements("data").Where(e=>e.Attribute("type")==null&&e.Attribute("mimetype")==null&&((string?)e.Element("value"))?.Length<=4000).ToDictionary(e=>(string)e.Attribute("name")!,e=>(string?)e.Element("value")??""):new();
-        foreach(var path in Directory.GetFiles(root,"*.pt.resx").Order()){
-            var name=Path.GetFileName(path)[..^8];var pt=Read(path);var en=Read(Path.Combine(root,name+".en.resx"));var fr=Read(Path.Combine(root,name+".fr.resx"));
-            foreach(var p in pt)if(!string.IsNullOrWhiteSpace(p.Value))result.Add(new(name,p.Key,p.Value,en.GetValueOrDefault(p.Key,p.Value),fr.GetValueOrDefault(p.Key,p.Value)));
-        }
+        var baseline=Path.Combine(contentRoot,"Localization","catalog.json");
+        if(!File.Exists(baseline))baseline=Path.Combine(AppContext.BaseDirectory,"Localization","catalog.json");
+        var result=File.Exists(baseline)?JsonSerializer.Deserialize<List<LocaleEntry>>(File.ReadAllText(baseline))??[]:new List<LocaleEntry>();
         foreach(var line in Common.Split('\n',StringSplitOptions.RemoveEmptyEntries)){
             var p=line.Trim().Split('|');if(p.Length==3)result.Add(new("Web",p[0],p[0],p[1],p[2]));
         }

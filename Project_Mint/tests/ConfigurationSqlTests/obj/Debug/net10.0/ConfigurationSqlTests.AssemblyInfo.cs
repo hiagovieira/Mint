@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ConfigurationSqlTests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+285c1c878b6f2c4d139c0ed4e1d89c07dcc18dd9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dceeac762587c7555ed6c0225d421c630054e347")]
 [assembly: System.Reflection.AssemblyProductAttribute("ConfigurationSqlTests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ConfigurationSqlTests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

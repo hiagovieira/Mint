@@ -19,7 +19,7 @@ const document={createElement:tag=>new Element(tag),createElementNS:(_,tag)=>new
 const flatten=el=>[el,...el.children.flatMap(flatten)];
 const text=el=>[el.textContent||'',...el.children.map(text)].join(' ');
 const tables={MACHINERY:[{MachineID:1,MachineName:'Área <1>'}],COMPONENTS:[{ComponentID:2,ComponentName:'Motor',MachineryID:1}],TRANSPONDERS:[{TransponderID:3,ComponentID:2,RoadsID:4}],SCHEDULES:[{PlanningID:5,SchedulesName:'<Planejamento>',PlannedDate:'2026-12-01',GroupTransponderID:'4',Status:'ACTIVATED'}]};
-const context={window:{},document,AbortController,Intl,Date,Number,Set,Map,Promise,state:{source:'sqlserver',session:{mode:'legado',entityAccess:Object.fromEntries(Object.keys(tables).map(name=>[name,{read:true}]))}}};
+const context={window:{},document,AbortController,Intl,Date,Number,Set,Map,Promise,state:{source:'sqlserver',session:{mode:'sqlserver',entityAccess:Object.fromEntries(Object.keys(tables).map(name=>[name,{read:true}]))}}};
 let calls=[];
 context.fetch=async(url,options)=>{calls.push(url);const name=url.split('/')[2].split('?')[0];return {ok:true,json:async()=>({items:tables[name],total:tables[name].length})};};
 vm.runInNewContext(fs.readFileSync(require.resolve('../wwwroot/dashboard.js'),'utf8'),context);

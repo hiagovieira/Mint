@@ -1,0 +1,7 @@
+Generation method: built-in image_gen tool. No CLI or external API key.
+Saved asset: marketing/assets/manutencao_industrial_v2.png
+Use: illustrative industrial-maintenance photo in the SLI print brochure.
+Not an actual SLI device, customer site or product photograph.
+
+Final prompt:
+Use case: ads-marketing. Asset type: premium industrial software brochure hero photograph, no text. Create a photorealistic editorial industrial-maintenance scene in a modern steel plant. A maintenance technician on the right wearing navy workwear, hard hat, clear safety glasses and work gloves, carefully applying lubricant with a compact professional grease gun connected to the accessible grease fitting of a stationary large industrial electric motor and bearing assembly. Machinery is stopped for maintenance. Show credible industrial details, pipework, motor fins, clean metal textures. Landscape composition 3:2, the right two thirds show technician and motor, left third falls into dark navy soft-focus industrial negative space for separately typeset brochure headline. Premium high-end commercial photography, blue/cyan ambient industrial light and restrained warm amber highlights, natural human anatomy, realistic hands and fitting connection, strong depth and cinematic contrast, sharp machinery details. No words, lettering, logos, branding, UI, numbers, watermark or decorative icons. Generic equipment, not a branded SLI device. Suitable for a print brochure about lubrication management.

@@ -1,4 +1,4 @@
-param([switch]$Authorized)
+﻿param([switch]$Authorized)
 if(-not $Authorized){throw 'Execucao fisica exige autorizacao explicita do operador e -Authorized.'}
 $ErrorActionPreference='Stop'
 $workspace=Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
@@ -20,8 +20,9 @@ function RequireOk($result,$operation){
     if($result.code -ne 200){throw ($operation+': '+$result.data.error)}
 }
 try{
-    [xml]$cfg=Get-Content (Join-Path $workspace 'app.config');$entry=@($cfg.configuration.connectionStrings.add)|Where-Object {$_.name -eq 'Project_Mint.Properties.Settings.MINTConnectionString'}
-    $cn=[Data.SqlClient.SqlConnection]::new($entry.connectionString);$cn.Open();$cmd=$cn.CreateCommand();$cmd.CommandText="SELECT TOP(1) u.Login,u.Password FROM dbo.USERS u JOIN dbo.USER_RIGHT r ON r.GroupesID=u.GroupesID WHERE RTRIM(u.Status)='ACTIVATED' AND r.ConfigSite=1 AND r.ModTranfert=1 AND (SELECT COUNT(*) FROM dbo.USERS v WHERE v.Login=u.Login)=1"
+    . (Join-Path $PSScriptRoot 'Read-TestSqlConfiguration.ps1')
+    $connection=Read-TestSqlConfiguration $workspace
+    $cn=[Data.SqlClient.SqlConnection]::new($connection);$cn.Open();$cmd=$cn.CreateCommand();$cmd.CommandText="SELECT TOP(1) u.Login,u.Password FROM dbo.USERS u JOIN dbo.USER_RIGHT r ON r.GroupesID=u.GroupesID WHERE RTRIM(u.Status)='ACTIVATED' AND r.ConfigSite=1 AND r.ModTranfert=1 AND (SELECT COUNT(*) FROM dbo.USERS v WHERE v.Login=u.Login)=1"
     $reader=$cmd.ExecuteReader();if(-not $reader.Read()){throw 'Conta autorizada nao disponivel.'};$credentials=@{username=[string]$reader[0];password=[string]$reader[1]};$reader.Close()
     RequireOk (Call POST '/api/session/login' $credentials) 'login-existing-authorized-account';$credentials=$null
     $settings=Call GET '/api/module/settings';RequireOk $settings 'read-saved-connection'

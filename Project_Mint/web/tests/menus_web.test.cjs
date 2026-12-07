@@ -9,10 +9,10 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const htmlIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
 const appSource = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 for (const match of appSource.matchAll(/\$\('([^']+)'\)/g)) {
-  if (match[1].startsWith('field-')) continue; // IDs gerados pelo editor.
+  if (match[1].startsWith('field-')||match[1]==='module-license-notice') continue; // IDs gerados em tempo de execução.
   assert(htmlIds.has(match[1]), `Elemento estático ausente no HTML real: ${match[1]}`);
 }
-const manifest = JSON.parse(fs.readFileSync(path.join(root, 'legacy-menus.json'), 'utf8'));
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'navigation.json'), 'utf8'));
 function flatten(items) { return items.flatMap(item => [item, ...flatten(item.children || [])]); }
 const entries = flatten([...manifest.menus, ...manifest.contexts]).filter(x => !x.separator);
 assert.equal(manifest.menus.length, 10);
@@ -65,7 +65,7 @@ const lookupFixture={entities:[],items:{LUBRICANTS:[{LubricantID:2,LubricantName
 const mockWindow={addEventListener(){},print(){}};
 const seenRequests=[];
 const context = vm.createContext({document, window:mockWindow, location:{hash:'#overview'}, console, Intl, Date,crypto:require('node:crypto'),setTimeout,clearTimeout,
-  fetch:async (url,options) => {seenRequests.push({url,headers:options?.headers});return {ok:true,status:200,json:async () => url === '/legacy-menus.json' ? manifest : url === '/api/session' ? {authenticated:true,loginEnabled:true} : url === '/api/catalog' ? {entities:catalog} : url === '/api/summary' ? {counts:{}} : url==='/api/plant-tree/lookups'?lookupFixture:url==='/api/plant-tree'?plantFixture:url==='/api/workflows/statistics' ? {entities:[],pointsWithoutGroup:0,plannedByMonth:[]} : {items:[],total:0,versions:{}}};}});
+  fetch:async (url,options) => {seenRequests.push({url,headers:options?.headers});return {ok:true,status:200,json:async () => url === '/navigation.json' ? manifest : url === '/api/session' ? {authenticated:true,loginEnabled:true} : url === '/api/catalog' ? {entities:catalog} : url === '/api/summary' ? {counts:{}} : url==='/api/plant-tree/lookups'?lookupFixture:url==='/api/plant-tree'?plantFixture:url==='/api/workflows/statistics' ? {entities:[],pointsWithoutGroup:0,plannedByMonth:[]} : {items:[],total:0,versions:{}}};}});
 vm.runInContext(fs.readFileSync(path.join(root,'app.js'),'utf8'),context);
 vm.runInContext(fs.readFileSync(path.join(root,'workflows.js'),'utf8'),context);
 vm.runInContext(fs.readFileSync(path.join(root,'plant-tree.js'),'utf8'),context);
@@ -192,7 +192,7 @@ async function run() {
   for (const callback of documentEvents.keydown) callback({key:'F1',preventDefault(){}});
   assert.equal(context.location.hash,'#unchanged','Atalho não deve sair durante edição');
   // Exercita o envio do formulário, não apenas o bootstrap já autenticado.
-  vm.runInContext("showLogin();configureLogin({mode:'legado',loginEnabled:true,authenticated:false})",context);
+  vm.runInContext("showLogin();configureLogin({mode:'sqlserver',loginEnabled:true,authenticated:false})",context);
   elements.get('username').value='usuario-teste';elements.get('password').value='senha-teste';
   let loginBody;
   context.fetch=async(url,options)=>{
@@ -200,7 +200,7 @@ async function run() {
       loginBody=JSON.parse(options.body);
       return {ok:true,status:200,json:async()=>({authenticated:true})};
     }
-    if(url==='/api/session')return {ok:true,status:200,json:async()=>({authenticated:true,mode:'legado',username:'usuario-teste',group:'Grupo teste'})};
+    if(url==='/api/session')return {ok:true,status:200,json:async()=>({authenticated:true,mode:'sqlserver',username:'usuario-teste',group:'Grupo teste'})};
     return previousFetch(url,options);
   };
   context.location.hash='#overview';
@@ -225,7 +225,7 @@ async function run() {
   const idSort=elements.get('table-head').children[0].children[0].children[0];idSort.click();
   assert.equal(elements.get('table-body').children[0].children[0].textContent,'#65');
   // Perfil de consulta: mesmos menus, sem ações administrativas ou de edição.
-  const profileSession={authenticated:true,mode:'legado',username:'consulta',group:'Consulta',permissions:['MachConsult'],
+  const profileSession={authenticated:true,mode:'sqlserver',username:'consulta',group:'Consulta',permissions:['MachConsult'],
     menuRights:{configToolStripMenuItem:'ConfigSite',testToolStripMenuItem:'MachAjout'},
     entityAccess:{MACHINERY:{read:true,create:false,edit:false,status:false,import:false,export:false}}};
   context.fetch=async(url,options)=>url==='/api/session'

@@ -2,8 +2,8 @@
 window.mintTracking=(()=>{
   let generation=0,stop=()=>{};
   const rights=['PlanConsult','MachConsult','CompConsult','NippleConsult'];
-  const allowed=()=>state.session?.mode!=='legado'||rights.every(r=>state.session.permissions?.includes(r));
-  const canCollect=()=>state.session?.mode!=='legado'||state.session.permissions?.includes('ModLoadData');
+  const allowed=()=>state.session?.mode!=='sqlserver'||rights.every(r=>state.session.permissions?.includes(r));
+  const canCollect=()=>state.session?.mode!=='sqlserver'||state.session.permissions?.includes('ModLoadData');
   function clear(){generation++;stop();stop=()=>{};document.body?.classList?.remove('tracking-active');document.body?.classList?.remove('tracking-mobile');document.body?.classList?.remove('tracking-mobile-entry');}
   function summary(run){const events=run.events||[],equipment=new Map();for(const p of run.points||[]){let e=equipment.get(p.equipmentId);if(!e){e={id:p.equipmentId,name:p.equipment,area:p.area,points:[]};equipment.set(p.equipmentId,e);}const history=events.filter(event=>event.pointId===p.pointId);const latest=history.at(-1);e.points.push({...p,status:latest?.status||'pending',event:latest});}
     return [...equipment.values()].map(e=>({...e,status:e.points.every(p=>p.status==='done')?'done':e.points.some(p=>p.status==='issue')?'issue':e.points.some(p=>p.event)?'partial':'pending'}));
@@ -117,7 +117,7 @@ window.mintTracking=(()=>{
     const areaView=node('select'),areaViewLabel=node('label','Visualizar no desktop');areaViewLabel.className='tracking-area-filter';areaViewLabel.append(areaView);areaViewLabel.hidden=geo.required;areaView.setAttribute('aria-label','Filtrar acompanhamento por área');const allAreas=node('option','Todas as áreas');allAreas.value='all';areaView.append(allAreas);areaView.value='all';const fleetPanel=node('section',undefined,'tracking-fleet');workspace.append(areaViewLabel,fleetPanel);
     const controls=node('section',undefined,'tracking-controls'),runs=node('select'),view=node('button','Abrir acompanhamento','quiet');
     runs.setAttribute('aria-label','Acompanhamentos salvos');const routeLabel=node('label',geo.required?'Rota atribu\u00edda':'Acompanhamentos salvos');routeLabel.append(runs);controls.append(routeLabel,view);view.disabled=true;workspace.append(controls);
-    const settingsLink=node('a','Configura\u00e7\u00f5es de vincula\u00e7\u00e3o','tracking-settings-link');settingsLink.href='#legacy/config-linking';settingsLink.hidden=geo.required;workspace.append(settingsLink);
+    const settingsLink=node('a','Configura\u00e7\u00f5es de vincula\u00e7\u00e3o','tracking-settings-link');settingsLink.href='#app/config-linking';settingsLink.hidden=geo.required;workspace.append(settingsLink);
     const feedback=node('p',undefined,'tracking-feedback');feedback.setAttribute('role','status');const collector=node('section',undefined,'tracking-connection'),content=node('section',undefined,'tracking-content');page.append(feedback);workspace.append(collector,content);
     const deviceName=node('input');deviceName.type='text';deviceName.maxLength=80;deviceName.setAttribute('aria-label','Nome deste dispositivo');
     function newDeviceId(){if(typeof crypto.randomUUID==='function')return crypto.randomUUID();const bytes=crypto.getRandomValues(new Uint8Array(16));bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;const h=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);}

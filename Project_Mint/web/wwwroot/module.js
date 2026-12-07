@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   let generation=0;
-  const can=right=>state.session?.mode!=='legado'||(Array.isArray(right)?right:[right]).every(r=>state.session.permissions?.includes(r));
+  const can=right=>state.session?.mode!=='sqlserver'||(Array.isArray(right)?right:[right]).every(r=>state.session.permissions?.includes(r));
   const hardwareAllowed=()=>['ConfigSite','ModLoadData','ModTranfert','ModSynch','ModDelTag','ModBootLoader'].some(can);
   const allowed=()=>hardwareAllowed()||can('RappConsult');
   const loadRights=['ModTranfert'],downloadRights=['ModLoadData'];
@@ -91,7 +91,7 @@
     if(!allowed()){page.append(node('p','Seu perfil não permite operar o módulo.','config-error'));return;}
     const alive=()=>current===generation&&token===state.request&&page.isConnected&&!page.hidden;
     const top=node('header',undefined,'module-page-hero'),copy=node('div',undefined,'module-page-copy'),topTools=node('div',undefined,'module-page-tools');copy.append(node('h1','Módulo'),node('p','Operação, carga de dados, validação, firmware e relatórios do módulo.'));top.append(icon('chip','module-page-icon'),copy,topTools);
-    if(can('ConfigSite')){const register=node('a','Cadastro de módulos','quiet');register.href='#legacy/config-tabPage6';topTools.append(register);}page.append(top);
+    if(can('ConfigSite')){const register=node('a','Cadastro de módulos','quiet');register.href='#app/config-tabPage6';topTools.append(register);}page.append(top);
     let busy=false,preview=null,downloadPreview=null,expectedTag=null,choices={planning:[],lubricators:[],errors:[]},adjustmentFields=[],downloadCommit=null,transferDialog=null,transferResult=null;
     const conn=connection(page,null,{alive,isBusy:()=>busy,onChange:()=>{preview=null;downloadPreview=null;expectedTag=null;syncDownloadCommit();}}),actions=node('div',undefined,'module-grid');page.append(actions);
     const result=node('div',undefined,'module-result');result.setAttribute('role','status');page.append(result);

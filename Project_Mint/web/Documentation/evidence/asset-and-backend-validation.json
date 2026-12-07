@@ -50,7 +50,7 @@
       "sha256": "04904be6a411f9466a53761122fe674ae2d9f29ba8089c867eaae0ef853ab04d"
     },
     {
-      "file": "assets/sli-legacy.png",
+      "file": "assets/sli-logo.png",
       "status": 200,
       "bytes": 155479,
       "matchesWorkspace": true,
@@ -70,8 +70,8 @@
     "ConfiguredPlanning.cs": true,
     "CsvFiles.cs": true,
     "DemoStore.cs": true,
-    "LegacyAuth.cs": true,
-    "LegacyPermissions.cs": true,
+    "UserSessions.cs": true,
+    "AccessPolicy.cs": true,
     "ModuleApi.cs": true,
     "ModuleGateway.cs": true,
     "ModuleOperations.cs": true,

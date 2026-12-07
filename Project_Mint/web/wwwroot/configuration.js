@@ -6,7 +6,7 @@
   const make=(tag,text,cls)=>node(tag,text,cls);
   function button(text,click,cls='quiet') { const b=make('button',text,cls);b.type='button';b.addEventListener('click',click);return b; }
   function message(text,error=false) {const p=make('p',text,error?'config-message config-error':'config-message');p.setAttribute('role',error?'alert':'status');return p;}
-  function allowed(tab) {return snapshot.writable&&(!['USERS','GROUPES'].includes(tab.table)||state.session?.mode!=='legado'||state.session.permissions?.includes('AdminPassword'));}
+  function allowed(tab) {return snapshot.writable&&(!['USERS','GROUPES'].includes(tab.table)||state.session?.mode!=='sqlserver'||state.session.permissions?.includes('AdminPassword'));}
   function valuesFor(tab,row) {
     const values={...row};
     if(tab.table==='GROUPES')Object.assign(values,snapshot.tables.USER_RIGHT.find(r=>String(r.GroupesID)===String(row.GroupeID))||{});
@@ -54,7 +54,7 @@
     for(const f of definitions){const c=field(f,kind==='replace'?defaults(tab)[f.name]:row[f.name]);fields[f.name]=c;form.append(c.wrap);}
     const confirm=make('input');confirm.type='checkbox';confirm.required=true;const label=make('label',undefined,'config-confirm');label.append(confirm,make('span','Confirmo a alteração em todos os registros afetados.'));form.append(label,error);
     const actions=make('div',undefined,'config-actions'),submit=make('button','Confirmar operação');submit.type='submit';actions.append(button('Cancelar',()=>{dialog.close();dialog.remove();}),submit);form.append(actions);dialog.append(form);document.body.append(dialog);dialog.showModal();
-    form.addEventListener('submit',async event=>{event.preventDefault();if(busy)return;if(owner!==generation||token!==state.request||version!==snapshot?.version){error.textContent='Esta janela ficou desatualizada. Feche e revise a configuração.';return;}busy=true;submit.disabled=true;try{await perform(tab,kind,row,Object.fromEntries(Object.entries(fields).map(([n,c])=>[n,c.read()])),confirm.checked);dialog.close();dialog.remove();if(owner===generation&&token===state.request)await open('legacy/config-'+tab.id);}catch(e){error.textContent=e.message;submit.disabled=false;}finally{busy=false;}});
+    form.addEventListener('submit',async event=>{event.preventDefault();if(busy)return;if(owner!==generation||token!==state.request||version!==snapshot?.version){error.textContent='Esta janela ficou desatualizada. Feche e revise a configuração.';return;}busy=true;submit.disabled=true;try{await perform(tab,kind,row,Object.fromEntries(Object.entries(fields).map(([n,c])=>[n,c.read()])),confirm.checked);dialog.close();dialog.remove();if(owner===generation&&token===state.request)await open('app/config-'+tab.id);}catch(e){error.textContent=e.message;submit.disabled=false;}finally{busy=false;}});
     dialog.addEventListener('cancel',()=>dialog.remove());
   }
   function sessionWarningEditor(host,mount,editable,current){
@@ -110,12 +110,12 @@
     if(tab.table==='USERS'&&editable){const label=make('label','Repita a nova senha','config-field');repeat=make('input');repeat.type='password';repeat.autocomplete='new-password';label.append(repeat);form.append(label);}
     const confirm=make('input');confirm.type='checkbox';confirm.required=true;confirm.disabled=!editable;const consent=make('label',undefined,'config-confirm');consent.append(confirm,make('span','Revisei os dados e confirmo esta alteração.'));form.append(consent,error);
     const actions=make('div',undefined,'config-actions'),save=make('button',create?'Adicionar':'Salvar alterações');save.type='submit';save.disabled=!editable;
-    actions.append(button('Recarregar / cancelar',()=>open('legacy/config-'+tab.id)),save);form.append(actions);
+    actions.append(button('Recarregar / cancelar',()=>open('app/config-'+tab.id)),save);form.append(actions);
     if(!create&&editable&&!tab.singleton&&tab.table!=='GROUPES')actions.append(button(tab.status?'Desativar':'Remover',async()=>{
       if(busy||!current())return;
       if(!confirm.checked){error.textContent='Marque a confirmação antes de continuar.';return;}
       if(!window.confirm(tab.status?'Desativar este registro? O histórico será preservado.':'Remover definitivamente este registro do banco?'))return;
-      busy=true;save.disabled=true;try{await perform(tab,'delete',row,{},true);if(current())await open('legacy/config-'+tab.id);}catch(e){error.textContent=e.message;save.disabled=false;}finally{busy=false;}
+      busy=true;save.disabled=true;try{await perform(tab,'delete',row,{},true);if(current())await open('app/config-'+tab.id);}catch(e){error.textContent=e.message;save.disabled=false;}finally{busy=false;}
     },'config-danger'));
     if(!create&&editable&&tab.table==='MODULE'){
       const remove=button('Excluir módulo',async()=>{
@@ -125,7 +125,7 @@
         if(String(row.Statut).trim()!=='DISABLED'){error.textContent='Desative e salve o módulo antes de excluir definitivamente o cadastro.';return;}
         if(!window.confirm('Excluir definitivamente o módulo “'+(row.ModuleName||row[tab.key])+'” (série '+(row.NumSerie||'não informada')+') do banco? Esta ação não pode ser desfeita. O equipamento físico não será apagado.'))return;
         busy=true;save.disabled=true;remove.disabled=true;error.textContent='';
-        try{await perform(tab,'remove',row,{},true,undefined,version);if(current()){await open('legacy/config-'+tab.id);$('status').textContent='Módulo excluído.';}}
+        try{await perform(tab,'remove',row,{},true,undefined,version);if(current()){await open('app/config-'+tab.id);$('status').textContent='Módulo excluído.';}}
         catch(e){if(current()){error.textContent=e.message;error.scrollIntoView?.({block:'nearest',behavior:'smooth'});save.disabled=false;remove.disabled=false;}}finally{busy=false;}
       },'config-danger');
       actions.append(remove);
@@ -146,7 +146,7 @@
         await perform(tab,create?'create':'save',row,values,confirm.checked,image,version);
         if(tab.table==='CONFIG')await window.mintRuntime?.refresh();
         if(repeat)repeat.value='';if(fields.Password)fields.Password.input.value='';
-        if(current()){await open('legacy/config-'+tab.id);$('status').textContent='Configuração salva.';}
+        if(current()){await open('app/config-'+tab.id);$('status').textContent='Configuração salva.';}
       }catch(e){error.textContent=e.message;save.disabled=false;}finally{busy=false;}
     });
   }
@@ -154,10 +154,10 @@
     window.mintLinking?.clear();const gen=++generation,page=$('configuration-page');page.replaceChildren(message('Carregando configurações…'));$('page-title').textContent='F2 · Configuração';document.title='SLI | Configuração';
     for(const d of document.querySelectorAll?.('.config-dialog')||[])d.remove();
     try {
-      if(route==='legacy/config-database'){await databaseEditor(page,()=>gen===generation&&token===state.request);return;}
+      if(route==='app/config-database'){await databaseEditor(page,()=>gen===generation&&token===state.request);return;}
       const data=await api('/configuration');if(gen!==generation||token!==state.request)return;snapshot=data;
-      const id=route.startsWith('legacy/rights-')?'Groupes':route.startsWith('legacy/config-')?route.slice('legacy/config-'.length):'tabPage1';const linking=id==='linking';const tab=linking?{id:'linking'}:data.tabs.find(t=>t.id===id)||data.tabs[0];
-      page.replaceChildren();const nav=make('nav',undefined,'config-tabs');nav.setAttribute('aria-label','Abas de configuração');for(const t of [...data.tabs,{id:'linking',label:'Vincula\u00e7\u00e3o'}]){const a=make('a',t.label,t.id===tab.id?'active':'');a.href='#legacy/config-'+t.id;if(t.id===tab.id)a.setAttribute('aria-current','page');nav.append(a);}page.append(nav);
+      const id=route.startsWith('app/rights-')?'Groupes':route.startsWith('app/config-')?route.slice('app/config-'.length):'tabPage1';const linking=id==='linking';const tab=linking?{id:'linking'}:data.tabs.find(t=>t.id===id)||data.tabs[0];
+      page.replaceChildren();const nav=make('nav',undefined,'config-tabs');nav.setAttribute('aria-label','Abas de configuração');for(const t of [...data.tabs,{id:'linking',label:'Vincula\u00e7\u00e3o'}]){const a=make('a',t.label,t.id===tab.id?'active':'');a.href='#app/config-'+t.id;if(t.id===tab.id)a.setAttribute('aria-current','page');nav.append(a);}page.append(nav);
       if(linking){await window.mintLinking.open(page,()=>gen===generation&&token===state.request);return;}
       const layout=make('div',undefined,tab.singleton?'config-layout config-single':'config-layout'),detail=make('div',undefined,'config-detail');
       let selectedRow=data.tables[tab.table][0];
@@ -170,5 +170,5 @@
       layout.append(detail);page.append(layout);const rows=data.tables[tab.table];if(rows.length)editor(tab,rows[0],false,detail);else if(tab.singleton)editor(tab,defaults(tab),false,detail);else detail.append(message('Nenhum registro cadastrado.'));
     }catch(e){if(gen===generation&&token===state.request)page.replaceChildren(message(e.message,true),button('Tentar novamente',()=>open(route,item)));}
   }
-  window.mintConfiguration={canOpen:(route,item)=>item?.id==='configToolStripMenuItem'||route.startsWith('legacy/rights-')&&['GroupeInfo','Configuration','Administration','Planification','Rapports','module'].includes(route.slice('legacy/rights-'.length))||route.startsWith('legacy/config-')&&ids.includes(route.slice('legacy/config-'.length)),open,clear:()=>{window.mintLinking?.clear();generation++;snapshot=null;$('configuration-page').replaceChildren();for(const d of document.querySelectorAll?.('.config-dialog')||[])d.remove();}};
+  window.mintConfiguration={canOpen:(route,item)=>item?.id==='configToolStripMenuItem'||route.startsWith('app/rights-')&&['GroupeInfo','Configuration','Administration','Planification','Rapports','module'].includes(route.slice('app/rights-'.length))||route.startsWith('app/config-')&&ids.includes(route.slice('app/config-'.length)),open,clear:()=>{window.mintLinking?.clear();generation++;snapshot=null;$('configuration-page').replaceChildren();for(const d of document.querySelectorAll?.('.config-dialog')||[])d.remove();}};
 })();

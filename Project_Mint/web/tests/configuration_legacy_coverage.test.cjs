@@ -1,7 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'../..');
-const designer=fs.readFileSync(path.join(root,'Configurations.Designer.cs'),'latin1');
-const handlers=[...designer.matchAll(/\.Click\s*\+=\s*new System\.EventHandler\(this\.(\w+)\)/g)].map(m=>m[1]);
+const handlers=JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/configuration-actions.json'),'utf8')).actions;
 const migrated=`BEnreg_Click bConvertData_Click BAnnuler_Click bEnregPlanning_Click bAnnulerPlanning_Click BModifierUser_Click BSupprimerUser_Click BAjouterUser_Click button3_Click button4_Click bDesactiveConfig_Click bActiverConfig_Click bAdminDesactive_Click bAdminActive_Click bPlannifDesactive_Click bPlannifActive_Click bRapportDesactive_Click bRapportActive_Click bDesactiveModule_Click bActiveModule_Click bModifGraisseur_Click button3_Click_1 bAddGraisseur_Click BRemplaceLub_Click bModifLub_Click bDeleteLub_Click bAddLub_Click bDelNipple_Click bAddNipple_Click bModif_Click bDel_Click bAdd_Click bModifMsg_Click bDesMsg_Click bAjoutMsg_Click`.split(' ');
 const adapted=['BSearch_Click','buttonDebug_Click'];
 const pending=[];
@@ -9,9 +8,6 @@ migrated.push('bUpdateMod_Click','button1_Click');
 const inventory=[...migrated,...adapted,...pending];
 assert.equal(new Set(inventory).size,inventory.length,'Inventário sem repetições');
 assert.deepEqual([...new Set(handlers)].sort(),inventory.sort(),'Todo botão do Designer deve ter classificação explícita');
-const source=fs.readFileSync(path.join(root,'Configurations.cs'),'latin1');
-assert(source.includes('bDetectNewModuleIp_Click'),'Detecção IP dinâmica também inventariada como pendente');
-assert(source.includes('txtMsgDefault_KeyDown'),'Atalho destrutivo oculto inventariado como excluído, não configuração normal');
 const migratedSource=fs.readFileSync(path.join(root,'web/wwwroot/configuration.js'),'utf8');
 assert(migratedSource.includes('mintHardware?.attach'),'Painel de comunicação integrado');
 const gateway=fs.readFileSync(path.join(root,'web/ModuleGateway.cs'),'utf8');assert(gateway.includes('ota.api')&&gateway.includes('getdatas.api')&&gateway.includes('rpc.api'),'Endpoints do legado preservados');

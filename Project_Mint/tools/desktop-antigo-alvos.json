@@ -1,0 +1,1306 @@
+{
+    "root":  "C:\\Users\\Theo\\Pictures\\Mint\\Project_Mint",
+    "purpose":  "Exclusao revisada somente do desktop antigo",
+    "targets":  [
+                    {
+                        "sha256":  null,
+                        "kind":  "directory",
+                        "relativePath":  "AcceleratedIdeas"
+                    },
+                    {
+                        "sha256":  null,
+                        "kind":  "directory",
+                        "relativePath":  "Data"
+                    },
+                    {
+                        "sha256":  null,
+                        "kind":  "directory",
+                        "relativePath":  "Module"
+                    },
+                    {
+                        "sha256":  null,
+                        "kind":  "directory",
+                        "relativePath":  "Properties"
+                    },
+                    {
+                        "sha256":  null,
+                        "kind":  "directory",
+                        "relativePath":  "Reporting"
+                    },
+                    {
+                        "sha256":  null,
+                        "kind":  "directory",
+                        "relativePath":  "Resources"
+                    },
+                    {
+                        "sha256":  null,
+                        "kind":  "directory",
+                        "relativePath":  "SqlServerTypes"
+                    },
+                    {
+                        "sha256":  null,
+                        "kind":  "directory",
+                        "relativePath":  "dependencies"
+                    },
+                    {
+                        "sha256":  null,
+                        "kind":  "directory",
+                        "relativePath":  "db_admin"
+                    },
+                    {
+                        "sha256":  null,
+                        "kind":  "directory",
+                        "relativePath":  "bin"
+                    },
+                    {
+                        "sha256":  null,
+                        "kind":  "directory",
+                        "relativePath":  "obj"
+                    },
+                    {
+                        "sha256":  null,
+                        "kind":  "directory",
+                        "relativePath":  ".vs"
+                    },
+                    {
+                        "sha256":  null,
+                        "kind":  "directory",
+                        "relativePath":  "Documentation\\LegadoCalibracao"
+                    },
+                    {
+                        "sha256":  "D8384E7D750E1D2AE16412F596A9765FCE419B3A61E5B7CD60ACF891C3B9E007",
+                        "kind":  "file",
+                        "relativePath":  "Analyse.cs"
+                    },
+                    {
+                        "sha256":  "4F284559C1DF87C81E4A86CE403122DD48718C51BF56EC37E020BE1D48E99D38",
+                        "kind":  "file",
+                        "relativePath":  "Analyse.Designer.cs"
+                    },
+                    {
+                        "sha256":  "32A94AD6BD085469D5B713913C69083646E42ADBFC47DA3920383BE33AA12409",
+                        "kind":  "file",
+                        "relativePath":  "Analyse.en.resx"
+                    },
+                    {
+                        "sha256":  "AD723E16E74D0C45945FCF63622E51B100FA8C9F556C968C7C9D29BCD37EAA1E",
+                        "kind":  "file",
+                        "relativePath":  "Analyse.fr.resx"
+                    },
+                    {
+                        "sha256":  "ABEE0AC5EFDC5CFD24D605B11492183C9E2396335725C9313502DCD8BD8E8982",
+                        "kind":  "file",
+                        "relativePath":  "Analyse.pt.resx"
+                    },
+                    {
+                        "sha256":  "0621F71AC914CBA6D288A2A1E7BA2F3D1A83310A3A059F028B6660631C005484",
+                        "kind":  "file",
+                        "relativePath":  "Analyse.resx"
+                    },
+                    {
+                        "sha256":  "BDA090F48A7AB4AE24EAFFD767CCE589C4B898C26CE50555FEA835795D60C742",
+                        "kind":  "file",
+                        "relativePath":  "app.config"
+                    },
+                    {
+                        "sha256":  "C438A8B964F9BB53C9E0D3F7C2651CB453A7FA03C26A9EA278FDF43FEA88C9C2",
+                        "kind":  "file",
+                        "relativePath":  "BackGround.cs"
+                    },
+                    {
+                        "sha256":  "4A606F46E83F2881970360C2E8CF4E91D4E0C8CA0A9AE05AD6B8A2B2BCFF20DA",
+                        "kind":  "file",
+                        "relativePath":  "BackGround.Designer.cs"
+                    },
+                    {
+                        "sha256":  "5EB2C22D092F3BF2077D7E9128C38C1BC29FD0B06479646C05AFB0BF741891DC",
+                        "kind":  "file",
+                        "relativePath":  "BackGround.resx"
+                    },
+                    {
+                        "sha256":  "DA19C67FDD9FDD6D844494EF3B71081277FD610592D7E9C0A1C967BC7807C087",
+                        "kind":  "file",
+                        "relativePath":  "Block.cs"
+                    },
+                    {
+                        "sha256":  "E3D8F8FAC813ED2C9FDDAB6B2746012B9D920FFC85DC735F3A5CA0771133E019",
+                        "kind":  "file",
+                        "relativePath":  "Block.Designer.cs"
+                    },
+                    {
+                        "sha256":  "9CCE76D7247B11502EFAC7B50E965EA4913B9F36AB06A8B76E7A7A3FBD5BA3F2",
+                        "kind":  "file",
+                        "relativePath":  "Block.en.resx"
+                    },
+                    {
+                        "sha256":  "778606A5A173326E602F3D8F6C6AC0ABAA632327D92B6B05D960B297FE26F375",
+                        "kind":  "file",
+                        "relativePath":  "Block.fr.resx"
+                    },
+                    {
+                        "sha256":  "F29E0204B64419B629A0615CED2810442447D5BDA1C5FE5C43D29B7844A33CFC",
+                        "kind":  "file",
+                        "relativePath":  "Block.pt.resx"
+                    },
+                    {
+                        "sha256":  "514E83F44C818571612E94613257F1D31FD633FA7F516D01874621975FA3124D",
+                        "kind":  "file",
+                        "relativePath":  "Block.resx"
+                    },
+                    {
+                        "sha256":  "D760859BED4854670EF8811A0E1C3DE28B4822F4F427F8360009C5B97B98FA41",
+                        "kind":  "file",
+                        "relativePath":  "Bootloader.cs"
+                    },
+                    {
+                        "sha256":  "308B619FB64FC5ACA54E533246B741772186BE63792C4D424D947202E7C414B7",
+                        "kind":  "file",
+                        "relativePath":  "Bootloader.Designer.cs"
+                    },
+                    {
+                        "sha256":  "3E645854FFDFB9958A01785A45239B9AC9A0610556FFBA63732E55E9B001D02D",
+                        "kind":  "file",
+                        "relativePath":  "Bootloader.en.resx"
+                    },
+                    {
+                        "sha256":  "0317BB1B503215A5F8FC7A107A8B20932B6EBB3DD49A4BFD11978A22759B3605",
+                        "kind":  "file",
+                        "relativePath":  "Bootloader.fr.resx"
+                    },
+                    {
+                        "sha256":  "96D48831401FE67A00418101DCB2F32BDBDA5E51406E683134A687252D647C1A",
+                        "kind":  "file",
+                        "relativePath":  "Bootloader.pt.resx"
+                    },
+                    {
+                        "sha256":  "806FCA0241727D9990CA39B18C08E3E37BB8433E9D344640238ABAD7040640D6",
+                        "kind":  "file",
+                        "relativePath":  "Bootloader.resx"
+                    },
+                    {
+                        "sha256":  "88A33D1778B433EF170D6794CCD02859427143E16DBF61AC2CC6DC765540D8DE",
+                        "kind":  "file",
+                        "relativePath":  "Calendar.cs"
+                    },
+                    {
+                        "sha256":  "AB4CDFD8F157CDEF79B51958352BA8DE943E171980F41E3047E3E943ED63F27A",
+                        "kind":  "file",
+                        "relativePath":  "Calendar.Designer.cs"
+                    },
+                    {
+                        "sha256":  "33F4AEBA958665F9A0D07B2EB0392ED3106C52CF2306D508B2CC71505DC485A0",
+                        "kind":  "file",
+                        "relativePath":  "Calendar.en.resx"
+                    },
+                    {
+                        "sha256":  "85C87F0D3B9E9145DDDD40DC0D5412E6AA6D00FF1D289ACC15DC5D48BA9CDC83",
+                        "kind":  "file",
+                        "relativePath":  "Calendar.fr.resx"
+                    },
+                    {
+                        "sha256":  "144B2FA9485C353DF8B4D7CBFB1C5F50E3482755CA31933E0EB8EDA2DB31AD9F",
+                        "kind":  "file",
+                        "relativePath":  "Calendar.pt.resx"
+                    },
+                    {
+                        "sha256":  "633AD9DCEA27AE2161B0A971CDF937A87A747BAA842B40BBB9F836DAEE40FE0F",
+                        "kind":  "file",
+                        "relativePath":  "Calendar.resx"
+                    },
+                    {
+                        "sha256":  "7A9CEB771121EC88CE4AA5DBEDD2F13D041B872A3F04262E5E09C6DA0F392F00",
+                        "kind":  "file",
+                        "relativePath":  "Calibration.cs"
+                    },
+                    {
+                        "sha256":  "8770432D2FD17635D4BD18331029C63F1F8476A11CC769225052F37F50616D78",
+                        "kind":  "file",
+                        "relativePath":  "Calibration.Designer.cs"
+                    },
+                    {
+                        "sha256":  "AB4C164A57197A5C53878E1068C104F907CA50A9DE2572E423076483837E933C",
+                        "kind":  "file",
+                        "relativePath":  "Calibration.en.resx"
+                    },
+                    {
+                        "sha256":  "8475F5A196CE7652C42CE766E522D360820C9CDFA1F69E62FE971352E994F414",
+                        "kind":  "file",
+                        "relativePath":  "Calibration.fr.resx"
+                    },
+                    {
+                        "sha256":  "FE0A74D421C6A8A791B2DCEA00E9FDB4CBEFE2E4F7D6AEA5A2C0FD6E0B65A1F4",
+                        "kind":  "file",
+                        "relativePath":  "Calibration.pt.resx"
+                    },
+                    {
+                        "sha256":  "BC06E53B7CCEC7E7654F7DC61C6622AD074ABDD9B577C6C7FD87D3591294F1AF",
+                        "kind":  "file",
+                        "relativePath":  "Calibration.resx"
+                    },
+                    {
+                        "sha256":  "40AFB71D5316A41A62141440DB06341FB8D2FD6F7A08E5E67303F846FE3D0973",
+                        "kind":  "file",
+                        "relativePath":  "ChangeNippleGroup.cs"
+                    },
+                    {
+                        "sha256":  "37E6E48692A7C4C9C4185C62FE7A5CFC627029D5A6BAB6C19E8014EAE5FFE2B5",
+                        "kind":  "file",
+                        "relativePath":  "ChangeNippleGroup.Designer.cs"
+                    },
+                    {
+                        "sha256":  "789C36FB7A0B7E65A43BFB7DFFE3859814C9898FC624A2231C96AB83CC72461A",
+                        "kind":  "file",
+                        "relativePath":  "ChangeNippleGroup.en.resx"
+                    },
+                    {
+                        "sha256":  "07309E22386E61F9994159DDF15FA326F30F9BA4AB053388145930509E46164C",
+                        "kind":  "file",
+                        "relativePath":  "ChangeNippleGroup.fr.resx"
+                    },
+                    {
+                        "sha256":  "6956FF7C377481F50E1C10D7326C3AC293E6637C97C10D00619180FCD8EF64C7",
+                        "kind":  "file",
+                        "relativePath":  "ChangeNippleGroup.pt.resx"
+                    },
+                    {
+                        "sha256":  "9F36174804803EB19A42FA04F2D93D7F3C3F788E1733BDCEB19736F7AC45906C",
+                        "kind":  "file",
+                        "relativePath":  "ChangeNippleGroup.resx"
+                    },
+                    {
+                        "sha256":  "DC10CA97E64340FFEA26925D14BAF2BD87F65CA0D6552D4DCB91937327F3308F",
+                        "kind":  "file",
+                        "relativePath":  "ChoixActionModule.cs"
+                    },
+                    {
+                        "sha256":  "A30D3C8CEDD1A6BCF31846742415E6650CAC6E75C151DF297ED89061986E8715",
+                        "kind":  "file",
+                        "relativePath":  "ChoixActionModule.Designer.cs"
+                    },
+                    {
+                        "sha256":  "8D431D8AF039F533E2D1DA91684A74E199B35F1AB0C34268E47746041E5C6FA2",
+                        "kind":  "file",
+                        "relativePath":  "ChoixActionModule.en.resx"
+                    },
+                    {
+                        "sha256":  "1709F82E117E0B443A3FCB7CA333167498DEA6B12F80C61E89831DE8AF3B0BFD",
+                        "kind":  "file",
+                        "relativePath":  "ChoixActionModule.fr.resx"
+                    },
+                    {
+                        "sha256":  "D1A9002285F2A7D17192BC7A090EE37CF5514C1B020A2CB183C90B27B4FAF021",
+                        "kind":  "file",
+                        "relativePath":  "ChoixActionModule.pt.resx"
+                    },
+                    {
+                        "sha256":  "1B75C99BCBA72F6F77EB78558CE597DC1969728335D66D57D674E4B4F3E64BC8",
+                        "kind":  "file",
+                        "relativePath":  "ChoixActionModule.resx"
+                    },
+                    {
+                        "sha256":  "496FA42E0F2255627AAF6405BBBD6C0DB386AE76E4C761FE7A788A1E2D8D3E11",
+                        "kind":  "file",
+                        "relativePath":  "Components.cs"
+                    },
+                    {
+                        "sha256":  "6B6E81747308DA848D06C15281D25E80F762E9A1C702C0B1F1CE62E828D426FC",
+                        "kind":  "file",
+                        "relativePath":  "Components.Designer.cs"
+                    },
+                    {
+                        "sha256":  "5EABEFD94D8DD2B1C43C6C03D8EAE48034B1178EAA678CBD489A530F42FF928E",
+                        "kind":  "file",
+                        "relativePath":  "Components.en.resx"
+                    },
+                    {
+                        "sha256":  "E38C4ABA52083C95D6D6D1332532D40E334CCD3E223237DC359448D86B83426F",
+                        "kind":  "file",
+                        "relativePath":  "Components.fr.resx"
+                    },
+                    {
+                        "sha256":  "133E52BF62D93CB3F2C83C91D80247491385CC953DEF4D5968279CE3AB5573A4",
+                        "kind":  "file",
+                        "relativePath":  "Components.pt.resx"
+                    },
+                    {
+                        "sha256":  "E6472C23424373652F7FC02FB608B87339DC3025DE4A43355960B2D04AF02791",
+                        "kind":  "file",
+                        "relativePath":  "Components.resx"
+                    },
+                    {
+                        "sha256":  "17F7AF1BD967DC845B4308346CF94AF8FE99C973400DF34643F6B3C55AF03173",
+                        "kind":  "file",
+                        "relativePath":  "Config.xml"
+                    },
+                    {
+                        "sha256":  "6533665033A0DFEEA73FDB51388F24FD368CBC02584762F9875F1B157DD42457",
+                        "kind":  "file",
+                        "relativePath":  "Configurations.cs"
+                    },
+                    {
+                        "sha256":  "0BB6C568D80BA621000B9509F4736CD64EC8B57DABE5A7E62336BA404DDDF510",
+                        "kind":  "file",
+                        "relativePath":  "Configurations.cs.backup_substring"
+                    },
+                    {
+                        "sha256":  "3E1911A1EA949A05F4FEBE3BA8E159B08C0ADC8F60AECDD0ED2FB78EB556DB60",
+                        "kind":  "file",
+                        "relativePath":  "Configurations.Designer.cs"
+                    },
+                    {
+                        "sha256":  "2E04F3FFA97A21E1426CA2E93F419993F2321AA143F768C35F3DBDCB6D08E49E",
+                        "kind":  "file",
+                        "relativePath":  "Configurations.en.resx"
+                    },
+                    {
+                        "sha256":  "FB55ED3268DD50F427592BD2E96D389F446B223188A93DE76B656258617E21B7",
+                        "kind":  "file",
+                        "relativePath":  "Configurations.fr.resx"
+                    },
+                    {
+                        "sha256":  "94358CA51E497AD03536027BC6B7FD2EE45CF11FC1F588A39D1711D6ECD9E72E",
+                        "kind":  "file",
+                        "relativePath":  "Configurations.pt.resx"
+                    },
+                    {
+                        "sha256":  "F8E8D1904941B381B72395398289205A2FD86051A670337973CF616F13CDE732",
+                        "kind":  "file",
+                        "relativePath":  "Configurations.resx"
+                    },
+                    {
+                        "sha256":  "97AB7AAC6E4AA84A8C81F9707745B428BAC8885D1F93BF95BD09DFC8D343F27D",
+                        "kind":  "file",
+                        "relativePath":  "DataRead.cs"
+                    },
+                    {
+                        "sha256":  "A77C3AB9971A564DCC4980FE45EE871ECC7B797B7FEE9354BDF31881325F18C5",
+                        "kind":  "file",
+                        "relativePath":  "DataRead.Designer.cs"
+                    },
+                    {
+                        "sha256":  "6EF095A793B09B529106F20C4721D8CB7C1A651EE3EBD581A7008F504EC94CCD",
+                        "kind":  "file",
+                        "relativePath":  "DataRead.en.resx"
+                    },
+                    {
+                        "sha256":  "51419CF3FA2D9F3283A137DC97BC602CED7F38A419896ADC32C25F1B39BD618B",
+                        "kind":  "file",
+                        "relativePath":  "DataRead.fr.resx"
+                    },
+                    {
+                        "sha256":  "6FE514437DD9A9964487D83B5A1AABCD307A2B0C27C936B4CEB901A8A5FD9AA7",
+                        "kind":  "file",
+                        "relativePath":  "DataRead.pt.resx"
+                    },
+                    {
+                        "sha256":  "5261331BA08F9A5EEE1CBD5D2F7B5B99112F64A8B199F5F04FC1068418576D5F",
+                        "kind":  "file",
+                        "relativePath":  "DataRead.resx"
+                    },
+                    {
+                        "sha256":  "42B93EFC3D38CE999210254AC09D8F8BE52001E3ADBF4097DB01B8718172A5DB",
+                        "kind":  "file",
+                        "relativePath":  "DataReadExcel.cs"
+                    },
+                    {
+                        "sha256":  "EC84448CD75B9757426AB95E08AB256FAC2C937CCA4D6223282CA27E4251EB4D",
+                        "kind":  "file",
+                        "relativePath":  "DataReadExcel.Designer.cs"
+                    },
+                    {
+                        "sha256":  "CB356B34C6C2E62B89CF15C3CDA9E20AEE334E53B4403CFE33A9A32D805F7FC0",
+                        "kind":  "file",
+                        "relativePath":  "DataReadExcel.en.resx"
+                    },
+                    {
+                        "sha256":  "9689829D117E902F250487A149400CBB6AB37F95536404362BB11F3F97548FF9",
+                        "kind":  "file",
+                        "relativePath":  "DataReadExcel.fr.resx"
+                    },
+                    {
+                        "sha256":  "16B81DC0519BE62C5DF15225762043C5C3F2B48A0FB8D5C4A9B7EF8166009999",
+                        "kind":  "file",
+                        "relativePath":  "DataReadExcel.pt.resx"
+                    },
+                    {
+                        "sha256":  "AA6A431D206FBDA0C7D5781227B70CEA08E0F6D64BDB3907ABA2EF667249633F",
+                        "kind":  "file",
+                        "relativePath":  "DataReadExcel.resx"
+                    },
+                    {
+                        "sha256":  "057F7F9DE646307A90F00DAE4121B51C2A6DD4E9B4239F01B0A78F323F0FE3FF",
+                        "kind":  "file",
+                        "relativePath":  "Debug.cs"
+                    },
+                    {
+                        "sha256":  "7C119FCD8177E02FFF77FCB4C0D496746DA812277AD8B687A2ED134F41EE1D80",
+                        "kind":  "file",
+                        "relativePath":  "Debug.Designer.cs"
+                    },
+                    {
+                        "sha256":  "7263987E93BAF4088E047F82D73A78D628E18BED376A1DAD0797A8B87D64B068",
+                        "kind":  "file",
+                        "relativePath":  "Debug.resx"
+                    },
+                    {
+                        "sha256":  "3AE64ADB45490885DF84D27686B16B90BE72654A0BE1E47F270EB13E6AB3745B",
+                        "kind":  "file",
+                        "relativePath":  "DetailGraph.cs"
+                    },
+                    {
+                        "sha256":  "DC4C1B1A4AF481E15A5F4E466B9D82A8FE6DEB6039DFFEF271F4BACC7FF775A3",
+                        "kind":  "file",
+                        "relativePath":  "DetailGraph.Designer.cs"
+                    },
+                    {
+                        "sha256":  "78C4FA46E35CE898403C5A4367A4C4A1AC7A161D4279D31D326AB0C3036EB567",
+                        "kind":  "file",
+                        "relativePath":  "DetailGraph.en.resx"
+                    },
+                    {
+                        "sha256":  "89EDD9D4857F426F3D552B5A8A18966B2449048CBD8FDAC8DB7760622C98A6CC",
+                        "kind":  "file",
+                        "relativePath":  "DetailGraph.fr.resx"
+                    },
+                    {
+                        "sha256":  "55BD23F4ED5C0A803DDA148B36DA7D57BE16C2449103BFE8F9C3E7F872CB1B5F",
+                        "kind":  "file",
+                        "relativePath":  "DetailGraph.pt.resx"
+                    },
+                    {
+                        "sha256":  "031312DD30D0F17BD38DB27EB7353672D378567347C872461D281EF158C70B5A",
+                        "kind":  "file",
+                        "relativePath":  "DetailGraph.resx"
+                    },
+                    {
+                        "sha256":  "5DDF649C0D7FCB77970429D582F4F190E3B000A7CC108614A044D9D6BC7E1DB7",
+                        "kind":  "file",
+                        "relativePath":  "Details.cs"
+                    },
+                    {
+                        "sha256":  "30F60A8690BA49A109DADEE1F5C7C3753FCE13ABE9C176003FE3EC10E1FA6888",
+                        "kind":  "file",
+                        "relativePath":  "Details.Designer.cs"
+                    },
+                    {
+                        "sha256":  "031312DD30D0F17BD38DB27EB7353672D378567347C872461D281EF158C70B5A",
+                        "kind":  "file",
+                        "relativePath":  "Details.resx"
+                    },
+                    {
+                        "sha256":  "19CB9A7D64C53609E78285BF1CE91B28A36766C8E377B52FBD07E091D1173483",
+                        "kind":  "file",
+                        "relativePath":  "FenPrincipal.cs"
+                    },
+                    {
+                        "sha256":  "1DABAEDB2509527BEB0DD44F87C7440A23EE820619393C75F0BBEEB318EB8048",
+                        "kind":  "file",
+                        "relativePath":  "FenPrincipal.cs.backup"
+                    },
+                    {
+                        "sha256":  "5F182E317CA20D7695D963BB2E296539BAB93A10E639BD9ADAEF05AA1F05654C",
+                        "kind":  "file",
+                        "relativePath":  "FenPrincipal.cs.backup2"
+                    },
+                    {
+                        "sha256":  "205F457E09A5B548EA898B8D03A98B6CE50C694C86F1E5A71EF6BA7FF0DCB5FB",
+                        "kind":  "file",
+                        "relativePath":  "FenPrincipal.Designer.cs"
+                    },
+                    {
+                        "sha256":  "49A1989F40D685189859F5C85C8BDD172EFE12374D9744327A27854DA711A491",
+                        "kind":  "file",
+                        "relativePath":  "FenPrincipal.en.resx"
+                    },
+                    {
+                        "sha256":  "5292E47C030E1326F6210F9367F45CDA2042C546418AE67057F7D4646DBC18C0",
+                        "kind":  "file",
+                        "relativePath":  "FenPrincipal.fr.resx"
+                    },
+                    {
+                        "sha256":  "27FD6925E4FD46CB404E5BECDEF260173EA1202017F14DFE8CD66A3FE867FF39",
+                        "kind":  "file",
+                        "relativePath":  "FenPrincipal.pt.resx"
+                    },
+                    {
+                        "sha256":  "69C103882BDE62C8342A2BA64059D2A2D1FEE1A1F792C7B5131A87C7CACE38B0",
+                        "kind":  "file",
+                        "relativePath":  "FenPrincipal.resx"
+                    },
+                    {
+                        "sha256":  "ECA363BD70B9A604BE46F93A4FB9015E17A6CFD05351ED7EF604A2F9EC78BDAD",
+                        "kind":  "file",
+                        "relativePath":  "FormLoading.cs"
+                    },
+                    {
+                        "sha256":  "271D20E1847379B20F9A372AA6471B5A7A9951D2C490A890D7182EDFAC84D75C",
+                        "kind":  "file",
+                        "relativePath":  "FormLoading.Designer.cs"
+                    },
+                    {
+                        "sha256":  "7263987E93BAF4088E047F82D73A78D628E18BED376A1DAD0797A8B87D64B068",
+                        "kind":  "file",
+                        "relativePath":  "FormLoading.resx"
+                    },
+                    {
+                        "sha256":  "CAC804835B588267DE23E01E2156D48668986732EB504DD72CEB0EAACB318576",
+                        "kind":  "file",
+                        "relativePath":  "GenerateKey.cs"
+                    },
+                    {
+                        "sha256":  "F2175B9E033C184BF625A50C5AC1B2B8D15EC745645913B70C951FE4A9BF365B",
+                        "kind":  "file",
+                        "relativePath":  "GenerateKey.Designer.cs"
+                    },
+                    {
+                        "sha256":  "57848FFBF8F0F140A54636858D5A82CD6CF82619DFCF1773F11C26E889829AEB",
+                        "kind":  "file",
+                        "relativePath":  "GenerateKey.en.resx"
+                    },
+                    {
+                        "sha256":  "BF6FC010AF684871AFCED69A328D673A6A94F981451F0D18E8E020CD1A5BD5D0",
+                        "kind":  "file",
+                        "relativePath":  "GenerateKey.fr.resx"
+                    },
+                    {
+                        "sha256":  "B5EF635764FC7366A0C4074AA210E2130D2D594281D3CB913E15013BF77365BB",
+                        "kind":  "file",
+                        "relativePath":  "GenerateKey.pt.resx"
+                    },
+                    {
+                        "sha256":  "EC139CAB8BA5D4604C9CFB07FA24F6927C31D6A6A49B76C28CE8BD885DCCBE3C",
+                        "kind":  "file",
+                        "relativePath":  "GenerateKey.resx"
+                    },
+                    {
+                        "sha256":  "588120EC62C0AB300B23091E7A58CCBE19EEE6B045F9FF979DB68DBF923E6632",
+                        "kind":  "file",
+                        "relativePath":  "GroupTransponder.cs"
+                    },
+                    {
+                        "sha256":  "DF7323BB17A071437AC7ADE4221B1EBF33D9283F168BF1CEB94EDE03324AD4EB",
+                        "kind":  "file",
+                        "relativePath":  "GroupTransponder.Designer.cs"
+                    },
+                    {
+                        "sha256":  "D6972683127A38E458AB616993E30D4B0B714973CF8B8AD772230B7A60C0A7AC",
+                        "kind":  "file",
+                        "relativePath":  "GroupTransponder.en.resx"
+                    },
+                    {
+                        "sha256":  "58FDA11CD91E67AA15356C6960FBDBC4897AFCB7A7319F922C19F1B24EAB7255",
+                        "kind":  "file",
+                        "relativePath":  "GroupTransponder.fr.resx"
+                    },
+                    {
+                        "sha256":  "FF61649E995E78754AF419F70A2109E00E0950C496CB20E8EBB148A6B4175E92",
+                        "kind":  "file",
+                        "relativePath":  "GroupTransponder.pt.resx"
+                    },
+                    {
+                        "sha256":  "FA2BD98981BB0886077CF90C53ED2F650DD20A3D513D1930855661FB926A8366",
+                        "kind":  "file",
+                        "relativePath":  "GroupTransponder.resx"
+                    },
+                    {
+                        "sha256":  "6F110F7CA653D3E0029BC8B041622C286B52B65F18129CF6C22C2F5A04270770",
+                        "kind":  "file",
+                        "relativePath":  "Info.cs"
+                    },
+                    {
+                        "sha256":  "691B9EDC6D450D444C175C8FD4B34462A403A699B543E233F4BE54EF50FA86B6",
+                        "kind":  "file",
+                        "relativePath":  "Info.Designer.cs"
+                    },
+                    {
+                        "sha256":  "7263987E93BAF4088E047F82D73A78D628E18BED376A1DAD0797A8B87D64B068",
+                        "kind":  "file",
+                        "relativePath":  "Info.resx"
+                    },
+                    {
+                        "sha256":  "6626F64F06E4F023FACD248A3743655988668C5028ED8B3986B453EB5D8DF015",
+                        "kind":  "file",
+                        "relativePath":  "Licensing.cs"
+                    },
+                    {
+                        "sha256":  "6AF6E3F8E16E4BDA102A491FBED57B7D1722FE1CD743A1C3AE5F9AF7195D4539",
+                        "kind":  "file",
+                        "relativePath":  "Login.cs"
+                    },
+                    {
+                        "sha256":  "8B7136CB615A50393A50793305BC00856407EDAFC13F97F296F0AFD4910AA6A2",
+                        "kind":  "file",
+                        "relativePath":  "Login.Designer.cs"
+                    },
+                    {
+                        "sha256":  "EED415B5417CC36FC44106C04EC351415F7DB9C278030BB9202A1ACCDEC4364B",
+                        "kind":  "file",
+                        "relativePath":  "Login.en.resx"
+                    },
+                    {
+                        "sha256":  "23AB77FB5D4FF0072FB109A23E686EA686ED7A4FC0C978F5E7394742C6C7BF9E",
+                        "kind":  "file",
+                        "relativePath":  "Login.fr.resx"
+                    },
+                    {
+                        "sha256":  "D0BE9AFF367929F49606DA747AE56F1746C3DD831D611D7652E5AD44003B2399",
+                        "kind":  "file",
+                        "relativePath":  "Login.pt.resx"
+                    },
+                    {
+                        "sha256":  "6A0A09D4922945EFD0B420616C5CC613E8CDE391B0A0899835A10088245568E9",
+                        "kind":  "file",
+                        "relativePath":  "Login.resx"
+                    },
+                    {
+                        "sha256":  "4974E0ACB54018A0BB797C3F42CCE53D34FA38978386ED792C4DA175CCA3968C",
+                        "kind":  "file",
+                        "relativePath":  "Login.ru-RU.resx"
+                    },
+                    {
+                        "sha256":  "E6BB3CC9ABD77AA66743C26553BA3DDBFF95B80BCF956B239A290D194046E2BB",
+                        "kind":  "file",
+                        "relativePath":  "Machinery.cs"
+                    },
+                    {
+                        "sha256":  "746F420227B885CA2E989621F907FC5AA052B33A0F46A2E9753E7FF90780843C",
+                        "kind":  "file",
+                        "relativePath":  "Machinery.Designer.cs"
+                    },
+                    {
+                        "sha256":  "81E1CA4A23181195AECE6FB52C531E39620437E3332ADB309035850E4AEDA812",
+                        "kind":  "file",
+                        "relativePath":  "Machinery.en.resx"
+                    },
+                    {
+                        "sha256":  "69B5767A576A0AEAE501C965CF66962D0057AE652FAD82D07EF5B9381F282A48",
+                        "kind":  "file",
+                        "relativePath":  "Machinery.fr.resx"
+                    },
+                    {
+                        "sha256":  "FB0287D1B790098FD2F5638BEAF3F9C0B18286597EE45D71614B7A0BCECA16B0",
+                        "kind":  "file",
+                        "relativePath":  "Machinery.pt.resx"
+                    },
+                    {
+                        "sha256":  "7D6613D97A09D3BC53B355CB019F3B6E58E694769F700839B036C31D3A00C739",
+                        "kind":  "file",
+                        "relativePath":  "Machinery.resx"
+                    },
+                    {
+                        "sha256":  "4D577F7C6D087B3716836E67BA085DFFAF817C4866B193690FE652E36C5C22AA",
+                        "kind":  "file",
+                        "relativePath":  "MINTDataSet.cs"
+                    },
+                    {
+                        "sha256":  "AFD94C806638DD28F45BA38694D2DD0CD7AA673E8C8F8DE50CBDF4DF39F79C4F",
+                        "kind":  "file",
+                        "relativePath":  "MINTDataSet.Designer.cs"
+                    },
+                    {
+                        "sha256":  "BB8D2362C103D033A8F435123616CBCD96752E51888AF712B4DEFD843102F307",
+                        "kind":  "file",
+                        "relativePath":  "MINTDataSet.xsc"
+                    },
+                    {
+                        "sha256":  "1EB9DFBFC5BA1DD80D2DDFD950FEE2AD21953C7F4A6B5F51C51CF86A509DB580",
+                        "kind":  "file",
+                        "relativePath":  "MINTDataSet.xsd"
+                    },
+                    {
+                        "sha256":  "597F3B0575D735885B5028628C93A5B29E13A11EF93D76CAC082E86676A3620B",
+                        "kind":  "file",
+                        "relativePath":  "MINTDataSet.xss"
+                    },
+                    {
+                        "sha256":  "35EC97A387A731AE2BB519DC483DCA2FB89A4D1A4A2EBFB49F47709E3F57719F",
+                        "kind":  "file",
+                        "relativePath":  "MINT_64.ico"
+                    },
+                    {
+                        "sha256":  "251011BFFB24935695EB17B65748A86F15284C3875B3D9494EB160B127925705",
+                        "kind":  "file",
+                        "relativePath":  "NewModuleClearUsers.cs"
+                    },
+                    {
+                        "sha256":  "C96E56428CEC6680B2F6284DEF9A2C927E0156C3B85289F1AE6DFC21A0695C1A",
+                        "kind":  "file",
+                        "relativePath":  "NewModuleConnection.cs"
+                    },
+                    {
+                        "sha256":  "A9F9EFC1F8BD637B1EEAC2BCB24D4AB5B918A2543CD4C6367C6E9AD96E6B2F46",
+                        "kind":  "file",
+                        "relativePath":  "NewModuleNetwork.cs"
+                    },
+                    {
+                        "sha256":  "EFF9963AE0C98B4A82A197A39BFB429EA95B87BDAAF117F5E299C89EF21CF13C",
+                        "kind":  "file",
+                        "relativePath":  "NewModuleUserTransfer.cs"
+                    },
+                    {
+                        "sha256":  "EBA1E41FB3AF14C42C4D6FF49BB4B625406C7501AF273E42EB2E47CC247AD0DE",
+                        "kind":  "file",
+                        "relativePath":  "packages.config"
+                    },
+                    {
+                        "sha256":  "AF9BCDCF5C9F7EAC4C2B313B047E0A9C4BC636BD0268CFF91C141D514569CDD2",
+                        "kind":  "file",
+                        "relativePath":  "PDM_Visu.cs"
+                    },
+                    {
+                        "sha256":  "CFD994982ED1A9B8BBFF3B168688E2124F249DB6FAC1C208EA978064EDA67DFD",
+                        "kind":  "file",
+                        "relativePath":  "PDM_Visu.Designer.cs"
+                    },
+                    {
+                        "sha256":  "8B8C61F40F05227B41BE717154AC308E6889DA975116B011CAD811AD084DF8AA",
+                        "kind":  "file",
+                        "relativePath":  "PDM_Visu.en.resx"
+                    },
+                    {
+                        "sha256":  "F076646A49216FEA89B151254DED40200AFCAE42299C6C5AE3EC6BAFB54CE59D",
+                        "kind":  "file",
+                        "relativePath":  "PDM_Visu.fr.resx"
+                    },
+                    {
+                        "sha256":  "973EA06C963A0F2F5F1B0F59D058C0F5FE6BDA7CB59623677C77DC830AB29C1D",
+                        "kind":  "file",
+                        "relativePath":  "PDM_Visu.pt.resx"
+                    },
+                    {
+                        "sha256":  "C03A20AB8EEFC252EA05931003CD4D5DEC26A2DB6D9ABF2D3A8EE4A6680A5202",
+                        "kind":  "file",
+                        "relativePath":  "PDM_Visu.resx"
+                    },
+                    {
+                        "sha256":  "5144880AACA6E0FE2ED92E5FA16FD90EB745D7B890428A1C05C59B3F530F96EC",
+                        "kind":  "file",
+                        "relativePath":  "Planification.cs"
+                    },
+                    {
+                        "sha256":  "47283FBA328710C339E6DC58CC6C25E85316E8E24DE912FAF9A168622FFEE194",
+                        "kind":  "file",
+                        "relativePath":  "Planification.Designer.cs"
+                    },
+                    {
+                        "sha256":  "18B3AE597F641300C5CCE1A3C55F2882B76379678494E08E9DBC20E6DBEECBF1",
+                        "kind":  "file",
+                        "relativePath":  "Planification.en.resx"
+                    },
+                    {
+                        "sha256":  "5191CDD629E7DBCEE6B2FF1F01785A830A558F3A46EEB311B598A1615B982D68",
+                        "kind":  "file",
+                        "relativePath":  "Planification.fr.resx"
+                    },
+                    {
+                        "sha256":  "6B51FCD77A4258A212E987948AB65DFBFE6E52BBBC063129831B2E73F9C1EF95",
+                        "kind":  "file",
+                        "relativePath":  "Planification.pt.resx"
+                    },
+                    {
+                        "sha256":  "C1FC5D948B8A9C60592721E6FF99BCED9CB293D05FBB82B9DA836688C5B57C73",
+                        "kind":  "file",
+                        "relativePath":  "Planification.resx"
+                    },
+                    {
+                        "sha256":  "98CF201BFCE7B35B26EBA08A5CE808259973CB6683E3F1846E6FC122E6F5F601",
+                        "kind":  "file",
+                        "relativePath":  "Program.cs"
+                    },
+                    {
+                        "sha256":  "427252655CB899407B04E02C889FEF7FB95E27E8D285B3DB978B86EFB733BC9D",
+                        "kind":  "file",
+                        "relativePath":  "Project_Mint.csproj"
+                    },
+                    {
+                        "sha256":  "4124B8261DDE548F692C30EEEFE5591EFA2AB6F28FB9CBD9DC3AEBFD2732FACF",
+                        "kind":  "file",
+                        "relativePath":  "Project_Mint.csproj.user"
+                    },
+                    {
+                        "sha256":  "02F6DA44881A699ABC5F0CEF4E4753B98A215B0EE59DCB8FE783C78AAB14BE40",
+                        "kind":  "file",
+                        "relativePath":  "RapportConsommations.cs"
+                    },
+                    {
+                        "sha256":  "3DC320E2DF746D45E6504FFA382D8B6FE942A22F05EEE84E84A83B59B1DA2BBC",
+                        "kind":  "file",
+                        "relativePath":  "RapportConsommations.Designer.cs"
+                    },
+                    {
+                        "sha256":  "AC372BB83BB4D9E9E5759937273F21B77D084243B43CF741C57FFF9602689EA8",
+                        "kind":  "file",
+                        "relativePath":  "RapportConsommations.en.resx"
+                    },
+                    {
+                        "sha256":  "55CA51E51C3C36DEF0657C1FA917029C612AA320169446F828932826A727E28E",
+                        "kind":  "file",
+                        "relativePath":  "RapportConsommations.fr.resx"
+                    },
+                    {
+                        "sha256":  "3BF61A9EA8BC150194D14C3B4BC8436EE9D282AFFAB8A6140D352AC7AB44E9AB",
+                        "kind":  "file",
+                        "relativePath":  "RapportConsommations.pt.resx"
+                    },
+                    {
+                        "sha256":  "F3B394A9BEE9FB29E4E24DB7008C74A23B7E470A9F41B7C793403C33057A4CA9",
+                        "kind":  "file",
+                        "relativePath":  "RapportConsommations.resx"
+                    },
+                    {
+                        "sha256":  "B684F60EA9A64B839AB3AD250138D2125C5F7EF6496160576F0A4C768879C00F",
+                        "kind":  "file",
+                        "relativePath":  "RapportMensuel.cs"
+                    },
+                    {
+                        "sha256":  "47CFF9D8D60868A4EFB47136F57CB0495F67B255691FAF1847C696850BFEFD43",
+                        "kind":  "file",
+                        "relativePath":  "RapportMensuel.Designer.cs"
+                    },
+                    {
+                        "sha256":  "3DDA556044A1C09AC07E39933AEDA16400619B1DDF9FA57820F942052824C629",
+                        "kind":  "file",
+                        "relativePath":  "RapportMensuel.en.resx"
+                    },
+                    {
+                        "sha256":  "465A909AFCBE7F70F1B3655ABDA15A51DA88AF12FACD16E9FA33BF002024A566",
+                        "kind":  "file",
+                        "relativePath":  "RapportMensuel.fr.resx"
+                    },
+                    {
+                        "sha256":  "2DD8E2CA5A895483D60732099EC623002BA3569BCD2C6E1F532E5B38AF0CB410",
+                        "kind":  "file",
+                        "relativePath":  "RapportMensuel.pt.resx"
+                    },
+                    {
+                        "sha256":  "7FFE0CED568422D7AF3385717FBB449E435E50678FD08C5278571EEF36163B64",
+                        "kind":  "file",
+                        "relativePath":  "RapportMensuel.resx"
+                    },
+                    {
+                        "sha256":  "0662CA8329961DBFC6D21C5164481A571CBAE5863FE4FC320D4615BA9186C864",
+                        "kind":  "file",
+                        "relativePath":  "RapportNbrAnomalies.cs"
+                    },
+                    {
+                        "sha256":  "B7346DF59EC1A1158199DFEA050B20A671906936808E0BCB5AA84DE4E408F8A7",
+                        "kind":  "file",
+                        "relativePath":  "RapportNbrAnomalies.Designer.cs"
+                    },
+                    {
+                        "sha256":  "A7F7DD9973B9831C97848D50FF4D461FD4B5DA564CC8C80908F7449398CBBE6D",
+                        "kind":  "file",
+                        "relativePath":  "RapportNbrAnomalies.en.resx"
+                    },
+                    {
+                        "sha256":  "E9895E585A1F9D87DC275B7D7B74D828D699CE2B635EEFCF6D2AD72D53CC6EBD",
+                        "kind":  "file",
+                        "relativePath":  "RapportNbrAnomalies.fr.resx"
+                    },
+                    {
+                        "sha256":  "48C93F2FB8EE8D96F4ACAAF734C71A44CB1D94845AE1F388A44F7D36A44C1B00",
+                        "kind":  "file",
+                        "relativePath":  "RapportNbrAnomalies.pt.resx"
+                    },
+                    {
+                        "sha256":  "160597330EAF600C9E73F7E913495AA2795FC36C740404BD38DA1E10C81D61F3",
+                        "kind":  "file",
+                        "relativePath":  "RapportNbrAnomalies.resx"
+                    },
+                    {
+                        "sha256":  "4E52028D7D28D7224F0C6B733EE8C2DC77A2914F914ED45F2ADCF1EB0388BD50",
+                        "kind":  "file",
+                        "relativePath":  "RapportNipple.cs"
+                    },
+                    {
+                        "sha256":  "CDDAF2499DB30F3D255091DF907D56AA4379FAD0E3346AA7342E74F05FB29F00",
+                        "kind":  "file",
+                        "relativePath":  "RapportNipple.Designer.cs"
+                    },
+                    {
+                        "sha256":  "7D22F562C674402D3A359F147BD3A8F8ECC2F8759BC0ED104E19A71815E9D428",
+                        "kind":  "file",
+                        "relativePath":  "RapportNipple.resx"
+                    },
+                    {
+                        "sha256":  "BC73F7CA1A8742B616FD838E7D70BDFF8AD798F54C183245F18928E1DF9372A5",
+                        "kind":  "file",
+                        "relativePath":  "ReportCalibration.cs"
+                    },
+                    {
+                        "sha256":  "6F588AE66046EE064757E713E0C839A8A7154C18A705FB4E2C3B3E40C0D50329",
+                        "kind":  "file",
+                        "relativePath":  "ReportCalibration.Designer.cs"
+                    },
+                    {
+                        "sha256":  "499383183B5632A338C1CEF8B560726B5B0915C762125A8FC2CD3281166FA154",
+                        "kind":  "file",
+                        "relativePath":  "ReportCalibration.en.resx"
+                    },
+                    {
+                        "sha256":  "F028C37FE3A6D6DA8E5280306208214AB7443AA3169AD402763FF1DD454A2ABA",
+                        "kind":  "file",
+                        "relativePath":  "ReportCalibration.fr.resx"
+                    },
+                    {
+                        "sha256":  "5D2F118F652AAC5BD0F4A3E36B03A29A79EBC338B4F4322BD1A004059C80A78C",
+                        "kind":  "file",
+                        "relativePath":  "ReportCalibration.pt.resx"
+                    },
+                    {
+                        "sha256":  "24A546DD107F065C0BD3295056EC1A2462A58445D271E9F24A8D8C07380B5D06",
+                        "kind":  "file",
+                        "relativePath":  "ReportCalibration.resx"
+                    },
+                    {
+                        "sha256":  "9318E1669381D0D3676F4851D77FA32367393943AC7B1229CA1CE49D2B9B8249",
+                        "kind":  "file",
+                        "relativePath":  "ReportIndex.cs"
+                    },
+                    {
+                        "sha256":  "B6AC96B7FC6BF51D4E6A6A5EC300FD5A54D89ECF45ACF224AD3D9856EFD0FEB4",
+                        "kind":  "file",
+                        "relativePath":  "ReportIndex.Designer.cs"
+                    },
+                    {
+                        "sha256":  "9150342A4CC196F692E7F1CD374E5E9D525E78046643569F351F1659618A576C",
+                        "kind":  "file",
+                        "relativePath":  "ReportIndex.en.resx"
+                    },
+                    {
+                        "sha256":  "7A6E05FAA3A1A757391FB1589AFB80F90C351B7C3A00AA34A2FF874F2AB60C04",
+                        "kind":  "file",
+                        "relativePath":  "ReportIndex.fr.resx"
+                    },
+                    {
+                        "sha256":  "61297B418894D1DED647A8C02177DE5825DEA5DB1092AFC6CD845E3223277A2C",
+                        "kind":  "file",
+                        "relativePath":  "ReportIndex.pt.resx"
+                    },
+                    {
+                        "sha256":  "ADEDE54534C5FDA6E42355DD156C60FF96AAE6F0134809032A35E0DA5309484F",
+                        "kind":  "file",
+                        "relativePath":  "ReportIndex.resx"
+                    },
+                    {
+                        "sha256":  "68CFD0D73011EFC8AC91FB9EC96D106FC729347D76A254B5E6F8601AA1B8C14F",
+                        "kind":  "file",
+                        "relativePath":  "ReportingTournee.cs"
+                    },
+                    {
+                        "sha256":  "F3C84FB9C198149A1D188D2E11590C56FA962304CB50AA32B0F4C569A9F91679",
+                        "kind":  "file",
+                        "relativePath":  "ReportingTournee.Designer.cs"
+                    },
+                    {
+                        "sha256":  "3F132009621C18ED8D782244062CF74463F2F3282481E58F1EEC22B9B5C75FDF",
+                        "kind":  "file",
+                        "relativePath":  "ReportingTournee.en.resx"
+                    },
+                    {
+                        "sha256":  "1299E0B4BED9056D885890987664D949E98B4258EE841AB2D31DD50EF8DE046C",
+                        "kind":  "file",
+                        "relativePath":  "ReportingTournee.fr.resx"
+                    },
+                    {
+                        "sha256":  "3DE1CA01902456D41E7FAEBFD55671D61177D05040B5E8F5B869EA9C58DE8377",
+                        "kind":  "file",
+                        "relativePath":  "ReportingTournee.pt.resx"
+                    },
+                    {
+                        "sha256":  "5C1A2D659EF5031D3C5F18066686274B43EDA8AC71A3EAD6C8864A3044D56852",
+                        "kind":  "file",
+                        "relativePath":  "ReportingTournee.resx"
+                    },
+                    {
+                        "sha256":  "F262EA3EA690045DFC3EE35CC03B9D3959F1E059B87EDE31D53317C2249A367D",
+                        "kind":  "file",
+                        "relativePath":  "ReportingView.cs"
+                    },
+                    {
+                        "sha256":  "AC02D8F8AB86633BB7B3BDC0C66A00FB37F259EDE1D2BD684C9157939D8AE575",
+                        "kind":  "file",
+                        "relativePath":  "ReportingView.Designer.cs"
+                    },
+                    {
+                        "sha256":  "E34944FBBD887F94C09A3C24C39CB547168C654CFBD39E586CDC738B048ACCEB",
+                        "kind":  "file",
+                        "relativePath":  "ReportingView.resx"
+                    },
+                    {
+                        "sha256":  "F438FCEE4C1F51355C63B508DBBDCCF6BD4A523B7A44C6D325ECC3953D1D645A",
+                        "kind":  "file",
+                        "relativePath":  "ReportingViewAction.cs"
+                    },
+                    {
+                        "sha256":  "7DF4E4E1216504B498F28A1A6857D86CDA9826DCC283AE284C4ACD76357ADBC8",
+                        "kind":  "file",
+                        "relativePath":  "ReportingViewAction.Designer.cs"
+                    },
+                    {
+                        "sha256":  "E34944FBBD887F94C09A3C24C39CB547168C654CFBD39E586CDC738B048ACCEB",
+                        "kind":  "file",
+                        "relativePath":  "ReportingViewAction.resx"
+                    },
+                    {
+                        "sha256":  "D4EB57FC6C37195D7644E22EA2471D9074B9FC5A9A99CBAF65B7D7943A1DE59B",
+                        "kind":  "file",
+                        "relativePath":  "ReportManuAssociation.cs"
+                    },
+                    {
+                        "sha256":  "E540B5022B2EB29ECAF59C7CA9465420568CA3D6DD6465008853916AB1436FBE",
+                        "kind":  "file",
+                        "relativePath":  "ReportManuAssociation.Designer.cs"
+                    },
+                    {
+                        "sha256":  "71165983EDE4FCD14570F2F812D442DAA02226B4FA13C036642ECD80C6D0A101",
+                        "kind":  "file",
+                        "relativePath":  "ReportManuAssociation.en.resx"
+                    },
+                    {
+                        "sha256":  "4AD6D0D070C4846367E4F13D40B56CFF75B2DE7049B2BADDECF323BD09D1B264",
+                        "kind":  "file",
+                        "relativePath":  "ReportManuAssociation.fr.resx"
+                    },
+                    {
+                        "sha256":  "E12B56DAA1AA2E55C5ECB2153C6D2823127265D69B72C263EB60A9D63BC10FD7",
+                        "kind":  "file",
+                        "relativePath":  "ReportManuAssociation.pt.resx"
+                    },
+                    {
+                        "sha256":  "C358A6CF365C5B4354942E4E600B0A794D4FD99368F2DBB85912ED8B8B735400",
+                        "kind":  "file",
+                        "relativePath":  "ReportManuAssociation.resx"
+                    },
+                    {
+                        "sha256":  "D60FADE07A32E0FB4AACFD8EBF1D8D94C8CBA9B9B94C833DE834C6CAF6FC6BCD",
+                        "kind":  "file",
+                        "relativePath":  "ReportTournee.cs"
+                    },
+                    {
+                        "sha256":  "709330A74F51D4B96DFBE97FB3890662D6002C7096342362316AC9783AB47968",
+                        "kind":  "file",
+                        "relativePath":  "ReportTournee.Designer.cs"
+                    },
+                    {
+                        "sha256":  "DF75FB2564D263C35E35F676EAA564F69BFCD8F5BB5C60A619902BD059E72A0B",
+                        "kind":  "file",
+                        "relativePath":  "ReportTournee.en.resx"
+                    },
+                    {
+                        "sha256":  "34C185FF4F5DB80AB70C27CF3886325411168486C692F925A31FFAEA4420E1D9",
+                        "kind":  "file",
+                        "relativePath":  "ReportTournee.fr.resx"
+                    },
+                    {
+                        "sha256":  "FA258316877985584CA79812FBF3190A664E97421F4211B6517C759A603A2B72",
+                        "kind":  "file",
+                        "relativePath":  "ReportTournee.pt.resx"
+                    },
+                    {
+                        "sha256":  "772C0C05D3D381F58C89A06767826761E444BD44DF1E86987262E9D1D7BF4689",
+                        "kind":  "file",
+                        "relativePath":  "ReportTournee.resx"
+                    },
+                    {
+                        "sha256":  "BD1A04A1ECA887464E1096413F6232A2D26BAC93673499413E4E52F59D67E0EE",
+                        "kind":  "file",
+                        "relativePath":  "Search.cs"
+                    },
+                    {
+                        "sha256":  "73AAE76CF9C2938B5FAD919354C930D5254E5EFB69D5BDEFFA741D54537237A2",
+                        "kind":  "file",
+                        "relativePath":  "Search.Designer.cs"
+                    },
+                    {
+                        "sha256":  "F2C05EEBB39CE3ED7FDECD70085FF45924F1DBF7F80D12B90425F9ED2125303A",
+                        "kind":  "file",
+                        "relativePath":  "Search.en.resx"
+                    },
+                    {
+                        "sha256":  "98808505DA6A3FD7D90840FFCAE21FF50C667E1EFEF2F8E5B05C94796EB1465A",
+                        "kind":  "file",
+                        "relativePath":  "Search.fr.resx"
+                    },
+                    {
+                        "sha256":  "FCC1FFC29197D0249D6EB2AAA77869FF6DD4E0FDDBA98B6D9B4E2A037E50CEA2",
+                        "kind":  "file",
+                        "relativePath":  "Search.pt.resx"
+                    },
+                    {
+                        "sha256":  "E0BFED62B3F19A5100758676D6C4C4563B5AA79C1EC8FFB3948BEFDC5C2DA8E2",
+                        "kind":  "file",
+                        "relativePath":  "Search.resx"
+                    },
+                    {
+                        "sha256":  "6884D1C98630760F54502BC3ACE19BF0892B79AAF1EF9D05A62B5F9E10A98C06",
+                        "kind":  "file",
+                        "relativePath":  "SendMail.cs"
+                    },
+                    {
+                        "sha256":  "252A2F2ADD5143A379D797C1341B08156EFF6A4E3824D10FE7762C0371103D08",
+                        "kind":  "file",
+                        "relativePath":  "SendMail.Designer.cs"
+                    },
+                    {
+                        "sha256":  "031312DD30D0F17BD38DB27EB7353672D378567347C872461D281EF158C70B5A",
+                        "kind":  "file",
+                        "relativePath":  "SendMail.resx"
+                    },
+                    {
+                        "sha256":  "80BBE7F8DDE7707E058C51E1ADDFCB440D17EC8F1682FDDDF04257D67131066F",
+                        "kind":  "file",
+                        "relativePath":  "Statistic.cs"
+                    },
+                    {
+                        "sha256":  "45F9170F13FF880729714345A651DCE8430ABD133195D92A978A5940A3D0D628",
+                        "kind":  "file",
+                        "relativePath":  "Statistic.Designer.cs"
+                    },
+                    {
+                        "sha256":  "E627576B6B425CAC72DD6F10EACDAA7D612FA60FAF19A33B32B5A927B812755B",
+                        "kind":  "file",
+                        "relativePath":  "Statistic.en.resx"
+                    },
+                    {
+                        "sha256":  "94A33BB188AADCEF1D4307F7FC6FBE491D0F3A494968B44E47F026FA32B6D21C",
+                        "kind":  "file",
+                        "relativePath":  "Statistic.fr.resx"
+                    },
+                    {
+                        "sha256":  "4C6AD21073203E07129031E59CB57DC2ADE8E1591DAFF43F56BC825CA5281C04",
+                        "kind":  "file",
+                        "relativePath":  "Statistic.pt.resx"
+                    },
+                    {
+                        "sha256":  "C9A96C9672F58797E6B1086243206E3B4877522C5A39C290369598E75E36E406",
+                        "kind":  "file",
+                        "relativePath":  "Statistic.resx"
+                    },
+                    {
+                        "sha256":  "54FBB2E861B25C0B6177DEE205E684FDEA72846CD4B3DB84EAAB033CE0F097EC",
+                        "kind":  "file",
+                        "relativePath":  "TransfertData.cs"
+                    },
+                    {
+                        "sha256":  "1DFAF22A995009AD55AC807D73850CF5BCA105F5BC134843ED94BBFF2ACD295C",
+                        "kind":  "file",
+                        "relativePath":  "TransfertData.Designer.cs"
+                    },
+                    {
+                        "sha256":  "7A3A0DB88D86768B6A202565E1BC50559381C9A49AAD2D20E258346066E47C5B",
+                        "kind":  "file",
+                        "relativePath":  "TransfertData.en.resx"
+                    },
+                    {
+                        "sha256":  "2B01A52F3B2F5B46031913BC7FEB1E986586F305F98E5F4C2907742D3BEBD242",
+                        "kind":  "file",
+                        "relativePath":  "TransfertData.fr.resx"
+                    },
+                    {
+                        "sha256":  "754018DAF2274DD4A3DF2423A55ADEFA1F0B60C323E26363C78763067BD42E37",
+                        "kind":  "file",
+                        "relativePath":  "TransfertData.pt.resx"
+                    },
+                    {
+                        "sha256":  "4F74E78CDCC357AB3F0522D0E7EC0A5B877076E34A41DB5997EB8DD0364BEA28",
+                        "kind":  "file",
+                        "relativePath":  "TransfertData.resx"
+                    },
+                    {
+                        "sha256":  "CB2EAAE70DD6A5A14CF885CD46261C1431D2E8F7572A5910CE4CBC403BCC794F",
+                        "kind":  "file",
+                        "relativePath":  "Transponders.cs"
+                    },
+                    {
+                        "sha256":  "68E9DAECEBFB8EC7681392DB670876AB67CD16892C3495EE22616E6950BF5DE9",
+                        "kind":  "file",
+                        "relativePath":  "Transponders.Designer.cs"
+                    },
+                    {
+                        "sha256":  "3969F2728347B5AFE31F3D5AD1CBE682A91695775F17FB137B790E3FEF23329D",
+                        "kind":  "file",
+                        "relativePath":  "Transponders.en.resx"
+                    },
+                    {
+                        "sha256":  "E2A7005DABBDC4D71B6C310A11433141BE3215A52D0AEA37934B1E260FC11DBD",
+                        "kind":  "file",
+                        "relativePath":  "Transponders.fr.resx"
+                    },
+                    {
+                        "sha256":  "28F0BFE1606C062BDA2F714BB122E87ECB4A07B76352C22FC96F2F06D12C9E84",
+                        "kind":  "file",
+                        "relativePath":  "Transponders.pt.resx"
+                    },
+                    {
+                        "sha256":  "8469EBA8203216DABD964CEBA6288131D404CB4C8CF093497CE2F374C6458135",
+                        "kind":  "file",
+                        "relativePath":  "Transponders.resx"
+                    },
+                    {
+                        "sha256":  "AAD6A8A1F9A38E33B7DD715A02F1A1B418F52E200A20D3BF4003A6D326B8134B",
+                        "kind":  "file",
+                        "relativePath":  "Waiting.cs"
+                    },
+                    {
+                        "sha256":  "C3D6535744106D5A34894CED7463B467540A255548C13C8D9405BBF7E0BF6C96",
+                        "kind":  "file",
+                        "relativePath":  "Waiting.Designer.cs"
+                    },
+                    {
+                        "sha256":  "CF8BD59A09F3184A047D2805C193E17C0B9CB04120976C543ABED90947EB41CF",
+                        "kind":  "file",
+                        "relativePath":  "Waiting.resx"
+                    },
+                    {
+                        "sha256":  "97413689AEB3589D39C9D1D5AB4F7A787E166167F90579882F6CBC196F8EF305",
+                        "kind":  "file",
+                        "relativePath":  "Warning.cs"
+                    },
+                    {
+                        "sha256":  "F4F40AD45B0B440F56E2EACCAE5A07971BF940E74A1F485B0EFFEC0E0B04E77D",
+                        "kind":  "file",
+                        "relativePath":  "Warning.Designer.cs"
+                    },
+                    {
+                        "sha256":  "3D2C49B98504CBF830C880DDE9A4801412E6D8DD34A19B4C239D61EA89708903",
+                        "kind":  "file",
+                        "relativePath":  "Warning.en.resx"
+                    },
+                    {
+                        "sha256":  "DE077D721F4395D485B3D47AD754D64DBC54D5FE9150691D5DA3A7E3002F7C7B",
+                        "kind":  "file",
+                        "relativePath":  "Warning.fr.resx"
+                    },
+                    {
+                        "sha256":  "DD5A8AC4F810C312343681EC13774E57D338D7C5AF9E11E59BF604D1F25BAA6D",
+                        "kind":  "file",
+                        "relativePath":  "Warning.pt.resx"
+                    },
+                    {
+                        "sha256":  "49C08A47343B9ECFAA1C1A2DAE4ED8888C81E94707F85C17A9CC40340A60B2A2",
+                        "kind":  "file",
+                        "relativePath":  "Warning.resx"
+                    },
+                    {
+                        "relativePath":  "web\\wwwroot\\legacy-menus.json",
+                        "kind":  "file",
+                        "sha256":  "1186705C733650657752AA7097B7D892AD37C7E9AA47CFBB9BA780DB26319BFA"
+                    },
+                    {
+                        "relativePath":  "web\\tools\\generate_legacy_menus.py",
+                        "kind":  "file",
+                        "sha256":  "0E063B31AAF0C36E0181E7949517DD56D74AADFBD5B6CC47F59FB15AE11A1C58"
+                    },
+                    {
+                        "relativePath":  "tools\\concluir_migracao.py",
+                        "kind":  "file",
+                        "sha256":  "171B77F68320E9A7C2B3DE634D60CC2FB46950DA5B3336C2C70D9053A6CCEABF"
+                    },
+                    {
+                        "relativePath":  "tools\\ajustar_testes_migrados.py",
+                        "kind":  "file",
+                        "sha256":  "443F91DA79D8452C34357C1E50FD91A0BB673EC2D390678EB6E549A12DF4A7EA"
+                    }
+                ]
+}
