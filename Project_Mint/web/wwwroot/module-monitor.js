@@ -19,6 +19,7 @@
       for(const listener of listeners)listener(next);
       if(next.state==='connected'&&(previous?.state!=='connected'||previous.connectionVersion!==next.connectionVersion))notify('Módulo reconhecido e conectado',true);
       else if(next.state==='disconnected'&&previous?.state==='connected')notify('Módulo desconectado',false);
+      else if(next.state==='unlicensed'&&previous?.state!=='unlicensed')notify(next.message||'Esse módulo não tem licença válida.',false);
     }catch{/* A failed HTTP request is not evidence of a physical disconnection. */}
     finally{if(active&&owner===generation)timer=setTimeout(()=>poll(owner),2500);}
   }

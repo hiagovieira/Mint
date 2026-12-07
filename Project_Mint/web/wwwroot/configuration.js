@@ -154,6 +154,7 @@
     window.mintLinking?.clear();const gen=++generation,page=$('configuration-page');page.replaceChildren(message('Carregando configurações…'));$('page-title').textContent='F2 · Configuração';document.title='SLI | Configuração';
     for(const d of document.querySelectorAll?.('.config-dialog')||[])d.remove();
     try {
+      if(route==='legacy/config-database'){await databaseEditor(page,()=>gen===generation&&token===state.request);return;}
       const data=await api('/configuration');if(gen!==generation||token!==state.request)return;snapshot=data;
       const id=route.startsWith('legacy/rights-')?'Groupes':route.startsWith('legacy/config-')?route.slice('legacy/config-'.length):'tabPage1';const linking=id==='linking';const tab=linking?{id:'linking'}:data.tabs.find(t=>t.id===id)||data.tabs[0];
       page.replaceChildren();const nav=make('nav',undefined,'config-tabs');nav.setAttribute('aria-label','Abas de configuração');for(const t of [...data.tabs,{id:'linking',label:'Vincula\u00e7\u00e3o'}]){const a=make('a',t.label,t.id===tab.id?'active':'');a.href='#legacy/config-'+t.id;if(t.id===tab.id)a.setAttribute('aria-current','page');nav.append(a);}page.append(nav);

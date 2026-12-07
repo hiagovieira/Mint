@@ -1,6 +1,9 @@
 """Tracking uses isolated files; no real module, SQL writes or firmware commands."""
 import datetime
 import json
+import os
+import subprocess
+from pathlib import Path
 from smoke_web import Smoke
 
 t=Smoke()
@@ -33,6 +36,15 @@ try:
     bootstrap=t.expect(t.request('GET','/api/tracking/bootstrap'),200,'choices')
     assert len(bootstrap['planning'])==1 and len(bootstrap['modules'])==1
     system_id=bootstrap['system']['id'];assert len(system_id)==36
+    # Seed only this temporary server, with a synthetic trusted issuer; never bypass production validation.
+    t.stop()
+    public_key=t.directory/'test-issuer.pem'
+    test_dll=Path(__file__).resolve().parents[2]/'tests/ModuleLicensing/bin/Debug/net10.0/MintLicensingTests.dll'
+    if not test_dll.exists():
+        raise RuntimeError('Build tests/ModuleLicensing/MintLicensingTests.csproj before tracking HTTP tests.')
+    subprocess.run(['dotnet',str(test_dll),'--seed-client',str(t.directory/'store'/'Licensing'),system_id,str(public_key),'777','888'],check=True)
+    os.environ['MINT_VIJA_PUBLIC_KEY_FILE']=str(public_key)
+    t.start();t.login()
     body=dict(planningId=plan['PlanningID'],moduleId=module['IdModule'])
     t.expect(t.request('POST','/api/tracking/start',dict(body,planningId='bad')),400,'typed planning id')
     t.expect(t.request('POST','/api/tracking/start',dict(body,moduleId=disabled['IdModule'])),409,'disabled module denied')

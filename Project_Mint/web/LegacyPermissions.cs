@@ -30,6 +30,7 @@ static class LegacyPermissions
     {"MACHINERY"=>"Mach","COMPONENTS"=>"Comp","TRANSPONDERS"=>"Nipple","GROUP_TRANSPONDERS"=>"Groupe","SCHEDULES"=>"Plan",_=>null};
     static bool Has(ClaimsPrincipal user,string right)=>user.HasClaim("right",right);
     public static bool CanRead(ClaimsPrincipal user,string entity)=>Has(user,Prefix(entity) is {} p?p+"Consult":"ConfigSite");
+    public static void DemandDatabaseConnection(ClaimsPrincipal user){Need(user,"ConfigSite");Need(user,"AdminPassword");}
     static void Need(ClaimsPrincipal user,string right)
     {if(!Has(user,right))throw new ApiError(403,"Seu grupo não tem permissão para esta operação ("+right+").");}
     static void ModuleAccess(ClaimsPrincipal user)
@@ -76,6 +77,7 @@ static class LegacyPermissions
             return;
         }
         if(path is "/api/session/logout" or "/api/session/activity" or "/api/runtime" or "/api/catalog" or "/api/database/status")return;
+        if(path.StartsWith("/api/database/connection")||path=="/api/licensing"||path=="/api/licensing/import"){Need(user,"ConfigSite");Need(user,"AdminPassword");return;}
         if(path.StartsWith("/api/module/")){
             ModuleAccess(user);
             if(path is "/api/module/connection-status" or "/api/module/identity")ModuleHardware(user);

@@ -36,7 +36,7 @@ sealed partial class RouteTracking(string directory)
         if(areaId.HasValue&&Int(v,"areaId")!=areaId)continue;
         rows.Add(new JsonObject{["id"]=Text(r,"id"),["name"]=Text(r,"name"),["serial"]=Text(r,"serial"),["areaId"]=Int(v,"areaId"),["areaName"]=Text(v,"areaName"),["moduleId"]=Int(r,"moduleId"),["moduleName"]=Text(r,"moduleName"),["systemId"]=systemId,["company"]=Text(r,"company"),["actor"]=Text(r,"actor"),["createdAt"]=Text(r,"createdAt"),["collector"]=v["collector"]?.DeepClone(),["lubricator"]=v["lubricator"]?.DeepClone(),["performingLubrication"]=v["performingLubrication"]?.DeepClone(),["location"]=v["location"]?.DeepClone(),["locationSharing"]=v["locationSharing"]?.DeepClone(),["done"]=points.Count(p=>events.TryGetValue(Int(p,"pointId"),out var e)&&Text(e,"status")=="done"),["total"]=points.Length,["nextEquipment"]=next?["equipment"]?.DeepClone(),["nextPoint"]=next?["name"]?.DeepClone()});if(rows.Count>=50)break;
     }return rows;}finally{gate.Release();}}
-    public async Task<JsonObject> Start(Dictionary<string,List<JsonObject>> data,int planningId,int moduleId,string source,string actor,string company="Planta",int? areaId=null)
+    public async Task<JsonObject> Start(Dictionary<string,List<JsonObject>> data,int planningId,int moduleId,string source,string actor,string company="Planta",int? areaId=null,Action<string>? authorize=null)
     {
         var plan=data["SCHEDULES"].SingleOrDefault(p=>Int(p,"PlanningID")==planningId&&IsActive(p))??throw new ApiError(409,"Selecione um planejamento ativo.");
         var module=data["MODULE"].SingleOrDefault(m=>Int(m,"IdModule")==moduleId&&IsActiveModule(m))??throw new ApiError(409,"Selecione um módulo ativo cadastrado.");
@@ -54,6 +54,7 @@ sealed partial class RouteTracking(string directory)
         if(selectedArea==null)throw new ApiError(409,"Selecione uma área ativa da estrutura da planta.");
         points=points.Where(p=>Int(p.Area,"MachineID")==areaId).ToList();
         if(points.Count is <1 or >256)throw new ApiError(409,"O planejamento precisa conter de 1 a 256 pontos ativos. Este acompanhamento não envia carga ao módulo.");
+        authorize?.Invoke(serial);
         var frozen=new JsonArray();foreach(var x in points.OrderBy(p=>Text(p.Area,"MachineName"),Natural).ThenBy(p=>Int(p.Area,"MachineID")).ThenBy(p=>Text(p.Equipment,"ComponentName"),Natural).ThenBy(p=>Int(p.Equipment,"ComponentID")).ThenBy(p=>Text(p.Point,"TransponderName"),Natural).ThenBy(p=>Int(p.Point,"TransponderID"))){
             var p=x.Point;frozen.Add(new JsonObject{["pointId"]=Int(p,"TransponderID"),["name"]=Text(p,"TransponderName"),["equipmentId"]=Int(x.Equipment,"ComponentID"),["equipment"]=Text(x.Equipment,"ComponentName"),["area"]=Text(x.Area,"MachineName"),["areaId"]=Int(x.Area,"MachineID"),["rfid"]=Text(p,"RFID"),["uuid"]=SqlReadStore.ModuleUuid("Point",Int(p,"TransponderID"),Text(p,"RFID")),["quantity"]=WorkflowRules.Number(p,"GreaseQuantity"),["unit"]=Text(p,"GreaseUnit"),["tolerance"]=WorkflowRules.Number(p,"GreaseTolerance")});
         }

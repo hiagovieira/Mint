@@ -28,6 +28,8 @@ sealed class UsbModuleMonitor(Func<UsbMonitorConfig> configuration,Func<string[]
             }
             catch(ApiError e) when(e.Status==409)
             {retryAt=now.AddSeconds(3);return status=new("waiting",c.Port,c.Version,"Porta USB disponível. Aguardando liberação para reconhecer o módulo.",now);}
+            catch(ApiError e) when(e.Status==403)
+            {return status=new("unlicensed",c.Port,c.Version,e.Message,now);}
             catch(ApiError)
             {return status=new("unrecognized",c.Port,c.Version,"USB detectada, mas o módulo ainda não respondeu ao protocolo do legado.",now);}
         }

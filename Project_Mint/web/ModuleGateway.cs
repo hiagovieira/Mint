@@ -52,16 +52,16 @@ sealed class ModuleGateway
     }
     async Task Audit(string actor,string action,string ip,string? name,string? hash,string outcome)
     {Directory.CreateDirectory(auditDirectory);await File.WriteAllTextAsync(Path.Combine(auditDirectory,"hardware-"+Guid.NewGuid().ToString("N")+".json"),System.Text.Json.JsonSerializer.Serialize(new{actor,action,ip,name,hash,outcome,at=DateTimeOffset.UtcNow}));}
-    public async Task<object> Upload(string ip,string name,byte[] bytes,string confirmation,string actor,Action? maintenanceGuard=null)
+    public async Task<object> Upload(string ip,string name,byte[] bytes,string confirmation,string actor,Action? maintenanceGuard=null,Func<Task>? licenseGuard=null)
     {
         ip=ValidateIp(ip);if(confirmation!="ENVIAR FIRMWARE PARA "+ip)throw new ApiError(400,"Confirme o envio digitando a frase e o IP do módulo.");
         if(name.Length>120||!System.Text.RegularExpressions.Regex.IsMatch(name,@"\A[A-Za-z0-9_.-]+\.ota\z",System.Text.RegularExpressions.RegexOptions.IgnoreCase)||bytes.Length is <1 or >16777216)throw new ApiError(400,"Selecione firmware .ota de até 16 MB, com nome sem espaços.");
         if(!await gate.WaitAsync(0))throw new ApiError(409,"Outra operação de manutenção está em andamento.");var hash=Convert.ToHexString(SHA256.HashData(bytes));
-        try{maintenanceGuard?.Invoke();await Audit(actor,"firmware",ip,name,hash,"attempt");await Send(ip,"ota.api",HttpMethod.Post,bytes,"application/octet-stream",name,180);await Audit(actor,"firmware",ip,name,hash,"http-accepted");return new{accepted=true,ip,name,sha256=hash,rebooted=false,message="Firmware aceito via HTTP; instalação e inicialização ainda devem ser verificadas no equipamento."};}finally{gate.Release();}
+        try{maintenanceGuard?.Invoke();if(licenseGuard!=null)await licenseGuard();await Audit(actor,"firmware",ip,name,hash,"attempt");await Send(ip,"ota.api",HttpMethod.Post,bytes,"application/octet-stream",name,180);await Audit(actor,"firmware",ip,name,hash,"http-accepted");return new{accepted=true,ip,name,sha256=hash,rebooted=false,message="Firmware aceito via HTTP; instalação e inicialização ainda devem ser verificadas no equipamento."};}finally{gate.Release();}
     }
-    public async Task<object> Reboot(string ip,string confirmation,string actor,Action? maintenanceGuard=null)
+    public async Task<object> Reboot(string ip,string confirmation,string actor,Action? maintenanceGuard=null,Func<Task>? licenseGuard=null)
     {
         ip=ValidateIp(ip);if(confirmation!="REINICIAR MODULO "+ip)throw new ApiError(400,"Confirme o reinício digitando a frase e o IP.");if(!await gate.WaitAsync(0))throw new ApiError(409,"Outra operação de manutenção está em andamento.");
-        try{maintenanceGuard?.Invoke();var name=await FirmwareName(ip);await Audit(actor,"reboot",ip,name,null,"attempt");await Send(ip,"command?reboot="+Uri.EscapeDataString(name),HttpMethod.Get);return new{accepted=true,ip,message="Comando aceito. Aguarde o módulo reiniciar e teste a conexão novamente."};}finally{gate.Release();}
+        try{maintenanceGuard?.Invoke();if(licenseGuard!=null)await licenseGuard();var name=await FirmwareName(ip);await Audit(actor,"reboot",ip,name,null,"attempt");await Send(ip,"command?reboot="+Uri.EscapeDataString(name),HttpMethod.Get);return new{accepted=true,ip,message="Comando aceito. Aguarde o módulo reiniciar e teste a conexão novamente."};}finally{gate.Release();}
     }
 }

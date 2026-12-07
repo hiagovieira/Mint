@@ -150,13 +150,14 @@ sealed partial class SqlReadStore
         }
         await using var cmd=ConfigurationCommand(cn,"UPDATE dbo.MODULE SET DateLastTransfert=@date WHERE NumSerie=@serial AND RTRIM(Statut)='ACTIVATED'",tx);cmd.Parameters.AddWithValue("@date",DateTime.Now);cmd.Parameters.AddWithValue("@serial",serial);var updated=await cmd.ExecuteNonQueryAsync();if(updated>1)throw new ApiError(409,"Mais de um módulo ativo possui esta série.");tx.Commit();return new{updated,serial};
     }
-    public async Task<object> ModuleDownloadCommit(string token,string actor,string comment,JsonArray? adjustments=null)
+    public async Task<object> ModuleDownloadCommit(string token,string actor,string comment,JsonArray? adjustments=null,Action<string>? licenseGuard=null)
     {
         if(!TreeWritesEnabled)throw new ApiError(403,"Escrita SQL desabilitada.");
         if(!modulePreviews.TryGetValue(token,out var preview)||preview.Expires<DateTimeOffset.UtcNow)throw new ApiError(410,"Prévia expirada. Leia os registros novamente.");
         if(preview.Actor!=""&&preview.Actor!=actor)throw new ApiError(403,"A prévia pertence a outro usuário.");if(comment.Length>255)throw new ApiError(400,"Comentário limitado a 255 caracteres.");
         await moduleSqlGate.WaitAsync();try
         {
+            licenseGuard?.Invoke(preview.Serial);
             await using var cn=Connection();await cn.OpenAsync();using var tx=cn.BeginTransaction(IsolationLevel.Serializable);
             await ConfigurationExecute(cn,tx,"SET XACT_ABORT ON; SET ANSI_WARNINGS ON; SET ARITHABORT ON;");
             await using(var checkText=ConfigurationCommand(cn,"SELECT CONVERT(nvarchar(255),CONVERT(varchar(255),@value))",tx)){

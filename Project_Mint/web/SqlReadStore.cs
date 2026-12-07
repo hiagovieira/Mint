@@ -27,8 +27,11 @@ sealed partial class SqlReadStore : IReadStore
         this.configurationSchema=configurationSchema;
         changesDirectory=Environment.GetEnvironmentVariable("MINT_SQL_CHANGE_DIR")??Path.Combine(contentRoot,"App_Data","SqlChanges");
         var supplied=Environment.GetEnvironmentVariable("MINT_SQL_CONNECTION_STRING");
+        databaseSettingsFile=SettingsFile(contentRoot);
+        var saved=string.IsNullOrWhiteSpace(supplied)?ReadDatabaseSettings(databaseSettingsFile):null;
+        if(saved!=null)supplied=saved;
         var legacy=Environment.GetEnvironmentVariable("MINT_SQL_USE_LEGACY_CONFIG")=="true";
-        ConfigurationSource=!string.IsNullOrWhiteSpace(supplied)?"environment":legacy?"legacy-config":"none";
+        ConfigurationSource=saved!=null?"web-settings":!string.IsNullOrWhiteSpace(supplied)?"environment":legacy?"legacy-config":"none";
         if(string.IsNullOrWhiteSpace(supplied) && legacy)
         {
             var file=Environment.GetEnvironmentVariable("MINT_SQL_LEGACY_CONFIG") ?? Path.GetFullPath(Path.Combine(contentRoot,"..","app.config"));

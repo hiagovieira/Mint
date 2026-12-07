@@ -40,6 +40,7 @@ async function api(path, method = 'GET', body, headers = {}) {
   });
   const result = await response.json().catch(() => ({}));
   if (!response.ok) {
+    if(typeof result.error==='string'&&result.error.startsWith('Esse módulo não tem licença válida.'))showModuleLicenseNotice(result.error);
     if(dataRead&&requestedSource==='sqlserver'&&state.source===requestedSource&&response.status===503){state.databaseStatus={...state.databaseStatus,connected:false};window.mintShell?.sync();}
     if (response.status === 401 && !path.includes('/session/login')) showLogin();
     throw new Error(result.error || (response.status === 429 ? 'Muitas tentativas. Aguarde um minuto.' : `Falha na solicitação (${response.status}).`));
@@ -53,7 +54,24 @@ function node(tag, text, className) {
   if (className) element.className = className;
   return element;
 }
+function showModuleLicenseNotice(message){
+  const existing=$('module-license-notice');
+  if(existing){existing.querySelector('p').textContent=message;existing.querySelector('button').focus();return;}
+  const previous=document.activeElement;
+  const dialog=node('dialog',undefined,'module-license-notice');dialog.id='module-license-notice';
+  dialog.setAttribute('role','alertdialog');dialog.setAttribute('aria-modal','true');
+  dialog.setAttribute('aria-labelledby','module-license-notice-title');dialog.setAttribute('aria-describedby','module-license-notice-message');
+  const title=node('h2','Módulo sem licença válida');title.id='module-license-notice-title';
+  const detail=node('p',message);detail.id='module-license-notice-message';
+  const ok=node('button','OK');ok.type='button';ok.autofocus=true;ok.addEventListener('click',()=>dialog.close());
+  dialog.append(title,detail,ok);document.body.append(dialog);
+  dialog.addEventListener('close',()=>{dialog.remove();if(previous?.isConnected)previous.focus();},{once:true});
+  dialog.showModal();ok.focus();
+}
 function showLogin() {
+  $('module-license-notice')?.close();
+  window.mintLicenseSettings?.clear();
+  window.mintDatabaseSettings?.clear();
   window.mintTracking?.clear();
   window.mintDashboard?.clear();
   window.mintRuntime?.stop();
@@ -152,7 +170,7 @@ function renderDesktopMenu() {
     if (item.separator) return node('hr');
     const link = node('a', item.id === 'configToolStripMenuItem' ? 'Configurações' : item.label); link.href = '#' + item.route;
     protectMenuLink(link,item);
-    if (item.id === 'testToolStripMenuItem1') link.addEventListener('click', event => { event.preventDefault(); logout(); });
+    if (item.id === 'testToolStripMenuItem1') link.hidden=true;
     return link;
   }
   for (const item of legacy.menus) $('desktop-menu').append(entry(item));
@@ -205,13 +223,29 @@ async function navigate() {
   const legacyItem = legacyIndex.get(name);
   $('page-title').hidden=false;
   if(legacyItem && !menuAllowed(legacyItem)) {
-    for(const id of ['overview','records','legacy-page','global-search-page','workflows-page','configuration-page','module-page'])$(id).hidden=true;
+    for(const id of ['overview','records','legacy-page','global-search-page','workflows-page','configuration-page','database-settings-page','license-settings-page','module-page'])$(id).hidden=true;
     window.mintModule?.clear();
     $('status').textContent='Seu perfil não tem permissão para esta opção.';
     return;
   }
   $('configuration-page').hidden = true;
+  $('database-settings-page').hidden = true;
+  $('license-settings-page').hidden=true;
+  window.mintLicenseSettings?.clear();
+  window.mintDatabaseSettings?.clear();
   $('module-page').hidden = true;
+  if(name==='license-settings'){
+    state.current=null;
+    for(const id of ['overview','records','legacy-page','global-search-page','workflows-page'])$(id).hidden=true;
+    $('license-settings-page').hidden=false;
+    await window.mintLicenseSettings.open(token);return;
+  }
+  if(name==='database-settings'){
+    state.current=null;
+    for(const id of ['overview','records','legacy-page','global-search-page','workflows-page'])$(id).hidden=true;
+    $('database-settings-page').hidden=false;
+    await window.mintDatabaseSettings.open(token);return;
+  }
   if(window.mintTracking?.canOpen(name)){
     state.current=null;
     for(const id of ['overview','records','legacy-page','global-search-page'])$(id).hidden=true;
@@ -395,6 +429,7 @@ function configureLogin(session) {
   }
   async function enterWorkspace() {
     configureLogin(await api('/session'));
+    if(!state.session.authenticated){showLogin();return;}
   state.databaseStatus=await api('/database/status');
   state.source=state.session.phoneBinding?.source||(state.databaseStatus.connected?'sqlserver':'local');state.readOnly=state.source==='sqlserver';sourceNotice();
   const catalog = await api('/catalog'); state.catalog = catalog.entities;

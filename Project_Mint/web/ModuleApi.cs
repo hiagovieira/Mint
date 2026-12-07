@@ -25,7 +25,7 @@ static class ModuleApi
     }
     static string Actor(HttpContext c)=>c.User.Identity?.Name??throw new ApiError(401,"Sessão encerrada.");
     static int PositiveId(JsonObject o,string key)=>o[key] is JsonValue v&&v.TryGetValue<int>(out var id)&&id>0?id:throw new ApiError(400,"Selecione "+key+" válido.");
-    public static void Map(RouteGroupBuilder api,SqlReadStore sql,ModuleOperations operations,Func<HttpContext,Task<JsonObject>> read,ModuleGateway gateway,Action<string> wifiGuard)
+    public static void Map(RouteGroupBuilder api,SqlReadStore sql,ModuleOperations operations,Func<HttpContext,Task<JsonObject>> read,ModuleGateway gateway,Action<string> wifiGuard,Action<string>? licenseGuard=null)
     {
         var tickets=new ConcurrentDictionary<string,TransferTicket>();
         var usbMonitor=new UsbModuleMonitor(operations.MonitorConfiguration,operations.UsbPorts,operations.ProbeUsb);
@@ -61,12 +61,12 @@ static class ModuleApi
             return Results.Ok(await sql.ReportsDashboard(start,end));
         });
         api.MapGet("/module/reports/{id:int}",async Task<IResult>(int id)=>{if(id<=0)throw new ApiError(400,"Relatório inválido.");return Results.Ok(await sql.ModuleReport(id));});
-        api.MapPost("/module/reboot",async Task<IResult>(HttpContext c)=>{var b=await read(c);var ip=Text(b,"ip");return Results.Ok(await gateway.Reboot(ip,Text(b,"confirmation"),Actor(c),()=>MaintenanceGuard(ip,Text(b,"connectionVersion"))));});
+        api.MapPost("/module/reboot",async Task<IResult>(HttpContext c)=>{var b=await read(c);var ip=Text(b,"ip");return Results.Ok(await gateway.Reboot(ip,Text(b,"confirmation"),Actor(c),()=>MaintenanceGuard(ip,Text(b,"connectionVersion")),operations.DemandMaintenanceLicense));});
         api.MapPost("/module/firmware",async Task<IResult>(HttpContext c)=>{
             var size=c.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>();if(size is{IsReadOnly:false})size.MaxRequestBodySize=16777216;
             if(c.Request.ContentType!="application/octet-stream")throw new ApiError(415,"Envie firmware em application/octet-stream.");
             using var buffer=new MemoryStream();var chunk=new byte[8192];int bytes;while((bytes=await c.Request.Body.ReadAsync(chunk,c.RequestAborted))>0){if(buffer.Length+bytes>16777216)throw new ApiError(413,"Firmware excede 16 MB.");buffer.Write(chunk,0,bytes);}
-            var ip=c.Request.Headers["X-Module-IP"].ToString();return Results.Ok(await gateway.Upload(ip,c.Request.Headers["X-Firmware-Filename"].ToString(),buffer.ToArray(),c.Request.Headers["X-Operation-Confirmation"].ToString(),Actor(c),()=>MaintenanceGuard(ip,c.Request.Headers["X-Module-Connection-Version"].ToString())));
+            var ip=c.Request.Headers["X-Module-IP"].ToString();return Results.Ok(await gateway.Upload(ip,c.Request.Headers["X-Firmware-Filename"].ToString(),buffer.ToArray(),c.Request.Headers["X-Operation-Confirmation"].ToString(),Actor(c),()=>MaintenanceGuard(ip,c.Request.Headers["X-Module-Connection-Version"].ToString()),operations.DemandMaintenanceLicense));
         });
         api.MapPost("/module/read",async Task<IResult>(HttpContext c)=>{
             var body=await read(c);var action=Text(body,"action");
@@ -88,6 +88,7 @@ static class ModuleApi
                 }
             }
             if(!string.IsNullOrWhiteSpace(serial)){
+                licenseGuard?.Invoke(serial);
                 var choices=Object(await sql.ModuleChoices());if(choices["modules"] is not JsonArray modules||modules.Count(m=>m?["serial"]?.ToString()==serial)!=1)throw new ApiError(409,"Selecione um único módulo ativo com esta série.");
             }
             var token=Convert.ToHexString(RandomNumberGenerator.GetBytes(32));var phrase=settings["confirmations"]?["transfer"]?.ToString()??throw new ApiError(503,"Conexão do módulo indisponível.");
@@ -132,6 +133,7 @@ static class ModuleApi
                 ["transport"]=data["transport"]?.DeepClone(),["target"]=data["target"]?.DeepClone(),
                 ["message"]="Leitura concluída. O módulo retornou 0 registros de execução. Não há registros para gravar."
             });
+            licenseGuard?.Invoke(serial);
             var preview=await sql.ModuleDownloadPreview(records,serial,Actor(c));preview["serial"]=serial;preview["confirmation"]="GRAVAR DESCARGA NO BANCO";
             preview["records"]=records.DeepClone();preview["total"]=records.Count;
             preview["transport"]=data["transport"]?.DeepClone();preview["target"]=data["target"]?.DeepClone();
@@ -141,7 +143,7 @@ static class ModuleApi
             var body=await read(c);if(Text(body,"confirmation")!="GRAVAR DESCARGA NO BANCO")throw new ApiError(400,"Confirme a gravação da descarga no banco.");
             var comment=body.ContainsKey("comment")?Text(body,"comment"):"";if(comment.Length>255)throw new ApiError(400,"Comentário de até 255 caracteres.");
             if(body.ContainsKey("adjustments")&&body["adjustments"] is not JsonArray)throw new ApiError(400,"A revisão deve ser uma lista por registro.");
-            return Results.Ok(await sql.ModuleDownloadCommit(Text(body,"token"),Actor(c),comment,body["adjustments"] as JsonArray));
+            return Results.Ok(await sql.ModuleDownloadCommit(Text(body,"token"),Actor(c),comment,body["adjustments"] as JsonArray,licenseGuard));
         });
         api.MapPost("/module/action",async Task<IResult>(HttpContext c)=>{
             var body=await read(c);var action=Text(body,"action");LegacyPermissions.DemandModuleAction(c.User,action);

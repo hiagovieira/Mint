@@ -76,7 +76,7 @@ sealed partial class SqlReadStore
             if(Convert.ToString(await cmd.ExecuteScalarAsync())!=text)throw new ApiError(400,"O banco legado não suporta alguns caracteres deste campo: "+f.Label);
         }
     }
-    public async Task<object> ConfigurationAction(JsonObject request,string? expected,ClaimsPrincipal user,bool preview=false)
+    public async Task<object> ConfigurationAction(JsonObject request,string? expected,ClaimsPrincipal user,bool preview=false,Action<JsonObject>? moduleLicenseGuard=null)
     {
         if(!TreeWritesEnabled)throw new ApiError(403,"Edição das configurações desabilitada no servidor.");
         if(string.IsNullOrEmpty(expected))throw new ApiError(428,"Recarregue a configuração antes de salvar.");
@@ -109,6 +109,7 @@ sealed partial class SqlReadStore
             else if(existing==null||fields["ImgPath"]?.ToString()!=existing["ImgPath"]?.ToString())throw new ApiError(400,"Selecione um arquivo de imagem para o tipo.");
         }
         var values=action is "save" or "create"?ConfigurationSchema.Validate(tab,fields,action=="create"):new JsonObject();
+        if(tab.Table=="MODULE"&&action is "save" or "create")moduleLicenseGuard?.Invoke(values);
         var auditData=PublicConfiguration(data);
         if(action is "save" or "create")
         {

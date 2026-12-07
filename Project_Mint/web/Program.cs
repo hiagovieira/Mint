@@ -47,12 +47,15 @@ var fileLog=new RuntimeFileLog(builder.Environment.ContentRootPath);
 var locales=new WebLocales(builder.Environment.ContentRootPath);
 var moduleGateway=new ModuleGateway(Path.Combine(builder.Environment.ContentRootPath,"App_Data","HardwareAudit"));
 var serialGateway=new ModuleSerialGateway();
-var moduleOperations=new ModuleOperations(builder.Environment.ContentRootPath,moduleGateway,serialGateway);
+
 var routeTracking=new RouteTracking(Path.Combine(Environment.GetEnvironmentVariable("MINT_WEB_DATA_DIR")??Path.Combine(builder.Environment.ContentRootPath,"App_Data"),"RouteTracking"));
+var moduleLicensing=new ModuleLicensing(Path.Combine(Environment.GetEnvironmentVariable("MINT_WEB_DATA_DIR")??Path.Combine(builder.Environment.ContentRootPath,"App_Data"),"Licensing"),routeTracking.SystemId,Environment.GetEnvironmentVariable("MINT_VIJA_PUBLIC_KEY_FILE")??Path.Combine(builder.Environment.ContentRootPath,"App_Data","vija-public-key.pem"));
+var moduleOperations=new ModuleOperations(builder.Environment.ContentRootPath,moduleGateway,serialGateway,licenseGuard:moduleLicensing.Demand);
 var mapReferences=new MapReferences(Path.Combine(Environment.GetEnvironmentVariable("MINT_WEB_DATA_DIR")??Path.Combine(builder.Environment.ContentRootPath,"App_Data"),"MapReferences"));
 var phonePairings=new PhonePairings(Path.Combine(Environment.GetEnvironmentVariable("MINT_WEB_DATA_DIR")??Path.Combine(builder.Environment.ContentRootPath,"App_Data"),"PhonePairings"),routeTracking.SystemId);
 void DemandModuleWifi(string ip){var current=JsonSerializer.SerializeToNode(moduleOperations.Settings())!;if(current["transport"]?.ToString()!="Wi-Fi")throw new ApiError(409,"Firmware e reinício exigem Wi-Fi, como no legado atual.");if(current["ip"]?.ToString()!=ip)throw new ApiError(412,"O IP mudou. Atualize a conexão antes de confirmar a manutenção.");}
 app.Lifetime.ApplicationStopped.Register(store.Dispose);
+app.Lifetime.ApplicationStopped.Register(moduleLicensing.Dispose);
 
 var allowedHosts=new HashSet<string>(new[]{"localhost","127.0.0.1","::1","[::1]"},StringComparer.OrdinalIgnoreCase);
 foreach(var host in (Environment.GetEnvironmentVariable("MINT_WEB_ALLOWED_HOSTS")??"").Split(';',StringSplitOptions.RemoveEmptyEntries|StringSplitOptions.TrimEntries)){
@@ -205,6 +208,8 @@ api.AddEndpointFilter(async(context,next)=>
     if(SqlSource(context.HttpContext) && !HttpMethods.IsGet(context.HttpContext.Request.Method)
         && !context.HttpContext.Request.Path.StartsWithSegments("/api/session")
         && !context.HttpContext.Request.Path.StartsWithSegments("/api/tracking")
+        && !context.HttpContext.Request.Path.StartsWithSegments("/api/database/connection")
+        && !context.HttpContext.Request.Path.StartsWithSegments("/api/licensing")
         && !(sqlStore.TreeWritesEnabled && (context.HttpContext.Request.Path=="/api/plant-tree/action" || context.HttpContext.Request.Path.StartsWithSegments("/api/configuration") || context.HttpContext.Request.Path.StartsWithSegments("/api/module") || context.HttpContext.Request.Path=="/api/workflows/recurrence")))
         return Results.Json(new{error="Esta operação SQL está em somente leitura. Utilize as ações da árvore para alterar a planta."},statusCode:403);
     if(SqlSource(context.HttpContext) && context.HttpContext.Request.Path=="/api/files/backup")
@@ -212,7 +217,7 @@ api.AddEndpointFilter(async(context,next)=>
     if(sqlStore.Configured) LegacyPermissions.Demand(context.HttpContext);
     return await next(context);
 });
-ModuleApi.Map(api,sqlStore,moduleOperations,ReadObject,moduleGateway,DemandModuleWifi);
+ModuleApi.Map(api,sqlStore,moduleOperations,ReadObject,moduleGateway,DemandModuleWifi,moduleLicensing.Demand);
 int TrackingId(JsonObject body,string key)=>body[key] is JsonValue v&&v.TryGetValue<int>(out var id)&&id>0?id:throw new ApiError(400,"Identificador invalido: "+key);
 string TrackingSource(HttpContext c)=>SqlSource(c)?"sqlserver":"local";
 api.MapGet("/tracking/pmes",async Task<IResult>(HttpContext c)=>Results.Ok(new{items=await mapReferences.List(TrackingSource(c))}));
@@ -229,7 +234,7 @@ api.MapGet("/tracking/bootstrap",async Task<IResult>(HttpContext c)=>{
     var data=await Reader(c).Snapshot();return Results.Ok(new{system=new{id=routeTracking.SystemId},areas=data["MACHINERY"].Where(RouteTracking.IsActive).Select(a=>new{id=WorkflowRules.Int(a,"MachineID"),name=a["MachineName"]?.ToString()}),planning=data["SCHEDULES"].Where(RouteTracking.IsActive).Select(p=>new{id=WorkflowRules.Int(p,"PlanningID"),name=p["SchedulesName"]?.ToString(),date=p["PlannedDate"]?.ToString()}),modules=data["MODULE"].Where(RouteTracking.IsActiveModule).Select(m=>new{id=WorkflowRules.Int(m,"IdModule"),name=m["ModuleName"]?.ToString(),serial=m["NumSerie"]?.ToString()}),runs=await routeTracking.List(TrackingSource(c))});
 });
 api.MapGet("/tracking/fleet",async Task<IResult>(HttpContext c)=>{int? areaId=null;if(c.Request.Query.ContainsKey("areaId")){if(!int.TryParse(c.Request.Query["areaId"],out var id)||id<=0)throw new ApiError(400,"Área inválida.");areaId=id;}return Results.Ok(new{system=new{id=routeTracking.SystemId},runs=await routeTracking.List(TrackingSource(c),areaId)});});
-api.MapPost("/tracking/start",async Task<IResult>(HttpContext c)=>{var body=await ReadObject(c);return Results.Ok(await routeTracking.Start(await Reader(c).Snapshot(),TrackingId(body,"planningId"),TrackingId(body,"moduleId"),TrackingSource(c),c.User.Identity?.Name??"local",SqlSource(c)?(await sqlStore.PlantMetadata(false)).Company:"Planta local",body["areaId"]==null?null:TrackingId(body,"areaId")));});
+api.MapPost("/tracking/start",async Task<IResult>(HttpContext c)=>{var body=await ReadObject(c);return Results.Ok(await routeTracking.Start(await Reader(c).Snapshot(),TrackingId(body,"planningId"),TrackingId(body,"moduleId"),TrackingSource(c),c.User.Identity?.Name??"local",SqlSource(c)?(await sqlStore.PlantMetadata(false)).Company:"Planta local",body["areaId"]==null?null:TrackingId(body,"areaId"),authorize:moduleLicensing.Demand));});
 api.MapGet("/tracking/run/{id}",async Task<IResult>(string id,HttpContext c)=>{var run=await routeTracking.Get(TrackingSource(c),id);run["phoneRegistration"]=await phonePairings.ModuleStatus(TrackingSource(c),run);run["connectionSettings"]=await phonePairings.Connection(TrackingSource(c),run);return Results.Ok(run);});
 api.MapPost("/tracking/run/{id}/pme-plan",async Task<IResult>(string id,HttpContext c)=>Results.Ok(await routeTracking.AssignPMEs(TrackingSource(c),id,c.User.Identity?.Name??"local",await ReadObject(c),await mapReferences.List(TrackingSource(c)))));
 api.MapPost("/tracking/run/{id}/connection",async Task<IResult>(string id,HttpContext c)=>Results.Ok(await phonePairings.SaveConnection(TrackingSource(c),await routeTracking.Get(TrackingSource(c),id),c.User.Identity?.Name??"local",await ReadObject(c))));
@@ -255,6 +260,12 @@ api.MapGet("/database/status",async()=>
     catch(Microsoft.Data.SqlClient.SqlException e)
     {app.Logger.LogWarning("Teste SQL recusado/indisponível. Código {Number}.",e.Number);return Results.Ok(new{configured=sqlStore.Configured,connected=false,readOnly=true,error="SQL Server indisponível. Confira a configuração no servidor web.",sqlCode=e.Number});}
 });
+void DemandDatabaseSettings(HttpContext c)=>LegacyPermissions.DemandDatabaseConnection(c.User);
+api.MapGet("/licensing",(HttpContext c)=>{LegacyPermissions.DemandDatabaseConnection(c.User);return Results.Ok(moduleLicensing.Status());});
+api.MapPost("/licensing/import",async Task<IResult>(HttpContext c)=>{LegacyPermissions.DemandDatabaseConnection(c.User);var b=await ReadObject(c);return Results.Ok(moduleLicensing.Import(b["license"]?.ToJsonString()??""));});
+api.MapGet("/database/connection",(HttpContext c)=>{DemandDatabaseSettings(c);return Results.Ok(sqlStore.DatabaseSettings());});
+api.MapPost("/database/connection/test",async Task<IResult>(HttpContext c)=>{DemandDatabaseSettings(c);return Results.Ok(await sqlStore.TestDatabaseSettings(await ReadObject(c)));});
+api.MapPost("/database/connection",async Task<IResult>(HttpContext c)=>{DemandDatabaseSettings(c);return Results.Ok(await sqlStore.SaveDatabaseSettings(await ReadObject(c)));});
 api.MapPost("/session/logout", async Task<IResult> (HttpContext c) =>
 {
     legacyAuth.Logout(c.User);
@@ -278,15 +289,15 @@ api.MapGet("/configuration/translations",()=>Results.Ok(locales.Catalog()));
 api.MapPost("/configuration/translations",async Task<IResult> (HttpContext c)=>{var body=await ReadObject(c);if(body["confirmed"]?.ToString()!="true"||body["entries"] is not JsonArray entries)throw new ApiError(400,"Confirme a importação das traduções.");await locales.Save(entries,c.Request.Headers.IfMatch);return Results.Ok(new{ok=true});});
 api.MapGet("/configuration/hardware",()=>{var settings=JsonSerializer.SerializeToNode(moduleOperations.Settings())!.AsObject();settings["maxFirmwareBytes"]=16777216;return Results.Ok(settings);});
 api.MapGet("/configuration/hardware/serial/ports",()=>Results.Ok(new{ports=serialGateway.Ports(),baudRate=115200}));
-api.MapPost("/configuration/hardware/serial/probe",async Task<IResult> (HttpContext c)=>{var body=await ReadObject(c);if(!int.TryParse(body["baudRate"]?.ToString(),out var baud))throw new ApiError(400,"Informe a velocidade USB.");return Results.Ok(await serialGateway.Probe(body["port"]?.ToString()??"",baud));});
+api.MapPost("/configuration/hardware/serial/probe",async Task<IResult> (HttpContext c)=>{var body=await ReadObject(c);if(!int.TryParse(body["baudRate"]?.ToString(),out var baud))throw new ApiError(400,"Informe a velocidade USB.");return Results.Ok(await moduleOperations.Identify("USB","",body["port"]?.ToString()??"",baud));});
 api.MapPost("/configuration/hardware/ip",async Task<IResult> (HttpContext c)=>{var body=await ReadObject(c);var settings=JsonSerializer.SerializeToNode(moduleOperations.Settings())!.AsObject();settings["ip"]=body["ip"]?.DeepClone();return Results.Ok(await moduleOperations.SaveConnection(settings));});
 api.MapPost("/configuration/hardware/probe",async Task<IResult> (HttpContext c)=>{await ReadObject(c);return Results.Ok(await moduleOperations.Read("probe"));});
-api.MapPost("/configuration/hardware/reboot",async Task<IResult> (HttpContext c)=>{var body=await ReadObject(c);var ip=body["ip"]?.ToString()??"";return Results.Ok(await moduleGateway.Reboot(ip,body["confirmation"]?.ToString()??"",c.User.Identity?.Name??"",()=>DemandModuleWifi(ip)));});
+api.MapPost("/configuration/hardware/reboot",async Task<IResult> (HttpContext c)=>{var body=await ReadObject(c);var ip=body["ip"]?.ToString()??"";return Results.Ok(await moduleGateway.Reboot(ip,body["confirmation"]?.ToString()??"",c.User.Identity?.Name??"",()=>DemandModuleWifi(ip),moduleOperations.DemandMaintenanceLicense));});
 api.MapPost("/configuration/hardware/firmware",async Task<IResult> (HttpContext c)=>{
     var size=c.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>();if(size is{IsReadOnly:false})size.MaxRequestBodySize=16777216;
     if(c.Request.ContentType!="application/octet-stream")throw new ApiError(415,"Envie firmware em application/octet-stream.");
     using var buffer=new MemoryStream();var chunk=new byte[8192];int read;while((read=await c.Request.Body.ReadAsync(chunk,c.RequestAborted))>0){if(buffer.Length+read>16777216)throw new ApiError(413,"Firmware excede 16 MB.");buffer.Write(chunk,0,read);}
-    var ip=c.Request.Headers["X-Module-IP"].ToString();return Results.Ok(await moduleGateway.Upload(ip,c.Request.Headers["X-Firmware-Filename"].ToString(),buffer.ToArray(),c.Request.Headers["X-Operation-Confirmation"].ToString(),c.User.Identity?.Name??"",()=>DemandModuleWifi(ip)));
+    var ip=c.Request.Headers["X-Module-IP"].ToString();return Results.Ok(await moduleGateway.Upload(ip,c.Request.Headers["X-Firmware-Filename"].ToString(),buffer.ToArray(),c.Request.Headers["X-Operation-Confirmation"].ToString(),c.User.Identity?.Name??"",()=>DemandModuleWifi(ip),moduleOperations.DemandMaintenanceLicense));
 });
 api.MapGet("/configuration",async Task<IResult> (HttpContext c)=>
 {
@@ -302,7 +313,7 @@ api.MapPost("/configuration/action",async Task<IResult> (HttpContext c)=>
 {
     if(!SqlSource(c)||!sqlStore.Configured)throw new ApiError(409,"Selecione o banco SQL Server para configurar o legado.");
     var body=await c.Request.ReadFromJsonAsync<JsonObject>()??throw new ApiError(400,"Informe a operação.");
-    return Results.Ok(await sqlStore.ConfigurationAction(body,c.Request.Headers.IfMatch,c.User,c.Request.Query["preview"]=="true"));
+    return Results.Ok(await sqlStore.ConfigurationAction(body,c.Request.Headers.IfMatch,c.User,c.Request.Query["preview"]=="true",moduleLicensing.DemandRegistration));
 });
 api.MapGet("/plant-tree",async Task<IResult> (HttpContext c)=>
 {
@@ -398,7 +409,9 @@ api.MapPost("/files/{entity}/csv",async(string entity,HttpContext c)=>
 {
     var body=await ReadObject(c);
     if(body.Count!=1 || body["csv"] is not JsonValue value || !value.TryGetValue<string>(out var csv))throw new ApiError(400,"Informe o conteúdo csv como texto.");
-    return Results.Ok(await store.Import(entity,CsvFiles.Parse(Schema.Get(entity),csv)));
+    var rows=CsvFiles.Parse(Schema.Get(entity),csv);
+    if(entity=="MODULE")foreach(var row in rows)moduleLicensing.DemandRegistration(row);
+    return Results.Ok(await store.Import(entity,rows));
 });
 api.MapGet("/{entity}", async (string entity, HttpContext c) =>
 {
@@ -407,10 +420,14 @@ api.MapGet("/{entity}", async (string entity, HttpContext c) =>
     var take = ParsePage(request.Query["take"].ToString(), 500, 1, 1000);
     return Results.Ok(await Reader(c).List(entity, skip, take));
 });
-api.MapPost("/{entity}", async (string entity, HttpContext c) =>
-    Results.Json(await store.Save(entity, null, await ReadObject(c)), statusCode: 201));
-api.MapPut("/{entity}/{id:int}", async (string entity, int id, HttpContext c) =>
-    Results.Ok(await store.Save(entity, id, await ReadObject(c), c.Request.Headers.IfMatch.ToString())));
+api.MapPost("/{entity}", async (string entity, HttpContext c) =>{
+    var body=await ReadObject(c);if(entity=="MODULE")moduleLicensing.DemandRegistration(body);
+    return Results.Json(await store.Save(entity,null,body),statusCode:201);
+});
+api.MapPut("/{entity}/{id:int}", async (string entity, int id, HttpContext c) =>{
+    var body=await ReadObject(c);if(entity=="MODULE")moduleLicensing.DemandRegistration(body);
+    return Results.Ok(await store.Save(entity,id,body,c.Request.Headers.IfMatch.ToString()));
+});
 if (!authEnabled) app.Logger.LogWarning("Login desabilitado: defina MINT_WEB_PASSWORD com pelo menos 12 caracteres.");
 app.Run();
 

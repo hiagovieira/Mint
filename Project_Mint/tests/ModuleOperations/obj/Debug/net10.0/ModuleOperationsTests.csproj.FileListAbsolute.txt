@@ -52,3 +52,4 @@ C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ModuleOperations\obj\Debug\net10.
 C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ModuleOperations\obj\Debug\net10.0\ModuleOperationsTests.pdb
 C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ModuleOperations\obj\Debug\net10.0\ModuleOperationsTests.genruntimeconfig.cache
 C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ModuleOperations\obj\Debug\net10.0\ref\ModuleOperationsTests.dll
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ModuleOperations\bin\Debug\net10.0\System.Security.Cryptography.ProtectedData.dll

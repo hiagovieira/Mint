@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ModuleOperationsTests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+285c1c878b6f2c4d139c0ed4e1d89c07dcc18dd9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+da242b41264fd6f24e4a2ec6180681d24d46e234")]
 [assembly: System.Reflection.AssemblyProductAttribute("ModuleOperationsTests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ModuleOperationsTests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

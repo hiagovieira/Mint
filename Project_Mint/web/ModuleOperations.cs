@@ -11,11 +11,12 @@ sealed class ModuleOperations
     readonly Func<string,int,Task<JsonNode>>? fakeGet;
     readonly Func<string,JsonNode,int,int,Task<JsonNode>>? fakeRpc;
     readonly Func<int,Task> pause;
+    readonly Action<string>? licenseGuard;
     sealed record Connection(string Transport,string Ip,string Port,int BaudRate)
     {public string Target=>Transport=="USB"?"USB "+Port:Ip;public string Version=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new{Transport,Ip,Port,BaudRate}))));}
     public ModuleOperations(string contentRoot,ModuleGateway? http=null,ModuleSerialGateway? usb=null,
-        Func<string,int,Task<JsonNode>>? get=null,Func<string,JsonNode,int,int,Task<JsonNode>>? rpc=null,Func<int,Task>? delay=null)
-    {this.http=http??new ModuleGateway(Path.Combine(contentRoot,"App_Data","Audit"));this.usb=usb??new();settingsPath=Path.Combine(contentRoot,"App_Data","module-connection.json");auditPath=Path.Combine(contentRoot,"App_Data","Audit");fakeGet=get;fakeRpc=rpc;pause=delay??(ms=>Task.Delay(ms));}
+        Func<string,int,Task<JsonNode>>? get=null,Func<string,JsonNode,int,int,Task<JsonNode>>? rpc=null,Func<int,Task>? delay=null,Action<string>? licenseGuard=null)
+    {this.licenseGuard=licenseGuard;this.http=http??new ModuleGateway(Path.Combine(contentRoot,"App_Data","Audit"));this.usb=usb??new();settingsPath=Path.Combine(contentRoot,"App_Data","module-connection.json");auditPath=Path.Combine(contentRoot,"App_Data","Audit");fakeGet=get;fakeRpc=rpc;pause=delay??(ms=>Task.Delay(ms));}
     Connection Current()
     {
         if(!File.Exists(settingsPath))return new("Wi-Fi",http.Ip,"",115200);
@@ -72,6 +73,8 @@ sealed class ModuleOperations
     }
     async Task<string> Serial(Connection c)
     {if(c.Transport=="USB")return UsbSerial(await Get(c,"getdatas.api",5000));var r=Result(await Rpc(c,"get",new JsonArray("NS_IOT"),2));var serial=r["NS_IOT"]?.ToString();if(string.IsNullOrWhiteSpace(serial)||serial.Length>255||!long.TryParse(serial,out var value)||value<=0)throw new ApiError(502,"O módulo não informou NS_IOT válido; nenhum número fictício foi utilizado.");return serial;}
+    // Called by the gateway while it already owns OperationGate; do not acquire it again.
+    public async Task DemandMaintenanceLicense(){if(licenseGuard!=null)licenseGuard(await Serial(Current()));}
     public async Task<object> Identify(string transport,string ip,string port,int baudRate)
     {
         if(transport is not ("Wi-Fi" or "USB"))throw new ApiError(400,"Selecione Wi-Fi ou USB.");
@@ -87,9 +90,11 @@ sealed class ModuleOperations
                 string? serial=null;string? message=null;
                 try{serial=UsbSerial(response);}
                 catch(ApiError e) when(e.Status==502){message="USB conectada. O firmware não forneceu uma série única e válida. Informe a série manualmente; ela ficará não verificada.";}
+                if(licenseGuard!=null){if(serial==null)throw new ApiError(403,"Esse módulo não tem licença válida. Não foi possível verificar a série física do equipamento.");licenseGuard(serial);}
                 return new{connected=true,serial,serialVerified=serial!=null,message,transport=c.Transport,target=c.Target,connectionVersion=c.Version};
             }
-            return new{connected=true,serial=await Serial(c),serialVerified=true,transport=c.Transport,target=c.Target,connectionVersion=c.Version};
+            var actual=await Serial(c);licenseGuard?.Invoke(actual);
+            return new{connected=true,serial=actual,serialVerified=true,transport=c.Transport,target=c.Target,connectionVersion=c.Version};
         }
         finally{ModuleGateway.OperationGate.Release();}
     }
@@ -146,6 +151,7 @@ sealed class ModuleOperations
             if(action=="clearUsers"&&c.Transport=="USB")throw new ApiError(409,"A limpeza persistente de usuários está disponível apenas por Wi-Fi no legado atual.");
             string? hash=action=="transfer"?Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(payload.ToJsonString()))):null;
             if(action=="transfer")ValidateTransfer(payload);
+            if(licenseGuard!=null){var actual=await Serial(c);licenseGuard(actual);if(action=="transfer"&&payload["expectedSerial"]?.ToString()!=actual)throw new ApiError(412,"O número de série físico difere do módulo selecionado.");}
             await Audit(actor,action,c,"attempt",hash);
             try{
                 object result;

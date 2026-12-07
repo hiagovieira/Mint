@@ -77,7 +77,10 @@
       const label=child.tagName==='DETAILS'?child.querySelector('summary'):child;
       if(label&&!label.querySelector('svg')){label.textContent=menuLabel(item);label.prepend(icon(menuIcon(item)));label.title=menuLabel(item);}
       if(item.id!=='testToolStripMenuItem1'&&permitted(item))rail.append(linkFor(item,true));
-      if(['configToolStripMenuItem','helpToolStripMenuItem'].includes(item.id)&&permitted(item))utilities.append(linkFor(item,true));
+      if(item.id==='configToolStripMenuItem'&&permitted(item)&&window.mintDatabaseSettings?.allowed()){
+        const settings=document.createElement('a');settings.href='#database-settings';settings.title='Banco de dados';settings.setAttribute('aria-label','Configurar conexão do banco de dados');settings.append(icon('settings'));utilities.append(settings);
+      }
+      if(item.id==='helpToolStripMenuItem'&&permitted(item))utilities.append(linkFor(item,true));
     });
   }
   function active(){

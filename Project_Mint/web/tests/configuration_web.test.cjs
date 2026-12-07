@@ -5,7 +5,7 @@ const tabs=JSON.parse(cp.execFileSync('dotnet',[path.join(root,'tests/Configurat
 function flatten(items){return items.flatMap(i=>[i,...flatten(i.children||[])]);}
 class Element{
  constructor(tag){this.tag=tag;this.children=[];this.events={};this.value='';this.checked=false;this.files=[];const classes=()=>new Set((this.className||'').split(/\s+/).filter(Boolean));this.classList={add:(...names)=>{const c=classes();names.forEach(n=>c.add(n));this.className=[...c].join(' ');},remove:(...names)=>{const c=classes();names.forEach(n=>c.delete(n));this.className=[...c].join(' ');},contains:name=>classes().has(name)};}
- append(...x){this.children.push(...x);}prepend(...x){this.children.unshift(...x);}replaceChildren(...x){this.children=x;}addEventListener(n,f){(this.events[n]||=[]).push(f);}setAttribute(n,v){this[n]=v;}showModal(){}close(){}remove(){this.removed=true;}
+ append(...x){this.children.push(...x);}prepend(...x){this.children.unshift(...x);}replaceChildren(...x){this.children=x;}addEventListener(n,f){(this.events[n]||=[]).push(f);}setAttribute(n,v){this[n]=v;}reportValidity(){return true;}showModal(){}close(){}remove(){this.removed=true;}
  querySelectorAll(selector){return flatten(this.children).filter(x=>selector==='input:checked'?x.tag==='input'&&x.checked:selector==='input[type="checkbox"]'?x.tag==='input'&&x.type==='checkbox':x.tag===selector);}
 }
 const tables={USER_RIGHT:[{GroupesID:1}],LANGUAGES:[{LanguageName:'Português'}]};
@@ -17,7 +17,7 @@ const snapshot={tabs,tables,version:'"v1"',writable:true};
 const doc={body:new Element('body'),querySelectorAll:()=>[]};
 const context=vm.createContext({console,state,document:doc,window:{mintPlant:{load:async()=>{}},confirm:()=>true},Option:function(text,value){const e=new Element('option');e.textContent=text;e.value=value;return e;},
  $:id=>{if(!elements.has(id))elements.set(id,new Element('section'));return elements.get(id);},node:(tag,text,cls)=>{const e=new Element(tag);e.textContent=text;e.className=cls;return e;},
- api:async(p,method,body,headers)=>{requests.push({p,method,body,headers});if(p==='/configuration/session-warning')return {warningSeconds:30};if(delayMutation&&method)return new Promise(resolve=>resolveMutation=resolve);if(resolvePending)return new Promise(resolve=>resolvePending=resolve);return method?{ok:true}:structuredClone(snapshot);}
+ api:async(p,method,body,headers)=>{requests.push({p,method,body,headers});if(p.startsWith('/database/connection'))return method?{message:'Connection tested'}:{server:'TEST\\SQL',database:'SLI',integratedSecurity:true,user:'',hasPassword:false};if(p==='/configuration/session-warning')return {warningSeconds:30};if(delayMutation&&method)return new Promise(resolve=>resolveMutation=resolve);if(resolvePending)return new Promise(resolve=>resolvePending=resolve);return method?{ok:true}:structuredClone(snapshot);}
 });
 vm.runInContext(fs.readFileSync(path.join(root,'web/wwwroot/configuration.js'),'utf8'),context);
 const config=context.window.mintConfiguration;
@@ -73,6 +73,7 @@ async function run(){
  snapshot.writable=false;await config.open('legacy/config-tabPage6');assert(!nodes().some(n=>n.textContent==='Excluir m\u00f3dulo'),'Read-only mode has no delete action');snapshot.writable=true;
  resolvePending=true;const pending=config.open('legacy/config-tabPage1');config.clear();resolvePending(structuredClone(snapshot));resolvePending=null;await pending;assert.equal(elements.get('configuration-page').children.length,0);
  assert(config.canOpen('legacy/config-linking'));let linkingMounted=false;context.window.mintLinking={clear(){},async open(host,current){linkingMounted=current();}};await config.open('legacy/config-linking');assert(linkingMounted);assert(nodes().some(n=>n.href==='#legacy/config-linking'&&n['aria-current']==='page'));
+ assert(!config.canOpen('legacy/config-database'),'Database connection is not an F2 tab');
  assert(!config.canOpen('legacy/config-invalid'));console.log('PASSOU: 9 abas, 6 subabas de perfis, envio tipado, confirmação, permissões, imagens e resposta obsoleta. DOM simulado.');
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});
