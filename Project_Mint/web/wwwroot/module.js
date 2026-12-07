@@ -27,30 +27,63 @@
     transport.name='moduleTransport';ip.name='moduleIp';ports.name='modulePort';baud.name='moduleBaud';
     const ipLabel=field('IP do módulo',ip);
     const grid=node('div',undefined,'module-connection-grid');grid.append(field('Transporte',transport),ipLabel);
+    const portLabel=field('Porta USB do servidor',ports),baudLabel=field('Velocidade USB',baud);
+    if(serialInput)grid.append(portLabel,baudLabel);
     const tools=node('div',undefined,'config-actions module-connection-tools'),status=node('div',undefined,'module-connection-feedback');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
     const fields=node('div',undefined,'module-connection-fields'),hint=node('p','USB usa a porta COM do servidor e o protocolo atual do legado. O reconhecimento automático faz apenas uma leitura de verificação ao detectar a conexão; não carrega, apaga nem grava dados.','module-hint module-connection-hint');fields.append(grid,hint);box.append(fields,tools,status);host.append(box);
-    let settings=null,busy=false,dirty=false;const listeners=new Set();
+    const serialStatus=serialInput?node('p','Série não verificada nesta conexão. Você pode informá-la manualmente e salvar o cadastro.','module-hint module-serial-status'):null;
+    if(serialStatus){serialStatus.setAttribute('role','status');serialStatus.setAttribute('aria-live','polite');box.append(serialStatus);}
+    function markSerial(verified=false){if(serialStatus){serialStatus.dataset.verified=String(verified);serialStatus.textContent=verified?'Série verificada por leitura do módulo nesta conexão.':'Série não verificada nesta conexão. Você pode informá-la manualmente e salvar o cadastro.';}}
+    serialInput?.addEventListener('input',()=>markSerial());
+    serialInput?.addEventListener('change',()=>markSerial());
+    markSerial();
+    let settings=null,busy=false,dirty=false,serialBusy=false,identityTimer=null,identityPending=false,revision=0,lastUsbState=null;const listeners=new Set();
     const notify=()=>{for(const listener of listeners)listener();};
     function setStatus(kind,text){badge.dataset.state=kind;badge.textContent=text;badge.title=kind==='connected'?'Resposta confirmada no último teste manual. Não há monitoramento contínuo.':text;}
     const alive=()=>box.isConnected&&(!options.alive||options.alive());
-    function display(){ipLabel.hidden=transport.value==='USB';}
+    function display(){ipLabel.hidden=transport.value==='USB';portLabel.hidden=baudLabel.hidden=transport.value!=='USB';}
     function assign(r){settings=r;transport.value=r.transport;ip.value=r.ip;baud.value=r.baudRate;fillPorts(r.ports||[],r.port);dirty=false;display();setStatus('waiting','Aguardando teste');notify();options.onChange?.(r);}
-    function fillPorts(names,selected=ports.value){ports.replaceChildren();for(const name of [...new Set([...names,selected].filter(Boolean))]){const option=node('option',name);option.value=name;ports.append(option);}if(selected)ports.value=selected;}
-    for(const control of [transport,ip,ports,baud])control.addEventListener('change',()=>{dirty=true;display();setStatus('modified','Alterações não salvas');notify();});
-    async function run(action,test=false){if(!hardwareAllowed()||!alive()||busy||options.isBusy?.())return;busy=true;box.setAttribute('aria-busy','true');notify();if(test)setStatus('checking','Testando conexão…');for(const b of box.querySelectorAll('button,input,select'))b.disabled=true;try{await action();}catch(e){if(alive()){status.textContent=e.message;if(test)setStatus('error','Falha de conexão');}}finally{busy=false;box.setAttribute('aria-busy','false');if(alive()){for(const b of box.querySelectorAll('button,input,select'))b.disabled=!hardwareAllowed();notify();}}}
+    function fillPorts(names,selected=ports.value){if(serialInput&&!names.includes(selected))selected=names.length===1?names[0]:'';ports.replaceChildren();if(serialInput&&!selected){const option=node('option',names.length?'Selecione a porta USB':'Nenhuma porta USB disponível');option.value='';ports.append(option);}for(const name of [...new Set([...names,selected].filter(Boolean))]){const option=node('option',name);option.value=name;ports.append(option);}if(selected)ports.value=selected;}
+    const draft=()=>({transport:transport.value,ip:ip.value.trim(),port:ports.value,baudRate:Number(baud.value)});
+    const draftKey=()=>JSON.stringify(draft());
+    function scheduleIdentity(){if(!serialInput)return;identityPending=true;clearTimeout(identityTimer);identityTimer=setTimeout(()=>{if(alive())identify();},650);}
+    async function identify(){
+      if(!serialInput||!hardwareAllowed()||!alive()||busy||options.isBusy?.())return;
+      if(serialBusy){identityPending=true;return;}clearTimeout(identityTimer);identityPending=false;
+      const target=draft(),key=draftKey(),version=revision,before=serialInput.value;
+      if(target.transport==='Wi-Fi'&&!/^(?:\d{1,3}\.){3}\d{1,3}$/.test(target.ip))return;
+      if(target.transport==='USB'&&(!/^COM[1-9]\d{0,3}$/i.test(target.port)||!Number.isInteger(target.baudRate)))return;
+      serialBusy=true;notify();status.textContent='Buscando número de série em '+(target.transport==='USB'?target.port:target.ip)+'…';
+      try{
+        const query=new URLSearchParams(Object.entries(target).map(([k,v])=>[k,String(v)]));const result=await api('/module/identity?'+query);
+        if(!alive()||version!==revision||key!==draftKey()||options.isBusy?.())return;
+        if(serialInput.value!==before){markSerial();if(result.connected===true)setStatus('connected','Conectado · resposta confirmada');status.textContent='Série editada manualmente durante a consulta. O valor foi preservado e não está verificado; revise e salve o cadastro.';return;}
+        if(result.connected===true)setStatus('connected','Conectado · resposta confirmada');
+        if(result.connected===true&&result.serialVerified===false){markSerial();status.textContent=result.message||'Conexão confirmada, mas o firmware não informou a série. Informe-a manualmente e salve o cadastro.';return;}
+        const value=String(result.serial??'').trim();if(!/^\d+$/.test(value)||!/[1-9]/.test(value))throw Error('O módulo não retornou um número de série válido.');
+        serialInput.value=value;serialInput.dispatchEvent?.(new Event('input',{bubbles:true}));serialInput.dispatchEvent?.(new Event('change',{bubbles:true}));
+        markSerial(true);setStatus('connected','Conectado · resposta confirmada');status.textContent='Número de série '+value+' lido de '+result.target+'. Revise e salve o cadastro para gravar; a conexão não foi alterada.';
+      }catch(e){if(alive()&&version===revision&&key===draftKey()){markSerial();status.textContent='Não foi possível consultar a série: '+e.message+' Você pode informá-la manualmente e salvar o cadastro.';setStatus('waiting','Conexão não confirmada nesta consulta');}}
+      finally{serialBusy=false;if(alive()){notify();if(identityPending)scheduleIdentity();}}
+    }
+    function changed(){revision++;dirty=true;display();markSerial();setStatus('modified','Alterações não salvas');notify();scheduleIdentity();}
+    for(const control of [transport,ip,ports,baud])control.addEventListener('change',changed);
+    if(serialInput)for(const control of [ip,baud])control.addEventListener('input',changed);
+    async function run(action,test=false){if(!hardwareAllowed()||!alive()||busy||serialBusy||options.isBusy?.())return;busy=true;box.setAttribute('aria-busy','true');notify();if(test)setStatus('checking','Testando conexão…');for(const b of box.querySelectorAll('button,input,select'))b.disabled=true;try{await action();}catch(e){if(alive()){status.textContent=e.message;if(test)setStatus('error','Falha de conexão');}}finally{busy=false;box.setAttribute('aria-busy','false');if(alive()){for(const b of box.querySelectorAll('button,input,select'))b.disabled=!hardwareAllowed();notify();}}}
     async function saved(){if(!alive())throw new Error('Esta tela não está mais ativa.');if(!settings)throw new Error('Aguarde o carregamento da conexão.');if(dirty)throw new Error('Salve a conexão antes de iniciar a operação.');return settings;}
-    tools.append(button('Salvar conexão',()=>run(async()=>{const r=await api('/module/settings','POST',{transport:transport.value,ip:ip.value,port:ports.value,baudRate:Number(baud.value)});if(alive()){assign(r);status.textContent='Conexão salva. Execute o teste manual para verificar o equipamento.';}})),button('Atualizar portas USB',()=>run(async()=>{const r=await api('/module/ports');if(alive()){fillPorts(r.ports);status.textContent=r.ports.length?'Portas atualizadas.':'Nenhuma porta COM disponível no servidor.';}})),button('Testar conexão',()=>run(async()=>{await saved();const r=await api('/module/read','POST',{action:'probe'});if(alive()){if(r.connected===false){setStatus('disconnected','Desconectado');output(status,r);return;}if(r.connected!==true||r.data?.error)throw new Error('O teste não confirmou uma conexão válida.');setStatus('connected','Conectado · último teste');output(status,r);}},true)),button('Ler número de série',()=>run(async()=>{await saved();const r=await api('/module/read','POST',{action:'serial'});if(alive()){output(status,r);const value=r.serial??r.data?.serial;if(serialInput&&value!==undefined)serialInput.value=String(value);}})));
+    tools.append(button('Salvar conexão',()=>run(async()=>{const r=await api('/module/settings','POST',{transport:transport.value,ip:ip.value,port:ports.value,baudRate:Number(baud.value)});if(alive()){assign(r);status.textContent='Conexão salva. Execute o teste manual para verificar o equipamento.';if(serialInput)scheduleIdentity();}})),button('Atualizar portas USB',()=>run(async()=>{const r=await api('/module/ports');if(alive()){fillPorts(r.ports);status.textContent=r.ports.length?'Portas atualizadas.':'Nenhuma porta COM disponível no servidor.';if(serialInput)scheduleIdentity();}})),button('Testar conexão',()=>run(async()=>{await saved();const r=await api('/module/read','POST',{action:'probe'});if(alive()){if(r.connected===false){setStatus('disconnected','Desconectado');output(status,r);return;}if(r.connected!==true||r.data?.error)throw new Error('O teste não confirmou uma conexão válida.');setStatus('connected','Conectado · último teste');output(status,r);if(serialInput)scheduleIdentity();}},true)),button('Ler número de série',()=>serialInput?identify():run(async()=>{await saved();const r=await api('/module/read','POST',{action:'serial'});if(alive())output(status,r);})));
     let unsubscribe;
     const monitorStatus=info=>{
       if(!alive()){unsubscribe?.();return;}
       if(!settings||dirty||busy||options.isBusy?.()||settings.transport!=='USB'||info.connectionVersion!==settings.connectionVersion)return;
       const labels={connected:'Módulo conectado',disconnected:'Módulo desconectado',unrecognized:'USB detectada · aguardando resposta',waiting:'Reconhecendo módulo...'};
       if(labels[info.state]){setStatus(info.state,labels[info.state]);badge.title=info.message+' Monitoramento automático da presença USB.';}
+      if(info.state==='connected'&&lastUsbState!=='connected'&&serialInput)scheduleIdentity();lastUsbState=info.state;
     };
     unsubscribe=window.mintModuleMonitor?.subscribe(monitorStatus);
-    const ready=api('/module/settings').then(r=>{if(alive())assign(r);return r;}).catch(e=>{if(alive()){status.textContent=e.message;setStatus('error','Configuração indisponível');notify();}return null;});
+    const ready=api('/module/settings').then(r=>{if(alive()){assign(r);if(serialInput&&!serialInput.value)scheduleIdentity();}return r;}).catch(e=>{if(alive()){status.textContent=e.message;setStatus('error','Configuração indisponível');notify();}return null;});
     for(const control of box.querySelectorAll('button,input,select'))control.disabled=!hardwareAllowed();
-    return {ready,saved,get settings(){return settings;},get dirty(){return dirty;},get busy(){return busy;},box,refreshState:notify,onStateChange:listener=>{listeners.add(listener);return()=>listeners.delete(listener);}};
+    return {ready,saved,get settings(){return settings;},get dirty(){return dirty;},get busy(){return busy||serialBusy||identityPending;},box,refreshState:notify,onStateChange:listener=>{listeners.add(listener);return()=>listeners.delete(listener);}};
   }
   async function open(route,item,token){
     const current=++generation,page=$('module-page');page.replaceChildren();$('page-title').textContent='Módulo';document.title='SLI | Módulo';

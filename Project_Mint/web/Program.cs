@@ -49,6 +49,7 @@ var moduleGateway=new ModuleGateway(Path.Combine(builder.Environment.ContentRoot
 var serialGateway=new ModuleSerialGateway();
 var moduleOperations=new ModuleOperations(builder.Environment.ContentRootPath,moduleGateway,serialGateway);
 var routeTracking=new RouteTracking(Path.Combine(Environment.GetEnvironmentVariable("MINT_WEB_DATA_DIR")??Path.Combine(builder.Environment.ContentRootPath,"App_Data"),"RouteTracking"));
+var mapReferences=new MapReferences(Path.Combine(Environment.GetEnvironmentVariable("MINT_WEB_DATA_DIR")??Path.Combine(builder.Environment.ContentRootPath,"App_Data"),"MapReferences"));
 var phonePairings=new PhonePairings(Path.Combine(Environment.GetEnvironmentVariable("MINT_WEB_DATA_DIR")??Path.Combine(builder.Environment.ContentRootPath,"App_Data"),"PhonePairings"),routeTracking.SystemId);
 void DemandModuleWifi(string ip){var current=JsonSerializer.SerializeToNode(moduleOperations.Settings())!;if(current["transport"]?.ToString()!="Wi-Fi")throw new ApiError(409,"Firmware e reinício exigem Wi-Fi, como no legado atual.");if(current["ip"]?.ToString()!=ip)throw new ApiError(412,"O IP mudou. Atualize a conexão antes de confirmar a manutenção.");}
 app.Lifetime.ApplicationStopped.Register(store.Dispose);
@@ -65,7 +66,9 @@ app.Use(async (c, next) =>
     c.Response.Headers["X-Content-Type-Options"] = "nosniff";
     c.Response.Headers["Referrer-Policy"] = "no-referrer";
     c.Response.Headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; style-src 'self'; " +
-        "img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
+        "img-src 'self' data: blob: https://tile.openstreetmap.org https://services.arcgisonline.com; " +
+        "connect-src 'self' https://tile.openstreetmap.org https://services.arcgisonline.com https://tiles.openfreemap.org https://tiles.mapterhorn.com; " +
+        "worker-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
     c.Response.Headers["Permissions-Policy"]="geolocation=(self)";
     if (c.Request.Path.StartsWithSegments("/api"))
     {
@@ -195,7 +198,8 @@ app.MapPost("/api/session/login", async Task<IResult> (HttpContext c) =>
 var api = app.MapGroup("/api").RequireAuthorization();
 api.AddEndpointFilter(async(context,next)=>
 {
-    if((context.HttpContext.Request.Path.Value??"").StartsWith("/api/module/",StringComparison.Ordinal)&&(!SqlSource(context.HttpContext)||!sqlStore.Configured))return Results.Json(new{error="As operações do módulo exigem a fonte SQL Server do legado."},statusCode:403);
+    var reportAvailability=HttpMethods.IsGet(context.HttpContext.Request.Method)&&context.HttpContext.Request.Path=="/api/module/reports/dashboard";
+    if(!reportAvailability&&(context.HttpContext.Request.Path.Value??"").StartsWith("/api/module/",StringComparison.Ordinal)&&(!SqlSource(context.HttpContext)||!sqlStore.Configured))return Results.Json(new{error="As operações do módulo exigem a fonte SQL Server do legado."},statusCode:403);
     if((context.HttpContext.Request.Path.Value??"").StartsWith("/api/module/",StringComparison.Ordinal)&&!HttpMethods.IsGet(context.HttpContext.Request.Method)&&!sqlStore.TreeWritesEnabled)return Results.Json(new{error="As operações do módulo estão desabilitadas no servidor."},statusCode:403);
     if(context.HttpContext.Request.Path.StartsWithSegments("/api/configuration")&&!HttpMethods.IsGet(context.HttpContext.Request.Method)&&(!SqlSource(context.HttpContext)||!sqlStore.TreeWritesEnabled))return Results.Json(new{error="Esta operação exige a fonte SQL e edição habilitada no servidor."},statusCode:403);
     if(SqlSource(context.HttpContext) && !HttpMethods.IsGet(context.HttpContext.Request.Method)
@@ -211,6 +215,15 @@ api.AddEndpointFilter(async(context,next)=>
 ModuleApi.Map(api,sqlStore,moduleOperations,ReadObject,moduleGateway,DemandModuleWifi);
 int TrackingId(JsonObject body,string key)=>body[key] is JsonValue v&&v.TryGetValue<int>(out var id)&&id>0?id:throw new ApiError(400,"Identificador invalido: "+key);
 string TrackingSource(HttpContext c)=>SqlSource(c)?"sqlserver":"local";
+api.MapGet("/tracking/pmes",async Task<IResult>(HttpContext c)=>Results.Ok(new{items=await mapReferences.List(TrackingSource(c))}));
+api.MapGet("/tracking/pme-plant",async Task<IResult>(HttpContext c)=>Results.Ok(PmePlant.Catalog(await Reader(c).Snapshot())));
+api.MapPost("/tracking/pmes",async Task<IResult>(HttpContext c)=>{
+    var body=await ReadObject(c);
+    var binding=await phonePairings.Status(c.Request.Cookies[PhonePairings.CookieName]);
+    if(binding==null||binding["source"]?.ToString()!=TrackingSource(c)||binding["deviceId"]?.ToString()!=body["deviceId"]?.ToString())throw new ApiError(403,"Cadastre o PME pelo celular vinculado a este sistema.");
+    var resolved=PmePlant.Resolve(await Reader(c).Snapshot(),body);
+    return Results.Ok(await mapReferences.Create(TrackingSource(c),c.User.Identity?.Name??"local",resolved));
+}).RequireRateLimiting("phone-link");
 async Task<PhoneGrant?> PhoneProof(HttpContext c,string id,JsonObject body){var run=await routeTracking.Get(TrackingSource(c),id);return await phonePairings.Authorize(c.Request.Cookies[PhonePairings.CookieName],TrackingSource(c),run,body["deviceId"]?.ToString()??"");}
 api.MapGet("/tracking/bootstrap",async Task<IResult>(HttpContext c)=>{
     var data=await Reader(c).Snapshot();return Results.Ok(new{system=new{id=routeTracking.SystemId},areas=data["MACHINERY"].Where(RouteTracking.IsActive).Select(a=>new{id=WorkflowRules.Int(a,"MachineID"),name=a["MachineName"]?.ToString()}),planning=data["SCHEDULES"].Where(RouteTracking.IsActive).Select(p=>new{id=WorkflowRules.Int(p,"PlanningID"),name=p["SchedulesName"]?.ToString(),date=p["PlannedDate"]?.ToString()}),modules=data["MODULE"].Where(RouteTracking.IsActiveModule).Select(m=>new{id=WorkflowRules.Int(m,"IdModule"),name=m["ModuleName"]?.ToString(),serial=m["NumSerie"]?.ToString()}),runs=await routeTracking.List(TrackingSource(c))});
@@ -218,15 +231,17 @@ api.MapGet("/tracking/bootstrap",async Task<IResult>(HttpContext c)=>{
 api.MapGet("/tracking/fleet",async Task<IResult>(HttpContext c)=>{int? areaId=null;if(c.Request.Query.ContainsKey("areaId")){if(!int.TryParse(c.Request.Query["areaId"],out var id)||id<=0)throw new ApiError(400,"Área inválida.");areaId=id;}return Results.Ok(new{system=new{id=routeTracking.SystemId},runs=await routeTracking.List(TrackingSource(c),areaId)});});
 api.MapPost("/tracking/start",async Task<IResult>(HttpContext c)=>{var body=await ReadObject(c);return Results.Ok(await routeTracking.Start(await Reader(c).Snapshot(),TrackingId(body,"planningId"),TrackingId(body,"moduleId"),TrackingSource(c),c.User.Identity?.Name??"local",SqlSource(c)?(await sqlStore.PlantMetadata(false)).Company:"Planta local",body["areaId"]==null?null:TrackingId(body,"areaId")));});
 api.MapGet("/tracking/run/{id}",async Task<IResult>(string id,HttpContext c)=>{var run=await routeTracking.Get(TrackingSource(c),id);run["phoneRegistration"]=await phonePairings.ModuleStatus(TrackingSource(c),run);run["connectionSettings"]=await phonePairings.Connection(TrackingSource(c),run);return Results.Ok(run);});
+api.MapPost("/tracking/run/{id}/pme-plan",async Task<IResult>(string id,HttpContext c)=>Results.Ok(await routeTracking.AssignPMEs(TrackingSource(c),id,c.User.Identity?.Name??"local",await ReadObject(c),await mapReferences.List(TrackingSource(c)))));
 api.MapPost("/tracking/run/{id}/connection",async Task<IResult>(string id,HttpContext c)=>Results.Ok(await phonePairings.SaveConnection(TrackingSource(c),await routeTracking.Get(TrackingSource(c),id),c.User.Identity?.Name??"local",await ReadObject(c))));
 api.MapPost("/tracking/run/{id}/phone-code",async Task<IResult>(string id,HttpContext c)=>Results.Ok(await phonePairings.Issue(TrackingSource(c),await routeTracking.Get(TrackingSource(c),id),c.User.Identity?.Name??"local"))).RequireRateLimiting("phone-link");
 api.MapPost("/tracking/run/{id}/phone-revoke",async Task<IResult>(string id,HttpContext c)=>{var run=await routeTracking.Get(TrackingSource(c),id);await phonePairings.Revoke(TrackingSource(c),run,c.User.Identity?.Name??"local");await routeTracking.DetachPhone(TrackingSource(c),WorkflowRules.Int(run,"moduleId"));return Results.Ok(new{revoked=true});});
-api.MapPost("/tracking/run/{id}/bind",async Task<IResult>(string id,HttpContext c)=>{var body=await ReadObject(c);return Results.Ok(await routeTracking.Bind(TrackingSource(c),id,c.User.Identity?.Name??"local",body,await PhoneProof(c,id,body)));});
+api.MapPost("/tracking/run/{id}/bind",async Task<IResult>(string id,HttpContext c)=>{var body=await ReadObject(c);return Results.Ok(await routeTracking.Bind(TrackingSource(c),id,c.User.Identity?.Name??"local",body,await PhoneProof(c,id,body),SqlSource(c)?await sqlStore.LubricatorDisplayName(c.User.Identity?.Name??""):c.User.Identity?.Name));});
+api.MapPost("/tracking/run/{id}/pause",async Task<IResult>(string id,HttpContext c)=>{var body=await ReadObject(c);return Results.Ok(await routeTracking.Pause(TrackingSource(c),id,c.User.Identity?.Name??"local",body,await PhoneProof(c,id,body)));});
 api.MapPost("/tracking/run/{id}/location",async Task<IResult>(string id,HttpContext c)=>{var body=await ReadObject(c);return Results.Ok(await routeTracking.Location(TrackingSource(c),id,c.User.Identity?.Name??"local",body,false,await PhoneProof(c,id,body)));});
 api.MapPost("/tracking/run/{id}/location/stop",async Task<IResult>(string id,HttpContext c)=>{var body=await ReadObject(c);return Results.Ok(await routeTracking.Location(TrackingSource(c),id,c.User.Identity?.Name??"local",body,true,await PhoneProof(c,id,body)));});
 api.MapPost("/tracking/run/{id}/records",async Task<IResult>(string id,HttpContext c)=>{
     var size=c.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>();if(size is{IsReadOnly:false})size.MaxRequestBodySize=16777216;
-    var body=await ReadObject(c);return Results.Ok(await routeTracking.Ingest(TrackingSource(c),id,c.User.Identity?.Name??"local",body,await PhoneProof(c,id,body)));
+    var body=await ReadObject(c);return Results.Ok(await routeTracking.Ingest(TrackingSource(c),id,c.User.Identity?.Name??"local",body,await PhoneProof(c,id,body),SqlSource(c)?await sqlStore.TrackingLubricators():null));
 });
 api.MapPost("/tracking/read",async Task<IResult>(HttpContext c)=>{if(!SqlSource(c)||!sqlStore.Configured)throw new ApiError(409,"O coletor do servidor exige a fonte SQL do legado.");LegacyPermissions.DemandModuleRead(c.User,"download");return Results.Ok(await moduleOperations.Read("registers"));});
 api.MapGet("/tracking/collector",IResult(HttpContext c)=>{

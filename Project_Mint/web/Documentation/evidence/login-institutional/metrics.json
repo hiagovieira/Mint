@@ -1,0 +1,72 @@
+{
+  "metrics": [
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "card": {
+        "x": 473,
+        "y": 50.515625,
+        "width": 420,
+        "height": 666.953125,
+        "bottom": 717.46875
+      },
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "card": {
+        "x": 750,
+        "y": 206.515625,
+        "width": 420,
+        "height": 666.953125,
+        "bottom": 873.46875
+      },
+      "overflow": false
+    },
+    {
+      "viewport": [
+        2560,
+        1440
+      ],
+      "card": {
+        "x": 1070,
+        "y": 386.515625,
+        "width": 420,
+        "height": 666.953125,
+        "bottom": 1053.46875
+      },
+      "overflow": false
+    },
+    {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "card": {
+        "x": 1710,
+        "y": 746.515625,
+        "width": 420,
+        "height": 666.953125,
+        "bottom": 1413.46875
+      },
+      "overflow": false
+    }
+  ],
+  "tests": [
+    "4 desktop sizes",
+    "mobile + phone enrollment",
+    "logos",
+    "Enter",
+    "busy + duplicate prevention",
+    "error/focus",
+    "real local login + session cookie + reload + logout",
+    "login disabled",
+    "workspace CSS preserved"
+  ],
+  "legacyAuthentication": "UI fixture only; existing SQL authentication unchanged"
+}

@@ -33,13 +33,23 @@ var data=new Dictionary<string,List<JsonObject>>{
 var run=await store.Start(data,1,1,"local","test");var id=run["id"]!.ToString();
 var device="12345678-1234-1234-1234-123456789abc";
 await store.Bind("local",id,"test",new(){["deviceId"]=device,["deviceName"]="isolated test"});
-async Task<JsonObject> Ingest(string records)=>await store.Ingest("local",id,"test",new(){["deviceId"]=device,["records"]=JsonNode.Parse(records)});
-run=await Ingest("[]");Check(Seconds(run["timing"]!["route"])==null,"baseline never becomes physical route start");
+async Task<JsonObject> Ingest(string records)=>await store.Ingest("local",id,"test",new(){["deviceId"]=device,["beginCollection"]=true,["records"]=JsonNode.Parse(records)});
+Check(Seconds((await store.Get("local",id))["timing"]!["route"])==null,"GPS/binding alone never starts collection timers");
+var queued=await store.Ingest("local",id,"test",new(){["deviceId"]=device,["records"]=new JsonArray()});
+Check(queued["collectionStartedAt"]==null,"Replaying an offline queue cannot start collection timers");
+run=await Ingest("[]");Check(Seconds(run["timing"]!["route"])!=null,"Successful synchronized collection starts operational route time");
+var collectionStart=run["collectionStartedAt"]!.ToString();
+Check(run["lubricator"]==null&&run["performingLubrication"]!.GetValue<bool>(),"No module user never falls back to authenticated admin");
+await store.Pause("local",id,"test",new(){["deviceId"]=device});
+Check(!(await store.Get("local",id))["performingLubrication"]!.GetValue<bool>(),"pause removes performing label");
+Check(run["timing"]!["points"]!["1"]!["startedAt"]!.ToString()==collectionStart,"First point starts together with route");
+Check(run["timing"]!["areas"]!["component:1"]!["startedAt"]!.ToString()==collectionStart,"First area starts together with route");
+Check(Seconds(run["timing"]!["points"]!["2"])==null,"Later points do not start prematurely");
 run=await Ingest("[{\"Tag\":\"101\",\"Quantidade\":10,\"Tempo\":120}]");
-Check(Seconds(run["timing"]!["points"]!["1"])==120,"real module register integrated");
-Check(Seconds(run["timing"]!["points"]!["2"])==null,"pending point has no fictional timer");
+Check(Seconds(run["timing"]!["points"]!["1"]!["moduleDuration"])==120,"real module register integrated");
+Check(Seconds(run["timing"]!["points"]!["2"])!=null,"Next point starts when previous completes");
 Check(run["timing"]!["averagePointSeconds"]!.GetValue<double>()==120,"mean excludes planned pending points");
-Check(Seconds(run["timing"]!["areas"]!["component:1"])==null,"point sum is not area duration");
+Check(run["timing"]!["areas"]!["component:1"]!["completedAt"]!=null,"Area clock stops after its final point");
 var count=run["eventCount"]!.GetValue<int>();
 run=await Ingest("[{\"Tempo\":120,\"Quantidade\":10,\"Tag\":\"101\"}]");Check(run["eventCount"]!.GetValue<int>()==count,"duplicate replay idempotent");
 run=await Ingest("[{\"Tag\":\"102\",\"Quantidade\":10,\"Tempo\":60},{\"Tag\":\"101\",\"Quantidade\":10,\"Tempo\":120}]");
@@ -47,7 +57,15 @@ Check(run["timing"]!["averagePointSeconds"]!.GetValue<double>()==90,"out-of-orde
 Check(run["timing"]!["remainingSeconds"]==null,"no arbitrary forecast");
 var reloaded=await new RouteTracking(dir).Get("local",id);
 Check(reloaded["timing"]!["averagePointSeconds"]!.GetValue<double>()==90,"durations survive server reconstruction/browser reload");
-Check(Seconds(reloaded["timing"]!["route"])==null,"receipt times never substitute execution events");
+Check(reloaded["collectionStartedAt"]!.ToString()==collectionStart&&reloaded["timing"]!["route"]!["completedAt"]!=null,"Operational clock persists on reload, freezes at completion, and never resets on sync");
 Check(reloaded["timing"]!["accumulatedPointSeconds"]!.GetValue<double>()==180,"completed measured durations accumulated separately");
 Check(reloaded["events"]![0]!["raw"]==null&&reloaded["events"]![0]!["timing"]!=null,"public API gets timing without raw register");
 Console.WriteLine($"PASS {checks} checks. Isolated evidence retained: {dir}");
+var moduleStore=new RouteTracking(dir+"-module-user");var moduleRun=await moduleStore.Start(data,1,1,"local","admin");var moduleRunId=moduleRun["id"]!.ToString();await moduleStore.Bind("local",moduleRunId,"admin",new(){["deviceId"]=device,["deviceName"]="Phone"},operatorName:"Administrador");
+moduleRun=await moduleStore.Ingest("local",moduleRunId,"admin",new(){["deviceId"]=device,["beginCollection"]=true,["records"]=JsonNode.Parse("[{\"Tag\":\"101\",\"Quantidade\":10,\"Usuario\":\"6000000001\"}]")},lubricators:[Obj("{\"IdLubricator\":1,\"LubricatorName\":\"Carlos do módulo\",\"RFID\":\"6000000001\"}")]);
+Check(moduleRun["lubricator"]!.ToString()=="Carlos do módulo","Module Usuario resolves lubricator, never logged admin");
+var pmes=new JsonArray(Obj("{\"id\":\"pme1\"}"),Obj("{\"id\":\"pme2\"}"));var planBody=Obj("{\"confirmed\":true,\"links\":[{\"equipmentId\":1,\"pmeId\":\"pme1\"},{\"equipmentId\":2,\"pmeId\":\"pme2\"}]}");
+moduleRun=await moduleStore.AssignPMEs("local",moduleRunId,"admin",planBody,pmes);Check(moduleRun["pmePlan"]!.AsArray().Count==2,"PME equipment links saved");
+Check((await new RouteTracking(dir+"-module-user").Get("local",moduleRunId))["pmePlan"]!.AsArray().Count==2,"PME plan persists across reload");
+try{await moduleStore.AssignPMEs("local",moduleRunId,"intruder",planBody,pmes);throw new Exception("Accepted intruder");}catch(ApiError e){Check(e.Status==403,"PME plan owner permission");}
+foreach(var invalid in new[]{"{\"confirmed\":false,\"links\":[]}","{\"confirmed\":true,\"links\":[{\"equipmentId\":99,\"pmeId\":\"pme1\"}]}","{\"confirmed\":true,\"links\":[{\"equipmentId\":1,\"pmeId\":\"absent\"}]}","{\"confirmed\":true,\"links\":[{\"equipmentId\":1,\"pmeId\":\"pme1\"},{\"equipmentId\":2,\"pmeId\":\"pme1\"}]}"}){try{await moduleStore.AssignPMEs("local",moduleRunId,"admin",Obj(invalid),pmes);throw new Exception("Invalid plan accepted");}catch(ApiError e){Check(e.Status==400,"Invalid PME mapping rejected");}}

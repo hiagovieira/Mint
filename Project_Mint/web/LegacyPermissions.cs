@@ -78,7 +78,7 @@ static class LegacyPermissions
         if(path is "/api/session/logout" or "/api/session/activity" or "/api/runtime" or "/api/catalog" or "/api/database/status")return;
         if(path.StartsWith("/api/module/")){
             ModuleAccess(user);
-            if(path=="/api/module/connection-status")ModuleHardware(user);
+            if(path is "/api/module/connection-status" or "/api/module/identity")ModuleHardware(user);
             if(path.StartsWith("/api/module/transfer"))Need(user,"ModTranfert");
             if(path=="/api/module/points")Need(user,"ModTranfert");
             if(path.StartsWith("/api/module/download"))Need(user,"ModLoadData");

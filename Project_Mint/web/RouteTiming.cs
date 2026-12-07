@@ -1,8 +1,8 @@
 using System.Globalization;
 using System.Text.Json.Nodes;
 
-// Only the documented register duration has a verified device contract today.
-// createdAt, baseline, receivedAt, GPS and SQL import dates are NOT execution events.
+// Module durations describe physical lubrication. Explicit collectionStartedAt and
+// receipt transitions describe operational collection elapsed time, never physical work.
 static class RouteTiming
 {
     static readonly string[] DurationKeys=["Tempo","Duração","Duracao","Duration","Time","Duree","DureeGraissage","Tempo Lubrificacao","Tempo Lubrificação"];
@@ -47,12 +47,38 @@ static class RouteTiming
             pointTimes[id]=timing;
             if(e?["status"]?.ToString()=="done"){completed++;if(timing["seconds"]!=null)valid.Add(timing["seconds"]!.GetValue<double>());}
         }
-        foreach(var e in visibleEvents.OfType<JsonObject>())if(e["pointId"]!=null)e["timing"]=pointTimes[e["pointId"]!.ToString()]?.DeepClone();
         var areaTimes=new JsonObject();
         foreach(var g in points.GroupBy(p=>p["equipmentId"]!=null?"component:"+p["equipmentId"]:"unassigned:"+p["pointId"]))
             areaTimes[g.Key]=Unavailable("Não há eventos confirmados de início/conclusão da área. A soma dos pontos não representa sua duração.");
+        var routeTime=Unavailable("Aguardando início da coleta com leitura válida do módulo.");
+        var now=DateTimeOffset.UtcNow;
+        if(DateTimeOffset.TryParse(run["collectionStartedAt"]?.ToString(),out var start)&&start<=now){
+            const string source="collection:tempo operacional sincronizado; não é duração física de lubrificação";
+            string? cursor=start.ToString("O");
+            var operational=new Dictionary<string,JsonObject>();
+            foreach(var p in points){
+                var id=p["pointId"]!.ToString();latest.TryGetValue(id,out var e);
+                var done=e?["status"]?.ToString()=="done";
+                var finish=done?e?["receivedAt"]?.ToString():null;
+                var interval=cursor==null?Unavailable("Aguardando a conclusão dos pontos anteriores."):Interval(cursor,finish,done,now,source);
+                operational[id]=interval;
+                // Duração física fornecida pelo módulo é preservada separadamente.
+                var physical=pointTimes[id]!.DeepClone();
+                if(interval["seconds"]!=null){pointTimes[id]=interval.DeepClone();pointTimes[id]!["moduleDuration"]=physical;}
+                cursor=done&&interval["completedAt"]!=null?interval["completedAt"]!.ToString():null;
+            }
+            foreach(var g in points.GroupBy(p=>p["equipmentId"]!=null?"component:"+p["equipmentId"]:"unassigned:"+p["pointId"])){
+                var times=g.Select(p=>operational[p["pointId"]!.ToString()]).ToArray();
+                var begin=times.First()["startedAt"]?.ToString();
+                var done=times.All(t=>t["completedAt"]!=null);
+                areaTimes[g.Key]=Interval(begin,done?times.Last()["completedAt"]?.ToString():null,done,now,source);
+            }
+            routeTime=Interval(start.ToString("O"),completed==points.Length&&points.Length>0?cursor:null,completed==points.Length&&points.Length>0,now,source);
+            routeTime["reason"]="Tempo operacional desde o início confirmado da coleta. As transições usam a recepção dos registros; não representam o início físico da lubrificação. A duração medida pelo módulo permanece separada em moduleDuration.";
+        }
+        foreach(var e in visibleEvents.OfType<JsonObject>())if(e["pointId"]!=null)e["timing"]=pointTimes[e["pointId"]!.ToString()]?.DeepClone();
         return new JsonObject{
-            ["route"]=Unavailable("Não há evento confiável de início da rota. Criação, conexão e primeira leitura não comprovam o início físico."),
+            ["route"]=routeTime,
             ["areas"]=areaTimes,["points"]=pointTimes,["serverNow"]=DateTimeOffset.UtcNow.ToString("O"),
             ["completedWithDuration"]=valid.Count,["completedPoints"]=completed,
             ["accumulatedPointSeconds"]=valid.Count>0?valid.Sum():null,

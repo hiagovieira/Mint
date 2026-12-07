@@ -8,6 +8,8 @@ using Microsoft.Data.SqlClient;
 
 sealed partial class SqlReadStore
 {
+    public async Task<List<JsonObject>> TrackingLubricators(){await using var cn=Connection();await cn.OpenAsync();await using var cmd=ConfigurationCommand(cn,"SELECT IdLubricator,LubricatorName,RFID FROM dbo.LUBRICATOR");await using var reader=await cmd.ExecuteReaderAsync();var rows=new List<JsonObject>();while(await reader.ReadAsync())rows.Add(new JsonObject{["IdLubricator"]=reader.GetInt32(0),["LubricatorName"]=reader.IsDBNull(1)?"":reader.GetString(1),["RFID"]=reader.IsDBNull(2)?"":reader.GetString(2)});return rows;}
+    public async Task<string> LubricatorDisplayName(string login){await using var cn=Connection();await cn.OpenAsync();await using var cmd=ConfigurationCommand(cn,"SELECT TOP(1) UserName FROM dbo.USERS WHERE Login=@login");cmd.Parameters.AddWithValue("@login",login);var name=Convert.ToString(await cmd.ExecuteScalarAsync())?.Trim();return string.IsNullOrEmpty(name)?login:name;}
     static string Q(string n)=>"["+n+"]";
     SqlCommand ConfigurationCommand(SqlConnection cn,string sql,SqlTransaction? tx=null)=>Command(cn,sql.Replace("dbo.",Q(configurationSchema)+".",StringComparison.Ordinal),tx);
     static string ConfigurationColumns(ConfigurationTab t)=>string.Join(',',t.Fields.Where(f=>f.Type!="password" && (t.Table!="GROUPES"||f.Name=="GroupeName")).Select(f=>f.Name).Concat(t.Key==""?[]:new[]{t.Key}).Distinct().Select(Q));
@@ -80,7 +82,8 @@ sealed partial class SqlReadStore
         if(string.IsNullOrEmpty(expected))throw new ApiError(428,"Recarregue a configuração antes de salvar.");
         if(request["confirmed"] is not JsonValue confirmation||!confirmation.TryGetValue<bool>(out var confirmed)||!confirmed)throw new ApiError(400,"Confirme a operação antes de salvar.");
         var tab=ConfigurationSchema.Get(request["tab"]?.ToString()??"");var action=request["action"]?.ToString()??"save";
-        if(!new[]{"save","create","delete","replace","convert"}.Contains(action))throw new ApiError(400,"Operação inválida.");
+        if(!new[]{"save","create","delete","remove","replace","convert"}.Contains(action))throw new ApiError(400,"Operação inválida.");
+        if(action=="remove"&&tab.Table!="MODULE")throw new ApiError(400,"A exclusão definitiva está disponível somente para módulos.");
         if(action=="create"&&!tab.Create)throw new ApiError(400,"Esta aba não permite adicionar registros.");
         if(tab.Table is "USERS" or "GROUPES" && !user.HasClaim("right","AdminPassword"))throw new ApiError(403,"Seu perfil não permite administrar usuários e permissões.");
         await using var cn=Connection();await cn.OpenAsync();using var tx=cn.BeginTransaction(IsolationLevel.Serializable);
@@ -147,6 +150,25 @@ sealed partial class SqlReadStore
                 {var rfid=existing!["RFID"]?.ToString().Replace(" ","").Replace("-","").ToUpperInvariant()??"";values["RFID"]=rfid.Length==10&&rfid.All(Uri.IsHexDigit)?rfid:(0x6000000000L+int.Parse(id)).ToString("X10");}
                 await ConfigurationUpdate(cn,tx,tab.Table,tab.Key,id,values);
             }
+        }
+        else if(action=="remove")
+        {
+            if(existing!["Statut"]?.ToString().Trim()!="DISABLED")throw new ApiError(409,"Desative o módulo antes de excluir definitivamente o cadastro.");
+            var serial=existing["NumSerie"]?.ToString().Trim()??"";
+            // Cadastros legados duplicados podem compartilhar a série fixa do desktop.
+            // Os vínculos por série continuam resolvíveis enquanto outro cadastro permanecer.
+            var duplicate=data["MODULE"].Any(m=>m["IdModule"]?.ToString()!=id&&m["NumSerie"]?.ToString().Trim()==serial);
+            // O legado relaciona a série, não IdModule, aos históricos e rotas enviadas.
+            await using var check=ConfigurationCommand(cn,"SELECT CASE WHEN EXISTS(SELECT 1 FROM dbo.HISTORY WITH(UPDLOCK,HOLDLOCK) WHERE LTRIM(RTRIM(NumSerieModule))=@serial OR TRY_CONVERT(bigint,NumSerieModule)=@number) OR EXISTS(SELECT 1 FROM dbo.HISTORY_SEND_DATA WITH(UPDLOCK,HOLDLOCK) WHERE CONVERT(nvarchar(255),NumSerieModule)=@serial OR NumSerieModule=@number) THEN 1 ELSE 0 END",tx);
+            check.Parameters.AddWithValue("@serial",serial);
+            check.Parameters.Add("@number",SqlDbType.BigInt).Value=long.TryParse(serial,out var number)?number:DBNull.Value;
+            if(Convert.ToInt32(await check.ExecuteScalarAsync())!=0&&!duplicate)throw new ApiError(409,"Este é o último cadastro desta série e possui histórico ou rota enviada. Mantenha-o desativado para preservar os vínculos. Cadastros duplicados podem ser excluídos sem apagar a rota.");
+            try
+            {
+                var removed=await ConfigurationExecute(cn,tx,"DELETE dbo.MODULE WHERE IdModule=@id",("@id",id));
+                if(removed!=1)throw new ApiError(409,"O cadastro mudou. Recarregue a lista antes de excluir.");
+            }
+            catch(SqlException e) when(e.Number==547){throw new ApiError(409,"O módulo possui vínculos no banco. Mantenha-o desativado.");}
         }
         else if(action=="delete")
         {

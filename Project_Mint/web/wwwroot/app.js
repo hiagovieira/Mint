@@ -199,6 +199,7 @@ async function navigate() {
   window.mintDashboard?.clear();
   window.mintShell?.sync();
   const token = ++state.request;
+  $('workflows-page').classList.remove('reports-page');
   let name;
   try { name = decodeURIComponent(location.hash.slice(1)); } catch { name = 'legacy/invalid'; }
   const legacyItem = legacyIndex.get(name);
@@ -216,6 +217,14 @@ async function navigate() {
     for(const id of ['overview','records','legacy-page','global-search-page'])$(id).hidden=true;
     $('workflows-page').hidden=false;
     try{await window.mintTracking.open(name,token);}catch(error){if(token===state.request)$('status').textContent=error.message;}
+    return;
+  }
+  if(window.mintReports?.canOpen(name,legacyItem)){
+    state.current=null;
+    window.mintModule?.clear();
+    for(const id of ['overview','records','legacy-page','global-search-page','module-page'])$(id).hidden=true;
+    $('workflows-page').hidden=false;
+    try{await window.mintReports.open(name,legacyItem,token);}catch(error){if(token===state.request)$('status').textContent=error.message;}
     return;
   }
   if(window.mintModule?.canOpen(name,legacyItem)){
@@ -382,6 +391,7 @@ function configureLogin(session) {
     $('password-label').textContent=legacy?'Senha':'Senha de acesso local';
     $('login-description').textContent=legacy?'Entre com seu usuário e senha do sistema legado.':'Entre com a senha local definida no iniciador.';
     $('login-help').textContent=legacy?'Somente usuários ACTIVATED. Permissões do grupo verificadas no servidor.':'Ambiente local isolado. Não há senha padrão.';
+    if(!loginSubmitting)$('login-submit').disabled=session.loginEnabled===false;
   }
   async function enterWorkspace() {
     configureLogin(await api('/session'));
@@ -397,17 +407,21 @@ function configureLogin(session) {
     index(item.children || [],rights);
   } }
   index([...legacy.menus, ...legacy.contexts]);
+  const phoneRoute=window.mintPhone?.mobile()&&state.session.phoneBinding;
+  if(phoneRoute)document.body.classList.add('tracking-mobile','tracking-mobile-entry');
   renderNavigation(); renderDesktopMenu(); $('login-screen').hidden = true; $('workspace').hidden = false;
-  if(window.mintPlant)await window.mintPlant.load(true);
-  if(window.mintPhone?.mobile()&&state.session.phoneBinding)history.replaceState(null,'','#tracking');
+  if(!phoneRoute&&window.mintPlant)await window.mintPlant.load(true);
+  if(phoneRoute)history.replaceState(null,'','#tracking');
   await navigate();
   await window.mintRuntime?.start();
 }
+let loginSubmitting=false;
 $('login-form').addEventListener('submit', async event => {
-  event.preventDefault(); const button = event.submitter; button.disabled = true; $('login-error').textContent = '';
+  event.preventDefault();if(loginSubmitting)return;
+  const button=$('login-submit'),form=$('login-form');loginSubmitting=true;button.disabled=true;button.textContent='Entrando…';form.setAttribute('aria-busy','true');$('login-error').textContent='';$('password').removeAttribute('aria-invalid');
   try { const login=await api('/session/login', 'POST', {...(state.session?.mode==='legado'?{ username:$('username').value,password:$('password').value }:{ password:$('password').value }),...window.mintPhone?.loginFields()});window.mintPhone?.accept(login.phoneBinding); $('password').value = ''; await enterWorkspace(); }
-  catch (error) { $('login-error').textContent = error.message;try{configureLogin(await api('/session'));}catch{} }
-  finally { button.disabled = false; }
+  catch (error) { $('login-error').textContent = error.message;$('password').setAttribute('aria-invalid','true');try{configureLogin(await api('/session'));}catch{}if(!$('login-screen').hidden)$('password').focus({preventScroll:true}); }
+  finally { loginSubmitting=false;button.disabled=state.session?.loginEnabled===false;button.textContent='Entrar no SLI';form.setAttribute('aria-busy','false'); }
 });
 $('record-form').addEventListener('submit', async event => {
   event.preventDefault(); const entity = state.current; const id = state.editId; const body = {};const source=state.source;
@@ -471,6 +485,6 @@ window.addEventListener('hashchange', navigate);
       if(document.readyState==='loading')await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
     const session = await api('/session');configureLogin(session);
     if (session.authenticated) await enterWorkspace();
-    else if (!session.loginEnabled) $('login-error').textContent = 'Login desabilitado: execute iniciar-web.ps1 e configure uma senha de pelo menos 12 caracteres.';
+    else {if (!session.loginEnabled) $('login-error').textContent = 'Login desabilitado: execute iniciar-web.ps1 e configure uma senha de pelo menos 12 caracteres.';if(document.activeElement===document.body)$(session.mode==='legado'?'username':'password').focus({preventScroll:true});}
   } catch (error) { $('login-error').textContent = error.message; }
 })();

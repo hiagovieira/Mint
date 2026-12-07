@@ -1,0 +1,15 @@
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\MapReferences\bin\Debug\net10.0\MapReferences.exe
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\MapReferences\bin\Debug\net10.0\MapReferences.deps.json
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\MapReferences\bin\Debug\net10.0\MapReferences.runtimeconfig.json
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\MapReferences\bin\Debug\net10.0\MapReferences.dll
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\MapReferences\bin\Debug\net10.0\MapReferences.pdb
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\MapReferences\obj\Debug\net10.0\MapReferences.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\MapReferences\obj\Debug\net10.0\MapReferences.AssemblyInfoInputs.cache
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\MapReferences\obj\Debug\net10.0\MapReferences.AssemblyInfo.cs
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\MapReferences\obj\Debug\net10.0\MapReferences.csproj.CoreCompileInputs.cache
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\MapReferences\obj\Debug\net10.0\MapReferences.sourcelink.json
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\MapReferences\obj\Debug\net10.0\MapReferences.dll
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\MapReferences\obj\Debug\net10.0\refint\MapReferences.dll
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\MapReferences\obj\Debug\net10.0\MapReferences.pdb
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\MapReferences\obj\Debug\net10.0\MapReferences.genruntimeconfig.cache
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\MapReferences\obj\Debug\net10.0\ref\MapReferences.dll

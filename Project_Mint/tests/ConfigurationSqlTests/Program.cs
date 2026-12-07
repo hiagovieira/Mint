@@ -12,7 +12,7 @@ var xml=XDocument.Load(Path.Combine(root,"app.config"));var raw=xml.Descendants(
 var builder=new SqlConnectionStringBuilder(raw){Encrypt=SqlConnectionEncryptOption.Optional,ApplicationName="SLI isolated configuration tests",ConnectTimeout=5};
 if(builder.DataSource.StartsWith(Environment.MachineName,StringComparison.OrdinalIgnoreCase))builder.DataSource="lpc:"+builder.DataSource;
 await using var cn=new SqlConnection(builder.ConnectionString);await cn.OpenAsync();
-string[] tables=[..ConfigurationSchema.Tabs.Select(t=>t.Table),"USER_RIGHT","LANGUAGES","TRANSPONDERS","DATE_MODIF","HISTORY","MACHINERY","COMPONENTS","SCHEDULES","GROUP_TRANSPONDERS","PERIODICITY"];
+string[] tables=[..ConfigurationSchema.Tabs.Select(t=>t.Table),"USER_RIGHT","LANGUAGES","TRANSPONDERS","DATE_MODIF","HISTORY","HISTORY_SEND_DATA","MACHINERY","COMPONENTS","SCHEDULES","GROUP_TRANSPONDERS","PERIODICITY"];
 int count=0;bool created=false;
 void Check(bool yes,string name){if(!yes)throw new Exception(name);count++;Console.WriteLine("OK "+name);}
 async Task Exec(string sql){await using var cmd=new SqlCommand(sql,cn){CommandTimeout=30};await cmd.ExecuteNonQueryAsync();}
@@ -83,6 +83,29 @@ try
     var lubricant=Defaults(ConfigurationSchema.Get("tabPage4"));lubricant["LubricantName"]="Outra graxa";var lubricantId=(await Apply("tabPage4","create",lubricant))["id"]!.ToString();lubricant["LubricantDensity"]=0.8m;await Apply("tabPage4","save",lubricant,lubricantId);await Apply("tabPage4","delete",id:lubricantId);lubricant["LubricantStatus"]="ACTIVATED";await Apply("tabPage4","save",lubricant,lubricantId);Check(Convert.ToDecimal(await Scalar($"SELECT LubricantDensity FROM [{schema}].LUBRICANTS WHERE LubricantID={lubricantId}"))==0.8m,"CRUD/status/densidade do lubrificante");
     var tinyDensity=(JsonObject)lubricant.DeepClone();tinyDensity["LubricantDensity"]=0.001m;await Denied(async()=>{await Apply("tabPage4","save",tinyDensity,lubricantId);},400,"Densidade não pode arredondar para zero no banco");
     await Apply("tabPage1","convert",new JsonObject{["GreaseUnity"]="cm³"});Check(Convert.ToDecimal(await Scalar($"SELECT GreaseQuantity FROM [{schema}].TRANSPONDERS"))==11.11m,"Converter massa para volume");await Apply("tabPage1","convert",new JsonObject{["GreaseUnity"]="gr"});Check(Convert.ToDecimal(await Scalar($"SELECT GreaseQuantity FROM [{schema}].TRANSPONDERS"))==10m,"Converter volume para massa");
+    // Exclusao definitiva: apenas fixtures, sem tocar nos cadastros reais.
+    await Denied(async()=>{await Apply("tabPage6","remove",id:moduleId);},409,"Modulo ativo nao pode ser excluido");
+    await Denied(async()=>{await Apply("tabPage4","remove",id:"1");},400,"Exclusao definitiva restrita a modulos");
+    await Apply("tabPage6","delete",id:moduleId);
+    await Exec($"INSERT [{schema}].HISTORY(NumSerieModule) VALUES ('2606282')");
+    await Denied(async()=>{await Apply("tabPage6","remove",id:moduleId);},409,"Historico impede exclusao");
+    await Exec($"DELETE [{schema}].HISTORY WHERE NumSerieModule='2606282'; INSERT [{schema}].HISTORY_SEND_DATA(NumSerieModule) VALUES (2606282)");
+    await Denied(async()=>{await Apply("tabPage6","remove",id:moduleId);},409,"Rota enviada impede exclusao");
+    await Exec($"INSERT [{schema}].MODULE(ModuleName,NumSerie,Statut) VALUES ('Duplicado legado fixture','2606282','DISABLED')");
+    var duplicateModuleId=Convert.ToString(await Scalar($"SELECT IdModule FROM [{schema}].MODULE WHERE ModuleName='Duplicado legado fixture'"))!;
+    await Apply("tabPage6","remove",id:duplicateModuleId);
+    Check(Convert.ToInt32(await Scalar($"SELECT COUNT(*) FROM [{schema}].MODULE WHERE IdModule={duplicateModuleId}"))==0,"Duplicado legado pode ser excluido");
+    Check(Convert.ToInt32(await Scalar($"SELECT COUNT(*) FROM [{schema}].HISTORY_SEND_DATA WHERE NumSerieModule=2606282"))==1,"Excluir duplicado preserva a rota enviada");
+    Check(Convert.ToInt32(await Scalar($"SELECT COUNT(*) FROM [{schema}].MODULE WHERE IdModule={moduleId}"))==1,"Excluir duplicado preserva outro cadastro da serie");
+    await Denied(async()=>{await Apply("tabPage6","remove",id:moduleId);},409,"Ultimo cadastro com rota permanece protegido");
+    await Exec($"DELETE [{schema}].HISTORY_SEND_DATA WHERE NumSerieModule=2606282");
+    await Apply("tabPage6","remove",id:moduleId,preview:true);
+    Check(Convert.ToInt32(await Scalar($"SELECT COUNT(*) FROM [{schema}].MODULE WHERE IdModule={moduleId}"))==1,"Preview nao exclui modulo");
+    var disposable=(JsonObject)module.DeepClone();disposable["ModuleName"]="Excluir fixture";disposable["NumSerie"]="";disposable["Statut"]="DISABLED";
+    var disposableId=(await Apply("tabPage6","create",disposable))["id"]!.ToString();
+    await Apply("tabPage6","remove",id:disposableId);
+    Check(Convert.ToInt32(await Scalar($"SELECT COUNT(*) FROM [{schema}].MODULE WHERE IdModule={disposableId}"))==0,"Exclusao remove apenas cadastro selecionado");
+    await Apply("tabPage6","save",module,moduleId);
     lubricant["LubricantName"]="Substituta";await Apply("tabPage4","replace",lubricant,"1");var replacement=Convert.ToInt32(await Scalar($"SELECT LubricantID FROM [{schema}].LUBRICANTS WHERE LubricantName='Substituta'"));Check(Convert.ToInt32(await Scalar($"SELECT LubricantsID FROM [{schema}].TRANSPONDERS"))==replacement&&Convert.ToInt32(await Scalar($"SELECT IdLubrifiant FROM [{schema}].MODULE WHERE IdModule={moduleId}"))==replacement,"Substituição atualiza pontos e módulos");Check(Convert.ToString(await Scalar($"SELECT LubricantStatus FROM [{schema}].LUBRICANTS WHERE LubricantID=1"))=="DISABLED","Substituição desativa anterior");
     var anomaly=new JsonObject{["ErrorMsg"]="Anomalia fixture"};var anomalyId=(await Apply("tabPage7","create",anomaly))["id"]!.ToString();anomaly["ErrorMsg"]="Anomalia editada";await Apply("tabPage7","save",anomaly,anomalyId);await Apply("tabPage7","delete",id:anomalyId);Check(Convert.ToInt32(await Scalar($"SELECT COUNT(*) FROM [{schema}].ERROR_MSG"))==0,"Criar/editar/remover anomalia");
     var beforePreview=(await Snapshot())["version"]!.ToString();general["Company"]="Nao persistir";await Apply("tabPage1","save",general,preview:true);Check((await Snapshot())["version"]!.ToString()==beforePreview,"Preview executa rollback");

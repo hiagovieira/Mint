@@ -54,6 +54,23 @@ async function run(){
  state.session.permissions=['ConfigSite'];await config.open('legacy/config-tabPage3');assert(nodes().filter(n=>n.tag==='button'&&n.type==='submit').every(n=>n.disabled));
  state.session.permissions.push('AdminPassword');await config.open('legacy/config-tabPage5');const add=nodes().find(n=>n.textContent==='+ Adicionar');add.events.click[0]();assert(nodes().find(n=>n.type==='file').required);assert(nodes().find(n=>n.name==='ImgPath').readOnly);
  await config.open('legacy/config-tabPage1');form=nodes().find(n=>n.tag==='form');nodes().find(n=>n.type==='checkbox'&&!n.name).checked=true;delayMutation=true;const beforeCount=requests.filter(r=>r.method).length;const saving=form.events.submit[0]({preventDefault(){}});await form.events.submit[0]({preventDefault(){}});assert.equal(requests.filter(r=>r.method).length,beforeCount+1,'Envio duplicado bloqueado');await config.open('legacy/config-tabPage6');delayMutation=false;resolveMutation({ok:true});await saving;assert(nodes().some(n=>n.name==='ModuleName'),'Salvar não substitui aba escolhida enquanto aguardava');
+ // Permanent module removal is distinct from deactivation and requires explicit consent.
+ await config.open('legacy/config-tabPage6');
+ let remove=nodes().find(n=>n.textContent==='Excluir m\u00f3dulo');assert(remove);
+ let mutations=requests.filter(r=>r.method).length;
+ await remove.events.click[0]();assert.equal(requests.filter(r=>r.method).length,mutations,'Unchecked consent blocks deletion');
+ nodes().find(n=>n.type==='checkbox'&&!n.name).checked=true;
+ await remove.events.click[0]();assert.equal(requests.filter(r=>r.method).length,mutations,'Active modules must be deactivated first');
+ tables.MODULE[0].Statut='DISABLED';await config.open('legacy/config-tabPage6');
+ remove=nodes().find(n=>n.textContent==='Excluir m\u00f3dulo');nodes().find(n=>n.type==='checkbox'&&!n.name).checked=true;
+ let prompt='';context.window.confirm=text=>{prompt=text;return false;};await remove.events.click[0]();assert.equal(requests.filter(r=>r.method).length,mutations,'Cancel preserves module');assert(prompt.includes(tables.MODULE[0].ModuleName));
+ context.window.confirm=()=>true;delayMutation=true;
+ const removing=remove.events.click[0]();await remove.events.click[0]();
+ assert.equal(requests.filter(r=>r.method).length,mutations+1,'Double click sends only once');
+ const deletion=requests.filter(r=>r.method).at(-1);assert.equal(deletion.body.action,'remove');assert.equal(deletion.body.id,1);assert.equal(deletion.headers['If-Match'],'"v1"');assert.equal(deletion.body.confirmed,true);
+ delayMutation=false;resolveMutation({ok:true});await removing;
+ nodes().find(n=>n.textContent==='+ Adicionar').events.click[0]();assert(!nodes().some(n=>n.textContent==='Excluir m\u00f3dulo'),'New drafts cannot be deleted');
+ snapshot.writable=false;await config.open('legacy/config-tabPage6');assert(!nodes().some(n=>n.textContent==='Excluir m\u00f3dulo'),'Read-only mode has no delete action');snapshot.writable=true;
  resolvePending=true;const pending=config.open('legacy/config-tabPage1');config.clear();resolvePending(structuredClone(snapshot));resolvePending=null;await pending;assert.equal(elements.get('configuration-page').children.length,0);
  assert(config.canOpen('legacy/config-linking'));let linkingMounted=false;context.window.mintLinking={clear(){},async open(host,current){linkingMounted=current();}};await config.open('legacy/config-linking');assert(linkingMounted);assert(nodes().some(n=>n.href==='#legacy/config-linking'&&n['aria-current']==='page'));
  assert(!config.canOpen('legacy/config-invalid'));console.log('PASSOU: 9 abas, 6 subabas de perfis, envio tipado, confirmação, permissões, imagens e resposta obsoleta. DOM simulado.');

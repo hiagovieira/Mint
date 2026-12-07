@@ -29,6 +29,6 @@
     }
     firmware.addEventListener('change',syncState);typed.addEventListener('input',syncState);conn.onStateChange?.(syncState);conn.ready.then(syncState);syncState();
   }
-  function attachShared(host,serialInput){const conn=window.mintModule.attachConnection(host,serialInput);attachMaintenance(host,conn,{translations:true});}
+  function attachShared(host,serialInput,options={}){const conn=window.mintModule.attachConnection(host,serialInput,options);attachMaintenance(host,conn,{...options,translations:true});return conn;}
   window.mintHardware={attach:attachShared,attachMaintenance,translations};
 })();

@@ -103,7 +103,8 @@
       const label=make('label','Enviar imagem (PNG, JPEG, GIF ou BMP, até 1 MB)','config-field');upload=make('input');upload.type='file';upload.accept='image/png,image/jpeg,image/gif,image/bmp';upload.required=create;upload.disabled=!editable;label.append(upload);form.append(label);
     }
     if(tab.table==='USERS')form.append(message('A senha existente nunca é exibida. Deixe em branco para mantê-la. O usuário ADMIN permanece protegido, como no legado.'));
-    if(tab.table==='MODULE'&&editable)window.mintHardware?.attach(form,fields.NumSerie.input);
+    let moduleConnection;
+    if(tab.table==='MODULE'&&editable)moduleConnection=window.mintHardware?.attach(form,fields.NumSerie.input,{alive:current,isBusy:()=>busy});
     if(tab.table==='CONFIG')form.append(message('O idioma é aplicado à interface web. O log é gravado na pasta configurada, em LogFile, no servidor web. A unidade padrão não converte os pontos; use “Converter quantidades”.'));
     let repeat;
     if(tab.table==='USERS'&&editable){const label=make('label','Repita a nova senha','config-field');repeat=make('input');repeat.type='password';repeat.autocomplete='new-password';label.append(repeat);form.append(label);}
@@ -116,13 +117,27 @@
       if(!window.confirm(tab.status?'Desativar este registro? O histórico será preservado.':'Remover definitivamente este registro do banco?'))return;
       busy=true;save.disabled=true;try{await perform(tab,'delete',row,{},true);if(current())await open('legacy/config-'+tab.id);}catch(e){error.textContent=e.message;save.disabled=false;}finally{busy=false;}
     },'config-danger'));
+    if(!create&&editable&&tab.table==='MODULE'){
+      const remove=button('Excluir módulo',async()=>{
+        if(busy||!current())return;
+        if(moduleConnection?.busy){error.textContent='Aguarde a comunicação com o módulo antes de excluir.';return;}
+        if(!confirm.checked){error.textContent='Marque a confirmação antes de continuar.';return;}
+        if(String(row.Statut).trim()!=='DISABLED'){error.textContent='Desative e salve o módulo antes de excluir definitivamente o cadastro.';return;}
+        if(!window.confirm('Excluir definitivamente o módulo “'+(row.ModuleName||row[tab.key])+'” (série '+(row.NumSerie||'não informada')+') do banco? Esta ação não pode ser desfeita. O equipamento físico não será apagado.'))return;
+        busy=true;save.disabled=true;remove.disabled=true;error.textContent='';
+        try{await perform(tab,'remove',row,{},true,undefined,version);if(current()){await open('legacy/config-'+tab.id);$('status').textContent='Módulo excluído.';}}
+        catch(e){if(current()){error.textContent=e.message;error.scrollIntoView?.({block:'nearest',behavior:'smooth'});save.disabled=false;remove.disabled=false;}}finally{busy=false;}
+      },'config-danger');
+      actions.append(remove);
+      form.append(message('Excluir módulo remove apenas o cadastro, sem apagar o equipamento ou a rota. Desative-o primeiro. Duplicados podem ser removidos; o último cadastro de uma série com histórico ou rota enviada é preservado.'));
+    }
     if(!create&&editable&&tab.table==='LUBRICANTS')actions.append(button('Substituir por novo…',()=>operationDialog(tab,row,'replace')));
     if(editable&&tab.table==='CONFIG')actions.append(button('Converter quantidades…',()=>operationDialog(tab,row,'convert')));
     if(!editable)form.append(message(snapshot.writable?'Este cadastro é protegido ou seu perfil não permite editá-lo.':'Edição desabilitada no servidor.'));
     host.append(form);
     if(tab.table==='CONFIG'&&sections.has('Sessão inativa'))sessionWarningEditor(host,sections.get('Sessão inativa'),editable,current);
     form.addEventListener('submit',async event=>{
-      event.preventDefault();if(!editable||busy||!current())return;busy=true;save.disabled=true;error.textContent='';
+      event.preventDefault();if(!editable||busy||!current())return;if(moduleConnection?.busy){error.textContent='Aguarde a identificação do número de série antes de salvar o cadastro.';return;}busy=true;save.disabled=true;error.textContent='';
       try {
         const values=Object.fromEntries(tab.fields.filter(f=>f.type!=='readonly').map(f=>[f.name,fields[f.name].read()]));
         if(repeat&&values.Password!==repeat.value)throw new Error('As senhas não conferem.');

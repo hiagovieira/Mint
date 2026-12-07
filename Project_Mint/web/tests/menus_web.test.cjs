@@ -27,6 +27,7 @@ class Element {
   replaceChildren(...children) { this.children = [];this.append(...children); }
   addEventListener(name, callback) { (this.events[name] ||= []).push(callback); }
   setAttribute(name, value) { this[name] = value; }
+  removeAttribute(name) { delete this[name]; }
   focus() { document.activeElement=this; }
   remove() {if(this.parentElement)this.parentElement.children=this.parentElement.children.filter(c=>c!==this);}
   click() {if(!this.disabled)for(const callback of this.events.click||[])callback({target:this,preventDefault(){}});}
@@ -203,7 +204,7 @@ async function run() {
     return previousFetch(url,options);
   };
   context.location.hash='#overview';
-  const submitter=new Element('button');
+  const submitter=elements.get('login-submit');
   await elements.get('login-form').events.submit[0]({preventDefault(){},submitter});
   assert.deepEqual(loginBody,{username:'usuario-teste',password:'senha-teste'});
   assert.equal(elements.get('login-error').textContent,'','Login não deve falhar ao abrir a área de trabalho');

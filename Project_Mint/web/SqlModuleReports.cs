@@ -44,4 +44,17 @@ sealed partial class SqlReadStore
         var counts=new JsonObject{["total"]=rows.Count,["normal"]=rows.Count(x=>ModuleInt(x!.AsObject(),"Type")==0),["anomalies"]=rows.Count(x=>ModuleInt(x!.AsObject(),"Type")==1),["unknown"]=rows.Count(x=>ModuleInt(x!.AsObject(),"Type")==2),["forgotten"]=rows.Count(x=>ModuleInt(x!.AsObject(),"Type")==3)};
         return new JsonObject{["header"]=headers[0]!.DeepClone(),["rows"]=rows,["counts"]=counts,["comment"]=string.Join(Environment.NewLine,comments.OfType<JsonObject>().Select(c=>ModuleString(c,"Remarque")))};
     }
+    public async Task<JsonObject> ReportsDashboard(DateOnly start,DateOnly end)
+    {
+        if(end<start||end.DayNumber-start.DayNumber>365)throw new ApiError(400,"Selecione um período de até 366 dias.");
+        await using var cn=Connection();await cn.OpenAsync();using var tx=cn.BeginTransaction(IsolationLevel.Serializable);
+        var from=start.ToDateTime(TimeOnly.MinValue);var until=end.AddDays(1).ToDateTime(TimeOnly.MinValue);
+        var headers=await ModuleQuery(cn,tx,"SELECT TOP(2001) IdReportHistory AS id,DateReport AS date,NomPlanification AS name,NbrTotPoint AS points FROM dbo.HISTORY_REPORT WITH(HOLDLOCK) WHERE DateReport>=@from AND DateReport<@until ORDER BY DateReport,IdReportHistory",("@from",from),("@until",until));
+        if(headers.Count>2000)throw new ApiError(413,"Mais de 2.000 descargas no período. Reduza o intervalo para obter indicadores completos.");
+        if(headers.Select(h=>h?["id"]?.ToJsonString()).Distinct().Count()!=headers.Count)throw new ApiError(409,"Há identificadores de descarga duplicados. Corrija o histórico antes de calcular os indicadores.");
+        var rows=await ModuleQuery(cn,tx,"SELECT TOP(20001) h.IdHistory AS id,h.IdReport AS reportId,r.DateReport AS reportDate,h.LubrifiantDate AS date,h.Type AS type,h.QtyInjected AS quantity,h.NumSerieModule AS module,h.IdLub AS lubricantId,h.IdComp AS equipmentId,h.IdMach AS areaId,h.IdNipple AS pointId,p.TransponderName AS pointName,p.GreaseUnit AS unit,c.ComponentName AS equipment,m.MachineName AS area,l.LubricantName AS lubricant,e.ErrorMsg AS error,h.Anomalie AS anomaly FROM dbo.HISTORY h WITH(HOLDLOCK) INNER JOIN dbo.HISTORY_REPORT r WITH(HOLDLOCK) ON r.IdReportHistory=h.IdReport LEFT JOIN dbo.TRANSPONDERS p WITH(HOLDLOCK) ON p.TransponderID=h.IdNipple LEFT JOIN dbo.COMPONENTS c WITH(HOLDLOCK) ON c.ComponentID=h.IdComp LEFT JOIN dbo.MACHINERY m WITH(HOLDLOCK) ON m.MachineID=h.IdMach LEFT JOIN dbo.LUBRICANTS l WITH(HOLDLOCK) ON l.LubricantID=h.IdLub LEFT JOIN dbo.ERROR_MSG e WITH(HOLDLOCK) ON e.IdError=h.IdError WHERE r.DateReport>=@from AND r.DateReport<@until ORDER BY r.DateReport,h.IdHistory",("@from",from),("@until",until));
+        if(rows.Count>20000)throw new ApiError(413,"Mais de 20.000 registros no período. Reduza o intervalo; nenhum total parcial será apresentado.");
+        if(rows.Select(r=>r?["id"]?.ToJsonString()).Distinct().Count()!=rows.Count)throw new ApiError(409,"O histórico ou seus cadastros possuem identificadores ambíguos. Nenhum indicador duplicado será apresentado.");
+        tx.Commit();return new JsonObject{["available"]=true,["source"]="sqlserver",["headers"]=headers,["rows"]=rows,["start"]=start.ToString("yyyy-MM-dd"),["end"]=end.ToString("yyyy-MM-dd")};
+    }
 }

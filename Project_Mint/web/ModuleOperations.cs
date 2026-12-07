@@ -63,8 +63,36 @@ sealed class ModuleOperations
     static bool Is(JsonNode response,string key,string state)=>string.Equals(Result(response)[key]?.ToString(),state,StringComparison.OrdinalIgnoreCase);
     static bool ResponseDone(JsonNode response,string key)=>response is JsonObject o&&o["error"]==null&&o["result"] is JsonObject result&&string.Equals(result[key]?.ToString(),"Done",StringComparison.OrdinalIgnoreCase);
     static void Done(JsonNode response,string key){if(!Is(response,key,"Done"))throw new ApiError(502,"O módulo não confirmou "+key+". Não houve reenvio automático.");}
+    internal static string UsbSerial(JsonNode response)
+    {
+        var r=Result(response);var names=new HashSet<string>(new[]{"NS_IOT","serial","serialnumber","numserie","serial_number"},StringComparer.OrdinalIgnoreCase);
+        var values=r.Where(p=>names.Contains(p.Key)&&p.Value is JsonValue).Select(p=>p.Value!.ToString().Trim()).Distinct().ToArray();
+        if(values.Length!=1||values[0].Length>255||!long.TryParse(values[0],out var n)||n<=0)throw new ApiError(502,"O firmware USB não informou um número de série válido em getdatas.api. Nenhum número será inventado ou copiado de outro cadastro.");
+        return values[0];
+    }
     async Task<string> Serial(Connection c)
-    {var r=Result(await Rpc(c,"get",new JsonArray("NS_IOT"),2));var serial=r["NS_IOT"]?.ToString();if(string.IsNullOrWhiteSpace(serial)||serial.Length>255||!long.TryParse(serial,out var value)||value<=0)throw new ApiError(502,"O módulo não informou NS_IOT válido; nenhum número fictício foi utilizado.");return serial;}
+    {if(c.Transport=="USB")return UsbSerial(await Get(c,"getdatas.api",5000));var r=Result(await Rpc(c,"get",new JsonArray("NS_IOT"),2));var serial=r["NS_IOT"]?.ToString();if(string.IsNullOrWhiteSpace(serial)||serial.Length>255||!long.TryParse(serial,out var value)||value<=0)throw new ApiError(502,"O módulo não informou NS_IOT válido; nenhum número fictício foi utilizado.");return serial;}
+    public async Task<object> Identify(string transport,string ip,string port,int baudRate)
+    {
+        if(transport is not ("Wi-Fi" or "USB"))throw new ApiError(400,"Selecione Wi-Fi ou USB.");
+        if(transport=="USB")ModuleSerialGateway.Validate(port,baudRate);
+        var c=new Connection(transport,transport=="Wi-Fi"?ModuleGateway.ValidateIp(ip):http.Ip,port,baudRate);
+        if(!await ModuleGateway.OperationGate.WaitAsync(0))throw new ApiError(409,"Outra operação do módulo está em andamento. Aguarde e tente novamente.");
+        try
+        {
+            if(c.Transport=="USB")
+            {
+                var response=await Get(c,"getdatas.api",5000);
+                Result(response); // Só confirma a conexão após uma resposta válida do módulo.
+                string? serial=null;string? message=null;
+                try{serial=UsbSerial(response);}
+                catch(ApiError e) when(e.Status==502){message="USB conectada. O firmware não forneceu uma série única e válida. Informe a série manualmente; ela ficará não verificada.";}
+                return new{connected=true,serial,serialVerified=serial!=null,message,transport=c.Transport,target=c.Target,connectionVersion=c.Version};
+            }
+            return new{connected=true,serial=await Serial(c),serialVerified=true,transport=c.Transport,target=c.Target,connectionVersion=c.Version};
+        }
+        finally{ModuleGateway.OperationGate.Release();}
+    }
     public async Task<object> Read(string action)
     {
         if(!await ModuleGateway.OperationGate.WaitAsync(0))throw new ApiError(409,"Outra operação do módulo está em andamento.");

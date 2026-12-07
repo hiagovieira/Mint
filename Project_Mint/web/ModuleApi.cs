@@ -30,6 +30,11 @@ static class ModuleApi
         var tickets=new ConcurrentDictionary<string,TransferTicket>();
         var usbMonitor=new UsbModuleMonitor(operations.MonitorConfiguration,operations.UsbPorts,operations.ProbeUsb);
         api.MapGet("/module/connection-status",async()=>Results.Ok(await usbMonitor.Poll()));
+        api.MapGet("/module/identity",async Task<IResult>(HttpContext c)=>{
+            var q=c.Request.Query;var baudText=q["baudRate"].ToString();var baud=115200;
+            if(baudText!=""&&!int.TryParse(baudText,out baud))throw new ApiError(400,"Velocidade USB inválida.");
+            return Results.Ok(await operations.Identify(q["transport"].ToString(),q["ip"].ToString(),q["port"].ToString(),baud));
+        });
         void MaintenanceGuard(string ip,string version){wifiGuard(ip);if(string.IsNullOrEmpty(version))throw new ApiError(428,"Atualize a conexão antes da manutenção.");if(Object(operations.Settings())["connectionVersion"]?.ToString()!=version)throw new ApiError(412,"A conexão mudou; revise o módulo antes da manutenção.");}
         api.MapGet("/module/settings",()=>Results.Ok(operations.Settings()));
         api.MapPost("/module/settings",async Task<IResult>(HttpContext c)=>Results.Ok(await operations.SaveConnection(await read(c))));
@@ -49,6 +54,11 @@ static class ModuleApi
         api.MapGet("/module/reports",async Task<IResult>(HttpContext c)=>{
             static int Page(HttpContext c,string key,int fallback,int min,int max){var s=c.Request.Query[key].ToString();if(s=="")return fallback;if(!int.TryParse(s,out var n)||n<min||n>max)throw new ApiError(400,"Página de relatórios inválida.");return n;}
             return Results.Ok(await sql.ModuleReports(Page(c,"skip",0,0,int.MaxValue),Page(c,"take",200,1,500)));
+        });
+        api.MapGet("/module/reports/dashboard",async Task<IResult>(HttpContext c)=>{
+            if(!DateOnly.TryParseExact(c.Request.Query["start"].ToString(),"yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture,System.Globalization.DateTimeStyles.None,out var start)||!DateOnly.TryParseExact(c.Request.Query["end"].ToString(),"yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture,System.Globalization.DateTimeStyles.None,out var end)||end<start||end.DayNumber-start.DayNumber>365||end==DateOnly.MaxValue)throw new ApiError(400,"Informe início e fim válidos, em um período de até 366 dias.");
+            if(c.Request.Headers["X-Mint-Source"]!="sqlserver"||!sql.Configured)return Results.Ok(new{available=false,source="local",notice="O histórico de execução, anomalias e consumo está no SQL Server. Selecione essa fonte para consultar as descargas validadas.",headers=Array.Empty<object>(),rows=Array.Empty<object>()});
+            return Results.Ok(await sql.ReportsDashboard(start,end));
         });
         api.MapGet("/module/reports/{id:int}",async Task<IResult>(int id)=>{if(id<=0)throw new ApiError(400,"Relatório inválido.");return Results.Ok(await sql.ModuleReport(id));});
         api.MapPost("/module/reboot",async Task<IResult>(HttpContext c)=>{var b=await read(c);var ip=Text(b,"ip");return Results.Ok(await gateway.Reboot(ip,Text(b,"confirmation"),Actor(c),()=>MaintenanceGuard(ip,Text(b,"connectionVersion"))));});
