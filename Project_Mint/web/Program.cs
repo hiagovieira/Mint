@@ -8,8 +8,14 @@ using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.AspNetCore.DataProtection;
 
-var builder = WebApplication.CreateBuilder(args);
+var installationConfig=InstallationConfiguration.Load();
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions{Args=args,ContentRootPath=installationConfig?.RuntimeRoot,WebRootPath=installationConfig==null?null:Path.Combine(AppContext.BaseDirectory,"wwwroot")});
+builder.Services.AddWindowsService(o=>o.ServiceName="VijaSLI");
+if(installationConfig!=null&&OperatingSystem.IsWindows()){
+    builder.Services.AddDataProtection().PersistKeysToFileSystem(new DirectoryInfo(Path.Combine(installationConfig.RuntimeRoot,"App_Data","WebProtectionKeys"))).ProtectKeysWithDpapi();
+}
 builder.WebHost.UseUrls(Environment.GetEnvironmentVariable("MINT_WEB_URL") ?? "http://127.0.0.1:5080");
 builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 2 * 1024 * 1024);
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(o =>

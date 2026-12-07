@@ -57,3 +57,5 @@ C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ModuleLicensing\obj\Debug\net10.0
 C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ModuleLicensing\obj\Debug\net10.0\MintLicensingTests.pdb
 C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ModuleLicensing\obj\Debug\net10.0\MintLicensingTests.genruntimeconfig.cache
 C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ModuleLicensing\obj\Debug\net10.0\ref\MintLicensingTests.dll
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ModuleLicensing\bin\Debug\net10.0\Microsoft.Extensions.Hosting.WindowsServices.dll
+C:\Users\Theo\Pictures\Mint\Project_Mint\tests\ModuleLicensing\bin\Debug\net10.0\System.ServiceProcess.ServiceController.dll

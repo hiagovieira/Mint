@@ -1,0 +1,31 @@
+PACOTE DE HOMOLOGACAO - NAO APROVADO PARA DISTRIBUICAO A CLIENTES
+
+Implementado:
+- Baseline de 40 tabelas exportado apenas de metadados, sem linhas de clientes.
+- Inicializacao de banco novo, configuracao da planta e ADMIN sem senha padrao.
+- Recusa de sobrescrita de banco, servico e diretorios existentes.
+- Caminhos Local e Online, com TLS validado no remoto.
+- Servico Windows e separacao de binarios/dados, DPAPI e ACLs.
+- Pacote win-x64 autocontido; nao exige instalar o runtime .NET no cliente.
+- Backup SQL local diario com CHECKSUM, sem apagar arquivos.
+- Manifestos SHA-256 e recusa de inclusao de dados privados.
+
+Validado nesta maquina, sem alterar SQL/servicos de producao:
+- 13 testes de esquema/checksum/sintaxe e simulacao de instalacao.
+- 8 testes de configuracao protegida, validacao e rejeicao de adulteracao.
+- Inicializacao real do executavel publicado com configuracao cifrada isolada,
+  separacao de dados, arquivos estaticos, identidade nova e login sem licenca.
+- Regressao HTTP de licencas e administracao do banco.
+
+AINDA NAO VALIDADO:
+- Instalacao do SQL Server Express a partir de midia Microsoft em Windows limpo.
+- Criacao real de banco/ADMIN, login e todas as telas nesse banco vazio.
+- Inicio/recuperacao do servico como conta virtual e apos reiniciar Windows.
+- Backup agendado e restauracao real em outra maquina.
+- Conexao a hospedagem SQL real com certificado confiavel.
+- Assinatura de codigo do instalador para distribuicao comercial.
+- Atualizacao/migracao de instalacoes anteriores (este pacote e so para novos).
+
+Nao houve instalacao de nova instancia SQL, criacao de banco, alteracao de
+servico Windows, envio a modulos fisicos ou mudanca no banco atual de Theo.
+Nenhum teste simulado foi apresentado como homologacao em maquina limpa.

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MintLicensingTests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+da242b41264fd6f24e4a2ec6180681d24d46e234")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9be5c3059bce3038dd299b64f05ffa26a2a5ff2e")]
 [assembly: System.Reflection.AssemblyProductAttribute("MintLicensingTests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MintLicensingTests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

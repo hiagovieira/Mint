@@ -1,0 +1,64 @@
+SLI - INSTALACAO PARA NOVOS CLIENTES (PACOTE DE HOMOLOGACAO)
+
+Execute Instalar-SLI.cmd como administrador em uma maquina NOVA.
+Escolha Local para banco dedicado ou Online para banco remoto existente.
+Nao execute este instalador sobre uma instalacao de cliente em uso.
+
+LOCAL
+- Windows x64. Uma instancia Microsoft SQL Server Express 2022/2025 chamada SLI.
+- Se a instancia nao existe, forneca a midia completa oficial extraida:
+  powershell -NoProfile -File .\Instalar-SLI.ps1 -Modo Local -MidiaSql "D:\SQLExpress\setup.exe"
+- A midia Microsoft nao e distribuida neste pacote. Leia e aceite seus termos.
+- O script nao baixa executaveis nem aceita termos silenciosamente sem confirmacao.
+- Informe o nome da planta e uma senha ADMIN propria, minimo 12 caracteres ASCII.
+- Cria banco vazio com 40 tabelas do esquema legado e dados tecnicos iniciais.
+- Nao copia plantas, usuarios, historicos, modulos ou senhas de outro cliente.
+- SQL local usa Windows/Shared Memory; nao habilita TCP, Named Pipes ou firewall.
+- O servico SQL deve executar com a conta virtual padrao NT SERVICE\MSSQL$SLI.
+
+ONLINE
+- Banco SQL Server remoto ja provisionado pelo responsavel pela hospedagem.
+- Informe o nome DNS do certificado, banco, usuario e senha SQL da aplicacao.
+- TLS obrigatorio com validacao do certificado; nao use TrustServerCertificate.
+- Verifica 40 tabelas/colunas; nao cria, atualiza ou copia dados do banco remoto.
+- O usuario deve ter SELECT/INSERT/UPDATE/DELETE nas tabelas do SLI, sem sysadmin.
+- Backup e restauracao do banco remoto sao responsabilidade do servidor remoto.
+
+APLICACAO
+- Servico Windows: VijaSLI, conta virtual dedicada NT SERVICE\VijaSLI.
+- Binarios: Program Files\VIJA\SLI. Dados: ProgramData\VIJA\SLI\Runtime.
+- Acesso somente neste computador: http://127.0.0.1:5080.
+- Acesso por outros computadores/celulares e publicacao HTTPS nao incluidos.
+- A conexao e cifrada com DPAPI da maquina e ACL restrita; nao fica em atalhos.
+- Somente o administrador instala/troca a chave publica VIJA confiavel.
+- Nenhuma chave privada do painel VIJA deve entrar no pacote ou no cliente.
+- O sistema abre sem licenca; cadastrar modulo exige licenca da serie.
+- A identidade da instalacao e gerada no primeiro inicio e deve ser preservada.
+
+BACKUP LOCAL
+- Tarefa VIJA-SLI-Backup: diariamente as 03:00 (horario local do Windows cliente).
+- Gera .bak com CHECKSUM em ProgramData\VIJA\SLI\Backups.
+- Nao apaga backups antigos. Configure capacidade, monitoramento e copia externa.
+- Verificacao RESTORE VERIFYONLY e restauracao real devem ser executadas pelo
+  DBA; a conta de backup nao recebe permissao de criar/restaurar bancos.
+- A tarefa salva o BANCO. Para backup completo, em janela de manutencao pare o
+  servico VijaSLI, copie Runtime e service.protected, depois inicie o servico.
+- Preserve tambem a identidade Windows/DPAPI. Copia de arquivos nao transfere
+  automaticamente chaves DPAPI para outra maquina ou outra conta.
+
+ATUALIZACOES E FALHAS
+- A versao 1 registra SLI_SCHEMA_VERSION, mas ainda nao migra bancos existentes.
+- Nunca apaga/recria banco, nunca restaura .bak de outro cliente.
+- Em caso de falha apos criar arquivos/servico/banco, preserva para diagnostico;
+  nao apague dados para repetir a instalacao. Recuperacao deve ser supervisionada.
+- A compatibilidade legada ainda armazena Password como texto no banco USERS.
+  Restrinja SQL, backups e disco. Migracao de autenticacao deve ser homologada.
+
+STATUS
+Este pacote e para HOMOLOGACAO. Instalacao completa do SQL, conta virtual,
+backup/restore e inicializacao apos reboot exigem teste em Windows limpo.
+Nenhuma instalacao/alteracao do SQL atual e feita ao gerar o pacote.
+
+Documentacao Microsoft consultada:
+https://learn.microsoft.com/sql/database-engine/install-windows/install-sql-server-from-the-command-prompt?view=sql-server-ver17
+https://learn.microsoft.com/aspnet/core/host-and-deploy/windows-service?view=aspnetcore-10.0

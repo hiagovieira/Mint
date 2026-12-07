@@ -4,3 +4,4 @@ using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("ModuleOperationsTests")]
 [assembly: InternalsVisibleTo("DatabaseSettingsTests")]
 [assembly: InternalsVisibleTo("MintLicensingTests")]
+[assembly: InternalsVisibleTo("InstallationTests")]

@@ -6,6 +6,9 @@
     <DefaultItemExcludes>$(DefaultItemExcludes);build-validation/**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
+    <Content Remove="App_Data/**;tests/**;build-validation/**" />
+    <None Remove="App_Data/**;tests/**;build-validation/**" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.0" />
     <PackageReference Include="System.IO.Ports" Version="10.0.0" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.7" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />

@@ -1,0 +1,518 @@
+{
+    "tables":  [
+                   {
+                       "name":  "BLOCK",
+                       "columns":  [
+                                       "BlockID",
+                                       "IdNipple",
+                                       "IdParentNipple"
+                                   ]
+                   },
+                   {
+                       "name":  "COMPONENTS",
+                       "columns":  [
+                                       "ComponentID",
+                                       "ComponentName",
+                                       "ComponentDesc",
+                                       "MachineryID",
+                                       "ComponentStatus",
+                                       "DangerLevel",
+                                       "ProgrammedRFID"
+                                   ]
+                   },
+                   {
+                       "name":  "CONFIG",
+                       "columns":  [
+                                       "TimeOutLogOut",
+                                       "LogStatus",
+                                       "LogPath",
+                                       "MsgLvl1",
+                                       "MsgLvl2",
+                                       "MsgLvl3",
+                                       "MsgLvl4",
+                                       "MsgLvl5",
+                                       "Company",
+                                       "LanguageUsed",
+                                       "MsgDefault",
+                                       "TimeOutModule",
+                                       "NivMsgSecurite",
+                                       "TransfertAllData",
+                                       "GreaseUnity"
+                                   ]
+                   },
+                   {
+                       "name":  "CONFIG_PLANNING",
+                       "columns":  [
+                                       "Quotidiennement",
+                                       "Hebdo",
+                                       "DeuxHebdo",
+                                       "Mensuel_Annuel",
+                                       "WeekMensuel_Annuel",
+                                       "IdConfigPlanning"
+                                   ]
+                   },
+                   {
+                       "name":  "DATE_MODIF",
+                       "columns":  [
+                                       "DateModifString",
+                                       "DateModifArborescence",
+                                       "DateModifGraisseurs",
+                                       "IDDateModif"
+                                   ]
+                   },
+                   {
+                       "name":  "DEBUG",
+                       "columns":  [
+                                       "IdFct",
+                                       "DebugMode",
+                                       "Path"
+                                   ]
+                   },
+                   {
+                       "name":  "ERROR_MSG",
+                       "columns":  [
+                                       "IdError",
+                                       "ErrorMsg"
+                                   ]
+                   },
+                   {
+                       "name":  "GREASE_TYPE",
+                       "columns":  [
+                                       "GreaseTypeID",
+                                       "GreaseName",
+                                       "DensityGrease"
+                                   ]
+                   },
+                   {
+                       "name":  "GROUP_TRANSPONDERS",
+                       "columns":  [
+                                       "Nom",
+                                       "ListeNumMachine",
+                                       "NumLubrifiant",
+                                       "NumNipple",
+                                       "NumGroupTransponder",
+                                       "EtatMachine",
+                                       "Status"
+                                   ]
+                   },
+                   {
+                       "name":  "GROUPES",
+                       "columns":  [
+                                       "GroupeID",
+                                       "GroupeName"
+                                   ]
+                   },
+                   {
+                       "name":  "HISTORY",
+                       "columns":  [
+                                       "IdHistory",
+                                       "RFID",
+                                       "LubrifiantDate",
+                                       "Type",
+                                       "QtyInjected",
+                                       "PressMeasured",
+                                       "QtyRef",
+                                       "PressRef",
+                                       "IdNipple",
+                                       "DureeGraissage",
+                                       "IdError",
+                                       "CommentError",
+                                       "PlannedDate",
+                                       "StatutMach",
+                                       "IdComp",
+                                       "IdLub",
+                                       "IdReport",
+                                       "NbrConnect",
+                                       "TolGraisse",
+                                       "TolPression",
+                                       "Remarque",
+                                       "NomGraisseur",
+                                       "Frequence",
+                                       "Anomalie",
+                                       "QtyFuite",
+                                       "QtyBouchon",
+                                       "LubricatorName",
+                                       "IdMach",
+                                       "NumSerieModule",
+                                       "Comment"
+                                   ]
+                   },
+                   {
+                       "name":  "HISTORY_CALIBRATION",
+                       "columns":  [
+                                       "IdCalibHistory",
+                                       "DateCalib",
+                                       "DureeCalib",
+                                       "Status",
+                                       "Volume",
+                                       "PressNullADC",
+                                       "PressRefADC",
+                                       "PressRef",
+                                       "IdRaportCalib",
+                                       "NumSerieModule"
+                                   ]
+                   },
+                   {
+                       "name":  "HISTORY_LUBRICATOR",
+                       "columns":  [
+                                       "IdHistLubricator",
+                                       "Rfid",
+                                       "NomGraisseur",
+                                       "Changement",
+                                       "IdReport"
+                                   ]
+                   },
+                   {
+                       "name":  "HISTORY_REPORT",
+                       "columns":  [
+                                       "IdReport",
+                                       "DateReport",
+                                       "IdReportHistory",
+                                       "NbrTotPoint",
+                                       "NomPlanification",
+                                       "Comment"
+                                   ]
+                   },
+                   {
+                       "name":  "HISTORY_REPORT_COMMENT",
+                       "columns":  [
+                                       "Id",
+                                       "IdReport",
+                                       "Remarque"
+                                   ]
+                   },
+                   {
+                       "name":  "HISTORY_SEARCH",
+                       "columns":  [
+                                       "IdHist",
+                                       "SearchText",
+                                       "SearchDate"
+                                   ]
+                   },
+                   {
+                       "name":  "HISTORY_SEND_DATA",
+                       "columns":  [
+                                       "IdSendData",
+                                       "NumSerieModule",
+                                       "IdTagSend",
+                                       "IdPlanning",
+                                       "NomGraisseur",
+                                       "NomPlanification"
+                                   ]
+                   },
+                   {
+                       "name":  "INDEX_TRANSPONDER_AGENDA",
+                       "columns":  [
+                                       "id",
+                                       "IdTransponder",
+                                       "IdPeriod",
+                                       "LastAgendaDate"
+                                   ]
+                   },
+                   {
+                       "name":  "LANGUAGES",
+                       "columns":  [
+                                       "LanguageID",
+                                       "LanguageName",
+                                       "ID"
+                                   ]
+                   },
+                   {
+                       "name":  "LOG",
+                       "columns":  [
+                                       "LogID",
+                                       "LogDate",
+                                       "LogFunction",
+                                       "Comment",
+                                       "UserLog"
+                                   ]
+                   },
+                   {
+                       "name":  "LUBRICANTS",
+                       "columns":  [
+                                       "LubricantID",
+                                       "LubricantName",
+                                       "LubricantStatus",
+                                       "LubricantDensity"
+                                   ]
+                   },
+                   {
+                       "name":  "LUBRICATOR",
+                       "columns":  [
+                                       "IdLubricator",
+                                       "LubricatorName",
+                                       "Status",
+                                       "RFID"
+                                   ]
+                   },
+                   {
+                       "name":  "MACHINERY",
+                       "columns":  [
+                                       "MachineID",
+                                       "MachineNumber",
+                                       "MachineName",
+                                       "MachineDesc",
+                                       "MachineStatut",
+                                       "ProgrammedRFID",
+                                       "DangerLevel"
+                                   ]
+                   },
+                   {
+                       "name":  "MODULE",
+                       "columns":  [
+                                       "IdModule",
+                                       "ModuleName",
+                                       "IdLubrifiant",
+                                       "RefNipple",
+                                       "Statut",
+                                       "NumSerie",
+                                       "IncremGrease",
+                                       "P0ref",
+                                       "PMAXref",
+                                       "PMAX",
+                                       "DateLastTransfert"
+                                   ]
+                   },
+                   {
+                       "name":  "NIPPLES",
+                       "columns":  [
+                                       "NumNipple",
+                                       "ImgPath"
+                                   ]
+                   },
+                   {
+                       "name":  "PERIODICITY",
+                       "columns":  [
+                                       "IdPeriodicity",
+                                       "TypePeriodicity",
+                                       "StartPeriodicity",
+                                       "Unlimited",
+                                       "FinishAfter",
+                                       "FinishAt",
+                                       "HebdoWeekNumber",
+                                       "OtherType"
+                                   ]
+                   },
+                   {
+                       "name":  "RapportGraphAnomalie",
+                       "columns":  [
+                                       "Id",
+                                       "Fuite",
+                                       "Bouchon",
+                                       "GraissHorsTournee",
+                                       "GraissIncomp",
+                                       "AbsenceTag",
+                                       "PeuGraisse",
+                                       "TropGraisse",
+                                       "GraisseVide",
+                                       "TagRfidInconnu"
+                                   ]
+                   },
+                   {
+                       "name":  "RapportGraphEff",
+                       "columns":  [
+                                       "Id",
+                                       "Eff",
+                                       "NonEff"
+                                   ]
+                   },
+                   {
+                       "name":  "RapportTabAnomalie",
+                       "columns":  [
+                                       "Id",
+                                       "LigneSection",
+                                       "MachineEquip",
+                                       "CompGraisseur",
+                                       "Anomalie",
+                                       "Raison",
+                                       "ActionCorr",
+                                       "QtyReelInj",
+                                       "QtyNominale"
+                                   ]
+                   },
+                   {
+                       "name":  "RapportTabEff",
+                       "columns":  [
+                                       "Id",
+                                       "LigneSection",
+                                       "MachineEquip",
+                                       "CompGraisseur",
+                                       "QtyTotInj",
+                                       "QtyReelInj",
+                                       "QtyNominale",
+                                       "PressMax",
+                                       "Duree",
+                                       "Comment"
+                                   ]
+                   },
+                   {
+                       "name":  "RapportTabGraisseur",
+                       "columns":  [
+                                       "Id",
+                                       "Identifiant",
+                                       "NomGraisseur"
+                                   ]
+                   },
+                   {
+                       "name":  "RapportTabNonEff",
+                       "columns":  [
+                                       "Id",
+                                       "LigneSection",
+                                       "MachineEquip",
+                                       "CompGraisseur",
+                                       "Raison",
+                                       "ActionCorr",
+                                       "QtyNominale",
+                                       "PressNominale"
+                                   ]
+                   },
+                   {
+                       "name":  "RapportTabTagProg",
+                       "columns":  [
+                                       "Id",
+                                       "LigneSection",
+                                       "MachineEquip",
+                                       "CompGraisseur",
+                                       "RFID",
+                                       "CodeErr",
+                                       "Err",
+                                       "NomGraisseur"
+                                   ]
+                   },
+                   {
+                       "name":  "REPORT_MANU_HISTORY",
+                       "columns":  [
+                                       "Id",
+                                       "ReportRef",
+                                       "DateGenerate",
+                                       "ListIdEff",
+                                       "ListIdNonEff",
+                                       "ListIdTemp"
+                                   ]
+                   },
+                   {
+                       "name":  "ReportView",
+                       "columns":  [
+                                       "Id",
+                                       "IdGraisseur",
+                                       "LigneSection",
+                                       "MachineEquipement",
+                                       "ComposantGraisseur",
+                                       "Raison",
+                                       "Action",
+                                       "QtyGraisse",
+                                       "Pression",
+                                       "NomLubrifiant",
+                                       "EtatLigneSection",
+                                       "Commentaire"
+                                   ]
+                   },
+                   {
+                       "name":  "RFID",
+                       "columns":  [
+                                       "RFID"
+                                   ]
+                   },
+                   {
+                       "name":  "SCHEDULES",
+                       "columns":  [
+                                       "PlanningID",
+                                       "PlannedDate",
+                                       "PerformedDate",
+                                       "SchedulesName",
+                                       "GroupTransponderID",
+                                       "Status",
+                                       "IdPeriodicity",
+                                       "TypePlanning",
+                                       "Comment"
+                                   ]
+                   },
+                   {
+                       "name":  "TRANSPONDERS",
+                       "columns":  [
+                                       "TransponderID",
+                                       "DrawingNumber",
+                                       "NippleRef",
+                                       "TransponderName",
+                                       "PointType",
+                                       "GreaseQuantity",
+                                       "GreaseUnit",
+                                       "Interval",
+                                       "IntervalUnit",
+                                       "IntervalTolerance",
+                                       "FirstFilling",
+                                       "Comment",
+                                       "Status",
+                                       "RefPressure",
+                                       "RealPressure",
+                                       "CreationDate",
+                                       "LubricantsID",
+                                       "RoadsID",
+                                       "RFID",
+                                       "ComponentID",
+                                       "MachineStatus",
+                                       "LastLubricationDate",
+                                       "Categorie",
+                                       "GreaseTolerance",
+                                       "PressureTolerance",
+                                       "ProgrammedRFID",
+                                       "AnomalieFuite",
+                                       "AnomalieBouchon"
+                                   ]
+                   },
+                   {
+                       "name":  "USER_RIGHT",
+                       "columns":  [
+                                       "UserRightID",
+                                       "GroupesID",
+                                       "MachConsult",
+                                       "MachAjout",
+                                       "MachSuppr",
+                                       "MachModif",
+                                       "CompConsult",
+                                       "CompAjout",
+                                       "CompSuppr",
+                                       "CompModif",
+                                       "GroupeConsult",
+                                       "GroupeAjout",
+                                       "GroupeSuppr",
+                                       "GroupeModif",
+                                       "NippleConsult",
+                                       "NippleAjout",
+                                       "NippleSuppr",
+                                       "NippleModif",
+                                       "ConfigSite",
+                                       "Import",
+                                       "Export",
+                                       "Backup",
+                                       "Restore",
+                                       "AdminPassword",
+                                       "PlanConsult",
+                                       "PlanAjout",
+                                       "PlanSuppr",
+                                       "PlanModif",
+                                       "RappConsult",
+                                       "ModLoadData",
+                                       "ModTranfert",
+                                       "ModCalib",
+                                       "ModSynch",
+                                       "ModDelTag",
+                                       "ModBootLoader"
+                                   ]
+                   },
+                   {
+                       "name":  "USERS",
+                       "columns":  [
+                                       "Login",
+                                       "Password",
+                                       "Status",
+                                       "GroupesID",
+                                       "UserID",
+                                       "UserName"
+                                   ]
+                   }
+               ],
+    "schemaOnly":  true,
+    "version":  1,
+    "sha256":  "30D586C93818A25EB3471665A98B3E3706DB19069AB8B1B655F0735CD376B4CD"
+}
