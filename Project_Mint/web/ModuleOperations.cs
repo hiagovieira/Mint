@@ -4,9 +4,15 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-// Current firmware API only. No retired WinUSB packet protocol is used here.
-sealed class ModuleOperations
+sealed record ModuleTransferProgress(string Stage,int Completed,int Total,string Message,string Status="running")
 {
+    public int Percent=>Status=="completed"?100:Math.Min(99,Total>0?Completed*100/Total:0);
+}
+
+// Current firmware API only. No retired WinUSB packet protocol is used here.
+sealed partial class ModuleOperations
+{
+    sealed class UsbIdentityUnavailable():ApiError(502,"O firmware USB não informou o número de série. Selecione o cadastro do módulo para associar a carga.");
     readonly ModuleGateway http; readonly ModuleSerialGateway usb; readonly string settingsPath,auditPath;
     readonly Func<string,int,Task<JsonNode>>? fakeGet;
     readonly Func<string,JsonNode,int,int,Task<JsonNode>>? fakeRpc;
@@ -51,23 +57,32 @@ sealed class ModuleOperations
     {
         if(fakeGet!=null)return await fakeGet(path,timeout);
         if(c.Transport=="USB")return await usb.Request(c.Port,c.BaudRate,path,timeout);
-        try{return JsonNode.Parse(await http.Send(c.Ip,path,HttpMethod.Get,seconds:(int)Math.Ceiling(timeout/1000d)))??throw new JsonException();}catch(JsonException){throw new ApiError(502,"Resposta JSON inválida do módulo.");}
+        try{return JsonNode.Parse(await http.Send(c.Ip,path,HttpMethod.Get,seconds:(int)Math.Ceiling(timeout/1000d),readOnly:path.Split('?')[0] is "getdatas.api" or "users.api" or "readtag.api" or "tag.api"))??throw new JsonException();}catch(JsonException){throw new ApiError(502,"Resposta JSON inválida do módulo.");}
     }
     async Task<JsonNode> Rpc(Connection c,string method,JsonNode parameters,int id,int timeout=30000)
     {
         if(c.Transport=="USB")throw new ApiError(409,"Esta operação usa POST rpc.api, disponível apenas por Wi-Fi no legado atual.");
-        if(fakeRpc!=null)return await fakeRpc(method,parameters,id,timeout);
-        var body=JsonSerializer.SerializeToUtf8Bytes(new{jsonrpc="2.0.0",method,@params=parameters,id});
-        try{return JsonNode.Parse(await http.Send(c.Ip,"rpc.api",HttpMethod.Post,body,"application/json",seconds:(int)Math.Ceiling(timeout/1000d)))??throw new JsonException();}catch(JsonException){throw new ApiError(502,"Resposta RPC inválida do módulo.");}
+        JsonNode response;
+        if(fakeRpc!=null)response=await fakeRpc(method,parameters,id,timeout);
+        else{
+            var body=JsonSerializer.SerializeToUtf8Bytes(new{jsonrpc="2.0.0",method,@params=parameters,id});
+            try{response=JsonNode.Parse(await http.Send(c.Ip,"rpc.api",HttpMethod.Post,body,"application/json",seconds:(int)Math.Ceiling(timeout/1000d),readOnly:method is "get" or "read"))??throw new JsonException();}catch(JsonException){throw new ApiError(502,"Resposta RPC inválida do módulo.");}
+        }
+        if(response is not JsonObject rpcResponse)throw new ApiError(502,"Resposta RPC não contém objeto válido.");
+        // Some legacy replies omit id. When present, it must belong to this request.
+        if(rpcResponse.ContainsKey("id")&&(rpcResponse["id"]==null||rpcResponse["id"]!.ToString()!=id.ToString(System.Globalization.CultureInfo.InvariantCulture)))throw new ApiError(502,"O identificador da resposta RPC difere da requisição. O resultado de uma escrita pode ser indeterminado; não houve repetição automática.");
+        return response;
     }
     static JsonObject Result(JsonNode response)=>response is JsonObject o&&o["error"]==null&&o["result"] is JsonObject result?result:throw new ApiError(502,"O módulo não retornou resultado válido.");
     static bool Is(JsonNode response,string key,string state)=>string.Equals(Result(response)[key]?.ToString(),state,StringComparison.OrdinalIgnoreCase);
     static bool ResponseDone(JsonNode response,string key)=>response is JsonObject o&&o["error"]==null&&o["result"] is JsonObject result&&string.Equals(result[key]?.ToString(),"Done",StringComparison.OrdinalIgnoreCase);
-    static void Done(JsonNode response,string key){if(!Is(response,key,"Done"))throw new ApiError(502,"O módulo não confirmou "+key+". Não houve reenvio automático.");}
+    static bool EndpointUnsupported(JsonNode response,string key)=>response is JsonObject o&&o["error"]==null&&o["result"] is JsonObject result&&result["Code"]==null&&string.Equals(result[key]?.ToString(),"NotSupported",StringComparison.OrdinalIgnoreCase);
+    static void Done(JsonNode response,string key){if(!Is(response,key,"Done")){var result=Result(response);var state=result[key]?.ToString()??"sem confirmação";var code=result["Code"]?.ToString();throw new ApiError(502,"O módulo não confirmou "+key+" ("+state+(code==null?"":", código "+code)+"). Não houve reenvio automático.");}}
     internal static string UsbSerial(JsonNode response)
     {
         var r=Result(response);var names=new HashSet<string>(new[]{"NS_IOT","serial","serialnumber","numserie","serial_number"},StringComparer.OrdinalIgnoreCase);
         var values=r.Where(p=>names.Contains(p.Key)&&p.Value is JsonValue).Select(p=>p.Value!.ToString().Trim()).Distinct().ToArray();
+        if(!r.Any(p=>names.Contains(p.Key)))throw new UsbIdentityUnavailable();
         if(values.Length!=1||values[0].Length>255||!long.TryParse(values[0],out var n)||n<=0)throw new ApiError(502,"O firmware USB não informou um número de série válido em getdatas.api. Nenhum número será inventado ou copiado de outro cadastro.");
         return values[0];
     }
@@ -89,11 +104,10 @@ sealed class ModuleOperations
                 Result(response); // Só confirma a conexão após uma resposta válida do módulo.
                 string? serial=null;string? message=null;
                 try{serial=UsbSerial(response);}
-                catch(ApiError e) when(e.Status==502){message="USB conectada. O firmware não forneceu uma série única e válida. Informe a série manualmente; ela ficará não verificada.";}
-                if(licenseGuard!=null){if(serial==null)throw new ApiError(403,"Esse módulo não tem licença válida. Não foi possível verificar a série física do equipamento.");licenseGuard(serial);}
+                catch(UsbIdentityUnavailable){if(Result(response)["LubrificationPoint"] is not JsonArray)throw new ApiError(502,"O dispositivo respondeu, mas não retornou o catálogo esperado do módulo.");message="USB conectada. O firmware não informou a série. Informe a série manualmente; ela ficará não verificada.";}
                 return new{connected=true,serial,serialVerified=serial!=null,message,transport=c.Transport,target=c.Target,connectionVersion=c.Version};
             }
-            var actual=await Serial(c);licenseGuard?.Invoke(actual);
+            var actual=await Serial(c);
             return new{connected=true,serial=actual,serialVerified=true,transport=c.Transport,target=c.Target,connectionVersion=c.Version};
         }
         finally{ModuleGateway.OperationGate.Release();}
@@ -104,21 +118,42 @@ sealed class ModuleOperations
         try{var c=Current();return action switch{
             "serial"=>new{serial=await Serial(c),transport=c.Transport,target=c.Target,connectionVersion=c.Version},
             "registers"=>await Registers(c),
+            "tracking"=>await Registers(c,true),
             "readTag"=>await TagPreview(c),
-            "probe"=>new{connected=true,data=await Get(c,"getdatas.api?route",5000),transport=c.Transport,target=c.Target,connectionVersion=c.Version},
+            "probe"=>await ProbeConnection(c),
             "data"=>new{data=await Get(c,"getdatas.api"),transport=c.Transport,target=c.Target,connectionVersion=c.Version},
             "route"=>new{data=await Get(c,"getdatas.api?route"),transport=c.Transport,target=c.Target,connectionVersion=c.Version},
             "users"=>new{data=await Get(c,"users.api"),transport=c.Transport,target=c.Target,connectionVersion=c.Version},
             _=>throw new ApiError(400,"Leitura de módulo desconhecida.")};}finally{ModuleGateway.OperationGate.Release();}
     }
+    async Task<object> ProbeConnection(Connection c)
+    {
+        var data=await Get(c,"getdatas.api?route",5000);
+        if(Result(data)["Route"] is not JsonArray)throw new ApiError(502,"O dispositivo respondeu, mas não retornou a lista de rotas esperada do módulo.");
+        return new{connected=true,data,transport=c.Transport,target=c.Target,connectionVersion=c.Version};
+    }
     static (int Total,JsonArray Rows) RegisterRows(JsonNode response)
     {
         var r=Result(response);if(!int.TryParse(r["RegisterQtd"]?.ToString(),out var count)||count<0||count>10000||r["Registers"] is not JsonArray rows||rows.Count!=count||rows.Any(n=>n is not JsonObject))throw new ApiError(502,"Lista de registros incompleta ou inválida (máximo 10.000). Nenhum registro foi descartado silenciosamente.");return(count,rows);
     }
-    async Task<object> Registers(Connection c)
+    public async Task<object> ReadRouteWifi(string ip,string expectedSerial,bool probe=false)
     {
-        JsonArray? rows=null;int total=0;ApiError? first=null;
-        try{(total,rows)=RegisterRows(await Get(c,"getdatas.api?registers",30000));}catch(ApiError e){first=e;}
+        if(!long.TryParse(expectedSerial,out var expected)||expected<=0)throw new ApiError(400,"Série da rota inválida.");
+        var c=new Connection("Wi-Fi",ModuleGateway.ValidateIp(ip),"",115200);
+        if(!await ModuleGateway.OperationGate.WaitAsync(0))throw new ApiError(409,"Outra operação do módulo está em andamento.");
+        try{
+            var actual=await Serial(c);
+            if(actual!=expectedSerial)throw new ApiError(412,"O IP "+c.Ip+" respondeu com a série "+actual+", mas a rota pertence ao módulo "+expectedSerial+". Corrija o vínculo; nenhum dado foi atribuído à rota.");
+            if(probe)return new{connected=true,serial=actual,transport="Wi-Fi",target=c.Target,communicationPath="server-wifi-bridge"};
+            var result=await Registers(c,true);
+            if(JsonSerializer.SerializeToNode(result)?["serial"]?.ToString()!=expectedSerial)throw new ApiError(412,"A identidade do módulo mudou durante a leitura. Nenhum dado foi atribuído à rota.");
+            return result;
+        }finally{ModuleGateway.OperationGate.Release();}
+    }
+    async Task<object> Registers(Connection c,bool includeRoute=false)
+    {
+        JsonArray? rows=null;JsonNode? registerSnapshot=null,moduleStatus=null;string? moduleStatusCollectedAt=null,usbReportedSerial=null;int total=0;ApiError? first=null;
+        try{var bulk=await Get(c,"getdatas.api?registers",30000);(total,rows)=RegisterRows(bulk);registerSnapshot=bulk;moduleStatus=Result(bulk)["ModuleStatus"]?.DeepClone();moduleStatusCollectedAt=DateTimeOffset.UtcNow.ToString("O");}catch(ApiError e){first=e;}
         if((rows==null||total==0)&&c.Transport!="USB")
         {
             try{
@@ -127,8 +162,11 @@ sealed class ModuleOperations
             }catch(ApiError){if(rows==null)throw;}
         }
         if(rows==null)throw first??new ApiError(502,"Registros não disponíveis.");
-        string? serial=c.Transport=="USB"?null:await Serial(c);
-        return new{records=rows,total,serial,transport=c.Transport,target=c.Target,connectionVersion=c.Version};
+        if(c.Transport=="USB"&&moduleStatus!=null){try{usbReportedSerial=UsbSerial(registerSnapshot!);}catch(UsbIdentityUnavailable){moduleStatus=null;}}
+        string? serial=c.Transport=="USB"?usbReportedSerial:await Serial(c);
+        var moduleRoute=includeRoute&&serial!=null?await LoadedRoute(c,serial):null;
+        if(moduleRoute!=null&&await Serial(c)!=serial)throw new ApiError(412,"A série mudou durante a conferência da rota carregada.");
+        return new{records=rows,total,serial,moduleStatus,moduleStatusCollectedAt,moduleRoute,transport=c.Transport,target=c.Target,connectionVersion=c.Version};
     }
     async Task<JsonNode> ReadTag(Connection c)
     {
@@ -138,9 +176,9 @@ sealed class ModuleOperations
         }return last!;
     }
     async Task<object> TagPreview(Connection c){var tag=await ReadTag(c);return new{data=tag,expectedTag=Result(tag).ToJsonString(),transport=c.Transport,target=c.Target,connectionVersion=c.Version};}
-    async Task Audit(string actor,string action,Connection c,string outcome,string? hash=null)
-    {Directory.CreateDirectory(auditPath);await File.WriteAllTextAsync(Path.Combine(auditPath,"module-"+Guid.NewGuid().ToString("N")+".json"),JsonSerializer.Serialize(new{actor,action,target=c.Target,transport=c.Transport,connectionVersion=c.Version,outcome,hash,at=DateTimeOffset.UtcNow}));}
-    public async Task<object> Execute(string action,string confirmation,string actor,JsonObject? payload=null)
+    async Task Audit(string actor,string action,Connection c,string outcome,string? hash=null,string? error=null)
+    {Directory.CreateDirectory(auditPath);await File.WriteAllTextAsync(Path.Combine(auditPath,"module-"+Guid.NewGuid().ToString("N")+".json"),JsonSerializer.Serialize(new{actor,action,target=c.Target,transport=c.Transport,connectionVersion=c.Version,outcome,hash,error,at=DateTimeOffset.UtcNow}));}
+    public async Task<object> Execute(string action,string confirmation,string actor,JsonObject? payload=null,Action<ModuleTransferProgress>? progress=null)
     {
         if(!await ModuleGateway.OperationGate.WaitAsync(0))throw new ApiError(409,"Outra operação do módulo está em andamento.");
         try{
@@ -148,14 +186,28 @@ sealed class ModuleOperations
             if(confirmation!=phrase)throw new ApiError(400,"Confirme digitando exatamente: "+phrase);
             if(payload?["_connectionVersion"]==null)throw new ApiError(428,"Atualize a conexão antes de confirmar a operação.");
             if(payload["_connectionVersion"]!.ToString()!=c.Version)throw new ApiError(412,"A conexão mudou. Confira o equipamento e confirme novamente.");
-            if(action=="clearUsers"&&c.Transport=="USB")throw new ApiError(409,"A limpeza persistente de usuários está disponível apenas por Wi-Fi no legado atual.");
+            if(action=="clearUsers"&&c.Transport=="USB")throw new ApiError(409,"A limpeza completa de usuários exige o comando RPC por Wi-Fi no protocolo atual.");
             string? hash=action=="transfer"?Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(payload.ToJsonString()))):null;
             if(action=="transfer")ValidateTransfer(payload);
-            if(licenseGuard!=null){var actual=await Serial(c);licenseGuard(actual);if(action=="transfer"&&payload["expectedSerial"]?.ToString()!=actual)throw new ApiError(412,"O número de série físico difere do módulo selecionado.");}
+            try{if(licenseGuard!=null){
+                string actual;bool manualAssociation=false;
+                try{actual=await Serial(c);}
+                catch(UsbIdentityUnavailable) when(c.Transport=="USB"&&((action=="transfer"&&payload["_allowUsbSerialAssociation"]?.GetValue<bool>()==true)||((action is "clearPlant" or "clearRoutes" or "eraseTag")&&payload["_allowUsbCleanupAssociation"]?.GetValue<bool>()==true))){
+                    actual=payload["expectedSerial"]?.ToString()??"";
+                    if(!long.TryParse(actual,out var number)||number<=0)throw new ApiError(409,"Selecione um módulo cadastrado com número de série válido.");
+                    manualAssociation=true;
+                }
+                licenseGuard(actual);
+                if(!manualAssociation&&payload["expectedSerial"]!=null&&payload["expectedSerial"]!.ToString()!=actual)throw new ApiError(412,"O número de série físico difere do módulo selecionado.");
+            }}catch(ApiError e) when(action!="transfer"){
+                var message="Limpeza não iniciada: falhou a verificação do módulo em "+c.Target+". Nenhum comando de apagamento foi enviado nesta tentativa. "+e.Message;
+                await Audit(actor,action,c,"blocked-before-write",hash,message);
+                throw new ApiError(e.Status,message);
+            }
             await Audit(actor,action,c,"attempt",hash);
             try{
                 object result;
-                if(action=="transfer")result=await Transfer(c,payload);
+                if(action=="transfer")result=await Transfer(c,payload,progress);
                 else if(action=="eraseTag"){
                     if(payload["expectedTag"] is not JsonValue expected||!expected.TryGetValue<string>(out var expectedText)||expectedText.Length>65536)throw new ApiError(428,"Leia a tag antes de confirmar o apagamento.");
                     var tag=await ReadTag(c);if(!Is(tag,"Tag","Detected")&&!Is(tag,"Tag","Wrong"))throw new ApiError(409,"Nenhuma tag detectada para apagar.");
@@ -164,11 +216,11 @@ sealed class ModuleOperations
                     var erased=await Get(c,"erasetag.api",15000);if(!Is(erased,"EraseTag","Started")&&!Is(erased,"EraseTag","Done"))throw new ApiError(502,"Apagamento da tag não confirmado.");
                     result=new{accepted=true,confirmed=Is(erased,"EraseTag","Done"),data=erased,message="Confira a tag no equipamento. Started indica apenas operação iniciada."};
                 }else if(action=="clearUsers")result=await ClearUsers(c);
-                else{var key=action=="clearRoutes"?"ClearRoutes":"ClearPlant";var response=action=="clearRoutes"?await ClearRoutes(c,90000):await Get(c,"clearplant.api",90000);
-                    Done(response,key);result=new{confirmed=true,data=response};}
+                else{var response=action=="clearRoutes"?await ClearRoutes(c,90000):await ClearPlant(c);
+                    result=new{confirmed=true,verifiedEmpty=true,persistenceVerified=false,data=response,message=action=="clearPlant"?"Planta e rota vazias na leitura de conferência. Reinicie o módulo antes de reenviar a carga para recarregar o estado de armazenamento do firmware. A persistência após reinício não foi verificada automaticamente.":"Rota vazia na leitura de conferência. A persistência após reinício não foi verificada automaticamente."};}
                 var outcome=JsonSerializer.SerializeToNode(result)?["confirmed"]?.ToString()=="true"?"confirmed":"accepted-not-complete";
                 await Audit(actor,action,c,outcome,hash);return result;
-            }catch{await Audit(actor,action,c,"failed-or-indeterminate",hash);throw;}
+            }catch(Exception e){await Audit(actor,action,c,"failed-or-indeterminate",hash,e.Message);throw;}
         }finally{ModuleGateway.OperationGate.Release();}
     }
     static HashSet<string> Users(JsonNode response)
@@ -179,7 +231,7 @@ sealed class ModuleOperations
     async Task<object> ClearUsers(Connection c)
     {
         var response=await Rpc(c,"command",new JsonArray("ClearUsers"),9000,60000);Done(response,"ClearUsers");
-        int empty=0;var clock=System.Diagnostics.Stopwatch.StartNew();for(int i=0;i<30&&clock.ElapsedMilliseconds<60000;i++){await pause(1000);empty=Users(await Get(c,"users.api",Math.Min(15000,Math.Max(1,60000-(int)clock.ElapsedMilliseconds)))).Count==0?empty+1:0;if(empty==2)return new{confirmed=true,data=response};}
+        int empty=0;var clock=System.Diagnostics.Stopwatch.StartNew();for(int i=0;i<30&&clock.ElapsedMilliseconds<60000;i++){await pause(1000);empty=Users(await Get(c,"users.api",Math.Min(15000,Math.Max(1,60000-(int)clock.ElapsedMilliseconds)))).Count==0?empty+1:0;if(empty==2)return new{confirmed=true,verifiedEmpty=true,persistenceVerified=false,data=response,message="Lista de usuários vazia em duas leituras. A persistência após reinício não foi verificada automaticamente."};}
         throw new ApiError(504,"ClearUsers aceito, mas cadastro vazio não foi confirmado em duas leituras. Não houve reenvio.");
     }
     static string Value(JsonNode? n)=>n?.ToString()??"";
@@ -188,7 +240,7 @@ sealed class ModuleOperations
     static JsonArray Items(JsonObject payload)=>(payload["items"]??payload["inserts"]) as JsonArray??throw new ApiError(400,"Cadastros da transferência ausentes.");
     static void ValidateTransfer(JsonObject payload)
     {
-        if(payload["users"] is not JsonArray users||payload["routes"] is not JsonArray routes||routes.Count is <1 or >256||users.Count>10000||Items(payload).Count>1280)throw new ApiError(400,"Seleção inválida. O módulo aceita no máximo 256 pontos na rota.");
+        if(payload["users"] is not JsonArray users||payload["routes"] is not JsonArray routes||routes.Count is <1 or >256||users.Count>10000||Items(payload).Count>250000)throw new ApiError(400,"Seleção inválida. A rota permite até 256 pontos; a planta é validada separadamente.");
         var ids=new HashSet<string>(StringComparer.OrdinalIgnoreCase);foreach(var user in users){if(user==null||string.IsNullOrWhiteSpace(UserUuid(user))||!ids.Add(UserUuid(user))||UserUuid(user).Length>100)throw new ApiError(400,"Lubrificadores sem identificador ou duplicados.");}
         ids.Clear();foreach(var route in routes){var id=route?["uuid"]?.ToString();if(!Guid.TryParse(id,out _)||!ids.Add(id))throw new ApiError(400,"Pontos da rota vazios ou duplicados.");}
         foreach(var item in Items(payload)){if(item is not JsonObject||item["values"] is not JsonArray values)throw new ApiError(400,"Cadastro inválido.");_ = InsertPath(ItemKind(item),values);}
@@ -199,15 +251,41 @@ sealed class ModuleOperations
         if(values.Count!=def.Item2.Length||values.Any(v=>v is not JsonValue||v.ToString().Length>500))throw new ApiError(400,"Valores de cadastro inválidos.");
         return def.Item1+"?"+string.Join("&",def.Item2.Select((key,i)=>key+"="+Uri.EscapeDataString(i==0?Text(Value(values[i])):Value(values[i]))));
     }
+    static ApiError UsbRefusal(string operation,string key,JsonNode? response)
+    {
+        var result=response is JsonObject o?o["result"] as JsonObject:null;
+        var state=result?[key]?.ToString()??"sem confirmação";
+        var error=(response as JsonObject)?["error"] as JsonObject;
+        var code=result?["Code"]?.ToString()??error?["code"]?.ToString();
+        if(key=="Plant"&&code=="-2")return new ApiError(502,"O firmware recusou o cadastro da planta pela USB (Plant: "+state+", código -2). A rota ainda não foi substituída. Reinicie o módulo (desligue e ligue), sem limpar a planta, e confira a conexão antes de um novo envio. Se persistir, será necessário diagnosticar o limite/estado interno do cadastro no firmware. Nenhuma limpeza, reinicialização ou repetição automática foi executada; etapas anteriores podem ter sido gravadas.");
+        return new ApiError(502,"O módulo não confirmou "+operation+" pela USB ("+key+": "+state+(code==null?"":", código "+code)+"). Nenhum comando RPC foi enviado. A carga foi interrompida; etapas anteriores podem ter sido gravadas.");
+    }
     async Task<JsonNode> ClearRoutes(Connection c,int timeout)
     {
         JsonNode? response=null;
         try{response=await Get(c,"clearroute.api",timeout);}
         catch(ModuleHttpError error) when(error.HttpStatus is 404 or 405){ }
-        // Only a complete semantic refusal or explicit missing endpoint allows the legacy fallback.
-        // Timeout, malformed JSON, HTTP 5xx and transport failures may have executed the write.
-        if(response==null||!ResponseDone(response,"ClearRoutes"))response=await Rpc(c,"command",new JsonArray("ClearRoutes"),9000,60000);
-        Done(response,"ClearRoutes");return response;
+        // Only an explicitly unsupported endpoint allows fallback. A firmware Fail/Error
+        // may follow a partial write and must never trigger another destructive command.
+        if(response==null||!ResponseDone(response,"ClearRoutes")){
+            if(c.Transport=="USB")throw UsbRefusal("a limpeza de rotas","ClearRoutes",response);
+            if(response!=null&&!EndpointUnsupported(response,"ClearRoutes"))Done(response,"ClearRoutes");
+            response=await Rpc(c,"command",new JsonArray("ClearRoutes"),9000,60000);
+        }
+        Done(response,"ClearRoutes");
+        await VerifyEmpty(c,"getdatas.api?route","Route","ClearRoutes");return response;
+    }
+    async Task VerifyEmpty(Connection c,string path,string key,string operation)
+    {
+        var result=Result(await Get(c,path,15000));
+        if(result[key] is not JsonArray rows||rows.Count!=0)throw new ApiError(502,operation+" retornou Done, mas a lista "+key+" vazia não foi confirmada. A limpeza não será repetida automaticamente; confira o equipamento.");
+    }
+    async Task<JsonNode> ClearPlant(Connection c)
+    {
+        var response=await Get(c,"clearplant.api",90000);Done(response,"ClearPlant");
+        await VerifyEmpty(c,"getdatas.api","LubrificationPoint","ClearPlant");
+        await VerifyEmpty(c,"getdatas.api?lubrificant","Lubrificant","ClearPlant");
+        await VerifyEmpty(c,"getdatas.api?route","Route","ClearPlant");return response;
     }
     async Task Insert(Connection c,JsonNode item)
     {
@@ -215,36 +293,73 @@ sealed class ModuleOperations
         try{response=await Get(c,InsertPath(kind,values));}
         catch(ModuleHttpError error) when(error.HttpStatus is 404 or 405){ }
         if(response!=null&&ResponseDone(response,kind)){await pause(400);return;}
+        if(c.Transport=="USB")throw UsbRefusal("o cadastro "+kind,kind,response);
+        if(response!=null&&!EndpointUnsupported(response,kind))Done(response,kind);
         if(item["id"] is not JsonValue value||!value.TryGetValue<int>(out var id)||id<1)throw new ApiError(409,"O cadastro não possui identificador RPC estável. Gere outra prévia antes de transmitir.");
         var normalized=(JsonArray)values.DeepClone();normalized[0]=Text(Value(normalized[0]));
         await pause(400);Done(await Rpc(c,"insert",new JsonObject{[kind]=normalized},id),kind);await pause(400);
     }
-    async Task<object> Transfer(Connection c,JsonObject payload)
+    async Task<object> Transfer(Connection c,JsonObject payload,Action<ModuleTransferProgress>? progress)
     {
-        var users=(JsonArray)payload["users"]!;var routes=(JsonArray)payload["routes"]!;string? serial=c.Transport=="USB"?null:await Serial(c);
+        var users=(JsonArray)payload["users"]!;var routes=(JsonArray)payload["routes"]!;
+        int completed=0,total=users.Count+Items(payload).Count+routes.Count+6;
+        void Report(string stage,string message,bool advance=false){if(advance)completed++;progress?.Invoke(new(stage,completed,total,message));}
+        Report("connection","Verificando conexão e identificação do módulo…");
+        string? serial=c.Transport=="USB"?null:await Serial(c);
         if(serial!=null&&payload["expectedSerial"] is JsonValue expected&&expected.TryGetValue<string>(out var selectedSerial)&&selectedSerial!=serial)throw new ApiError(409,"A série lida não corresponde ao módulo selecionado. Nenhuma carga foi enviada.");
         await Get(c,"getdatas.api",5000);await pause(400);
+        Report("users","Conexão confirmada. Conferindo lubrificadores…",true);
         var present=Users(await Get(c,"users.api"));var required=new HashSet<string>(present,StringComparer.OrdinalIgnoreCase);
-        foreach(var user in users){var id=UserUuid(user!);if(present.Contains(id))continue;
+        foreach(var user in users){var id=UserUuid(user!);if(present.Contains(id)){Report("users","Lubrificador já confirmado no módulo.",true);continue;}
             Done(await Get(c,"user.api?name="+Uri.EscapeDataString(Text(Value(user!["name"])))+"&uuid="+Uri.EscapeDataString(id)+"&password="),"User");await pause(400);
             bool confirmed=false;var clock=System.Diagnostics.Stopwatch.StartNew();for(int i=0;i<30&&clock.ElapsedMilliseconds<60000;i++){
                 await pause(2000);present=Users(await Get(c,"users.api",Math.Min(15000,Math.Max(1,60000-(int)clock.ElapsedMilliseconds))));if(present.Contains(id)&&required.IsSubsetOf(present)){confirmed=true;break;}}
-            if(!confirmed)throw new ApiError(504,"Lubrificador não confirmado na lista do módulo. Próximo usuário e rota não foram enviados.");required.Add(id);
+            if(!confirmed)throw new ApiError(504,"Lubrificador não confirmado na lista do módulo. Próximo usuário e rota não foram enviados.");required.Add(id);Report("users","Lubrificador confirmado no módulo.",true);
         }
         if(!required.IsSubsetOf(Users(await Get(c,"users.api"))))throw new ApiError(502,"Um lubrificador desapareceu na confirmação final. A rota não foi enviada.");
         await Get(c,"getdatas.api",5000);await pause(400);
-        foreach(var item in Items(payload))await Insert(c,item!);
-        await Get(c,"getdatas.api",5000);await pause(400);
-        await ClearRoutes(c,15000);await pause(400);
-        int sent=0;foreach(var route in routes){Done(await Get(c,"route.api?uuid="+Uri.EscapeDataString(Value(route!["uuid"])),5000),"Route");await pause(400);sent++;if(sent%100==0){await pause(5000);await Get(c,"getdatas.api",5000);await pause(400);}}
-        await Get(c,"getdatas.api",5000);await pause(400);
+        Report("items","Lubrificadores conferidos. Enviando cadastros…",true);
+        foreach(var item in Items(payload)){Report("items","Enviando "+ItemKind(item!)+"…");await Insert(c,item!);Report("items",ItemKind(item!)+" confirmado no módulo.",true);}
+        Report("plant-verification","Conferindo todos os pontos do modo planta…");
+        var plantData=await Get(c,"getdatas.api",30000);
+        var plantCount=VerifyPlant(payload,plantData);await pause(400);
+        Report("plant-verification",plantCount+" ponto(s) da planta confirmados. Preparando rota do planejamento…",true);
+        Report("routes","Substituindo rotas do módulo…");
+        await ClearRoutes(c,15000);await pause(400);Report("routes","Rotas anteriores limpas. Enviando pontos…",true);
+        int sent=0;foreach(var route in routes){Done(await Get(c,"route.api?uuid="+Uri.EscapeDataString(Value(route!["uuid"])),5000),"Route");await pause(400);sent++;Report("routes","Ponto "+sent+" de "+routes.Count+" confirmado.",true);if(sent%100==0){await pause(5000);await Get(c,"getdatas.api",5000);await pause(400);}}
+        plantData=await Get(c,"getdatas.api",30000);VerifyPlant(payload,plantData,false);await pause(400);
+        Report("verification","Conferindo a rota gravada no equipamento…");
         var confirmedRoute=Result(await Get(c,"getdatas.api?route",10000))["Route"] as JsonArray??throw new ApiError(502,"Envio aceito, mas firmware não retornou a rota para conferência. Confira o módulo antes de repetir.");
-        if(confirmedRoute.Count!=routes.Count||confirmedRoute.Any(n=>n is not JsonValue))throw new ApiError(502,"Quantidade da rota recebida difere da seleção. Confira o módulo antes de repetir.");
-        var remaining=confirmedRoute.Select(n=>Value(n).Trim().ToUpperInvariant()).ToList();
-        foreach(var route in routes){var uuid=Value(route!["uuid"]).Trim().ToUpperInvariant();var name=Text(Value(route["name"])).ToUpperInvariant();var index=remaining.FindIndex(n=>n==uuid||n==name||n.EndsWith("/"+name,StringComparison.Ordinal));if(index<0)throw new ApiError(502,"Um ponto não foi localizado na rota recebida. Confira o módulo antes de repetir.");remaining.RemoveAt(index);}
-        return new{confirmed=true,serial,users=users.Count,items=Items(payload).Count,routes=sent,target=c.Target,connectionVersion=c.Version,message="Cadastros e rota confirmados pelo módulo. Nenhum registro de descarga foi apagado."};
+        VerifyRoutes(routes,confirmedRoute,Result(plantData)["LubrificationPoint"]!.AsArray());
+        Report("metadata","Rota conferida. Finalizando registro do envio…",true);
+        return new{confirmed=true,serial,users=users.Count,items=Items(payload).Count,plantPoints=plantCount,routes=sent,routeVerification="api-uuid-or-full-path",screenVerified=false,target=c.Target,connectionVersion=c.Version,message="Planta e rota confirmadas pelas APIs do módulo. Confira Modo Rota → A Realizar no visor: a resposta da API não comprova que a navegação do firmware está correta. Nenhum registro de descarga foi apagado."};
     }
-    public static string Text(string value){value=value.Trim();return value.Length<=31?value:value[..31];}
+    static int VerifyPlant(JsonObject payload,JsonNode response,bool beforeRoute=true)
+    {
+        var phase=beforeRoute?"A rota não foi substituída.":"A rota já pode ter sido alterada; confira o equipamento antes de repetir.";
+        if(Result(response)["LubrificationPoint"] is not JsonArray rows)throw new ApiError(502,"O firmware não retornou os pontos do modo planta para conferência. "+phase);
+        var actual=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach(var row in rows){if(row is not JsonArray a||a.Count<2||a[0] is not JsonValue name||!name.TryGetValue<string>(out var path)||string.IsNullOrWhiteSpace(path)||a[1] is not JsonValue identity||!identity.TryGetValue<string>(out var uuid)||!Guid.TryParse(uuid,out var guid)||!actual.Add(guid.ToString()))throw new ApiError(502,"Lista de pontos da planta inválida ou com UUID duplicado. "+phase);}
+        var expected=Items(payload).Where(i=>ItemKind(i!)=="LubrificationPoint").Select(i=>Value(i!["values"]![1])).ToArray();
+        if(expected.Any(uuid=>!actual.Contains(uuid)))throw new ApiError(502,"Há pontos da planta não confirmados no equipamento. "+phase);
+        return expected.Length;
+    }
+    internal static void VerifyRoutes(JsonArray selected,JsonArray returned,JsonArray plantRows)
+    {
+        if(returned.Count!=selected.Count||returned.Any(n=>n is not JsonValue v||!v.TryGetValue<string>(out _)))throw new ApiError(502,"Quantidade ou formato da rota recebida difere da seleção. Confira o módulo antes de repetir.");
+        var paths=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+        foreach(var row in plantRows){if(row is not JsonArray a||a.Count<2||!Guid.TryParse(Value(a[1]),out var id)||string.IsNullOrWhiteSpace(Value(a[0]))||!paths.TryAdd(id.ToString(),Value(a[0]).Trim()))throw new ApiError(502,"A lista da planta não permite conferir os identificadores da rota.");}
+        var pathCounts=paths.Values.GroupBy(p=>p,StringComparer.OrdinalIgnoreCase).ToDictionary(g=>g.Key,g=>g.Count(),StringComparer.OrdinalIgnoreCase);
+        var remaining=returned.Select(n=>Value(n).Trim()).ToList();
+        foreach(var point in selected){
+            if(!Guid.TryParse(Value(point?["uuid"]),out var id)||!paths.TryGetValue(id.ToString(),out var path))throw new ApiError(502,"Um ponto selecionado não está na planta recebida.");
+            var index=remaining.FindIndex(s=>Guid.TryParse(s,out var found)&&found==id);
+            if(index<0&&pathCounts[path]==1)index=remaining.FindIndex(s=>string.Equals(s,path,StringComparison.OrdinalIgnoreCase));
+            if(index<0)throw new ApiError(502,"A rota não confirmou o UUID ou caminho completo único de um ponto. Nomes iguais ou sufixos não comprovam a seleção; confira o equipamento antes de repetir.");
+            remaining.RemoveAt(index);
+        }
+    }
+    public static string Text(string value){var text=new StringBuilder();var bytes=0;foreach(var rune in value.Trim().EnumerateRunes()){if(bytes+rune.Utf8SequenceLength>31)break;text.Append(rune.ToString());bytes+=rune.Utf8SequenceLength;}return text.ToString();}
     public static string Uuid(string kind,long id,string? preferred=null)
     {if(Guid.TryParse(preferred,out var guid))return guid.ToString().ToUpperInvariant();var prefix=kind switch{"Plant"=>"10000000","Machine"=>"20000000","Component"=>"30000000","Lubrificant"=>"40000000","Point"=>"50000000","User"=>"60000000",_=>"90000000"};return prefix+"-0000-4000-8000-"+(id&0xFFFFFFFFFFFF).ToString("X12");}
     public static string UserId(long id,string? rfid){var normalized=(rfid??"").Replace("-","").Trim().ToUpperInvariant();return normalized.Length==10&&normalized.All(Uri.IsHexDigit)?normalized:(0x6000000000L+Math.Max(0,id)).ToString("X10");}

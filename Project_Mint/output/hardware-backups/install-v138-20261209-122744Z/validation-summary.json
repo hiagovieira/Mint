@@ -1,0 +1,28 @@
+{
+  "status": "V138_BOOT_AND_HTTP_V4_CONFIRMED_POINT_SELECTION_PENDING",
+  "serial": "2606284",
+  "reportedVersion": "V.1.38",
+  "checks": {
+    "plantPreserved": true,
+    "routePreserved": true,
+    "lubrificantPreserved": true,
+    "usersPreserved": true,
+    "registersPreserved": true
+  },
+  "moduleStatus": {
+    "version": 4,
+    "source": "direct-point-v134",
+    "userName": null,
+    "userIdentified": false,
+    "applicationActive": false,
+    "flowDetected": false,
+    "lubricating": false,
+    "mode": "unknown",
+    "activePointUuid": null
+  },
+  "uploadCount": 1,
+  "rebootCount": 1,
+  "cleanupCommandsExecuted": false,
+  "physicalPointValidationPending": true,
+  "evidence": "output/hardware-backups/install-v138-20261209-122744Z"
+}

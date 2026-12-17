@@ -17,7 +17,7 @@
   function decorateActionButton(b,text){const spec=actionStyles[text];if(!spec)return b;b.className+=' module-action'+(spec[2]?' module-action-'+spec[2]:'');b.dataset.action=spec[1];b.prepend(icon(spec[0],'module-action-icon'));b.title=text;return b;}
   const button=(text,run)=>{const b=node('button',text,'quiet');b.type='button';b.addEventListener('click',run);return decorateActionButton(b,text);};
   const field=(text,input)=>{const label=node('label',undefined,'config-field');label.append(node('span',text,'module-field-label'),input);return label;};
-  function output(host,data){host.replaceChildren();if(data?.message)host.append(node('p',data.message));if(data?.serial)host.append(node('p','Número de série: '+data.serial));if(data?.unresolved>0)host.append(node('p',data.unresolved+' registro(s) sem correspondência. A gravação está bloqueada.','config-error'));if(Array.isArray(data?.rows)){host.append(node('h3','Prévia da descarga · '+data.rows.length+' registro(s)'));const wrap=node('div',undefined,'table-wrap'),table=node('table'),head=node('thead'),headers=node('tr'),body=node('tbody');for(const title of ['Ponto','Tag','Lubrificador','Quantidade','Pressão','Duração','Observação'])headers.append(node('th',title));head.append(headers);for(const row of data.rows){const tr=node('tr');for(const value of [row.name,row.tag,row.user,row.quantity,row.pressure,row.duration,row.remark])tr.append(node('td',String(value??'—')));body.append(tr);}table.append(head,body);wrap.append(table);host.append(wrap);}const details=node('details'),pre=node('pre');details.append(node('summary','Detalhes da resposta'));pre.textContent=JSON.stringify(data,null,2);details.append(pre);host.append(details);}
+  function output(host,data){host.replaceChildren();if(data?.summary?.plantPoints!==undefined)host.append(node('p','Modo planta: '+data.summary.plantPoints+' ponto(s) do cadastro completo. Modo rota: '+data.summary.routePoints+' ponto(s) selecionado(s) do planejamento.','module-hint'));if(data?.message)host.append(node('p',data.message));if(data?.serial)host.append(node('p','Número de série: '+data.serial));if(data?.unresolved>0)host.append(node('p',data.unresolved+' registro(s) sem correspondência. A gravação está bloqueada.','config-error'));if(Array.isArray(data?.rows)){host.append(node('h3','Prévia da descarga · '+data.rows.length+' registro(s)'));const wrap=node('div',undefined,'table-wrap'),table=node('table'),head=node('thead'),headers=node('tr'),body=node('tbody');for(const title of ['Ponto','Tag','Lubrificador','Quantidade','Pressão','Duração','Observação'])headers.append(node('th',title));head.append(headers);for(const row of data.rows){const tr=node('tr');for(const value of [row.name,row.tag,row.user,row.quantity,row.pressure,row.duration,row.remark])tr.append(node('td',String(value??'—')));body.append(tr);}table.append(head,body);wrap.append(table);host.append(wrap);}const details=node('details'),pre=node('pre');details.append(node('summary','Detalhes da resposta'));pre.textContent=JSON.stringify(data,null,2);details.append(pre);host.append(details);}
   function confirmation(phrase){if(!phrase)throw new Error('O servidor não forneceu a confirmação da operação. Atualize a conexão.');const entered=window.prompt('Esta operação altera o equipamento ou grava dados. Para continuar, digite exatamente:\n'+phrase);if(entered===null)return null;if(entered!==phrase)throw new Error('Confirmação não corresponde à frase solicitada.');return entered;}
   function connection(host,serialInput,options={}){
     const box=node('fieldset',undefined,'config-fieldset module-connection');box.append(node('legend','Conexão com o módulo'));
@@ -41,37 +41,43 @@
     const notify=()=>{for(const listener of listeners)listener();};
     function setStatus(kind,text){badge.dataset.state=kind;badge.textContent=text;badge.title=kind==='connected'?'Resposta confirmada no último teste manual. Não há monitoramento contínuo.':text;}
     const alive=()=>box.isConnected&&(!options.alive||options.alive());
-    function display(){ipLabel.hidden=transport.value==='USB';portLabel.hidden=baudLabel.hidden=transport.value!=='USB';}
+    function display(){ipLabel.hidden=transport.value==='USB'&&!serialInput;portLabel.hidden=baudLabel.hidden=transport.value!=='USB';if(wifiIdentity)wifiIdentity.hidden=transport.value!=='USB';hint.textContent=transport.value==='USB'?'USB usa a porta COM do servidor e o protocolo atual do legado. O reconhecimento automático faz apenas uma leitura de verificação ao detectar a conexão; não carrega, apaga nem grava dados.':'Wi-Fi usa o IP do módulo na rede local. O computador que executa o SLI precisa alcançar esse IP. Testar conexão faz somente uma consulta de leitura; não envia carga nem limpa dados.';}
     function assign(r){settings=r;transport.value=r.transport;ip.value=r.ip;baud.value=r.baudRate;fillPorts(r.ports||[],r.port);dirty=false;display();setStatus('waiting','Aguardando teste');notify();options.onChange?.(r);}
     function fillPorts(names,selected=ports.value){if(serialInput&&!names.includes(selected))selected=names.length===1?names[0]:'';ports.replaceChildren();if(serialInput&&!selected){const option=node('option',names.length?'Selecione a porta USB':'Nenhuma porta USB disponível');option.value='';ports.append(option);}for(const name of [...new Set([...names,selected].filter(Boolean))]){const option=node('option',name);option.value=name;ports.append(option);}if(selected)ports.value=selected;}
     const draft=()=>({transport:transport.value,ip:ip.value.trim(),port:ports.value,baudRate:Number(baud.value)});
     const draftKey=()=>JSON.stringify(draft());
     function scheduleIdentity(){if(!serialInput)return;identityPending=true;clearTimeout(identityTimer);identityTimer=setTimeout(()=>{if(alive())identify();},650);}
-    async function identify(){
+    async function identify(viaWifi=false){
       if(!serialInput||!hardwareAllowed()||!alive()||busy||options.isBusy?.())return;
       if(serialBusy){identityPending=true;return;}clearTimeout(identityTimer);identityPending=false;
       const target=draft(),key=draftKey(),version=revision,before=serialInput.value;
+      if(viaWifi)target.transport='Wi-Fi';
       if(target.transport==='Wi-Fi'&&!/^(?:\d{1,3}\.){3}\d{1,3}$/.test(target.ip))return;
       if(target.transport==='USB'&&(!/^COM[1-9]\d{0,3}$/i.test(target.port)||!Number.isInteger(target.baudRate)))return;
       serialBusy=true;notify();status.textContent='Buscando número de série em '+(target.transport==='USB'?target.port:target.ip)+'…';
       try{
         const query=new URLSearchParams(Object.entries(target).map(([k,v])=>[k,String(v)]));const result=await api('/module/identity?'+query);
         if(!alive()||version!==revision||key!==draftKey()||options.isBusy?.())return;
-        if(serialInput.value!==before){markSerial();if(result.connected===true)setStatus('connected','Conectado · resposta confirmada');status.textContent='Série editada manualmente durante a consulta. O valor foi preservado e não está verificado; revise e salve o cadastro.';return;}
-        if(result.connected===true)setStatus('connected','Conectado · resposta confirmada');
+        if(serialInput.value!==before){markSerial();if(result.connected===true&&!viaWifi)setStatus('connected','Conectado · resposta confirmada');status.textContent='Série editada manualmente durante a consulta. O valor foi preservado e não está verificado; revise e salve o cadastro.';return;}
+        if(result.connected===true&&!viaWifi)setStatus('connected','Conectado · resposta confirmada');
         if(result.connected===true&&result.serialVerified===false){markSerial();status.textContent=result.message||'Conexão confirmada, mas o firmware não informou a série. Informe-a manualmente e salve o cadastro.';return;}
         const value=String(result.serial??'').trim();if(!/^\d+$/.test(value)||!/[1-9]/.test(value))throw Error('O módulo não retornou um número de série válido.');
         serialInput.value=value;serialInput.dispatchEvent?.(new Event('input',{bubbles:true}));serialInput.dispatchEvent?.(new Event('change',{bubbles:true}));
-        markSerial(true);setStatus('connected','Conectado · resposta confirmada');status.textContent='Número de série '+value+' lido de '+result.target+'. Revise e salve o cadastro para gravar; a conexão não foi alterada.';
+        markSerial(true);
+        if(viaWifi){setStatus('waiting','Série lida por Wi-Fi');serialStatus.textContent='Série verificada por Wi-Fi em '+target.ip+'. Esta leitura não comprova a identidade do dispositivo USB; confira que é o mesmo equipamento.';}
+        else setStatus('connected','Conectado · resposta confirmada');
+        status.textContent='Número de série '+value+' lido de '+result.target+(viaWifi?' por Wi-Fi':'')+'. Revise e salve o cadastro para gravar; a conexão não foi alterada.';
       }catch(e){if(alive()&&version===revision&&key===draftKey()){markSerial();status.textContent='Não foi possível consultar a série: '+e.message+' Você pode informá-la manualmente e salvar o cadastro.';setStatus('waiting','Conexão não confirmada nesta consulta');}}
       finally{serialBusy=false;if(alive()){notify();if(identityPending)scheduleIdentity();}}
     }
     function changed(){revision++;dirty=true;display();markSerial();setStatus('modified','Alterações não salvas');notify();scheduleIdentity();}
     for(const control of [transport,ip,ports,baud])control.addEventListener('change',changed);
     if(serialInput)for(const control of [ip,baud])control.addEventListener('input',changed);
-    async function run(action,test=false){if(!hardwareAllowed()||!alive()||busy||serialBusy||options.isBusy?.())return;busy=true;box.setAttribute('aria-busy','true');notify();if(test)setStatus('checking','Testando conexão…');for(const b of box.querySelectorAll('button,input,select'))b.disabled=true;try{await action();}catch(e){if(alive()){status.textContent=e.message;if(test)setStatus('error','Falha de conexão');}}finally{busy=false;box.setAttribute('aria-busy','false');if(alive()){for(const b of box.querySelectorAll('button,input,select'))b.disabled=!hardwareAllowed();notify();}}}
+    async function run(action,test=false){if(!hardwareAllowed()||!alive()||busy||serialBusy||options.isBusy?.())return;busy=true;box.setAttribute('aria-busy','true');notify();if(test)setStatus('checking','Testando conexão…');for(const b of box.querySelectorAll('button,input,select'))b.disabled=true;try{await action();}catch(e){if(alive()){status.textContent=e.message;if(test)setStatus(dirty?'modified':'error',dirty?'Salve a conexão antes do teste':'Falha de conexão');}}finally{busy=false;box.setAttribute('aria-busy','false');if(alive()){for(const b of box.querySelectorAll('button,input,select'))b.disabled=!hardwareAllowed();notify();}}}
     async function saved(){if(!alive())throw new Error('Esta tela não está mais ativa.');if(!settings)throw new Error('Aguarde o carregamento da conexão.');if(dirty)throw new Error('Salve a conexão antes de iniciar a operação.');return settings;}
     tools.append(button('Salvar conexão',()=>run(async()=>{const r=await api('/module/settings','POST',{transport:transport.value,ip:ip.value,port:ports.value,baudRate:Number(baud.value)});if(alive()){assign(r);status.textContent='Conexão salva. Execute o teste manual para verificar o equipamento.';if(serialInput)scheduleIdentity();}})),button('Atualizar portas USB',()=>run(async()=>{const r=await api('/module/ports');if(alive()){fillPorts(r.ports);status.textContent=r.ports.length?'Portas atualizadas.':'Nenhuma porta COM disponível no servidor.';if(serialInput)scheduleIdentity();}})),button('Testar conexão',()=>run(async()=>{await saved();const r=await api('/module/read','POST',{action:'probe'});if(alive()){if(r.connected===false){setStatus('disconnected','Desconectado');output(status,r);return;}if(r.connected!==true||r.data?.error)throw new Error('O teste não confirmou uma conexão válida.');setStatus('connected','Conectado · último teste');output(status,r);if(serialInput)scheduleIdentity();}},true)),button('Ler número de série',()=>serialInput?identify():run(async()=>{await saved();const r=await api('/module/read','POST',{action:'serial'});if(alive())output(status,r);})));
+    const wifiIdentity=serialInput?button('Ler série por Wi-Fi',()=>identify(true)):null;
+    if(wifiIdentity){wifiIdentity.hidden=true;wifiIdentity.title='Consulta somente leitura no IP informado, sem trocar a conexão USB salva. Confira que o IP pertence ao mesmo equipamento.';tools.append(wifiIdentity);}
     let unsubscribe;
     const monitorStatus=info=>{
       if(!alive()){unsubscribe?.();return;}
@@ -92,19 +98,20 @@
     const alive=()=>current===generation&&token===state.request&&page.isConnected&&!page.hidden;
     const top=node('header',undefined,'module-page-hero'),copy=node('div',undefined,'module-page-copy'),topTools=node('div',undefined,'module-page-tools');copy.append(node('h1','Módulo'),node('p','Operação, carga de dados, validação, firmware e relatórios do módulo.'));top.append(icon('chip','module-page-icon'),copy,topTools);
     if(can('ConfigSite')){const register=node('a','Cadastro de módulos','quiet');register.href='#app/config-tabPage6';topTools.append(register);}page.append(top);
-    let busy=false,preview=null,downloadPreview=null,expectedTag=null,choices={planning:[],lubricators:[],errors:[]},adjustmentFields=[],downloadCommit=null,transferDialog=null,transferResult=null;
+    let busy=false,preview=null,downloadPreview=null,expectedTag=null,choices={planning:[],lubricators:[],errors:[]},adjustmentFields=[],downloadCommit=null,testReportDownload=null,transferDialog=null,transferResult=null;
     const conn=connection(page,null,{alive,isBusy:()=>busy,onChange:()=>{preview=null;downloadPreview=null;expectedTag=null;syncDownloadCommit();}}),actions=node('div',undefined,'module-grid');page.append(actions);
     const result=node('div',undefined,'module-result');result.setAttribute('role','status');page.append(result);
-    async function run(action,requireConnection=true){if(!alive()||busy||conn.busy)return;busy=true;actions.setAttribute('aria-busy','true');for(const control of actions.querySelectorAll('button,input,select,textarea'))control.disabled=true;for(const control of conn.box.querySelectorAll('button,input,select'))control.disabled=true;try{if(requireConnection)await conn.saved();if(!alive())return;await action();}catch(e){if(alive()){const error=node('p',e.message,'config-error');error.setAttribute('role','alert');(transferDialog?.open?transferResult:result).prepend(error);}}finally{busy=false;actions.setAttribute('aria-busy','false');if(alive()){for(const b of actions.querySelectorAll('button,input,select,textarea'))b.disabled=b.dataset.denied==='true';for(const control of conn.box.querySelectorAll('button,input,select'))control.disabled=!hardwareAllowed();conn.refreshState();}}}
+    async function run(action,requireConnection=true){if(!alive()||busy||conn.busy)return;busy=true;actions.setAttribute('aria-busy','true');for(const control of actions.querySelectorAll('button,input,select,textarea'))control.disabled=true;for(const control of conn.box.querySelectorAll('button,input,select'))control.disabled=true;try{if(requireConnection)await conn.saved();if(!alive())return;await action();}catch(e){if(alive()){const feedback=transferDialog?.open?transferResult:result;let error=Array.from(feedback.children).find(child=>child.dataset?.moduleError==='true');if(error)error.textContent=e.message;else{error=node('p',e.message,'config-error');error.dataset.moduleError='true';error.setAttribute('role','alert');feedback.prepend(error);}}}finally{busy=false;actions.setAttribute('aria-busy','false');if(alive()){for(const b of actions.querySelectorAll('button,input,select,textarea'))b.disabled=b.dataset.denied==='true';for(const control of conn.box.querySelectorAll('button,input,select'))control.disabled=!hardwareAllowed();conn.refreshState();}}}
     function syncDownloadCommit(){
       if(!downloadCommit)return;
-      downloadCommit.disabled=!can(downloadRights)||busy||conn.busy||conn.dirty||!downloadPreview?.token||!downloadPreview.rows?.length||Number(downloadPreview.unresolved)>0||adjustmentFields.some(f=>f.anomaly&&Number(f.error.value)<0);
+      downloadCommit.disabled=!can(downloadRights)||busy||conn.busy||conn.dirty||!downloadPreview?.token||!downloadPreview.rows?.length||downloadPreview.containsTestRecords===true||Number(downloadPreview.unresolved)>0||adjustmentFields.some(f=>f.anomaly&&Number(f.error.value)<0);
+      if(testReportDownload){testReportDownload.hidden=downloadPreview?.containsTestRecords!==true;testReportDownload.disabled=!can(downloadRights)||busy||!downloadPreview?.testReportHtml;}
     }
     conn.onStateChange(syncDownloadCommit);
     const cardTypes=[['transfer','upload'],['download','download'],['inspect','search'],['cleanup','tag'],['firmware','chip'],['reports','report']];let cardIndex=0;
     function card(title,description){const [operation,symbol]=cardTypes[cardIndex++],c=node('article',undefined,'module-card'),heading=node('header',undefined,'module-operation-heading');c.dataset.operation=operation;heading.append(icon(symbol,'module-operation-icon'),node('h2',title));c.append(heading,node('p',description,'module-operation-description'));actions.append(c);return c;}
     function action(host,label,right,fn,requireConnection=true){const b=button(label,()=>{if(can(right))return run(fn,requireConnection);});b.disabled=!can(right);b.dataset.denied=String(!can(right));if(!can(right))b.title='Não autorizado pelo seu perfil';host.append(b);return b;}
-    const transfer=card('Carregar dados e rotas','Envie pontos do SQL Server. A carga substitui rotas, sem apagar registros de execução.');
+    const transfer=card('Carregar dados e rotas','Modo planta: cadastro completo de pontos ativos. Modo rota: somente a seleção do planejamento, sem apagar registros de execução.');
     const planning=node('select'),lubricator=node('select'),moduleSerial=node('select'),planningDate=node('input');
     const now=new Date();planningDate.type='date';planningDate.name='planningDate';planningDate.value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
     planning.name='planningId';lubricator.name='lubricatorId';moduleSerial.name='moduleSerial';
@@ -121,9 +128,10 @@
     }
     async function refreshChoices(){
       const r=await api('/module/choices');if(!alive())return;
-      choices={planning:r.planning??r.plannings??[],lubricators:r.lubricators??[],errors:r.errors??[],modules:r.modules??[]};
-      updateDownloadModule();fillPlanning();fill(lubricator,choices.lubricators,'IdLubricator',p=>p.name??p.LubricatorName,'Selecione o lubrificador');
-      const before=moduleSerial.value;moduleSerial.replaceChildren();const empty=node('option','Série automática no Wi-Fi / selecione na USB');empty.value='';moduleSerial.append(empty);
+      choices={planning:r.planning??r.plannings??[],lubricators:r.lubricators??[],errors:r.errors??[],modules:r.modules??[],moduleCount:r.moduleCount??r.modules?.length??0};
+      associationHint.textContent=choices.moduleCount===0?'Não existe módulo cadastrado.':!choices.modules.length?'Não existe módulo ativo. Ative um módulo cadastrado antes de enviar.':'USB: selecione o cadastro correspondente ao módulo conectado. No Wi-Fi, a série é lida do equipamento.';
+      updateDownloadModule();updateCleanupModule();fillPlanning();fill(lubricator,choices.lubricators,'IdLubricator',p=>p.name??p.LubricatorName,'Selecione o lubrificador');
+      const before=moduleSerial.value;moduleSerial.replaceChildren();const empty=node('option',choices.moduleCount===0?'Não existe módulo cadastrado.':'Série automática no Wi-Fi / selecione na USB');empty.value='';moduleSerial.append(empty);
       for(const m of choices.modules){const option=node('option',(m.name??m.ModuleName)+' · '+(m.serial??m.NumSerie));option.value=String(m.serial??m.NumSerie??'');moduleSerial.append(option);}
       moduleSerial.value=choices.modules.some(m=>String(m.serial??m.NumSerie)===before)?before:choices.modules.length===1?String(choices.modules[0].serial??choices.modules[0].NumSerie??''):'';preview=null;
     }
@@ -169,8 +177,37 @@
       points=[...new Map((r.items??[]).filter(p=>String(p.Status).trim().toUpperCase()==='ACTIVATED').map(p=>[p.TransponderID,p])).values()];chosen.clear();preview=null;renderPoints();
     }
     action(transfer,'Consultar pontos',loadRights,loadTransferPoints,false);
-    action(transfer,'Conferir prévia da carga',loadRights,async()=>{if(!chosen.size)throw new Error('Selecione pelo menos um ponto.');if(!Number(planning.value)||!Number(lubricator.value))throw new Error('Selecione o planejamento e o lubrificador antes de conferir a carga.');const body={pointIds:[...chosen],planningId:Number(planning.value),lubricatorId:Number(lubricator.value)};if(moduleSerial.value)body.serial=moduleSerial.value;const r=await api('/module/transfer/preview','POST',body);if(alive()){preview=r;output(transferDialog?.open?transferResult:result,preview);}});
-    action(transfer,'Enviar carga ao módulo',loadRights,async()=>{if(!preview)throw new Error('Confira a prévia antes de enviar.');const phrase=preview.confirmation||conn.settings.confirmations?.transfer;if(!phrase)throw new Error('Atualize a conexão e confira a prévia novamente.');if(!window.confirm('Enviar '+chosen.size+' ponto(s) para '+(preview.target||conn.settings.target||phrase)+'?\nAs rotas atuais do módulo serão substituídas. Os registros de execução serão preservados.'))return;const pending=preview;preview=null;const r=await api('/module/transfer','POST',{pointIds:[...chosen],version:pending.version,token:pending.token,confirmation:phrase});if(alive())output(transferDialog?.open?transferResult:result,r);});
+    const transferProgress=node('div',undefined,'module-transfer-progress'),progressLabel=node('p'),progressBar=node('progress');
+    transferProgress.hidden=true;progressBar.max=100;progressBar.value=0;progressBar.setAttribute('aria-label','Progresso do envio da carga');progressLabel.setAttribute('role','status');progressLabel.setAttribute('aria-live','polite');transferProgress.append(progressLabel,progressBar);
+    function showProgress(p){
+      if(!alive())return;
+      transferProgress.hidden=false;transferProgress.dataset.status=p.status||'running';
+      const percent=Math.max(0,Math.min(p.status==='completed'?100:99,Number(p.percent)||0));
+      progressBar.value=Math.max(Number(progressBar.value)||0,percent);
+      progressLabel.textContent=progressBar.value+'% · '+p.message;
+    }
+    async function prepareTransfer(){if(choices.moduleCount===0)throw new Error('Não existe módulo cadastrado.');if(!choices.modules?.length)throw new Error('Não existe módulo ativo. Ative um módulo cadastrado antes de enviar.');if(!chosen.size)throw new Error('Selecione pelo menos um ponto.');if(!Number(planning.value)||!Number(lubricator.value))throw new Error('Selecione o planejamento e o lubrificador antes de conferir a carga.');const body={pointIds:[...chosen],planningId:Number(planning.value),lubricatorId:Number(lubricator.value)};if(moduleSerial.value)body.serial=moduleSerial.value;const r=await api('/module/transfer/preview','POST',body);if(alive())preview=r;return r;}
+    action(transfer,'Conferir prévia da carga',loadRights,async()=>{const r=await prepareTransfer();if(alive())output(transferDialog?.open?transferResult:result,r);});
+    action(transfer,'Enviar carga ao módulo',loadRights,async()=>{
+      // A conferência manual é opcional; o servidor sempre valida o plano.
+      const pending=await prepareTransfer();if(!alive())return;
+      const phrase=pending.confirmation||conn.settings.confirmations?.transfer;
+      if(!phrase)throw new Error('Atualize a conexão antes de enviar.');
+      if(!window.confirm('Enviar '+chosen.size+' ponto(s) da rota para '+(pending.target||conn.settings.target||phrase)+'?\nModo planta: cadastro completo de '+(pending.summary?.plantPoints??'todos os')+' ponto(s) ativos, independente do planejamento.\nModo rota: somente os '+chosen.size+' ponto(s) selecionado(s) do planejamento.\nAs rotas atuais do módulo serão substituídas. Os registros de execução serão preservados.'+(pending.manualUsbAssociation?'\n\nUSB: confirme que o equipamento conectado corresponde ao cadastro de série '+pending.serial+'. A série não foi confirmada fisicamente nesta prévia.':'')))return;
+      preview=null;progressBar.value=0;showProgress({percent:0,message:'Iniciando envio…'});
+      let stopped=false,timer;
+      async function poll(){
+        try{const p=await api('/module/transfer/progress/'+encodeURIComponent(pending.version));if(!stopped&&alive())showProgress(p.status==='completed'?{...p,percent:99,status:'running',message:'Módulo confirmado. Recebendo resultado final…'}:p);}catch{/* Consultar progresso nunca repete nem interrompe a escrita. */}
+        if(!stopped&&alive())timer=setTimeout(poll,700);
+      }
+      void poll();
+      try{
+        const r=await api('/module/transfer','POST',{pointIds:[...chosen],version:pending.version,token:pending.token,confirmation:phrase});
+        if(r.confirmed!==true)throw new Error('O módulo não confirmou a carga completa. Confira o equipamento antes de repetir.');
+        stopped=true;clearTimeout(timer);
+        if(alive()){showProgress({percent:100,status:'completed',message:'Envio confirmado pelas APIs do módulo.'});output(transferDialog?.open?transferResult:result,r);}
+      }catch(e){stopped=true;clearTimeout(timer);if(alive())showProgress({percent:Number(progressBar.value),status:'failed',message:'Envio interrompido. '+e.message});throw e;}
+    });
     const download=card('Descarregar e validar registros','Leia e confira os registros antes de gravar no SQL Server. A leitura não apaga dados do equipamento.');
     const downloadModule=node('select');downloadModule.name='downloadModule';
     const downloadModuleField=field('Módulo para descarga USB',downloadModule),downloadAssociation=node('p',undefined,'module-hint');
@@ -198,6 +235,7 @@
       }
       result.replaceChildren(node('h2','Conferência da descarga · '+data.rows.length+' registro(s)'));adjustmentFields=[];
       result.append(node('p','Módulo: '+(data.serial??'Não informado')+' · '+(data.transport??conn.settings.transport)+' · '+(data.target??conn.settings.target??'')+' · '+data.rows.length+' registro(s) recebido(s).'));
+      if(data.containsTestRecords===true)result.append(node('p','TESTE — dados fictícios, sem lubrificação real. Baixe o relatório TESTE; a gravação no histórico e a conclusão da rota estão bloqueadas.','config-error'));
       if(data.message)result.append(node('p',data.message,'module-hint'));
       if(Array.isArray(data.records)){const details=node('details'),raw=node('pre');details.append(node('summary','Dados recebidos do módulo'));raw.textContent=JSON.stringify(data.records,null,2);details.append(raw);result.append(details);}
 
@@ -214,12 +252,60 @@
       if(!registeredSerial)throw new Error('O cadastro do módulo não possui série.');
       body.serial=registeredSerial;
     }const r=await api('/module/download/preview','POST',body);if(alive()){downloadPreview=r.token&&r.rows?.length?r:null;editDownload(r);}});
-    downloadCommit=action(download,'Gravar registros validados',downloadRights,async()=>{if(!downloadPreview)throw new Error('Leia e confira os registros primeiro.');if(Number(downloadPreview.unresolved)>0||downloadPreview.unresolved?.length)throw new Error('Há registros sem correspondência. Resolva os cadastros antes de gravar.');const adjustments=adjustmentFields.map(f=>({index:f.index,idError:f.anomaly?Number(f.error.value):-1,action:f.anomaly?f.action.value:'',comment:f.comment.value}));if(adjustments.some(a=>adjustmentFields.find(f=>f.index===a.index).anomaly&&a.idError<0))throw new Error('Selecione a anomalia de cada registro com desvio antes de gravar.');const typed=confirmation(downloadPreview.confirmation||'GRAVAR DESCARGA NO BANCO');if(typed===null)return;const pending=downloadPreview;downloadPreview=null;const r=await api('/module/download/commit','POST',{version:pending.version,confirmation:typed,token:pending.token,comment:comment.value,adjustments});if(alive())output(result,r);});
+    downloadCommit=action(download,'Gravar registros validados',downloadRights,async()=>{if(!downloadPreview)throw new Error('Leia e confira os registros primeiro.');if(downloadPreview.containsTestRecords===true)throw new Error('Lote TESTE: use o download de teste, sem gravar no banco.');if(Number(downloadPreview.unresolved)>0||downloadPreview.unresolved?.length)throw new Error('Há registros sem correspondência. Resolva os cadastros antes de gravar.');const adjustments=adjustmentFields.map(f=>({index:f.index,idError:f.anomaly?Number(f.error.value):-1,action:f.anomaly?f.action.value:'',comment:f.comment.value}));if(adjustments.some(a=>adjustmentFields.find(f=>f.index===a.index).anomaly&&a.idError<0))throw new Error('Selecione a anomalia de cada registro com desvio antes de gravar.');const typed=confirmation(downloadPreview.confirmation||'GRAVAR DESCARGA NO BANCO');if(typed===null)return;const pending=downloadPreview;downloadPreview=null;const r=await api('/module/download/commit','POST',{version:pending.version,confirmation:typed,token:pending.token,comment:comment.value,adjustments});if(alive())output(result,r);});
+    testReportDownload=action(download,'Baixar relatório TESTE',downloadRights,async()=>{
+      if(downloadPreview?.containsTestRecords!==true||!downloadPreview.testReportHtml)throw new Error('Leia uma descarga com registros TESTE primeiro.');
+      const url=URL.createObjectURL(new Blob([downloadPreview.testReportHtml],{type:'text/html;charset=utf-8'})),link=node('a');
+      link.href=url;link.download='SLI-relatorio-TESTE-'+String(downloadPreview.serial??'modulo').replace(/[^0-9A-Za-z_-]/g,'')+'.html';
+      document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    },false);
     const inspect=card('Consultar módulo','Consulte rotas ou leia uma tag pela conexão salva. Ações exclusivas Wi-Fi permanecem restritas a esse transporte.');
     action(inspect,'Consultar rotas do módulo','ModTranfert',async()=>{const r=await api('/module/read','POST',{action:'routes'});if(alive())output(result,r);});
     action(inspect,'Ler tag','ModDelTag',async()=>{expectedTag=null;const r=await api('/module/read','POST',{action:'tag'});if(alive()){expectedTag=r.expectedTag??r.tag??null;output(result,r);}});
     const clear=card('Tags e limpeza','Ações que apagam dados do módulo, com confirmação individual. Não há limpeza automática após a descarga.');
-    for(const [label,name,key,right] of [['Apagar tag','erase-tag','eraseTag','ModDelTag'],['Limpar rotas','clear-routes','clearRoutes','ModTranfert'],['Limpar planta','clear-plant','clearPlant','ModTranfert'],['Limpar usuários','clear-users','clearUsers','ModTranfert']]){const control=action(clear,label,right,async()=>{if(name==='erase-tag'&&!expectedTag)throw new Error('Leia a tag antes de apagar.');const typed=confirmation(conn.settings.confirmations?.[key]);if(typed===null)return;const body={action:name,confirmation:typed,connectionVersion:conn.settings.connectionVersion};if(name==='erase-tag'){body.expectedTag=expectedTag;expectedTag=null;}const r=await api('/module/action','POST',body);if(alive())output(result,r);});if(name!=='erase-tag'&&!can('ConfigSite')){control.disabled=true;control.dataset.denied='true';}}
+    const cleanupModule=node('select');cleanupModule.name='cleanupModule';
+    const cleanupModuleField=field('Cadastro do módulo conectado por USB',cleanupModule),cleanupHint=node('p',undefined,'module-hint');clear.append(cleanupModuleField,cleanupHint);
+    function updateCleanupModule(){
+      const before=cleanupModule.value,modules=choices.modules??[];
+      cleanupModule.replaceChildren();const empty=node('option','Selecione o módulo conectado');empty.value='';cleanupModule.append(empty);
+      for(const m of modules){const option=node('option',(m.name??m.ModuleName)+' · '+(m.serial??m.NumSerie));option.value=String(m.serial??m.NumSerie??'');cleanupModule.append(option);}
+      cleanupModule.value=modules.length===1?String(modules[0].serial??modules[0].NumSerie??''):modules.some(m=>String(m.serial??m.NumSerie)===before)?before:'';
+      const usb=conn.settings?.transport==='USB';cleanupModuleField.hidden=!usb;
+      cleanupHint.textContent=usb?'A série não é verificada fisicamente quando o firmware não a informa. Confira o cadastro selecionado. Limpar usuários exige Wi-Fi.':'A série será conferida no equipamento antes da limpeza.';
+    }
+    conn.onStateChange(updateCleanupModule);
+    const cleanupEffects={
+      'erase-tag':'A tag lida será apagada do módulo.',
+      'clear-routes':'As rotas serão apagadas do módulo.',
+      'clear-plant':'A planta e as rotas serão apagadas do módulo.',
+      'clear-users':'Os usuários cadastrados no módulo serão apagados.'
+    };
+    const cleanupResult=node('div',undefined,'module-cleanup-result');cleanupResult.setAttribute('role','status');clear.append(cleanupResult);
+    for(const [label,name,key,right] of [['Apagar tag','erase-tag','eraseTag','ModDelTag'],['Limpar rotas','clear-routes','clearRoutes','ModTranfert'],['Limpar planta','clear-plant','clearPlant','ModTranfert'],['Limpar usuários','clear-users','clearUsers','ModTranfert']]){
+      const control=action(clear,label,right,async()=>{
+        if(name==='erase-tag'&&!expectedTag)throw new Error('Leia a tag antes de apagar.');
+        if(name==='clear-users'&&conn.settings.transport==='USB'){
+          cleanupResult.replaceChildren(node('p','Limpar usuários exige conexão Wi-Fi: o firmware atual não oferece esse comando pela USB.','config-error'));return;
+        }
+        if(conn.settings.transport==='USB'&&!cleanupModule.value){cleanupResult.replaceChildren(node('p','Selecione o cadastro do módulo conectado antes de limpar.','config-error'));return;}
+        const phrase=conn.settings.confirmations?.[key];
+        if(!phrase)throw new Error('O servidor não forneceu a confirmação da operação. Atualize a conexão.');
+        const target=conn.settings.transport==='USB'?'USB '+conn.settings.port:conn.settings.ip;
+        if(!window.confirm(label+' em '+target+'?\n'+(conn.settings.transport==='USB'?'Cadastro associado: '+cleanupModule.value+' (série não verificada pela USB).\n':'')+cleanupEffects[name]+'\nDeseja continuar?'))return;
+        const body={action:name,confirmation:phrase,connectionVersion:conn.settings.connectionVersion};
+        if(conn.settings.transport==='USB')body.serial=cleanupModule.value;
+        if(name==='erase-tag'){body.expectedTag=expectedTag;expectedTag=null;}
+        cleanupResult.replaceChildren(node('p',label+': aguardando resposta do módulo…'));
+        try{
+          const r=await api('/module/action','POST',body);
+          if(alive())output(cleanupResult,r);
+        }catch(e){
+          if(alive()){cleanupResult.replaceChildren(node('p',e.message,'config-error'));cleanupResult.scrollIntoView?.({behavior:'smooth',block:'nearest'});}
+          throw e;
+        }
+      });
+      if(name!=='erase-tag'&&!can('ConfigSite')){control.disabled=true;control.dataset.denied='true';}
+    }
     const firmware=card('Firmware e reinício','As operações OTA utilizam Wi-Fi e confirmações explícitas, como no legado atual.');window.mintHardware?.attachMaintenance(firmware,conn,{alive,isBusy:()=>busy,setBusy:value=>{busy=value;actions.setAttribute('aria-busy',String(value));}});
     const reports=card('Relatórios de execução','Consulte os registros já validados no SQL Server. Este relatório de execução não substitui a impressão da rota planejada.');
     const reportSelect=node('select');reportSelect.name='executionReport';reports.append(field('Relatório salvo',reportSelect));let reportPage=0,reportTotal=0;const reportCount=node('p');reports.append(reportCount);
@@ -243,7 +329,7 @@
         const dialogHeading=node('header',undefined,'module-operation-heading'),workspace=node('div',undefined,'module-transfer-workspace'),context=node('div',undefined,'module-transfer-context'),pointsPanel=node('section',undefined,'module-transfer-points');
         const close=button('Voltar às operações',()=>{if(!busy)transferDialog.close();});dialogHeading.append(node('h2','Carregar dados e rotas'),close);
         transferResult=node('div',undefined,'module-transfer-feedback');transferResult.setAttribute('role','status');
-        context.setAttribute('role','region');context.setAttribute('aria-label','Configuração da carga');context.append(dateField,calendarHost,planningField,planComment,lubricatorField,moduleField,associationHint);pointsPanel.append(search,selectionTools,count,totals,list,tools,transferResult);workspace.append(context,pointsPanel);transferDialog.append(dialogHeading,workspace);
+        context.setAttribute('role','region');context.setAttribute('aria-label','Configuração da carga');context.append(dateField,calendarHost,planningField,planComment,lubricatorField,moduleField,associationHint);pointsPanel.append(search,selectionTools,count,totals,list,tools,transferProgress,transferResult);workspace.append(context,pointsPanel);transferDialog.append(dialogHeading,workspace);
         transferDialog.addEventListener('cancel',event=>{if(busy)event.preventDefault();});
         const open=button('Abrir carregamento',()=>{if(can(loadRights)){transferDialog.showModal();planningDate.focus?.();}});open.disabled=!can(loadRights);open.dataset.denied=String(!can(loadRights));
         body.replaceChildren(node('p','Selecione a data e o planejamento, confira a grade de pontos e prepare a carga, conforme o fluxo do legado.','module-operation-description'),open);
@@ -253,7 +339,7 @@
     actions.replaceChildren(...orderedCards.filter(card=>route==='module-reports'||card!==reports));actions.append(transferDialog);
     syncDownloadCommit();
     await conn.ready;
-    if(can('ModTranfert')||can('ModLoadData')){try{await refreshChoices();}catch(e){if(alive())result.append(node('p',e.message,'config-error'));}}
+    if(can('ModTranfert')||can('ModLoadData')||can('ModDelTag')||can('ConfigSite')){try{await refreshChoices();}catch(e){if(alive())result.append(node('p',e.message,'config-error'));}}
     if(route==='module-reports'){conn.box.hidden=true;actions.dataset.reportsOnly='true';for(const child of orderedCards)child.hidden=child!==reports;try{if(can('RappConsult'))await listReports();}catch(e){if(alive())result.append(node('p',e.message,'config-error'));}}
   }
   window.mintModule={allowed,canOpen:(route,item)=>item?.id==='moduleToolStripMenuItem'||route==='module'||route==='module-reports',open,attachConnection:connection,decorateActionButton,icon,clear:()=>{generation++;$('module-page').replaceChildren();}};

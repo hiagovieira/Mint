@@ -1,0 +1,16 @@
+﻿{
+    "status":  "BLOCKED_UNSTABLE_CONNECTION_BEFORE_UPLOAD",
+    "at":  "2026-12-09T13:28:00.5861111+00:00",
+    "target":  "192.168.25.71",
+    "expectedSerial":  "2606284",
+    "initialRead":  "registers: 0; applicationActive=false; flowDetected=false",
+    "identityVerified":  false,
+    "subsequentReads":  "RPC read timed out; alternate curl RPC and register reads connection timeout",
+    "wifiInterface":  "disconnected",
+    "pcEthernetIp":  "192.168.1.66",
+    "backupComplete":  false,
+    "firmwareUploaded":  false,
+    "rebootCommandSent":  false,
+    "testRecordsCreated":  false,
+    "cleanupCommandsSent":  false
+}

@@ -1,0 +1,6 @@
+{
+  "target": "0xa0023826",
+  "directCalls": [],
+  "pointerOffsets": [],
+  "note": "Static references only. Indirect dispatch and alternate route formats are not fully traced; no alternative API verified."
+}

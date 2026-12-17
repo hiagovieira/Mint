@@ -1,0 +1,11 @@
+﻿{
+    "actor":  "operator-authorized-maintenance",
+    "action":  "firmware",
+    "ip":  "192.168.25.71",
+    "serial":  "2606284",
+    "name":  "08388001_FW_V1_37_PONTO_ATUAL_EXPERIMENTAL.ota",
+    "hash":  "E93BA586192ECED28FFFC7CFBCFE65CDFA411C97268F3FE0167115B621E8C993",
+    "outcome":  "attempt",
+    "at":  "2026-12-09T12:12:51.0958821+00:00",
+    "noCleanupCommands":  true
+}

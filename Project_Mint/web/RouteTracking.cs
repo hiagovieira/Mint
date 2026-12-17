@@ -29,12 +29,12 @@ sealed partial class RouteTracking(string directory)
             if(n!=0)return n;
         }return left.Count.CompareTo(right.Count);
     });
-    async Task<JsonObject> Read(string source,string id){var file=FileName(source,id);if(!File.Exists(file))throw new ApiError(404,"Acompanhamento não encontrado.");var run=JsonNode.Parse(await File.ReadAllTextAsync(file))!.AsObject();if(run["systemId"]!=null&&Text(run,"systemId")!=systemId)throw new ApiError(409,"A rota pertence a outro sistema SLI. Confira a identidade do servidor.");return run;}
+    async Task<JsonObject> Read(string source,string id){var file=FileName(source,id);if(!File.Exists(file))throw new ApiError(404,"Acompanhamento não encontrado.");var run=JsonNode.Parse(await File.ReadAllTextAsync(file))!.AsObject();if(source=="sqlserver")run["enforceModuleRoute"]=true;if(run["systemId"]!=null&&Text(run,"systemId")!=systemId)throw new ApiError(409,"A rota pertence a outro sistema SLI. Confira a identidade do servidor.");return run;}
     async Task Save(string source,JsonObject run){var file=FileName(source,Text(run,"id"));Directory.CreateDirectory(Path.GetDirectoryName(file)!);var temp=file+"."+Guid.NewGuid().ToString("N")+".tmp";try{await File.WriteAllTextAsync(temp,run.ToJsonString());File.Move(temp,file,true);}finally{if(File.Exists(temp))File.Delete(temp);}}
     public async Task<JsonArray> List(string source,int? areaId=null){await gate.WaitAsync();try{var path=Path.Combine(directory,source);var rows=new JsonArray();if(Directory.Exists(path))foreach(var file in Directory.EnumerateFiles(path,"*.json").OrderByDescending(File.GetLastWriteTimeUtc)){
-        var r=JsonNode.Parse(await File.ReadAllTextAsync(file))!.AsObject();var v=View(r);var events=v["events"]!.AsArray().OfType<JsonObject>().Where(e=>e["pointId"]!=null).ToDictionary(e=>Int(e,"pointId"));var points=v["points"]!.AsArray().OfType<JsonObject>().ToArray();var next=points.FirstOrDefault(p=>!events.TryGetValue(Int(p,"pointId"),out var e)||Text(e,"status")!="done");
+        var r=JsonNode.Parse(await File.ReadAllTextAsync(file))!.AsObject();if(source=="sqlserver")r["enforceModuleRoute"]=true;var v=View(r);var events=v["events"]!.AsArray().OfType<JsonObject>().Where(e=>e["pointId"]!=null).ToDictionary(e=>Int(e,"pointId"));var points=v["points"]!.AsArray().OfType<JsonObject>().ToArray();var next=points.FirstOrDefault(p=>!events.TryGetValue(Int(p,"pointId"),out var e)||Text(e,"status")!="done");
         if(areaId.HasValue&&Int(v,"areaId")!=areaId)continue;
-        rows.Add(new JsonObject{["id"]=Text(r,"id"),["name"]=Text(r,"name"),["serial"]=Text(r,"serial"),["areaId"]=Int(v,"areaId"),["areaName"]=Text(v,"areaName"),["moduleId"]=Int(r,"moduleId"),["moduleName"]=Text(r,"moduleName"),["systemId"]=systemId,["company"]=Text(r,"company"),["actor"]=Text(r,"actor"),["createdAt"]=Text(r,"createdAt"),["collector"]=v["collector"]?.DeepClone(),["lubricator"]=v["lubricator"]?.DeepClone(),["performingLubrication"]=v["performingLubrication"]?.DeepClone(),["location"]=v["location"]?.DeepClone(),["locationSharing"]=v["locationSharing"]?.DeepClone(),["done"]=points.Count(p=>events.TryGetValue(Int(p,"pointId"),out var e)&&Text(e,"status")=="done"),["total"]=points.Length,["nextEquipment"]=next?["equipment"]?.DeepClone(),["nextPoint"]=next?["name"]?.DeepClone()});if(rows.Count>=50)break;
+        rows.Add(new JsonObject{["id"]=Text(r,"id"),["name"]=Text(r,"name"),["serial"]=Text(r,"serial"),["areaId"]=Int(v,"areaId"),["areaName"]=Text(v,"areaName"),["moduleId"]=Int(r,"moduleId"),["moduleName"]=Text(r,"moduleName"),["systemId"]=systemId,["company"]=Text(r,"company"),["actor"]=Text(r,"actor"),["createdAt"]=Text(r,"createdAt"),["collector"]=v["collector"]?.DeepClone(),["lubricator"]=v["lubricator"]?.DeepClone(),["performingLubrication"]=v["performingLubrication"]?.DeepClone(),["moduleStatus"]=v["moduleStatus"]?.DeepClone(),["lastRecordLubricator"]=v["lastRecordLubricator"]?.DeepClone(),["location"]=v["location"]?.DeepClone(),["locationSharing"]=v["locationSharing"]?.DeepClone(),["done"]=points.Count(p=>events.TryGetValue(Int(p,"pointId"),out var e)&&Text(e,"status")=="done"),["total"]=points.Length,["nextEquipment"]=next?["equipment"]?.DeepClone(),["nextPoint"]=next?["name"]?.DeepClone()});if(rows.Count>=50)break;
     }return rows;}finally{gate.Release();}}
     public async Task<JsonObject> Start(Dictionary<string,List<JsonObject>> data,int planningId,int moduleId,string source,string actor,string company="Planta",int? areaId=null,Action<string>? authorize=null)
     {
@@ -59,7 +59,7 @@ sealed partial class RouteTracking(string directory)
             var p=x.Point;frozen.Add(new JsonObject{["pointId"]=Int(p,"TransponderID"),["name"]=Text(p,"TransponderName"),["equipmentId"]=Int(x.Equipment,"ComponentID"),["equipment"]=Text(x.Equipment,"ComponentName"),["area"]=Text(x.Area,"MachineName"),["areaId"]=Int(x.Area,"MachineID"),["rfid"]=Text(p,"RFID"),["uuid"]=SqlReadStore.ModuleUuid("Point",Int(p,"TransponderID"),Text(p,"RFID")),["quantity"]=WorkflowRules.Number(p,"GreaseQuantity"),["unit"]=Text(p,"GreaseUnit"),["tolerance"]=WorkflowRules.Number(p,"GreaseTolerance")});
         }
         var run=new JsonObject{["id"]=Guid.NewGuid().ToString("D"),["company"]=company,["planningId"]=planningId,["name"]=Text(plan,"SchedulesName"),["plannedDate"]=Text(plan,"PlannedDate"),["moduleId"]=moduleId,["serial"]=serial,["actor"]=actor,["createdAt"]=DateTimeOffset.UtcNow.ToString("O"),["points"]=frozen,["baseline"]=null,["events"]=new JsonArray(),["seen"]=new JsonArray()};
-        run["systemId"]=systemId;run["moduleName"]=Text(module,"ModuleName");run["areaId"]=areaId;run["areaName"]=Text(selectedArea,"MachineName");
+        run["enforceModuleRoute"]=source=="sqlserver";run["systemId"]=systemId;run["moduleName"]=Text(module,"ModuleName");run["areaId"]=areaId;run["areaName"]=Text(selectedArea,"MachineName");
         await gate.WaitAsync();try{var path=Path.Combine(directory,source);if(Directory.Exists(path)&&Directory.EnumerateFiles(path,"*.json").Take(1000).Count()>=1000)throw new ApiError(409,"Limite de acompanhamentos atingido; solicite arquivamento ao administrador.");await Save(source,run);return View(run);}finally{gate.Release();}
     }
     static JsonNode? Canonical(JsonNode? n)=>n switch{JsonObject o=>new JsonObject(o.OrderBy(p=>p.Key,StringComparer.Ordinal).Select(p=>KeyValuePair.Create(p.Key,Canonical(p.Value)))),JsonArray a=>new JsonArray(a.Select(Canonical).ToArray()),_=>n?.DeepClone()};
@@ -110,7 +110,7 @@ sealed partial class RouteTracking(string directory)
     public async Task<JsonObject> Ingest(string source,string id,string actor,JsonObject body,PhoneGrant? phone=null,List<JsonObject>? lubricators=null){
         var beginCollection=false;
         if(body["beginCollection"]!=null&&(body["beginCollection"] is not JsonValue begin||!begin.TryGetValue<bool>(out beginCollection)))throw new ApiError(400,"Informe beginCollection como verdadeiro ou falso.");
-        if(body["records"] is not JsonArray records)throw new ApiError(400,"Informe os registros recebidos do módulo.");var incoming=Fingerprints(records);
+        if(body["records"] is not JsonArray records)throw new ApiError(400,"Informe os registros recebidos do módulo.");ModuleTestRecords.DemandProduction(records);var incoming=Fingerprints(records);
         await gate.WaitAsync();try{var run=await Read(source,id);
             var device=Device(body);var binding=run["collector"] as JsonObject;
             if(binding==null||Text(binding,"deviceId")!=device)throw new ApiError(409,"Vincule este dispositivo à rota antes de enviar registros.");
@@ -118,7 +118,9 @@ sealed partial class RouteTracking(string directory)
             await CheckOtherCollector(source,run,device);
             if(binding["requiresLocation"]?.GetValue<bool>()==true&&!FreshLocation(run,device))throw new ApiError(409,"Compartilhamento da localização interrompido ou desatualizado. Autorize o GPS novamente para coletar.");
             if(body["serial"] is not null&&body["serial"]!.ToString()!=Text(run,"serial"))throw new ApiError(409,"A série lida não corresponde ao módulo associado.");
+            ApplyModuleRoute(run,body);
             run["serialVerified"]=body["serial"] is not null;
+            run["collectorDiagnostic"]=null;
             var events=run["events"]!.AsArray();var seen=run["seen"]!.AsArray();var known=seen.Select(n=>n!.ToString()).ToHashSet();
             if(run["baseline"] is null){run["baseline"]=DateTimeOffset.UtcNow.ToString("O");foreach(var item in incoming)seen.Add(item.Id);run["baselineCount"]=incoming.Count;run["lastReadCount"]=incoming.Count;}
             else{
@@ -128,6 +130,7 @@ sealed partial class RouteTracking(string directory)
                     events.Add(new JsonObject{["id"]=item.Id,["pointId"]=point?["pointId"]?.DeepClone(),["status"]=status,["receivedAt"]=DateTimeOffset.UtcNow.ToString("O"),["tag"]=item.Record["Tag"]!.DeepClone(),["quantity"]=qty,["pressure"]=Number(item.Record,"Pressao Maxima"),["operator"]=item.Record["Usuario"]?.ToString()??"",["raw"]=item.Record.DeepClone()});seen.Add(item.Id);known.Add(item.Id);
                 }run["lastReadCount"]=incoming.Count;
             }
+            ApplyModuleStatus(run,body,lubricators);
             run["lastCollectedAt"]=DateTimeOffset.UtcNow.ToString("O");
             var moduleUser=events.OfType<JsonObject>().LastOrDefault()?["operator"]?.ToString();
             if(string.IsNullOrWhiteSpace(moduleUser)){var users=incoming.Select(i=>i.Record["Usuario"]?.ToString().Trim()??"").Where(u=>u!="").Distinct().ToArray();moduleUser=users.Length==1?users[0]:null;}
@@ -159,17 +162,20 @@ sealed partial class RouteTracking(string directory)
     public async Task<JsonObject> Get(string source,string id){await gate.WaitAsync();try{return View(await Read(source,id));}finally{gate.Release();}}
     public async Task<JsonObject> Pause(string source,string id,string actor,JsonObject body,PhoneGrant? phone=null){await gate.WaitAsync();try{var run=await Read(source,id);var device=Device(body);var collector=run["collector"] as JsonObject;if(collector==null||Text(collector,"deviceId")!=device)throw new ApiError(409,"Dispositivo não vinculado a esta coleta.");DemandCollector(run,source,actor,device,phone,collector["requiresLocation"]?.GetValue<bool>()==true);run["collectionActive"]=false;await Save(source,run);return View(run);}finally{gate.Release();}}
     JsonObject View(JsonObject run){
+        var plannedCount=run["points"]!.AsArray().Count;run=ScopeRun(run);
         if(run["systemId"]!=null&&Text(run,"systemId")!=systemId)throw new ApiError(409,"A rota pertence a outro sistema SLI; confira a identidade e a origem dos dados.");
-        var view=new JsonObject(run.Where(p=>p.Key is not ("seen" or "events" or "locations")).Select(p=>KeyValuePair.Create(p.Key,p.Value?.DeepClone())));var all=run["events"]!.AsArray().OfType<JsonObject>().ToArray();
+        var view=new JsonObject(run.Where(p=>p.Key is not ("seen" or "events" or "locations" or "liveModuleStatus")).Select(p=>KeyValuePair.Create(p.Key,p.Value?.DeepClone())));var all=run["events"]!.AsArray().OfType<JsonObject>().ToArray();
         view["systemId"]=systemId;
+        if(run["enforceModuleRoute"]?.GetValue<bool>()==true){var scope=run["confirmedModuleRoute"] as JsonObject;var count=(scope?["pointUuids"] as JsonArray)?.Count??0;view["moduleRoute"]=new JsonObject{["state"]=scope==null?"unverified":"confirmed",["total"]=count,["matchedCount"]=run["points"]!.AsArray().Count,["unmatchedCount"]=count-run["points"]!.AsArray().Count,["collectedAt"]=scope?["collectedAt"]?.DeepClone(),["source"]="module:getdatas.api?route"};view["plannedPointCount"]=plannedCount;view.Remove("confirmedModuleRoute");}
         if(view["areaId"]==null){var areas=run["points"]!.AsArray().OfType<JsonObject>().GroupBy(p=>Int(p,"areaId")).ToArray();view["areaId"]=areas.Length==1?areas[0].Key:0;view["areaName"]=areas.Length==1?Text(areas[0].First(),"area"):"Várias áreas (acompanhamento anterior)";}
         if(view["collector"] is JsonObject binding){binding.Remove("deviceId");binding["online"]=Online(run["collector"] as JsonObject);}
         if(view["locationSharing"] is JsonObject sharing){sharing.Remove("deviceId");sharing["live"]=FreshLocation(run,Text(run["collector"]?.AsObject()??new JsonObject(),"deviceId"));}
         view["locationTrail"]=new JsonArray((run["locations"] as JsonArray??new JsonArray()).TakeLast(300).Select(p=>p?.DeepClone()).ToArray());
         view["eventCount"]=all.Length;view["unmatchedCount"]=all.Count(e=>e["pointId"] is null);
-        var done=run["points"]!.AsArray().OfType<JsonObject>().All(p=>all.LastOrDefault(e=>e["pointId"]?.ToString()==p["pointId"]?.ToString())?["status"]?.ToString()=="done");
-        view["lubricator"]=run["moduleLubricator"]?.DeepClone();
-        view["performingLubrication"]=!done&&run["collectionActive"]?.GetValue<bool>()==true&&DateTimeOffset.TryParse(Text(run,"lastCollectedAt"),out var readAt)&&readAt>DateTimeOffset.UtcNow.AddSeconds(-15);
+        var live=ModuleStatusView(run);view["moduleStatus"]=live;
+        view["lastRecordLubricator"]=run["moduleLubricator"]?.DeepClone();
+        view["lubricator"]=live["userName"]?.DeepClone();
+        view["performingLubrication"]=live["fresh"]!.GetValue<bool>()?JsonValue.Create(live["state"]!.ToString()=="lubricating"):null;
         var latest=all.Where(e=>e["pointId"] is not null).GroupBy(e=>Int(e,"pointId")).Select(g=>g.Last()).ToHashSet();
         var unmatched=all.Where(e=>e["pointId"] is null).TakeLast(20).ToHashSet();var compact=new JsonArray();foreach(var e in all.Where(e=>latest.Contains(e)||unmatched.Contains(e))){var item=(JsonObject)e.DeepClone();item.Remove("raw");compact.Add(item);}view["timing"]=RouteTiming.Build(run,compact);view["events"]=compact;return view;
     }

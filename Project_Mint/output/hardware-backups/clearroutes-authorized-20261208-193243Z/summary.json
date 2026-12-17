@@ -1,0 +1,14 @@
+{
+  "command": "clearroute.api",
+  "target": "USB COM6",
+  "beforeRouteCount": 1,
+  "checksAfter": {
+    "plant": true,
+    "route": true,
+    "users": true,
+    "registers": true,
+    "lubricants": true
+  },
+  "persistenceAfterRestartVerified": false,
+  "httpAuthenticationAndLicenseValidationTested": false
+}

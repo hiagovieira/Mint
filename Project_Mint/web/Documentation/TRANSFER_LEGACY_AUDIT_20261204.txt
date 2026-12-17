@@ -55,3 +55,14 @@ web/wwwroot/module.css
 web/wwwroot/index.html
 web/tests/module_web.test.cjs
 tests/ModuleOperations/Program.cs
+
+REVALIDACAO 2026-12-08
+- Corrigido uso de UUID de pai como identidade de maquina/componente. Cada entidade agora usa namespace tipado e seu ID; os pais sao referencias. Isso evita colapso de maquinas e componentes distintos. UUID real de ponto, quando existente no cadastro, continua preservado.
+- Comparacao historica que exigia repetir o UUID do pai foi substituida por teste de identidade distinta e referencia correta. A proxima carga exige nova previa.
+- Nomes limitados a 31 bytes UTF-8 sem cortar caracteres, nao apenas 31 caracteres .NET.
+- Probe de conexao exige result.Route como array; JSON generico ou resposta de erro nao confirma conexao.
+- Diagnostico HTTP antigo nao retorna mais serie fixa nem busca serie em usuarios/pontos.
+- Identificacao automatica nao exige licenca. Carga manual USB continua licenciada e explicitamente marcada como associacao, nao identidade fisica.
+- Recusa de insercao/limpeza USB nao tenta RPC; timeout/transporte/HTTP 5xx nao geram reenvio automatico. Auditoria registra a mensagem da falha.
+- Rotinas antigas de teste real foram saneadas: sem serie/IDs de cliente fixos, sem desativar cadastros nem obter senhas do SQL. Carga real exige credencial fornecida, destino, pontos e confirmacao explicita.
+- Suite repetivel: web/tests/module_communication_suite.ps1 -SqlIsolated -PhysicalReadOnly. SQL usa esquemas temporarios isolados. Escritas no equipamento ficam fora dessa suite.

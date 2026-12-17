@@ -1,0 +1,81 @@
+{
+  "sourceSha256": "32f528f7f7675da5475c06405a4cc743c0ad2dd0466bdfb23bd6d86a52315333",
+  "hardwareAccessed": false,
+  "firmwareModified": false,
+  "telemetryFeatureImplemented": false,
+  "sites": {
+    "debugFlagsLoad": {
+      "address": "0xa0010c42",
+      "fileOffset": "0x11e42",
+      "bytes": "03a64420"
+    },
+    "debugFlagsMaskBit0": {
+      "address": "0xa0010c4c",
+      "fileOffset": "0x11e4c",
+      "bytes": "058a"
+    },
+    "loginFlagWordLoad": {
+      "address": "0xa00117fa",
+      "fileOffset": "0x129fa",
+      "bytes": "d843"
+    },
+    "loginBit26Constant": {
+      "address": "0xa00117fc",
+      "fileOffset": "0x129fc",
+      "bytes": "b7060004"
+    },
+    "loginFlagWordStore": {
+      "address": "0xa0011804",
+      "fileOffset": "0x12a04",
+      "bytes": "d8c3"
+    },
+    "loginUuidOutputAddress": {
+      "address": "0xa001172e",
+      "fileOffset": "0x1292e",
+      "bytes": "93054426"
+    },
+    "loginNameBufferAddress": {
+      "address": "0xa0011838",
+      "fileOffset": "0x12a38",
+      "bytes": "13054428"
+    },
+    "serialRegistersFormatterCall": {
+      "address": "0xa001264a",
+      "fileOffset": "0x1384a",
+      "bytes": "ef30c329"
+    },
+    "httpRegistersFormatterCall": {
+      "address": "0xa0012a08",
+      "fileOffset": "0x13c08",
+      "bytes": "ef20f36d"
+    },
+    "httpFrameAllocation": {
+      "address": "0xa00126fe",
+      "fileOffset": "0x138fe",
+      "bytes": "130101c8"
+    },
+    "httpBufferClearLength": {
+      "address": "0xa0012750",
+      "fileOffset": "0x13950",
+      "bytes": "1306c01f"
+    }
+  },
+  "sharedFormatterTarget": "0xa00458e6",
+  "candidateFields": {
+    "applicationOffset0x204Bit0": "Application armed state, set at A001A0E2; NOT actual sensor flow alone.",
+    "applicationOffset0x204Bit26": "Set on login at A0011804; cleared at A0019BFC and A001C44A.",
+    "applicationOffset0x264": "Public name output (32-byte buffer) of DB read-user at A0022478, supplied to UI as name. Not UUID.",
+    "applicationOffset0x284": "Unrelated 128-byte buffer; not exposed by the experimental telemetry patch.",
+    "applicationOffset0x358": "Float sensor sample; firmware compares >= 1.0 at A0019C98-A0019CA4."
+  },
+  "blockingUnknowns": [
+    "Atomic capture across RFID user switch, application start and logout.",
+    "Exact user UUID/record layout and name ownership/length.",
+    "Authoritative sensor-based definition of actual application in progress.",
+    "Reliable boot identity, heartbeat sequence and monotonic uptime acquisition.",
+    "Caller buffer capacities and complete ABI on both serial and HTTP paths.",
+    "Code/constant allocation and boot/partition acceptance for an expanded image.",
+    "Physical validation and recovery method before installing a new binary feature."
+  ],
+  "conclusion": "Two route instruction edits are not sufficient for telemetry. Do not label the previous OTA as implementing this feature."
+}

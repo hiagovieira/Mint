@@ -1,0 +1,28 @@
+RECUPERACAO DO MODULO 2606284 - VIJA / SLI
+
+Estado: tela branca depois de uma atualizacao experimental V1.39.
+Antes: NS_IOT 2606284, PName 08388001_FW, PVersion V.1.38 confirmados.
+Envio: uma OTA V1.39, HTTP 200 com Update complete.
+Reinicio: um comando, resposta Rebooting! WAIT.
+Depois: IP 192.168.25.71 sem resposta e USB CDC COM6 ausente.
+Usuario relata tela branca persistente apos desligar/ligar.
+Nenhum comando de limpeza ou criacao de registros TESTE foi enviado.
+
+ARQUIVOS
+V1.34 ORIGINAL: OTA original preservada, sem modificacoes.
+V1.38 ULTIMA FUNCIONAL: OTA experimental que estava funcionando antes da falha.
+Backup: exportacoes JSON de planta, rota, usuarios, lubrificantes e registros.
+Essas exportacoes NAO sao um dump integral da flash nem garantia de restauração automatica.
+
+IMPORTANTE PARA RECUPERACAO
+Os dois arquivos .ota sao conteineres OTA; NAO sao imagens brutas de flash.
+Nao gravar o conteiner em um endereco presumido, nao usar mass erase.
+Antes de qualquer escrita, identificar modelo/revisao da placa, chip,
+interface e tensao de programacao, bootloader e mapa real de particoes.
+Se possivel, ler e preservar dump completo da flash, serial, calibracao,
+eFuses/configuracoes antes da recuperacao. Nao alterar eFuses.
+A V1.39 foi bloqueada e nao deve ser reinstalada.
+
+Pendencia: identificar hardware/acesso de recuperacao e obter procedimento
+confirmado do fabricante ou da documentacao especifica da placa.
+Nenhuma recuperacao foi executada por este pacote.

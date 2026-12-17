@@ -25,6 +25,37 @@ const sameNames={points:[{areaId:1,area:'Mesmo nome',pointId:1,equipmentId:1,equ
 assert.equal(routeAreas({points:[{pointId:1,equipmentId:3,equipment:'Equipamento',areaId:1},{pointId:2,equipmentId:3,equipment:'Equipamento',areaId:1}],events:[]}).length,1,'Direct equipment parent groups its points');
 drawLiveRoute(host,{id:'baseline',points:[{pointId:1,equipmentId:1}],events:[]});
 drawLiveRoute(host,{id:'baseline',points:[{pointId:1,equipmentId:1}],events:[],baseline:'2026-12-04T12:00:00Z'});
-assert(flat(host).some(n=>n.textContent==='Rota em andamento'),'First validated baseline updates route state');
+assert(flat(host).some(n=>n.textContent==='Sem comunicação atual com o módulo'),'An old baseline without a connected collector never means current execution');
 assert(!flat(host).some(n=>n.textContent==='Em execução'),'Baseline does not confirm a particular point is executing');
 console.log('PASS: execution areas, 9-point progression, duplicates, GPS isolation, DOM stability, manual expansion, transition, completion and empty state.');
+let now=Date.now();context.Date=class extends Date{static now(){return now;}};
+const live={id:'physical-point',baseline:'ready',collectionActive:true,points:[
+ {pointId:5,equipmentId:7,equipment:'DESEMPENAD/ROL PUXA 2',name:'MACACO MEC/JACK DS EN'},
+ {pointId:6,equipmentId:7,equipment:'DESEMPENAD/ROL PUXA 2',name:'MACACO MEC/JACK DS SA'},
+ {pointId:7,equipmentId:8,equipment:'Outra área',name:'MACACO MEC/JACK WS EN'}
+],events:[],moduleStatus:{supported:true,fresh:true,pointIdentitySupported:true,pointMatch:'matched',applicationActive:true,state:'lubricating',collectedAt:new Date(now).toISOString(),activePoint:{pointId:6}}};
+drawLiveRoute(host,live);
+let physical=flat(host).filter(n=>n.className?.includes(' is-lubricating'));
+assert.equal(physical.length,1);assert(physical[0].children.some(n=>n.textContent==='MACACO MEC/JACK DS SA'),'Actual point overrides first pending sequence');
+assert(flat(host).some(n=>n.textContent==='Ponto atual'));assert(flat(host).some(n=>n.textContent==='Em lubrificação'));
+assert(!flat(host).some(n=>n.textContent==='Concluído'),'A live signal is not a completion record');
+live.moduleStatus.state='idle';drawLiveRoute(host,live);
+assert.equal(flat(host).filter(n=>n.className?.includes(' is-identified')).length,1);
+assert.equal(flat(host).filter(n=>n.className?.includes(' is-lubricating')).length,0);
+assert(flat(host).some(n=>n.textContent==='Ponto identificado · aguardando fluxo'),'Flow stopping does not advance point');
+live.moduleStatus.state='lubricating';live.moduleStatus.activePoint={pointId:7};drawLiveRoute(host,live);
+assert(flat(host).filter(n=>n.className==='execution-area-expansion')[1].open,'Physical point opens its own area even out of sequence');
+now+=16000;context.window.mintTracking.updateClocks(host);
+assert.equal(flat(host).filter(n=>n.className?.includes(' is-lubricating')).length,0,'Visual current point expires without polling');
+assert(!flat(host).some(n=>n.textContent==='Ponto atual'),'Expired feedback becomes planned next point, never current execution');
+live.moduleStatus.collectedAt=new Date(now).toISOString();live.moduleStatus.activePoint=null;live.moduleStatus.applicationActive=false;live.moduleStatus.state='idle';live.moduleStatus.pointMatch='none';
+live.events=[{pointId:5,status:'done'}];drawLiveRoute(host,live);
+assert(flat(host).some(n=>n.textContent==='Concluído'));assert(flat(host).some(n=>n.textContent==='Próximo ponto'));
+let nextRow=flat(host).find(n=>n.tag==='li'&&n.className?.includes('tracking-live-point')&&n.className.includes(' is-current'));
+assert(nextRow.children.some(n=>n.textContent==='MACACO MEC/JACK DS SA'),'Validated record advances planned sequence to next point');
+live.moduleStatus.pointMatch='outside-route';live.moduleStatus.applicationActive=true;live.moduleStatus.state='lubricating';drawLiveRoute(host,live);
+assert(!flat(host).some(n=>n.className?.includes(' is-lubricating')),'Unknown point does not borrow first pending identity');
+assert(flat(host).some(n=>String(n.textContent||'').includes('não pertence a esta rota')));
+live.moduleStatus.pointIdentitySupported=false;live.moduleStatus.pointMatch='unsupported';drawLiveRoute(host,live);
+assert(flat(host).some(n=>String(n.textContent||'').includes('firmware atual não informa o ponto')),'V1.36 limitation remains explicit');
+console.log('PASS: physical UUID point, out-of-order areas, flow pause, fresh expiry without polling, register completion/next, unknown point and legacy firmware.');

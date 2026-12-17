@@ -1,0 +1,10 @@
+﻿{
+    "action":  "firmware",
+    "actor":  "operator-authorized-maintenance",
+    "serial":  "2606284",
+    "ip":  "192.168.25.71",
+    "sha256":  "FD4ACE129DFD5E4F480205526102C1239F6F8A80BC6522439A43E5A94A5D4ACA",
+    "at":  "2026-12-09T13:29:26.8050182+00:00",
+    "approved":  true,
+    "noCleanup":  true
+}

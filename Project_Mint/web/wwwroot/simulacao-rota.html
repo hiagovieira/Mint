@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>SLI | Simulação de lubrificação</title>
+  <link rel="stylesheet" href="/tracking.css?v=20261209-live-point-1">
+  <link rel="stylesheet" href="/simulacao-rota.css?v=1">
+  <script src="/simulacao-rota.js?v=1" defer></script>
+  <script src="/tracking.js?v=20261209-live-point-7" defer></script>
+</head>
+<body>
+  <main>
+    <header class="simulation-banner">
+      <span class="simulation-label">SIMULAÇÃO · SEM COMUNICAÇÃO COM O EQUIPAMENTO</span>
+      <h1>Injeção de graxa — Rota em campo</h1>
+      <p>Demonstração isolada: não aciona o módulo e não grava registros na rota real.</p>
+      <a href="/#app/tracking" target="_blank" rel="noopener">Abrir o SLI real em outra aba</a>
+    </header>
+    <section class="simulation-console" aria-label="Controles da simulação">
+      <div class="simulation-point"><small>Ponto da demonstração</small><strong id="simulation-point"></strong></div>
+      <div class="simulation-controls">
+        <button id="simulation-start" type="button">Injetar graxa (simulado)</button>
+        <button id="simulation-pause" type="button" class="quiet">Pausar fluxo</button>
+        <button id="simulation-finish" type="button" class="quiet">Concluir dose simulada</button>
+        <button id="simulation-reset" type="button" class="quiet">Reiniciar simulação</button>
+        <label>Velocidade simulada<select id="simulation-speed"><option value="5">5 g/s</option><option value="10" selected>10 g/s</option><option value="20">20 g/s</option></select></label>
+      </div>
+      <div class="simulation-dose"><progress id="simulation-dose" max="60" value="0" aria-label="Dose de graxa simulada"></progress><strong id="simulation-quantity">0 / 60 g</strong></div>
+      <p id="simulation-status" role="status" aria-live="polite"></p>
+    </section>
+    <div class="tracking-execution"><section id="simulation-route" class="tracking-live-route" aria-label="Painel de rota simulado"></section></div>
+  </main>
+</body>
+</html>

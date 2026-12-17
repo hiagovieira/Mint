@@ -1,0 +1,23 @@
+[
+  {
+    "ip": "192.168.25.24",
+    "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+    "ip": "192.168.25.32",
+    "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+    "ip": "192.168.25.71",
+    "moduleProtocol": true,
+    "error": "timed out"
+  },
+  {
+    "ip": "192.168.25.223",
+    "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+    "ip": "192.168.25.250",
+    "error": "Expecting value: line 1 column 1 (char 0)"
+  }
+]

@@ -248,17 +248,38 @@ api.MapPost("/tracking/run/{id}/phone-code",async Task<IResult>(string id,HttpCo
 api.MapPost("/tracking/run/{id}/phone-revoke",async Task<IResult>(string id,HttpContext c)=>{var run=await routeTracking.Get(TrackingSource(c),id);await phonePairings.Revoke(TrackingSource(c),run,c.User.Identity?.Name??"local");await routeTracking.DetachPhone(TrackingSource(c),WorkflowRules.Int(run,"moduleId"));return Results.Ok(new{revoked=true});});
 api.MapPost("/tracking/run/{id}/bind",async Task<IResult>(string id,HttpContext c)=>{var body=await ReadObject(c);return Results.Ok(await routeTracking.Bind(TrackingSource(c),id,c.User.Identity?.Name??"local",body,await PhoneProof(c,id,body),SqlSource(c)?await sqlStore.LubricatorDisplayName(c.User.Identity?.Name??""):c.User.Identity?.Name));});
 api.MapPost("/tracking/run/{id}/pause",async Task<IResult>(string id,HttpContext c)=>{var body=await ReadObject(c);return Results.Ok(await routeTracking.Pause(TrackingSource(c),id,c.User.Identity?.Name??"local",body,await PhoneProof(c,id,body)));});
+api.MapPost("/tracking/run/{id}/collector-failure",async Task<IResult>(string id,HttpContext c)=>{var body=await ReadObject(c);await routeTracking.ReportCollectorFailure(TrackingSource(c),id,c.User.Identity?.Name??"local",body,await PhoneProof(c,id,body));return Results.Ok(new{reported=true});});
+api.MapPost("/tracking/run/{id}/module-read",async Task<IResult>(string id,HttpContext c)=>{
+    var body=await ReadObject(c);if(body.Any(p=>p.Key is not ("deviceId" or "probe")))throw new ApiError(400,"A consulta aceita somente o dispositivo e o modo de teste; o IP vem do cadastro da rota.");
+    var probe=false;if(body["probe"]!=null&&(body["probe"] is not JsonValue flag||!flag.TryGetValue<bool>(out probe)))throw new ApiError(400,"Informe probe como verdadeiro ou falso.");
+    var source=TrackingSource(c);await routeTracking.DemandModuleRead(source,id,c.User.Identity?.Name??"local",body,await PhoneProof(c,id,body));
+    var run=await routeTracking.Get(source,id);var settings=await phonePairings.Connection(source,run);
+    if(settings?["mode"]?.ToString()!="server")throw new ApiError(409,"Configure a coleta pelo servidor na vinculação deste módulo.");
+    return Results.Ok(await moduleOperations.ReadRouteWifi(settings["moduleIp"]?.ToString()??"",run["serial"]!.ToString(),probe));
+});
+api.MapPost("/tracking/run/{id}/module-route",async Task<IResult>(string id,HttpContext c)=>{
+    if(!SqlSource(c)||!sqlStore.Configured)throw new ApiError(409,"A leitura da rota do equipamento exige a fonte SQL do SLI.");
+    AccessPolicy.DemandModuleRead(c.User,"download");var body=await ReadObject(c);
+    if(body.Any(p=>p.Key!="deviceId"))throw new ApiError(400,"O endereço e a série vêm do cadastro do módulo, não da solicitação.");
+    var source=TrackingSource(c);var run=await routeTracking.Get(source,id);var phone=await PhoneProof(c,id,body);
+    if(!string.IsNullOrEmpty(c.Request.Cookies[PhonePairings.CookieName])&&phone==null)throw new ApiError(403,"O telefone não está vinculado a este módulo e área.");
+    if(run["actor"]?.ToString()!=c.User.Identity?.Name&&phone==null)throw new ApiError(403,"Somente o responsável ou o telefone vinculado pode atualizar a rota do módulo.");
+    var settings=await phonePairings.Connection(source,run);
+    if(settings?["mode"]?.ToString()!="server")throw new ApiError(409,"Esta vinculação não está configurada para consulta pelo servidor.");
+    var scope=await moduleOperations.ReadLoadedRouteWifi(settings["moduleIp"]?.ToString()??"",run["serial"]!.ToString());
+    return Results.Ok(await routeTracking.SynchronizeModuleRoute(source,id,scope));
+});
 api.MapPost("/tracking/run/{id}/location",async Task<IResult>(string id,HttpContext c)=>{var body=await ReadObject(c);return Results.Ok(await routeTracking.Location(TrackingSource(c),id,c.User.Identity?.Name??"local",body,false,await PhoneProof(c,id,body)));});
 api.MapPost("/tracking/run/{id}/location/stop",async Task<IResult>(string id,HttpContext c)=>{var body=await ReadObject(c);return Results.Ok(await routeTracking.Location(TrackingSource(c),id,c.User.Identity?.Name??"local",body,true,await PhoneProof(c,id,body)));});
 api.MapPost("/tracking/run/{id}/records",async Task<IResult>(string id,HttpContext c)=>{
     var size=c.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>();if(size is{IsReadOnly:false})size.MaxRequestBodySize=16777216;
     var body=await ReadObject(c);return Results.Ok(await routeTracking.Ingest(TrackingSource(c),id,c.User.Identity?.Name??"local",body,await PhoneProof(c,id,body),SqlSource(c)?await sqlStore.TrackingLubricators():null));
 });
-api.MapPost("/tracking/read",async Task<IResult>(HttpContext c)=>{if(!SqlSource(c)||!sqlStore.Configured)throw new ApiError(409,"O coletor do servidor exige a fonte SQL do SLI.");AccessPolicy.DemandModuleRead(c.User,"download");return Results.Ok(await moduleOperations.Read("registers"));});
+api.MapPost("/tracking/read",async Task<IResult>(HttpContext c)=>{if(!SqlSource(c)||!sqlStore.Configured)throw new ApiError(409,"O coletor do servidor exige a fonte SQL do SLI.");AccessPolicy.DemandModuleRead(c.User,"download");return Results.Ok(await moduleOperations.Read("tracking"));});
 api.MapGet("/tracking/collector",IResult(HttpContext c)=>{
     var ip=ModuleGateway.ValidateIp(c.Request.Query["ip"].ToString());
     c.Response.Headers["Content-Security-Policy"]="default-src 'none'; script-src 'self'; style-src 'self'; connect-src http://"+ip+"; frame-ancestors 'self'; base-uri 'none'; form-action 'none'";
-    return Results.Content("<!doctype html><html lang=\"pt-BR\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><link rel=\"stylesheet\" href=\"/tracking.css?v=2\"><body class=\"tracking-collector\"><button id=\"collector-start\" type=\"button\">Autorizar e conectar ao Wi-Fi do módulo</button><p id=\"collector-state\" role=\"status\">O navegador fará somente consultas ao IP configurado. Nenhum registro será apagado.</p><script src=\"/tracking-collector.js?v=20261204-mobile-1\" defer></script></body></html>","text/html; charset=utf-8");
+    return Results.Content("<!doctype html><html lang=\"pt-BR\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><link rel=\"stylesheet\" href=\"/tracking.css?v=2\"><body class=\"tracking-collector\"><button id=\"collector-start\" type=\"button\">Autorizar e conectar ao Wi-Fi do módulo</button><p id=\"collector-state\" role=\"status\">O navegador fará somente consultas ao IP configurado. Nenhum registro será apagado.</p><script src=\"/tracking-collector.js?v=20261209-module-route-only-3\" defer></script></body></html>","text/html; charset=utf-8");
 });
 api.MapGet("/database/status",async()=>
 {

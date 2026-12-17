@@ -1,0 +1,17 @@
+{
+  "observedAt": "2026-12-08T20:29:35.018940+00:00",
+  "status": "HARDWARE_TELEMETRY_VALIDATION_FAILED",
+  "reportedSerial": "2606284",
+  "reportedVersion": "V.1.35",
+  "rebootCommandSentOnce": true,
+  "rebootResponse": "Rebooting! WAIT",
+  "connectivityReturnedAfterReboot": true,
+  "moduleStatusPresent": false,
+  "operatorNameVerified": false,
+  "candidateSha256": "aee4ea1eae95c37c29425ad696425efe45ca93233929bece178d84e1928832a9",
+  "installedBinaryHashVerified": false,
+  "evidence": "output\\communication-validation\\reboot-2606284-20261208-172806",
+  "firmwareUploadedDuringThisTest": false,
+  "deviceDataErasedDuringThisTest": false,
+  "conclusion": "The device reports V.1.35 but the live HTTP register response still omits ModuleStatus after reboot. Version text and offline hook emulation do not prove the patched routine is active on hardware."
+}

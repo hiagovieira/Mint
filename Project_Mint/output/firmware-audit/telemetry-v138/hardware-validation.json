@@ -1,0 +1,38 @@
+{
+  "status": "PHYSICAL_POINT_UUID_CONFIRMED_THROUGH_SLI_READER",
+  "serial": "2606284",
+  "reportedVersion": "V.1.38",
+  "checks": {
+    "plantPreserved": true,
+    "routePreserved": true,
+    "lubrificantPreserved": true,
+    "usersPreserved": true,
+    "registersPreserved": true
+  },
+  "moduleStatus": {
+    "version": 4,
+    "source": "direct-point-v134",
+    "userName": "Lucas",
+    "userIdentified": true,
+    "applicationActive": true,
+    "flowDetected": false,
+    "lubricating": false,
+    "mode": "unknown",
+    "activePointUuid": "50000000-0000-4000-8000-000000000005"
+  },
+  "uploadCount": 1,
+  "rebootCount": 1,
+  "cleanupCommandsExecuted": false,
+  "physicalPointValidationPending": false,
+  "evidence": "output/hardware-backups/install-v138-20261209-122744Z",
+  "physicalFlowAndCompletionValidationPending": true,
+  "phoneIngestionValidationPending": true,
+  "confirmedPoint": {
+    "pointId": 5,
+    "name": "MACACO MEC/JACK DS EN",
+    "equipment": "DESEMPENAD/ROL PUXA 2",
+    "uuid": "50000000-0000-4000-8000-000000000005"
+  },
+  "pointEvidence": "output\\communication-validation\\wifi-bridge-20261209-123059Z\\reading.json",
+  "pointVerifiedAt": "2026-12-09T12:31:00.3075445+00:00"
+}

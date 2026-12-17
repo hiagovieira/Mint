@@ -24,8 +24,10 @@ sealed partial class SqlReadStore
         var planning=new JsonArray();foreach(var p in data["SCHEDULES"].Where(p=>ModuleString(p,"Status").Trim()=="ACTIVATED"))planning.Add(new JsonObject{["id"]=ModuleInt(p,"PlanningID"),["name"]=ModuleString(p,"SchedulesName"),["date"]=p["PlannedDate"]?.DeepClone(),["performedDate"]=p["PerformedDate"]?.DeepClone(),["comment"]=p["Comment"]?.DeepClone(),["groups"]=ModuleString(p,"GroupTransponderID"),["PlanningID"]=ModuleInt(p,"PlanningID"),["SchedulesName"]=ModuleString(p,"SchedulesName")});
         var lubricators=new JsonArray();foreach(var p in data["LUBRICATOR"].Where(p=>string.IsNullOrWhiteSpace(ModuleString(p,"Status"))||ModuleString(p,"Status").Trim()=="ACTIVATED"))lubricators.Add(new JsonObject{["id"]=ModuleInt(p,"IdLubricator"),["name"]=ModuleString(p,"LubricatorName"),["IdLubricator"]=ModuleInt(p,"IdLubricator"),["LubricatorName"]=ModuleString(p,"LubricatorName")});
         var errors=new JsonArray();foreach(var p in data["ERROR_MSG"])errors.Add(new JsonObject{["id"]=ModuleInt(p,"IdError"),["name"]=ModuleString(p,"ErrorMsg"),["IdError"]=ModuleInt(p,"IdError"),["ErrorMsg"]=ModuleString(p,"ErrorMsg")});
-        var modules=await ModuleQuery(cn,tx,"SELECT IdModule AS id,ModuleName AS name,NumSerie AS serial FROM dbo.MODULE WITH(HOLDLOCK) WHERE Statut='ACTIVATED' ORDER BY IdModule");tx.Commit();
-        return new JsonObject{["planning"]=planning,["lubricators"]=lubricators,["errors"]=errors,["modules"]=modules,["version"]=ConfigurationVersion(data)};
+        var modules=await ModuleQuery(cn,tx,"SELECT IdModule AS id,ModuleName AS name,NumSerie AS serial FROM dbo.MODULE WITH(HOLDLOCK) WHERE Statut='ACTIVATED' ORDER BY IdModule");
+        await using var moduleCount=ConfigurationCommand(cn,"SELECT COUNT(*) FROM dbo.MODULE WITH(HOLDLOCK)",tx);
+        var totalModules=Convert.ToInt32(await moduleCount.ExecuteScalarAsync());tx.Commit();
+        return new JsonObject{["planning"]=planning,["lubricators"]=lubricators,["errors"]=errors,["modules"]=modules,["moduleCount"]=totalModules,["version"]=ConfigurationVersion(data)};
     }
     public async Task<JsonObject> ModuleReports(int skip=0,int take=200)
     {

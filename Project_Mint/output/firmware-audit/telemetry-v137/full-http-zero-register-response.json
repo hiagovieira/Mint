@@ -1,0 +1,18 @@
+{
+  "jsonrpc": "2.0.0",
+  "result": {
+    "ModuleStatus": {
+      "version": 3,
+      "source": "direct-snapshot-v134",
+      "userName": "Carlos",
+      "userIdentified": true,
+      "applicationActive": true,
+      "flowDetected": true,
+      "lubricating": true,
+      "mode": "unknown",
+      "activePointUuid": "50000000-0000-4000-8000-000000000005"
+    },
+    "RegisterQtd": 0,
+    "Registers": []
+  }
+}

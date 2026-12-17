@@ -1,0 +1,72 @@
+{
+  "firmwareSha256": "32f528f7f7675da5475c06405a4cc743c0ad2dd0466bdfb23bd6d86a52315333",
+  "readOnly": true,
+  "firmwareModified": false,
+  "hardwareAccessed": false,
+  "verifiedStoreInstructions": [
+    {
+      "imageAddress": "0xa00220e8",
+      "baseRegister": 15,
+      "immediate": 1829,
+      "operation": "sw zero"
+    },
+    {
+      "imageAddress": "0xa00220ec",
+      "baseRegister": 15,
+      "immediate": 1833,
+      "operation": "sw zero"
+    },
+    {
+      "imageAddress": "0xa00221f8",
+      "baseRegister": 14,
+      "immediate": 537,
+      "operation": "sw zero"
+    },
+    {
+      "imageAddress": "0xa00221fc",
+      "baseRegister": 14,
+      "immediate": 541,
+      "operation": "sw zero"
+    },
+    {
+      "imageAddress": "0xa0020c66",
+      "baseRegister": 15,
+      "immediate": 0,
+      "operation": "sw zero"
+    },
+    {
+      "imageAddress": "0xa0020c6a",
+      "baseRegister": 15,
+      "immediate": 4,
+      "operation": "sw zero"
+    },
+    {
+      "imageAddress": "0xa0020cee",
+      "baseRegister": 15,
+      "immediate": 1876,
+      "operation": "sw zero"
+    }
+  ],
+  "retainedWriteOffsetFields": {
+    "Plant": {
+      "writeOffsetField": "DB+0xA20",
+      "limit": 4096,
+      "recordSize": 128
+    },
+    "Route": {
+      "writeOffsetField": "DB+0xF2C",
+      "limit": 16384,
+      "recordSize": 64
+    },
+    "Users": {
+      "writeOffsetField": "DB+0x8"
+    }
+  },
+  "checks": {
+    "Plant_empty_count_can_retain_full_write_offset": true,
+    "Plant_resetting_write_offset_removes_that_limit_failure": true,
+    "Route_empty_count_can_retain_full_write_offset": true,
+    "Route_resetting_write_offset_removes_that_limit_failure": true
+  },
+  "limitations": "Instruction verification plus a small counter/offset model; not full firmware emulation or destructive hardware testing."
+}

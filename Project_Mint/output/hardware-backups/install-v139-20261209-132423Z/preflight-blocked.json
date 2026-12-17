@@ -1,0 +1,16 @@
+﻿{
+    "status":  "BLOCKED_BEFORE_UPLOAD",
+    "at":  "2026-12-09T13:25:33.6392826+00:00",
+    "target":  "192.168.25.71",
+    "expectedSerial":  "2606284",
+    "wifiInterface":  "disconnected",
+    "pcEthernetIp":  "192.168.1.66",
+    "identityRead":  "timeout",
+    "alternateHttpRead":  "connection timeout",
+    "usbRead":  "COM6: zero registers, read only",
+    "firmwareUploaded":  false,
+    "rebootCommandSent":  false,
+    "testRecordsCreated":  false,
+    "cleanupCommandsSent":  false,
+    "backupComplete":  false
+}

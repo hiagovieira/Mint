@@ -58,12 +58,9 @@ async function run(){
  await config.open('app/config-tabPage6');
  let remove=nodes().find(n=>n.textContent==='Excluir m\u00f3dulo');assert(remove);
  let mutations=requests.filter(r=>r.method).length;
- await remove.events.click[0]();assert.equal(requests.filter(r=>r.method).length,mutations,'Unchecked consent blocks deletion');
- nodes().find(n=>n.type==='checkbox'&&!n.name).checked=true;
- await remove.events.click[0]();assert.equal(requests.filter(r=>r.method).length,mutations,'Active modules must be deactivated first');
- tables.MODULE[0].Statut='DISABLED';await config.open('app/config-tabPage6');
- remove=nodes().find(n=>n.textContent==='Excluir m\u00f3dulo');nodes().find(n=>n.type==='checkbox'&&!n.name).checked=true;
- let prompt='';context.window.confirm=text=>{prompt=text;return false;};await remove.events.click[0]();assert.equal(requests.filter(r=>r.method).length,mutations,'Cancel preserves module');assert(prompt.includes(tables.MODULE[0].ModuleName));
+ tables.MODULE[0].Statut='ACTIVATED';
+ assert.equal(nodes().find(n=>n.type==='checkbox'&&!n.name).checked,false);
+ let prompt='';context.window.confirm=text=>{prompt=text;return false;};await remove.events.click[0]();assert.equal(requests.filter(r=>r.method).length,mutations,'Cancel preserves module');assert(prompt.includes(tables.MODULE[0].ModuleName));assert(prompt.includes('Tem certeza'));
  context.window.confirm=()=>true;delayMutation=true;
  const removing=remove.events.click[0]();await remove.events.click[0]();
  assert.equal(requests.filter(r=>r.method).length,mutations+1,'Double click sends only once');

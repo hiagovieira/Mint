@@ -1,0 +1,576 @@
+[
+  {
+    "title": "Acesso ao SLI",
+    "access": "Tela inicial do endereço fornecido pelo administrador",
+    "purpose": "Identificar o operador e aplicar as permissões do seu perfil. Na operação com SQL Server, o acesso usa os usuários já cadastrados no banco do cliente.",
+    "steps": [
+      "Abra o endereço do SLI no navegador.",
+      "Preencha Usuário e Senha. No celular ainda não vinculado, informe também o Número vinculador gerado pelo computador.",
+      "Clique em Entrar no SLI.",
+      "Confira o nome do usuário, o perfil e a indicação de conexão no rodapé antes de iniciar."
+    ],
+    "fields": "Usuário: login do banco SLI. Senha: credencial desse usuário. Número vinculador: solicitado no primeiro acesso do celular e independente da senha.",
+    "notes": "Se aparecer somente Senha de acesso local, a tela está no modo local isolado ou não reconheceu o modo do servidor. Não crie outro usuário por esse motivo. Atualize com Ctrl + F5 e solicite ao administrador a conferência da versão do servidor e da conexão SQL. Não existe senha padrão descrita neste manual.",
+    "result": "A área de trabalho é aberta com os acessos permitidos. Uma conta sem permissão não recebe liberação pela ausência de licença."
+  },
+  {
+    "title": "Área de trabalho e navegação",
+    "access": "Após entrar no SLI",
+    "purpose": "Localizar as funções e distinguir o sistema conectado ao SQL do armazenamento local isolado.",
+    "steps": [
+      "Use Visão geral ou a marca SLI para retornar ao painel da planta.",
+      "Use o menu superior e os atalhos laterais para abrir Configurações, Cadastros, Banco, Relatórios, Planejamento, Agenda e Módulo.",
+      "Use Recolher explorador ou Expandir explorador para ganhar espaço.",
+      "Confira SQL Server conectado e o nome do banco no rodapé. Confira também o horário da última atualização."
+    ],
+    "fields": "Explorador industrial: árvore da planta. Área central: tela selecionada. Engrenagem: conexão do banco e acesso às licenças para o administrador.",
+    "notes": "Os rótulos F1 a F10 identificam menus; este manual não presume que todas as teclas de função sejam atalhos ativos no navegador. O link avulso Sair foi retirado conforme a configuração solicitada. Não feche o servidor para encerrar apenas uma consulta. Permissões, disponibilidade de gravação e licença são verificações diferentes.",
+    "result": "A função selecionada aparece na área central. Uma opção oculta ou desabilitada pode ser restrita ao perfil, não um defeito do cadastro."
+  },
+  {
+    "title": "Visão geral da planta",
+    "access": "Visão geral",
+    "purpose": "Consultar equipamentos, pontos, atividades pendentes e atrasadas, além da comparação entre atividades programadas e executadas.",
+    "steps": [
+      "Selecione o Período. Quando usar um intervalo personalizado, informe De e Até.",
+      "Selecione a Área / linha e, se necessário, o Equipamento.",
+      "Consulte os indicadores e o gráfico de atividades.",
+      "Clique em uma atividade da lista de prioridades para consultar os detalhes.",
+      "Use Atualizar para recarregar os dados."
+    ],
+    "fields": "Período: dia, semana, mês ou intervalo disponível. Planta: contexto da instalação. Área / linha e Equipamento: restringem a consulta. Intervalos personalizados devem respeitar o limite de até 366 dias.",
+    "notes": "O painel usa os agendamentos persistidos e a data de execução informada nesses registros. Ele não é prova de quantidade injetada pelo módulo. Um traço ou Indisponível não equivale a zero. A ausência de permissão ou de dados pode impedir o cálculo.",
+    "result": "Os números correspondem ao recorte selecionado. Para medições de campo e consumo, consulte Relatórios operacionais ou Descargas detalhadas."
+  },
+  {
+    "title": "Explorador industrial e detalhes",
+    "access": "Visão geral > Estrutura industrial",
+    "purpose": "Navegar pela hierarquia Planta > Linha / seção > Máquina / equipamento > Componente / ponto, incluindo blocos e grupos.",
+    "steps": [
+      "Clique nas setas para expandir os níveis ou use Expandir tudo.",
+      "Digite parte do nome ou identificação em Pesquisar na planta.",
+      "Clique no item desejado para abrir seus dados na área central.",
+      "Use os botões de ação do detalhe ou o menu de contexto do item, quando disponível.",
+      "Use Atualizar após alterações ou para buscar dados recentes."
+    ],
+    "fields": "Linha / seção: agrupamento industrial. Máquina / equipamento: pertence a uma linha. Ponto: pertence ao equipamento. Bloco: conjunto de pontos vinculado dentro do mesmo equipamento. Grupos de pontos: organização de rotas, diferente de perfis de usuários.",
+    "notes": "Um item exibido em um grupo não é necessariamente uma duplicata do cadastro. Conferir sempre o identificador e o caminho da hierarquia. A edição exige permissões dos níveis envolvidos e gravação habilitada no servidor.",
+    "result": "O detalhe mostra identificação, situação e referências do item selecionado. Selecionar ou expandir não altera o banco."
+  },
+  {
+    "title": "Linhas e equipamentos",
+    "access": "Explorador > selecione Planta ou Linha / seção > ação de adicionar ou editar",
+    "purpose": "Criar e manter a estrutura principal antes de cadastrar os pontos de lubrificação.",
+    "steps": [
+      "Selecione a planta e escolha Adicionar linha/seção.",
+      "Informe número, nome e descrição apresentados no formulário e confira a situação.",
+      "Selecione a linha criada e escolha Adicionar Máquina/Equipamento.",
+      "Preencha o nome do equipamento, a descrição e os demais campos disponíveis.",
+      "Revise o vínculo com a linha, confirme a alteração quando solicitado e salve.",
+      "Reabra os detalhes na árvore para conferir o resultado."
+    ],
+    "fields": "Número: identificação da linha. Nome e descrição: identificação operacional. Nível de perigo: classificação cadastrada para as mensagens de segurança. Máquina / equipamento: deve estar vinculada à linha correta.",
+    "notes": "A ação Remover ou Desativar pode afetar itens relacionados e exige confirmação. Leia o impacto apresentado na tela antes de confirmar. Não trate a remoção de uma linha como simples ocultação visual. Este manual não executou nenhuma dessas ações.",
+    "result": "A estrutura fica disponível para vinculação dos pontos. Em conflito de atualização, recarregue e confira novamente, em vez de repetir uma gravação antiga."
+  },
+  {
+    "title": "Pontos e blocos de lubrificação",
+    "access": "Explorador > Máquina / equipamento > Adicionar componente/lubrificador ou detalhe do ponto",
+    "purpose": "Cadastrar a identificação do ponto e seus parâmetros de lubrificação. Um bloco agrupa pontos vinculados ao mesmo equipamento.",
+    "steps": [
+      "Selecione o equipamento correto na árvore.",
+      "Abra a ação de adicionar ponto ou a edição de um ponto existente.",
+      "Informe nome, RFID e lubrificante; confira equipamento e situação.",
+      "Preencha quantidade, unidade, intervalo e pressão de referência conforme a ficha técnica aprovada para esse ponto.",
+      "Revise tolerâncias, estado do equipamento e grupo / rota.",
+      "Confirme e salve. Para um bloco, use a ação de adicionar ponto ao bloco e confira os vínculos apresentados."
+    ],
+    "fields": "Campos disponíveis incluem Quantidade de graxa, Unidade, Intervalo, Unidade do intervalo, Pressão de referência, Tipo individual ou bloco, Tolerância do intervalo, Enchimento inicial, Tolerância de quantidade, Tolerância de pressão, Estado do equipamento, Última lubrificação e Comentário.",
+    "notes": "Não invente valores de pressão, quantidade ou tolerância para concluir o cadastro. Eles dependem do equipamento. O RFID identifica o ponto e deve ser conferido. Cadastrar um ponto no sistema não significa gravar sua tag física nem enviar a rota ao módulo.",
+    "result": "O ponto aparece no equipamento e pode compor grupos compatíveis para o planejamento."
+  },
+  {
+    "title": "Grupos de pontos e rotas",
+    "access": "Cadastros > Grupos de pontos ou árvore na visão de grupos",
+    "purpose": "Reunir pontos e linhas para planejamento, respeitando o lubrificante e o estado de operação do equipamento.",
+    "steps": [
+      "Abra Grupos de pontos ou selecione Grupos na estrutura.",
+      "Escolha adicionar grupo e informe o Nome.",
+      "Selecione o Lubrificante e o Estado do equipamento: Parado ou Em operação.",
+      "Associe as linhas / seções e os pontos pelas ações disponibilizadas.",
+      "Para um grupo existente, use Adicionar máquina no grupo ou Remover máquina no grupo conforme a necessidade.",
+      "Salve e confira a composição antes de gerar o planejamento."
+    ],
+    "fields": "Nome: identifica o grupo. Linhas / seções: vínculos da estrutura. Lubrificante e Estado do equipamento: condições que devem ser compatíveis entre grupos de uma rota.",
+    "notes": "Grupo de pontos não é grupo de usuários. Remover uma máquina de um grupo altera o vínculo, não deve ser confundido com remover o equipamento da planta. Confira o texto da ação e o impacto antes da confirmação.",
+    "result": "O grupo pode ser selecionado no Planejamento. Se não houver grupos válidos, a geração da rota ficará indisponível."
+  },
+  {
+    "title": "Listas de cadastros e pesquisa",
+    "access": "Cadastros > selecione a lista desejada ou F9 Pesquisa",
+    "purpose": "Consultar registros em listas, localizar identificações e abrir os formulários permitidos.",
+    "steps": [
+      "Abra a lista de linhas, equipamentos, pontos, lubrificantes, lubrificadores, módulos, grupos ou agendamentos.",
+      "Digite nome, código ou identificação no campo Pesquisar.",
+      "Use Novo cadastro quando permitido; preencha os campos obrigatórios e clique em Salvar cadastro.",
+      "Na pesquisa global, digite o termo para procurar entre os oito cadastros disponíveis.",
+      "Para a lista SQL de módulos, lubrificantes e lubrificadores, os atalhos podem abrir diretamente a aba de Configurações correspondente."
+    ],
+    "fields": "Novo cadastro: inclusão. Pesquisar: filtro. Exportar CSV: arquivo da entidade. Importar CSV: abre o fluxo de importação, quando suportado pela fonte selecionada.",
+    "notes": "A pesquisa respeita a fonte dos dados e as permissões. Dados locais isolados não são uma cópia automaticamente sincronizada do SQL. Não importe ou recadastre informações no modo local supondo que serão enviadas ao banco do cliente.",
+    "result": "A lista exibe apenas o que está disponível ao perfil. Nenhum cadastro encontrado pode indicar filtro sem resultado ou fonte diferente."
+  },
+  {
+    "title": "Configurações gerais",
+    "access": "F2 Config. > Geral",
+    "purpose": "Definir identificação da planta, idioma, sessão, log, unidade padrão e mensagens de segurança.",
+    "steps": [
+      "Abra Geral e revise o Nome da planta e o Idioma.",
+      "Defina o Tempo de inatividade até aparecer o aviso, entre 0 e 7200 segundos.",
+      "Se necessário, ajuste a contagem regressiva após o aviso entre 5 e 300 segundos e use Salvar tempo do aviso.",
+      "Confira o tempo limite do módulo, o registro de log e a pasta de log no servidor.",
+      "Revise a Unidade padrão e as mensagens de segurança.",
+      "Marque Revisei os dados e confirmo esta alteração e clique em Salvar alterações."
+    ],
+    "fields": "Inatividade: 600 corresponde a 10 minutos; 0 desativa o aviso e o encerramento por inatividade. Log: salvo no servidor web, não necessariamente no computador do operador. Unidade padrão: gr ou cm³. Nível das mensagens: linha, equipamento ou nenhum nível.",
+    "notes": "Salvar a unidade padrão não converte quantidades de pontos já cadastrados. Use Converter quantidades para isso. Transferir todos os dados aparece controlado pela aplicação e não deve ser interpretado como opção livre de carga parcial. Use Recarregar / cancelar para descartar a edição não salva.",
+    "result": "As preferências são aplicadas após a gravação. A configuração do aviso possui seu próprio botão de salvar."
+  },
+  {
+    "title": "Padrões de planejamento",
+    "access": "F2 Config. > Planejado",
+    "purpose": "Definir os dias usados pelo planejamento quando a opção Usar os padrões do F2 estiver selecionada.",
+    "steps": [
+      "Selecione os dias em Diariamente.",
+      "Escolha o dia em Semanalmente.",
+      "Defina dois dias em Duas vezes por semana.",
+      "Escolha o Dia mensal / anual e a Semana mensal / anual: primeira, segunda, terceira, quarta ou última.",
+      "Marque a confirmação e clique em Salvar alterações.",
+      "Ao gerar uma rota, selecione explicitamente o uso dos padrões do F2 para utilizá-los."
+    ],
+    "fields": "Diariamente: vários dias. Semanalmente: um dia. Duas vezes por semana: dois dias. Mensal / anual: combinação de dia da semana e posição no mês.",
+    "notes": "Esta tela define padrões; ela não gera ocorrências e não envia nada ao módulo. Um planejamento criado por passos de calendário pode produzir datas diferentes de uma regra por primeira ou última semana do mês.",
+    "result": "Os padrões ficam disponíveis na tela Planejamento para novas séries. Confira sempre a pré-visualização das datas antes de gravar."
+  },
+  {
+    "title": "Usuários do SLI",
+    "access": "F2 Config. > Usuários ou Cadastros > Usuários",
+    "purpose": "Criar, editar e desativar usuários do banco SLI. Estas contas não são as contas comerciais do Painel VIJA.",
+    "steps": [
+      "Selecione um usuário ou escolha o comando de novo registro disponível na aba.",
+      "Informe Login, Nome completo, Perfil e Situação.",
+      "Para cadastrar ou trocar senha, preencha Nova senha e Repita a nova senha.",
+      "Para manter a senha existente em uma edição, deixe os campos de nova senha em branco.",
+      "Marque a confirmação e salve.",
+      "Para retirar acesso sem apagar histórico, use a desativação permitida e confirme o impacto."
+    ],
+    "fields": "Perfil: grupo de permissões. Situação: Ativo ou Desativado. A senha atual nunca é exibida. A administração exige permissões de configuração e de senhas conforme o perfil.",
+    "notes": "A conta ADMIN é protegida na interface. O sistema exige preservar ao menos um administrador ativo válido. A senha do usuário SQL Server da tela de conexão é diferente da senha de acesso do operador SLI. Não compartilhe credenciais entre operadores.",
+    "result": "Um usuário ativo pode acessar as funções autorizadas por seu perfil. Mudanças de senha, situação ou direitos podem exigir nova autenticação."
+  },
+  {
+    "title": "Perfis e permissões",
+    "access": "F2 Config. > Grupos de usuários ou Cadastros > Perfis de acesso",
+    "purpose": "Editar os direitos dos perfis existentes. Os submenus de informação do grupo e de direitos abrem a configuração do mesmo perfil.",
+    "steps": [
+      "Selecione o perfil existente e confira seu Nome.",
+      "Em Configuração da planta, marque consultar, adicionar, editar e remover para linhas, equipamentos, grupos e pontos.",
+      "Em Administração, revise configurar sistema, importar, exportar, backup, restaurar e administrar senhas.",
+      "Revise Planejamento, Relatórios e Módulo.",
+      "Use Permitir todos ou Negar todos somente quando essa alteração integral da seção for desejada.",
+      "Marque a confirmação e salve. Teste o acesso com o usuário do perfil, sem alterar equipamentos."
+    ],
+    "fields": "As seis áreas de navegação são Informação de grupo, Direitos árvore, Direitos administração, Direitos planejamento, Direitos relatório de dados e Direitos módulo. A interface atual não oferece criação de novos perfis nessa aba.",
+    "notes": "Uma permissão marcada não implementa uma função ainda indisponível e não substitui licença de módulo. A carga para o equipamento usa o direito de transferência; a descarga usa o direito de carregamento de dados. Evite retirar os direitos do último administrador válido.",
+    "result": "As permissões passam a limitar menus e APIs. Um botão indisponível pode também depender de conexão salva ou gravação habilitada no servidor."
+  },
+  {
+    "title": "Lubrificadores",
+    "access": "F2 Config. > Lubrificadores",
+    "purpose": "Manter o cadastro das pessoas identificadas como responsáveis pelas operações de lubrificação.",
+    "steps": [
+      "Selecione um registro existente ou adicione um novo.",
+      "Informe o Nome e a Situação.",
+      "Confira o RFID apresentado, gerado automaticamente pelo sistema.",
+      "Marque a confirmação e salve.",
+      "Na carga do módulo, selecione o Lubrificador responsável correspondente à operação."
+    ],
+    "fields": "Nome: identificação do responsável. RFID: campo somente leitura no formulário. Situação: Ativo ou Desativado.",
+    "notes": "Lubrificador não é necessariamente usuário de acesso ao SLI. Desativar o cadastro não deve ser confundido com apagar usuários fisicamente do módulo. Para isso há uma operação específica de manutenção com confirmação.",
+    "result": "O responsável ativo pode ser usado nas opções da carga e na identificação dos registros descarregados."
+  },
+  {
+    "title": "Lubrificantes e conversão de unidades",
+    "access": "F2 Config. > Lubrificantes e Geral > Converter quantidades",
+    "purpose": "Manter produtos e densidades, substituir um produto e converter quantidades da planta quando autorizado.",
+    "steps": [
+      "Cadastre o Nome do lubrificante, a Densidade em g/cm³ e a Situação.",
+      "Revise e salve com a confirmação marcada.",
+      "Para trocar o produto mantendo os vínculos pelo fluxo previsto, abra Substituir lubrificante, preencha o novo produto e revise a operação em todos os registros afetados.",
+      "Para mudar quantidades existentes entre gr e cm³, abra Converter quantidades em Geral e escolha a unidade de destino.",
+      "Marque a confirmação da operação global e confirme somente após conferir densidades e escopo."
+    ],
+    "fields": "Densidade: de 0,01 a 9999, com até duas casas decimais. Conversão para gr: quantidade em cm³ multiplicada pela densidade. Conversão para cm³: quantidade em gr dividida pela densidade. Arredondamento a duas casas.",
+    "notes": "Substituir cria um novo produto, atualiza pontos e módulos vinculados e desativa o anterior. Converter quantidades altera os pontos afetados; não é apenas uma troca de rótulo. Estas ações devem ser planejadas pelo responsável técnico e pelo administrador.",
+    "result": "Os cadastros e quantidades ficam consistentes com a unidade escolhida. Confira uma amostra de pontos após qualquer conversão."
+  },
+  {
+    "title": "Tipos de ponto e anomalias",
+    "access": "F2 Config. > Tipo de componente/ponto de lub. e Lista das anomalias Relatório",
+    "purpose": "Manter imagens de tipos de ponto e as descrições de anomalias disponíveis para classificação de registros.",
+    "steps": [
+      "Na aba de tipos, selecione um tipo existente para consultar a imagem.",
+      "Para adicionar um tipo, escolha uma imagem PNG, JPEG, GIF ou BMP de até 1 MB.",
+      "Marque a confirmação e salve. O caminho da imagem é controlado pelo sistema.",
+      "Na aba de anomalias, adicione ou selecione uma descrição.",
+      "Revise a Descrição da anomalia, confirme e salve.",
+      "Na conferência da descarga, selecione a anomalia adequada aos registros com desvio."
+    ],
+    "fields": "Tipos: identificação numérica e imagem. Anomalias: identificação e descrição. No novo tipo, o envio da imagem é obrigatório.",
+    "notes": "Uma descrição cadastrada não representa uma medição automática adicional do equipamento. Excluir uma referência pode ser recusado se houver vínculos. Não reutilize uma descrição histórica com um significado diferente sem avaliar o efeito nos relatórios.",
+    "result": "As referências ficam disponíveis nos cadastros e na validação dos registros, conforme seus vínculos."
+  },
+  {
+    "title": "Cadastro de módulos",
+    "access": "F2 Config. > Módulo ou F8 Módulo > Cadastro de módulos",
+    "purpose": "Autorizar o equipamento correto por número de série e associá-lo a um lubrificante. Somente uma série coberta por licença válida pode ser cadastrada.",
+    "steps": [
+      "Antes de incluir, confira se a licença da instalação contém a série desejada.",
+      "Abra novo registro e informe Nome, Lubrificante, Número de série e Situação.",
+      "Se usar identificação pela conexão, configure o transporte e leia a série quando o firmware permitir.",
+      "Revise os parâmetros técnicos apresentados, marque a confirmação e clique em Adicionar ou Salvar alterações.",
+      "Se aparecer Esse módulo não tem licença válida, confira a série e solicite a licença ou revalidação; não substitua a série por outra autorizada."
+    ],
+    "fields": "Parâmetros técnicos: Incremento de volume em valor bruto, ADC de pressão zero, ADC de pressão de referência e Pressão de referência em valor bruto. Esses campos são parâmetros de calibração, não valores para ajuste por tentativa.",
+    "notes": "Para excluir definitivamente, a tela exige primeiro desativar e salvar o módulo, além das confirmações específicas. Uma associação USB escolhida manualmente não comprova a identidade física; sem série reportada pelo firmware, operações licenciadas podem ser recusadas.",
+    "result": "O módulo aparece nas seleções da operação e do acompanhamento. Cadastro não envia carga nem modifica firmware."
+  },
+  {
+    "title": "Conexão com banco local ou servidor",
+    "access": "Engrenagem > Banco de dados",
+    "purpose": "Definir o SQL Server existente usado pelo SLI. O banco pode estar na mesma máquina ou em outro servidor acessível.",
+    "steps": [
+      "Com perfil administrativo, abra Banco de dados.",
+      "Informe Servidor / instância e Nome do banco de dados.",
+      "Para autenticação SQL, informe Usuário SQL Server e Senha. Para autenticação Windows, marque a opção correspondente.",
+      "Clique em Testar conexão e confira a mensagem.",
+      "Clique em Salvar conexão para testar e persistir a configuração protegida.",
+      "Solicite a reinicialização do servidor web para aplicar a conexão salva e faça novo login."
+    ],
+    "fields": "Servidor local: por exemplo SERVIDOR\\SQLEXPRESS. Remoto: nome ou IP e porta configurada pelo administrador. Banco: nome lógico existente, não caminho de arquivo .mdf. Windows: usa a conta que executa o servidor web.",
+    "notes": "Esta tela não instala SQL Server e não cria automaticamente um banco de novo cliente. Banco local significa SQL Server na máquina do cliente, não o modo de dados locais isolados. Salvar não migra dados. Com conexão fixada por variável de ambiente, o salvamento pela tela fica bloqueado. Senha em branco só mantém o segredo conforme as regras do mesmo destino.",
+    "result": "A mensagem confirma o teste ou indica o erro. Uma conexão salva pode permanecer aguardando reinicialização."
+  },
+  {
+    "title": "Licenças dos módulos VIJA",
+    "access": "Engrenagem > Banco de dados > Licenças dos módulos VIJA",
+    "purpose": "Importar a autorização assinada para esta instalação e para as séries de módulos indicadas.",
+    "steps": [
+      "Copie o Identificador desta instalação.",
+      "Envie o identificador e as séries reais ao responsável pelo Painel VIJA.",
+      "Receba o arquivo de licença assinado em formato JSON.",
+      "Confira o Emissor confiável apresentado. Se faltar chave pública, solicite sua configuração ao administrador do servidor.",
+      "Escolha o arquivo e clique em Importar licença.",
+      "Confira séries, cliente, revisão, Validade comercial e Operação offline até."
+    ],
+    "fields": "Identificador da instalação: deve coincidir com o da emissão. Série: autorização individual por módulo. Validade comercial e limite offline: a operação depende do prazo que terminar primeiro. O arquivo importado deve ter até 300000 bytes.",
+    "notes": "O sistema abre normalmente sem licença; consultas e histórico permanecem disponíveis. Cadastrar módulo e determinadas operações físicas exigem série licenciada. Reimportar o mesmo arquivo não reinicia a janela offline. Para erro de assinatura ou outra instalação, solicite arquivo correto e conferência do emissor; não edite o JSON assinado.",
+    "result": "A licença aparece como vigente ou com necessidade de revalidação. Renovação e revalidação são emitidas no Painel VIJA e exigem nova importação no cliente."
+  },
+  {
+    "title": "Planejamento de rotas",
+    "access": "F6 Planejamento",
+    "purpose": "Gerar ocorrências persistidas para grupos compatíveis. O planejamento não envia dados ao equipamento.",
+    "steps": [
+      "Informe Nome do planejamento, Data inicial e Periodicidade.",
+      "Defina Repetir a cada N unidades, Máximo de ocorrências e, opcionalmente, a data final inclusive.",
+      "Selecione os Grupos da rota, com mesmo lubrificante e estado.",
+      "Escolha os dias ou Usar os padrões do F2; revise a frequência semanal aplicável.",
+      "Escreva o Comentário, se necessário, e clique em Pré-visualizar.",
+      "Confira todas as datas. Clique em Gerar planejamento e confirme a gravação.",
+      "Use Abrir agenda para conferir; use Nova série para preparar outro conjunto."
+    ],
+    "fields": "Periodicidades disponíveis: diária, semanal, mensal por passo calendário, anual e a cada N dias. Máximo: 366 ocorrências. Intervalo N: de 1 a 365 conforme o controle. A data final pode reduzir o total.",
+    "notes": "Nos passos mensais de calendário, uma data como 31/01 pode avançar para 28/02 e depois 28/03. Isso difere da regra de primeira ou última semana do F2. O botão fica marcado como Planejamento gerado após a gravação; não gere outra série apenas por demora de atualização.",
+    "result": "As ocorrências aparecem na Agenda. Se o servidor não permitir escrita SQL, a tela informa o bloqueio sem efetuar a gravação."
+  },
+  {
+    "title": "Agenda e relatório da rota planejada",
+    "access": "F7 Agenda e F4 Relatórios > Relatório de rota",
+    "purpose": "Consultar os planejamentos por mês e imprimir a lista de referências de uma rota, sem confundi-la com execução real.",
+    "steps": [
+      "Na Agenda, escolha o Mês e clique em Consultar.",
+      "Selecione o planejamento no calendário ou na lista.",
+      "No relatório da rota, selecione o Planejamento e clique em Abrir relatório.",
+      "Confira linha, equipamento, ponto, RFID, lubrificante, quantidade de referência, unidade e pressão de referência.",
+      "Revise os totais planejados por lubrificante e unidade.",
+      "Use Imprimir relatório e escolha a impressora ou Salvar como PDF no navegador."
+    ],
+    "fields": "Agenda: datas persistidas. Relatório: referências dos pontos ativos associados aos grupos da rota. Novo planejamento: atalho para criar uma série.",
+    "notes": "Itens desativados continuam visíveis na Agenda. A quantidade planejada não é quantidade medida nem confirma que um ponto foi executado. Para evidência de campo, use os relatórios das descargas validadas.",
+    "result": "A impressão identifica o que deveria ser realizado. Uma rota sem pontos ativos exige revisão dos grupos e vínculos."
+  },
+  {
+    "title": "Estatísticas e relatórios operacionais",
+    "access": "F5 Estatísticas e F4 Relatórios",
+    "purpose": "Consultar indicadores cadastrais e analisar o histórico real de descargas validadas no SQL Server.",
+    "steps": [
+      "Em Estatísticas, consulte totais, ativos, pontos sem grupo e ocorrências por mês.",
+      "Em Relatórios, informe Data da descarga início e Fim.",
+      "Clique em Atualizar painel para consultar o período.",
+      "Use Área / linha, Equipamento, Módulo e Lubrificante para restringir o recorte.",
+      "Consulte execução registrada, anomalias, não realizados e consumo por unidade.",
+      "Use PDF / imprimir ou Exportar Excel; para uma descarga específica, abra Descargas detalhadas."
+    ],
+    "fields": "Relatório mensal, Relatório de consumos e Relatório de anomalias abrem o painel operacional compartilhado nesta versão. Os filtros de data consideram a descarga. A exportação inclui os dados e o recorte apresentados.",
+    "notes": "Estatísticas cadastrais não incluem toda a análise histórica. Consumos com unidades diferentes não são somados entre si. A unidade usada no painel pode refletir o cadastro atual, não necessariamente a unidade histórica. Sem descargas validadas no período, não haverá medições para os gráficos. Calibrações e Análise dos KPI não possuem fluxo específico completo identificado no código atual.",
+    "result": "Os indicadores e arquivos correspondem aos filtros. Após alterar datas, atualize o painel antes de imprimir ou exportar."
+  },
+  {
+    "title": "Conexão com o módulo",
+    "access": "F8 Módulo > Conexão com o módulo",
+    "purpose": "Configurar a comunicação usada pelas operações. Testar conexão não equivale a carregar uma rota.",
+    "steps": [
+      "Selecione Transporte Wi-Fi ou USB.",
+      "Em Wi-Fi, informe o IP do módulo acessível a partir do servidor SLI.",
+      "Em USB, conecte o equipamento ao servidor, clique em Atualizar portas USB e selecione a porta e a velocidade corretas.",
+      "Clique em Salvar conexão quando houver alteração.",
+      "Use Testar conexão e, quando disponível, Ler número de série.",
+      "Confira o estado apresentado antes de abrir a operação desejada."
+    ],
+    "fields": "Porta USB do servidor: a porta pertence à máquina que executa o SLI, não ao computador remoto do navegador. Velocidade USB: use a especificação do equipamento. IP do módulo: endereço da rede apropriada.",
+    "notes": "A confirmação de Wi-Fi resulta do último teste manual, não de monitoramento contínuo. A presença USB pode ser monitorada automaticamente, mas presença não prova prontidão do protocolo. Alterar conexão invalida prévias anteriores. OTA e reinício são restritos a Wi-Fi. Identificação física depende da resposta do firmware.",
+    "result": "A conexão salva fica disponível para consulta, carga, descarga e manutenção, respeitando direitos e licenças."
+  },
+  {
+    "title": "Carregar dados e rotas no módulo",
+    "access": "F8 Módulo > Carregar dados e rotas > Abrir carregamento",
+    "purpose": "Transferir os pontos do planejamento para o equipamento. A carga substitui rotas atuais do módulo e preserva os registros de execução segundo o fluxo implementado.",
+    "steps": [
+      "Confirme a conexão salva e a série licenciada do equipamento.",
+      "Abra o carregamento e selecione Data do planejamento, Planejamento e Lubrificador responsável.",
+      "Atualize as opções da carga se houver cadastros novos.",
+      "Clique em Consultar pontos e selecione os pontos desejados.",
+      "Use a pesquisa ou Selecionar resultados da pesquisa; respeite o limite de 256 pontos por carga.",
+      "Clique em Conferir prévia da carga e revise destino, seleção e informações retornadas.",
+      "Clique em Enviar carga ao módulo e confirme a substituição das rotas.",
+      "Aguarde a resposta final e confira o resultado antes de desconectar."
+    ],
+    "fields": "Selecionar todos do planejamento: só aceita o limite de 256. Desmarcar todos: limpa a seleção. Prévia: obrigatória antes do envio e vinculada à versão dos dados e à conexão.",
+    "notes": "A carga altera o equipamento. Mudança de seleção, cadastro ou conexão exige nova conferência. Sem comprovação da série física e licença válida, a operação pode ser recusada, inclusive na USB. Planejar no SLI ou atribuir uma rota ao acompanhamento não substitui esta transferência.",
+    "result": "A tela apresenta o resultado do envio. Uma mensagem de falha exige diagnóstico; não presuma que uma resposta parcial autoriza repetir sem conferir o destino."
+  },
+  {
+    "title": "Descarregar e validar registros",
+    "access": "F8 Módulo > Descarregar e validar registros",
+    "purpose": "Ler o que foi registrado em campo, revisar correspondências e gravar no SQL somente os dados validados.",
+    "steps": [
+      "Confira a conexão salva. Na USB, selecione a associação do módulo exigida pela tela.",
+      "Informe Comentário da descarga, se necessário.",
+      "Clique em Ler e conferir registros.",
+      "Revise ponto, tag, lubrificador, quantidade, pressão, duração e observação.",
+      "Resolva registros sem correspondência nos cadastros. Para registros com desvio, selecione a anomalia e complete ação e comentário quando aplicável.",
+      "Clique em Gravar registros validados e digite exatamente a confirmação solicitada.",
+      "Aguarde o resultado e consulte o relatório salvo."
+    ],
+    "fields": "Ler e conferir: leitura e prévia. Gravar registros validados: persistência no SQL após confirmação. Registros sem correspondência: bloqueiam a gravação até correção.",
+    "notes": "A leitura não apaga os dados do equipamento. A limpeza física é outra operação, não automática. Se não houver registros, a tela mostra Nenhum registro no módulo. Não altere identificadores apenas para forçar correspondência. Descarregar com sucesso e gravar no SQL são etapas distintas.",
+    "result": "Os registros validados ficam disponíveis no histórico de execução. Sem confirmação de gravação concluída, a leitura não deve ser considerada incorporada ao banco."
+  },
+  {
+    "title": "Consulta e manutenção do módulo",
+    "access": "F8 Módulo > Consultar módulo e Tags e limpeza",
+    "purpose": "Consultar rotas e tags e executar limpezas específicas quando realmente necessárias.",
+    "steps": [
+      "Para verificar conteúdo, use Consultar rotas do módulo.",
+      "Para uma tag, use Ler tag e confira a identificação retornada.",
+      "Se houver necessidade de apagar a tag lida, use Apagar tag e digite a confirmação específica.",
+      "Para limpar rotas, planta ou usuários, selecione somente a ação necessária.",
+      "Leia o destino e o escopo, confirme a frase solicitada e aguarde a resposta."
+    ],
+    "fields": "Apagar tag: exige leitura prévia. Limpar rotas, Limpar planta e Limpar usuários: ações independentes e restritas a direitos de manutenção e configuração. A série e a licença são verificadas antes de alterações físicas.",
+    "notes": "Estas ações apagam informações do equipamento. Não são necessárias para simplesmente visualizar relatórios. A descarga não faz limpeza automática. Não use Limpar usuários para apenas desativar um operador no banco SLI. Os subitens antigos de sincronização e limpeza podem permanecer no menu sem abrir uma operação dedicada; use apenas os cartões efetivamente implementados em F8.",
+    "result": "A resposta informa o resultado da ação selecionada. Preserve as evidências da descarga antes de qualquer limpeza de manutenção."
+  },
+  {
+    "title": "Firmware e reinício do módulo",
+    "access": "F8 Módulo > Firmware e reinício ou manutenção na configuração de módulos",
+    "purpose": "Executar atualização OTA e reinício usando uma conexão Wi-Fi salva e permissões apropriadas.",
+    "steps": [
+      "Confira o IP, a série do módulo e a conexão Wi-Fi salva.",
+      "Receba do responsável técnico o arquivo de firmware compatível com o equipamento.",
+      "Selecione o arquivo de até 16 MB.",
+      "Digite exatamente a frase mostrada, no formato ENVIAR FIRMWARE PARA seguido do IP.",
+      "Clique em Enviar firmware OTA, revise a confirmação final e aguarde a resposta.",
+      "Para reinício separado, use Reiniciar módulo e digite a frase REINICIAR MODULO seguida do IP solicitado."
+    ],
+    "fields": "Firmware OTA: arquivo binário fornecido para o equipamento correto. Confirmação digitada: deve coincidir com o destino salvo. Perfil: precisa permitir manutenção correspondente.",
+    "notes": "Atualizar firmware altera o equipamento; não é procedimento de rotina para corrigir licença ou cadastro. OTA e reinício não estão disponíveis pela USB nessa interface. Conexão alterada e não salva mantém os controles bloqueados. Mantenha alimentação e comunicação adequadas durante a manutenção.",
+    "result": "A tela informa a resposta da operação. Após a manutenção, teste novamente a conexão e confira a identificação antes de retomar a operação."
+  },
+  {
+    "title": "Relatórios detalhados de execução",
+    "access": "F4 Relatórios > Descargas detalhadas ou acesso aos relatórios de execução",
+    "purpose": "Abrir as descargas já gravadas e conferir as medições por ponto.",
+    "steps": [
+      "Clique em Consultar relatórios.",
+      "Selecione um Relatório salvo. Use Página anterior ou Próxima página quando necessário.",
+      "Clique em Abrir relatório.",
+      "Confira identificação, data, comentário e totais de registros normais, anomalias e não realizados.",
+      "Revise linha, equipamento, ponto, lubrificador, quantidade, pressão, duração, anomalia / ação e comentário.",
+      "Clique em Imprimir relatório para gerar papel ou PDF pelo navegador."
+    ],
+    "fields": "A lista é paginada em grupos de 50. A consulta usa registros já validados no SQL e não precisa reler o equipamento.",
+    "notes": "Este é o histórico de execução, diferente do relatório da rota planejada. Se uma descarga recém-lida não aparecer, confirme se a etapa Gravar registros validados foi concluída. A ausência de licença não elimina o histórico e não bloqueia esta consulta.",
+    "result": "A impressão apresenta os dados da descarga selecionada. Verifique o número e a data do relatório antes de arquivar."
+  },
+  {
+    "title": "Vinculação de área módulo e telefone",
+    "access": "F2 Config. > Vinculação",
+    "purpose": "Associar um planejamento ao acompanhamento e preparar o telefone que coletará os dados da rota.",
+    "steps": [
+      "Em Área, módulo e rota, selecione Área, Módulo cadastrado e Planejamento.",
+      "Clique em Atribuir planejamento à rota ou selecione uma rota existente e use Carregar vínculo.",
+      "Informe o IP Wi-Fi do módulo e a Origem da coleta no computador; salve a conexão.",
+      "Use Testar conexão neste dispositivo para conferir a rede do dispositivo atual.",
+      "Clique em Gerar vínculo e copie o Número vinculador.",
+      "No primeiro login do celular, use o mesmo endereço HTTPS do SLI, usuário, senha e o número gerado.",
+      "Confira a indicação de Telefone vinculado e use Abrir Rota em campo."
+    ],
+    "fields": "Número vinculador: uso único e validade de 10 minutos. Origem: navegador deste dispositivo por Wi-Fi ou servidor local de teste com conexão do F8. A edição do vínculo é reservada ao operador que atribuiu a rota.",
+    "notes": "Atribuir planejamento não envia carga nem modifica a placa. O celular precisa alcançar o servidor SLI e o módulo pela rede adequada; 127.0.0.1 no celular aponta para o próprio aparelho. O teste do computador não prova conectividade do telefone. Desvincular telefone exige confirmação e preserva registros.",
+    "result": "O vínculo permanece no navegador do telefone e pode ser usado em novas rotas do mesmo módulo e área. Permissão de localização é uma autorização separada."
+  },
+  {
+    "title": "Rota em campo e coleta",
+    "access": "Rota em campo ou Configurações > Vinculação > Abrir Rota em campo",
+    "purpose": "Acompanhar a execução por áreas e pontos usando registros válidos do módulo e a vinculação configurada.",
+    "steps": [
+      "Selecione uma rota e clique em Abrir acompanhamento.",
+      "Confira módulo, área, planejamento e telefone vinculados.",
+      "No dispositivo coletor, confira o IP e teste a conexão quando o botão estiver disponível.",
+      "Use Conectar e iniciar coleta ou Retomar coleta.",
+      "Acompanhe áreas, pontos concluídos, pendentes, tempos e mensagens da Fila local.",
+      "Use Pausar coleta quando precisar interromper. Para continuar, retome na mesma rota e confira o estado."
+    ],
+    "fields": "Resumo: status da rota, áreas, pontos e módulo. Lista de áreas: expande os equipamentos e pontos. Fila local: indica os eventos aguardando processamento. Cartões de módulos e telefones: permitem acompanhar outras rotas autorizadas no computador.",
+    "notes": "Mantenha a tela aberta: o navegador pode suspender a coleta com a tela bloqueada. A primeira leitura estabelece uma referência; registros antigos não concluem automaticamente checkpoints. Um ponto não deve ser tratado como concluído apenas porque o telefone está próximo. Durante falta de rede, acompanhe a fila e confirme a sincronização após o retorno.",
+    "result": "As conclusões e tempos exibidos dependem dos registros aceitos. A rota em acompanhamento não substitui a conferência e gravação da descarga no SQL."
+  },
+  {
+    "title": "Mapa e cadastro de PME",
+    "access": "Rota em campo > recursos de mapa e Cadastrar PME quando disponíveis",
+    "purpose": "Salvar a referência geográfica de um ponto já cadastrado e relacionar equipamentos à sequência visual da rota. PME significa Ponto Mapa Equipamento.",
+    "steps": [
+      "No dispositivo autorizado, habilite a localização solicitada pelo navegador.",
+      "Abra Cadastrar PME.",
+      "Selecione a Área, o Equipamento e o Ponto existentes na planta.",
+      "Clique em Capturar localização e confira a referência apresentada.",
+      "Clique em Confirmar PME.",
+      "No computador, consulte PMEs cadastrados; use a pesquisa e Atualizar cadastros.",
+      "Em Vincular PMEs à rota, escolha a referência de cada equipamento, marque a confirmação e salve."
+    ],
+    "fields": "PME: referência geográfica cadastrada. Ligação PME: linha azul tracejada. Percurso GPS: linha verde. Ver ligação PME: ajusta a visualização das referências.",
+    "notes": "Capturar PME não inicia coleta nem conclui pontos. A ligação em linha reta é referência visual, não caminho transitável nem navegação segura dentro da planta. Mudanças de cor dependem de registros válidos do módulo. A captura pode depender de HTTPS, permissão de localização e precisão disponível no dispositivo.",
+    "result": "As referências podem ser visualizadas no acompanhamento. Se a posição estiver incorreta, não confirme a captura; revise a autorização e a localização antes de salvar."
+  },
+  {
+    "title": "Importação exportação e backup",
+    "access": "Banco > Importação de dados ou Exportação de dados e listas > Exportar CSV",
+    "purpose": "Transferir arquivos no formato suportado e distinguir um snapshot web de um backup real do SQL Server.",
+    "steps": [
+      "Para exportar, escolha a entidade e Baixar dados CSV ou Exportar CSV.",
+      "Para preparar importação suportada, use Baixar modelo CSV e mantenha o cabeçalho técnico.",
+      "Preencha o arquivo em UTF-8, separado por ponto e vírgula, com referências existentes.",
+      "Na tela de importação habilitada, selecione o CSV de até 1 MB e clique em Importar arquivo.",
+      "Confira a quantidade criada e ignorada ou a mensagem de erro.",
+      "Para backup SQL do cliente, solicite a rotina administrativa própria do SQL Server."
+    ],
+    "fields": "CSV de importação: não sobrescreve registros existentes; duplica apenas conforme as regras do sistema e ignora duplicatas idênticas. Qualquer erro cancela o lote inteiro. IDs de exportação só são aceitos nas condições verificadas pelo importador.",
+    "notes": "A importação CSV e o backup JSON web não estão integrados como gravação / backup do SQL nessa interface atual. Planilhas Excel e Importação árvore Excel não são importadas diretamente. Exportar árvore e Restaurar base de dados não possuem fluxo completo identificado. O JSON web não contém o banco SQL, senhas, cookies ou chaves e não serve para restaurar toda a instalação.",
+    "result": "Use o arquivo baixado apenas para a finalidade informada pela tela. Para novo cliente, instalação do SQL, criação do banco e migração devem ser feitas pelo procedimento técnico do instalador, não por esta importação."
+  },
+  {
+    "title": "Painel VIJA clientes e módulos",
+    "access": "Aplicação administrativa separada Painel VIJA",
+    "purpose": "Gerenciar os clientes e as séries usadas na emissão de licenças. Este painel não usa as contas do banco SLI do cliente.",
+    "steps": [
+      "Abra o endereço do Painel VIJA fornecido ao responsável e entre com a conta aprovada.",
+      "Na Visão geral, confira clientes, módulos, licenças vigentes, vencimentos e atividades.",
+      "Em Clientes, cadastre ou edite nome / razão social, documento, contato, e-mail e observações.",
+      "Em Módulos, cadastre a série única, o cliente, a unidade / planta, o modelo e as observações.",
+      "Para transferir um módulo de cliente, utilize a ação específica, revise o vínculo anterior e confirme."
+    ],
+    "fields": "A série é única globalmente no painel. A edição de metadados não troca a série nem o cliente. A transferência fica registrada e pode ser bloqueada enquanto houver licença vigente.",
+    "notes": "A instalação local de referência usa a porta 5081; o SLI usa a porta 5080. Endereços locais não são públicos. Em instalação com administrador existente, use sua conta normal. O acesso temporário de uma instalação nova aparece apenas no terminal local e serve à configuração inicial, não a um acesso paralelo.",
+    "result": "Cliente e módulo ficam disponíveis para emissão. Cadastrar uma série no painel ainda não instala a licença no SLI do cliente."
+  },
+  {
+    "title": "Painel VIJA licenças e histórico",
+    "access": "Painel VIJA > Licenças e Histórico",
+    "purpose": "Emitir, revalidar, renovar ou revogar arquivos assinados e registrar as operações comerciais.",
+    "steps": [
+      "Em Licenças, selecione o Cliente.",
+      "Cole exatamente o Identificador da instalação copiado do SLI.",
+      "Selecione as séries autorizadas e informe validade e prazo offline.",
+      "Emita a licença e baixe o JSON assinado.",
+      "Entregue o arquivo ao administrador do cliente para importação no SLI.",
+      "Para estender apenas a janela offline, use Revalidar. Para ampliar a validade comercial, use Renovar e entregue o novo arquivo.",
+      "Consulte Histórico para conferir responsável, ação, referência e data."
+    ],
+    "fields": "Baixar chave pública: distribui somente a chave pública do emissor para configuração do cliente. Revogar: registra a revogação e bloqueia novos downloads conforme as regras do painel. Renovar e revalidar geram nova revisão assinada.",
+    "notes": "A integração atual é por arquivo, sem bloqueio remoto imediato. Revogar no painel não retira instantaneamente um arquivo já importado pelo cliente; ele continua sujeito à própria validade e janela offline. Não entregue a chave privada ao cliente. Importar uma licença de outra instalação será recusado.",
+    "result": "O arquivo novo deve ser importado no SLI para produzir efeito no cliente. O histórico permanece disponível para auditoria."
+  },
+  {
+    "title": "Painel VIJA usuários e aprovações",
+    "access": "Painel VIJA > Usuários e aprovações ou acesso > Solicitar novo usuário",
+    "purpose": "Controlar quem acessa a central de licenças, com aprovação e configuração do envio de solicitações.",
+    "steps": [
+      "O responsável configura a caixa aprovadora e a conta de envio na tela administrativa.",
+      "Se usar Enviar e-mail de teste, confirme que haverá envio real ao endereço salvo.",
+      "O interessado preenche Solicitar novo usuário na tela de acesso.",
+      "O aprovador abre o link recebido, revisa a solicitação e escolhe Aprovar ou Rejeitar com confirmação.",
+      "Em falha de envio, o responsável consulta a situação e usa reenviar quando necessário.",
+      "Após aprovação, o usuário entra no Painel VIJA com sua própria credencial."
+    ],
+    "fields": "Solicitação: conta pendente sem acesso antes da decisão. Link: uso único e validade de 24 horas. Responsável: único autorizado a alterar a configuração sensível de envio e administrar a lista de aprovações.",
+    "notes": "Na implantação local, o link deve ser aberto no computador que executa o painel. Não publique o endereço de loopback como acesso remoto. Configurar ou salvar a conta de envio não significa que o teste foi enviado. Nunca registre senha de e-mail no manual ou compartilhe pelo chat.",
+    "result": "Somente a conta aprovada recebe acesso comercial. A aprovação no Painel VIJA não cria usuários no banco SLI dos clientes."
+  },
+  {
+    "title": "Mensagens e solução de problemas",
+    "access": "Qualquer tela do SLI",
+    "purpose": "Interpretar bloqueios sem perder dados ou repetir alterações desnecessárias.",
+    "steps": [
+      "Esse módulo não tem licença válida: confira a série, o identificador da instalação e os dois prazos da licença; solicite emissão ou revalidação e importe o JSON correto.",
+      "Licença inválida, assinatura não confiável ou outra instalação: confira emissor e destino com o administrador. Não edite o arquivo.",
+      "Chave pública não configurada: o administrador precisa instalar a chave pública do emissor confiável no servidor.",
+      "Seu perfil não tem permissão: solicite revisão dos direitos; licença não concede permissão de usuário.",
+      "Janela desatualizada ou conflito de versão: feche a edição, recarregue e confira os valores atuais antes de salvar.",
+      "SQL Server indisponível: confira o serviço, a rede e a configuração do banco com o administrador.",
+      "Sem registros ou nenhum cadastro encontrado: confira filtros, datas, fonte e se a descarga foi realmente gravada."
+    ],
+    "fields": "Para suporte, registre tela, horário, ação realizada e texto completo do erro. Informe série e identificação da instalação somente ao responsável autorizado. Não envie senhas nem chaves privadas.",
+    "notes": "Não apague App_Data, a identidade da instalação ou arquivos de licenciamento para tentar resolver bloqueios. Não altere o relógio do computador para estender licença. Não limpe o módulo como primeira tentativa de resolver uma falha de consulta.",
+    "result": "Corrija a causa indicada e repita somente a etapa necessária. Se o resultado de uma gravação for incerto, confira os dados existentes antes de reenviar."
+  },
+  {
+    "title": "Rotina recomendada e encerramento",
+    "access": "Sequência operacional diária",
+    "purpose": "Organizar a operação sem confundir cadastro, planejamento, carga, execução e histórico.",
+    "steps": [
+      "No início, entre com seu usuário, confira o banco conectado e revise a licença da série que será usada.",
+      "Confira planta, pontos, lubrificantes, grupos e lubrificador responsável.",
+      "Gere ou consulte o planejamento e confira a rota impressa.",
+      "Configure a conexão, leia a identificação e confira a prévia antes de enviar a carga.",
+      "Se houver acompanhamento, atribua a rota, vincule o telefone e teste a coleta.",
+      "Após o campo, leia os registros, resolva pendências e grave a descarga validada.",
+      "Consulte o relatório salvo e confira o histórico antes de qualquer manutenção de limpeza.",
+      "Feche as edições pendentes e encerre o acesso conforme o procedimento do cliente. Não desligue o servidor compartilhado para apenas sair de uma estação."
+    ],
+    "fields": "Responsável técnico: parâmetros de lubrificação e manutenção. Administrador SLI: usuários, banco e importação da licença. Responsável VIJA: emissão e revalidação. Operador: execução e conferência dentro do perfil.",
+    "notes": "Os procedimentos deste manual foram documentados por leitura da implementação. A produção do manual não fez gravações no banco do cliente, emissão de licença, envio de e-mail nem comunicação com módulos físicos. Os exemplos são orientativos; a operação real depende do ambiente instalado.",
+    "result": "A sequência termina com a descarga confirmada no banco e o relatório conferido, não apenas com o envio da rota ao equipamento."
+  }
+]

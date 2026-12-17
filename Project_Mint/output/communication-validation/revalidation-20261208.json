@@ -1,0 +1,73 @@
+{
+    "date":  "2026-12-08",
+    "scope":  "Module communication: transports, identity, transfers, downloads, tags, maintenance, licensing, permissions",
+    "automated":  {
+                      "passedSuites":  13,
+                      "failedSuites":  0,
+                      "csharpAssertions":  571,
+                      "assertionsByProject":  {
+                                                  "ModuleSqlTests":  49,
+                                                  "ModuleOperations":  142,
+                                                  "ConfigurationRules":  132,
+                                                  "ModuleLicensing":  63,
+                                                  "ConfigurationSqlTests":  185
+                                              },
+                      "evidence":  "output/communication-validation/suite-20261208-095408/results.json"
+                  },
+    "physical":  {
+                     "writesPerformed":  false,
+                     "usb":  {
+                                 "serialReportedByFirmware":  false,
+                                 "evidence":  "output/communication-validation/suite-20261208-095408/physical-readonly/summary.json",
+                                 "passedReadOnlyQueries":  6,
+                                 "tagState":  "NotDetected",
+                                 "baudRate":  115200,
+                                 "users":  2,
+                                 "port":  "COM6",
+                                 "records":  0,
+                                 "routes":  0
+                             },
+                     "wifi":  {
+                                  "computerAddress":  "192.168.1.66",
+                                  "diagnosis":  "Transport unavailable/intermittent; radio, firmware, and routing cause not yet distinguished.",
+                                  "rpcIdentity":  "timeout",
+                                  "ip":  "192.168.25.71",
+                                  "routeGateway":  "192.168.1.254",
+                                  "latestStatus":  "configured IP not responding",
+                                  "initialGetQueriesPassed":  6
+                              }
+                 },
+    "corrections":  [
+                        "Distinct typed parent/entity UUIDs; preserve explicit point UUIDs",
+                        "Native route response required to confirm connection",
+                        "No fixed legacy serial or recursive identity extraction",
+                        "Invalid/conflicting USB identity remains an error",
+                        "31-byte UTF-8 device name limit without character splitting",
+                        "No misleading connection failure when settings are unsaved",
+                        "Latest transfer error replaces prior stale error instead of stacking",
+                        "Repeatable read-only and isolated test suite; physical-write harness requires explicit destination, points, serial and consent"
+                    ],
+    "notPhysicallyValidated":  [
+                                   "Complete load with corrected hierarchy",
+                                   "Download containing execution records",
+                                   "Detection/read of a presented physical tag",
+                                   "Tag erase and independent cleanup",
+                                   "OTA upload and boot verification"
+                               ],
+    "nextProposedPhysicalTest":  {
+                                     "pointIds":  [
+                                                      5,
+                                                      6,
+                                                      7,
+                                                      8
+                                                  ],
+                                     "planningId":  1,
+                                     "requiresNewOperatorConfirmation":  true,
+                                     "executionRecordsPreserved":  true,
+                                     "replacesCurrentRoutes":  true,
+                                     "registeredSerial":  "2606284",
+                                     "planningName":  "TESTE",
+                                     "target":  "COM6",
+                                     "transport":  "USB"
+                                 }
+}

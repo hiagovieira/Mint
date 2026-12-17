@@ -1,0 +1,18 @@
+{
+  "status": "REGISTERED_HTTP_CALLBACK_TESTS_PASSED",
+  "candidateSha256": "fd4ace129dfd5e4f480205526102c1239f6f8a80bc6522439a43e5a94a5d4aca",
+  "casesPassed": 504,
+  "pointIdentityCases": 17,
+  "knownBadV137ReproducedWithDistinctPointAndLubricant": true,
+  "zeroRegisterCompleteResponseCases": 168,
+  "nonemptyHeaderCases": 336,
+  "otherQueryRegressionCases": 3,
+  "maximumResponseHeaderBytes": 481,
+  "httpEntry": "0xa00124e6",
+  "hardwareAccessed": false,
+  "fullFirmwareEmulation": false,
+  "limitations": [
+    "Libc, allocation, HTTP socket I/O and bounded THead length extraction modeled.",
+    "Nonempty register streaming, physical RFID/sensor, boot and storage not emulated."
+  ]
+}

@@ -14,6 +14,7 @@ static class ModuleApi
         public DateTimeOffset Expires=DateTimeOffset.UtcNow.AddMinutes(15);
         public int State;
         public object? Result;
+        public ModuleTransferProgress Progress=new("preparation",0,0,"Preparando envio…","ready");
     }
     static JsonObject Object(object value)=>value as JsonObject??JsonSerializer.SerializeToNode(value)!.AsObject();
     static string Text(JsonObject o,string name)=>o[name] is JsonValue v&&v.TryGetValue<string>(out var s)?s:throw new ApiError(400,"Informe "+name+" como texto.");
@@ -75,14 +76,17 @@ static class ModuleApi
             return Results.Ok(await operations.Read(mapped));
         });
         api.MapPost("/module/transfer/preview",async Task<IResult>(HttpContext c)=>{
-            foreach(var old in tickets.Where(x=>x.Value.Expires<DateTimeOffset.UtcNow))tickets.TryRemove(old.Key,out _);
+            foreach(var old in tickets.Where(x=>x.Value.Expires<DateTimeOffset.UtcNow&&Volatile.Read(ref x.Value.State)!=1))tickets.TryRemove(old.Key,out _);
             if(tickets.Count>=200)throw new ApiError(429,"Há muitas prévias abertas; aguarde as anteriores expirarem.");
-            var body=await read(c);var ids=PointIds(body);var planningId=PositiveId(body,"planningId");var lubricatorId=PositiveId(body,"lubricatorId");var plan=await sql.ModuleTransferPlan(ids,planningId,lubricatorId);var settings=Object(operations.Settings());
+            var body=await read(c);var registered=Object(await sql.ModuleChoices());
+            if(registered["moduleCount"]?.GetValue<int>()==0)throw new ApiError(409,"Não existe módulo cadastrado.");
+            if(registered["modules"] is not JsonArray available||available.Count==0)throw new ApiError(409,"Não existe módulo ativo. Ative um módulo cadastrado antes de enviar.");
+            var ids=PointIds(body);var planningId=PositiveId(body,"planningId");var lubricatorId=PositiveId(body,"lubricatorId");var plan=await sql.ModuleTransferPlan(ids,planningId,lubricatorId);var settings=Object(operations.Settings());
             string? serial=body.ContainsKey("serial")?Text(body,"serial"):null;
             if(settings["transport"]?.ToString()=="USB"){
                 if(string.IsNullOrWhiteSpace(serial)){
-                    var active=Object(await sql.ModuleChoices())["modules"] as JsonArray;
-                    if(active?.Count!=1)throw new ApiError(409,"Selecione o módulo: há mais de um cadastro ativo ou nenhum disponível.");
+                    var active=available;
+                    if(active.Count!=1)throw new ApiError(409,"Selecione o módulo: há mais de um cadastro ativo.");
                     serial=active[0]?["serial"]?.ToString();
                     if(string.IsNullOrWhiteSpace(serial))throw new ApiError(409,"O módulo cadastrado não possui série.");
                 }
@@ -93,7 +97,13 @@ static class ModuleApi
             }
             var token=Convert.ToHexString(RandomNumberGenerator.GetBytes(32));var phrase=settings["confirmations"]?["transfer"]?.ToString()??throw new ApiError(503,"Conexão do módulo indisponível.");
             tickets[token]=new(Actor(c),ids,Text(plan,"version"),Text(settings,"connectionVersion"),phrase,planningId,lubricatorId,serial);
-            return Results.Ok(new{version=token,confirmation=phrase,target=settings["target"]?.ToString(),serial,context=plan["context"]?.DeepClone(),summary=new{points=ids.Length,users=(plan["users"] as JsonArray)?.Count??0,items=(plan["items"] as JsonArray)?.Count??0},points=plan["routes"]?.DeepClone()});
+            var usbAssociation=settings["transport"]?.ToString()=="USB";
+            return Results.Ok(new{version=token,confirmation=phrase,target=settings["target"]?.ToString(),serial,manualUsbAssociation=usbAssociation,message=usbAssociation?"Carga USB associada ao cadastro de série "+serial+". Confira que o equipamento conectado corresponde ao cadastro selecionado; a série pode não ser informada pelo firmware USB.":null,context=plan["context"]?.DeepClone(),summary=new{points=ids.Length,routePoints=ids.Length,plantPoints=plan["plantPointCount"]?.GetValue<int>()??0,users=(plan["users"] as JsonArray)?.Count??0,items=(plan["items"] as JsonArray)?.Count??0},points=plan["routes"]?.DeepClone()});
+        });
+        api.MapGet("/module/transfer/progress/{token}",IResult(string token,HttpContext c)=>{
+            if(!tickets.TryGetValue(token,out var ticket)||ticket.Actor!=Actor(c)||ticket.Expires<DateTimeOffset.UtcNow&&Volatile.Read(ref ticket.State)!=1)
+                throw new ApiError(404,"Envio não encontrado ou expirado.");
+            return Results.Ok(Volatile.Read(ref ticket.Progress));
         });
         api.MapPost("/module/transfer",async Task<IResult>(HttpContext c)=>{
             var body=await read(c);var token=Text(body,"version");
@@ -102,18 +112,33 @@ static class ModuleApi
             if(body.ContainsKey("pointIds")&&!PointIds(body).SequenceEqual(ticket.Points))throw new ApiError(412,"A seleção mudou. Gere outra prévia.");
             if(Volatile.Read(ref ticket.State)==2)return Results.Ok(ticket.Result);
             if(Interlocked.CompareExchange(ref ticket.State,1,0)!=0)throw new ApiError(409,"Carga já iniciada ou de resultado indeterminado. Não será repetida automaticamente; confira o módulo e gere uma nova prévia.");
+            Volatile.Write(ref ticket.Progress,new("preparation",0,0,"Validando dados e licença…"));
+            try{
             var plan=await sql.ModuleTransferPlan(ticket.Points,ticket.PlanningId,ticket.LubricatorId);
             if(Text(plan,"version")!=ticket.SqlVersion)throw new ApiError(412,"Os cadastros mudaram. Gere outra prévia antes de transmitir.");
             plan["_connectionVersion"]=ticket.ConnectionVersion;
-            if(!string.IsNullOrWhiteSpace(ticket.Serial))plan["expectedSerial"]=ticket.Serial;
-            var result=Object(await operations.Execute("transfer",ticket.Confirmation,Actor(c),plan));
+            if(!string.IsNullOrWhiteSpace(ticket.Serial)){
+                var currentChoices=Object(await sql.ModuleChoices());
+                if(currentChoices["modules"] is not JsonArray registeredModules||registeredModules.Count(m=>m?["serial"]?.ToString()==ticket.Serial)!=1)throw new ApiError(412,"O cadastro do módulo mudou. Atualize as opções e confira a prévia novamente.");
+                plan["expectedSerial"]=ticket.Serial;
+                plan["_allowUsbSerialAssociation"]=true;
+            }
+            var result=Object(await operations.Execute("transfer",ticket.Confirmation,Actor(c),plan,p=>Volatile.Write(ref ticket.Progress,p)));
             if(result["confirmed"]?.ToString()!="true")throw new ApiError(502,"O módulo não confirmou a transferência completa.");
             // Device transmission and SQL are separate operations. Never retry physical writes because SQL metadata failed.
             string? metadataWarning=null;var serial=result["serial"]?.ToString()??ticket.Serial;
             if(string.IsNullOrWhiteSpace(serial))metadataWarning="Carga confirmada, mas não foi possível identificar o módulo para registrar o histórico de envio.";
             else{try{var updated=Object(await sql.ModuleTransferCompleted(serial,ticket.Points,ticket.PlanningId,ticket.LubricatorId,ticket.SqlVersion));if(updated["updated"]?.ToString()!="1")metadataWarning="Carga confirmada, mas não existe cadastro único correspondente à série para registrar o histórico.";}catch(Exception e) when(e is ApiError or Microsoft.Data.SqlClient.SqlException or IOException){metadataWarning="Carga confirmada no módulo, mas houve falha ao registrar o contexto de envio no banco. Não repita o envio por causa deste aviso.";}}
             result["associatedSerial"]=serial;result["serialSource"]=result["serial"]==null?"manual-association":"device";
-            result["metadataWarning"]=metadataWarning;ticket.Result=result;Volatile.Write(ref ticket.State,2);return Results.Ok(result);
+            result["metadataWarning"]=metadataWarning;ticket.Result=result;
+            var last=Volatile.Read(ref ticket.Progress);
+            Volatile.Write(ref ticket.Progress,new("completed",last.Total,last.Total,"Envio confirmado pelas APIs do módulo.","completed"));
+            Volatile.Write(ref ticket.State,2);return Results.Ok(result);
+            }catch(Exception e){
+                var last=Volatile.Read(ref ticket.Progress);
+                Volatile.Write(ref ticket.Progress,last with{Status="failed",Message=e.Message});
+                throw;
+            }
         });
         api.MapPost("/module/download/preview",async Task<IResult>(HttpContext c)=>{
             var body=await read(c);var data=Object(await operations.Read("registers"));
@@ -148,6 +173,16 @@ static class ModuleApi
         api.MapPost("/module/action",async Task<IResult>(HttpContext c)=>{
             var body=await read(c);var action=Text(body,"action");AccessPolicy.DemandModuleAction(c.User,action);
             var mapped=action switch{"clear-routes"=>"clearRoutes","clear-plant"=>"clearPlant","clear-users"=>"clearUsers","erase-tag"=>"eraseTag",_=>throw new ApiError(400,"Ação de módulo inválida.")};
+            body.Remove("_allowUsbCleanupAssociation");body.Remove("expectedSerial");
+            if(Object(operations.Settings())["transport"]?.ToString()=="USB"&&mapped!="clearUsers"){
+                var choices=Object(await sql.ModuleChoices());
+                if(choices["moduleCount"]?.GetValue<int>()==0)throw new ApiError(409,"Não existe módulo cadastrado.");
+                var available=choices["modules"] as JsonArray??new JsonArray();
+                if(available.Count==0)throw new ApiError(409,"Não existe módulo ativo cadastrado.");
+                var serial=body.ContainsKey("serial")?Text(body,"serial"):available.Count==1?available[0]?["serial"]?.ToString():null;
+                if(string.IsNullOrWhiteSpace(serial)||available.Count(m=>m?["serial"]?.ToString()==serial)!=1)throw new ApiError(409,"Selecione um único cadastro ativo do módulo conectado para a limpeza USB.");
+                body["expectedSerial"]=serial;body["_allowUsbCleanupAssociation"]=true;
+            }
             if(!body.ContainsKey("_connectionVersion"))body["_connectionVersion"]=body["connectionVersion"]?.DeepClone();
             return Results.Ok(await operations.Execute(mapped,Text(body,"confirmation"),Actor(c),body));
         });

@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "error": "timed out"
+  },
+  {
+    "attempt": 2,
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "attempt": 3,
+    "error": "<urlopen error timed out>"
+  }
+]

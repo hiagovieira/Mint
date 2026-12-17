@@ -1,0 +1,27 @@
+{
+    "userAuthorized":  true,
+    "command":  "clearplant.api",
+    "port":  "COM6",
+    "baudRate":  115200,
+    "startedUtc":  "2026-12-08T15:47:54.9663869+00:00",
+    "writeAttempts":  1,
+    "confirmed":  true,
+    "outcome":  "confirmed",
+    "backupDirectory":  "C:\\Users\\Theo\\Pictures\\Mint\\Project_Mint\\output\\hardware-backups\\clearplant-authorized-20261208-154754Z",
+    "before":  {
+                   "plantPoints":  2,
+                   "routePoints":  2,
+                   "users":  2,
+                   "registers":  0
+               },
+    "after":  {
+                  "plantPoints":  0,
+                  "routePoints":  0,
+                  "users":  2,
+                  "registers":  0
+              },
+    "usersPreserved":  true,
+    "reloadSent":  false,
+    "rebootSent":  false,
+    "finishedUtc":  "2026-12-08T15:47:59.0259580+00:00"
+}

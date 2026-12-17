@@ -1,0 +1,16 @@
+{
+  "registeredInsertNames": [
+    "User",
+    "Plant",
+    "Machine",
+    "Component",
+    "LubrificationPoint",
+    "Route",
+    "Lubrificant",
+    "RegisterQtd"
+  ],
+  "registrationAddressRange": "A001994E..A0019A50",
+  "recordAppendApiFound": false,
+  "moduleWritesExecuted": false,
+  "conclusion": "No registered execution-record insertion callback. RegisterQtd is a counter, not a record append API."
+}

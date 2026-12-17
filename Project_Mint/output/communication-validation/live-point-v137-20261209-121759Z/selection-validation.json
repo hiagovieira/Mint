@@ -1,0 +1,25 @@
+﻿{
+    "at":  "2026-12-09T12:18:52.6466750+00:00",
+    "serial":  "2606284",
+    "moduleStatus":  {
+                         "version":  3,
+                         "source":  "direct-snapshot-v134",
+                         "userName":  "Lucas",
+                         "userIdentified":  true,
+                         "applicationActive":  false,
+                         "flowDetected":  false,
+                         "lubricating":  false,
+                         "mode":  "unknown",
+                         "activePointUuid":  null
+                     },
+    "plantPointCount":  8,
+    "routePointCount":  2,
+    "plannedPoint":  {
+                         "name":  "MACACO MEC/JACK DS EN",
+                         "uuid":  "50000000-0000-4000-8000-000000000005"
+                     },
+    "activePointObserved":  false,
+    "lastPanelCollectionAt":  "2026-12-09T11:53:38.3824869+00:00",
+    "status":  "LOADED_BUT_APPLICATION_NOT_ACTIVE_AND_COLLECTOR_STALE",
+    "writesExecuted":  false
+}

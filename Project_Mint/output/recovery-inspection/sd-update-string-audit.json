@@ -1,0 +1,23 @@
+{
+  "scope": "Application OTA V1.34 only; bootloader not available",
+  "matches": [
+    {
+      "fileOffset": "0x10b330",
+      "text": "/subupdate.api"
+    },
+    {
+      "fileOffset": "0x10b340",
+      "text": "/update.html"
+    },
+    {
+      "fileOffset": "0x10b350",
+      "text": "/subupdate.html"
+    },
+    {
+      "fileOffset": "0x1304ac",
+      "text": "sdio2"
+    }
+  ],
+  "hardwareAccessed": false,
+  "sdRecoveryConfirmed": false
+}

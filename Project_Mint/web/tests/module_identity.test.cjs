@@ -17,6 +17,14 @@ const field=n=>flat(host).find(x=>x.name===n),settle=async()=>{for(let i=0;i<5;i
  unsupported=true;await button.events.click[0]();assert.equal(serial.value,'456','Unsupported identity preserves existing/manual serial');assert(!connection.busy,'Missing serial does not block saving');assert.equal(flat(host).find(n=>n.className==='module-connection-status').dataset.state,'connected');assert.equal(flat(host).find(n=>n.className==='module-hint module-serial-status').dataset.verified,'false');
  serial.value='98765';serial.dispatchEvent(new ctx.Event('input'));assert.equal(serial.value,'98765');assert(!connection.busy);
  unsupported=false;await button.events.click[0]();assert.equal(serial.value,'456');assert.equal(flat(host).find(n=>n.className==='module-hint module-serial-status').dataset.verified,'true');serial.dispatchEvent(new ctx.Event('input'));assert.equal(flat(host).find(n=>n.className==='module-hint module-serial-status').dataset.verified,'false','Manual edits invalidate verification');
+ const wifiButton=flat(host).find(n=>n.textContent==='Ler s\u00e9rie por Wi-Fi');assert(wifiButton&&!wifiButton.hidden);
+ const writesBefore=requests.filter(r=>r.m==='POST').length;
+ await wifiButton.events.click[0]();assert.equal(serial.value,'123','Explicit Wi-Fi lookup fills serial while USB remains selected');
+ assert.equal(field('moduleTransport').value,'USB','Identity lookup never silently switches transport');
+ assert.equal(requests.filter(r=>r.m==='POST').length,writesBefore,'Wi-Fi lookup never saves configuration');
+ assert(requests.at(-1).p.includes('transport=Wi-Fi'));assert.equal(flat(host).find(n=>n.className==='module-connection-status').dataset.state,'waiting','Wi-Fi lookup never claims USB identity');
+ assert(flat(host).find(n=>n.className==='module-hint module-serial-status').textContent.includes('Wi-Fi'));
+ await button.events.click[0]();assert.equal(serial.value,'456');
  delayed=true;const promise=button.events.click[0]();await settle();alive=false;delayed({serial:'888',target:'COM3'});await promise;assert.equal(serial.value,'456','Leaving editor discards response');
  console.log('PASS: automatic Wi-Fi/USB identity, debounce, USB arrival, read-only requests, failure, stale target/editor and save lock.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

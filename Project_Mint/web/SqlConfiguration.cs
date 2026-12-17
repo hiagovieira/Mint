@@ -154,16 +154,7 @@ sealed partial class SqlReadStore
         }
         else if(action=="remove")
         {
-            if(existing!["Statut"]?.ToString().Trim()!="DISABLED")throw new ApiError(409,"Desative o módulo antes de excluir definitivamente o cadastro.");
-            var serial=existing["NumSerie"]?.ToString().Trim()??"";
-            // Cadastros legados duplicados podem compartilhar a série fixa do desktop.
-            // Os vínculos por série continuam resolvíveis enquanto outro cadastro permanecer.
-            var duplicate=data["MODULE"].Any(m=>m["IdModule"]?.ToString()!=id&&m["NumSerie"]?.ToString().Trim()==serial);
-            // O legado relaciona a série, não IdModule, aos históricos e rotas enviadas.
-            await using var check=ConfigurationCommand(cn,"SELECT CASE WHEN EXISTS(SELECT 1 FROM dbo.HISTORY WITH(UPDLOCK,HOLDLOCK) WHERE LTRIM(RTRIM(NumSerieModule))=@serial OR TRY_CONVERT(bigint,NumSerieModule)=@number) OR EXISTS(SELECT 1 FROM dbo.HISTORY_SEND_DATA WITH(UPDLOCK,HOLDLOCK) WHERE CONVERT(nvarchar(255),NumSerieModule)=@serial OR NumSerieModule=@number) THEN 1 ELSE 0 END",tx);
-            check.Parameters.AddWithValue("@serial",serial);
-            check.Parameters.Add("@number",SqlDbType.BigInt).Value=long.TryParse(serial,out var number)?number:DBNull.Value;
-            if(Convert.ToInt32(await check.ExecuteScalarAsync())!=0&&!duplicate)throw new ApiError(409,"Este é o último cadastro desta série e possui histórico ou rota enviada. Mantenha-o desativado para preservar os vínculos. Cadastros duplicados podem ser excluídos sem apagar a rota.");
+            // Remove apenas o cadastro. Historico e rotas continuam armazenados por serie.
             try
             {
                 var removed=await ConfigurationExecute(cn,tx,"DELETE dbo.MODULE WHERE IdModule=@id",("@id",id));

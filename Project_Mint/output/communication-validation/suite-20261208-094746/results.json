@@ -1,0 +1,93 @@
+[
+    {
+        "name":  "module-operations",
+        "command":  "dotnet run --project tests/ModuleOperations",
+        "exitCode":  0,
+        "seconds":  6.69,
+        "log":  "output\\communication-validation\\suite-20261208-094746\\module-operations.log"
+    },
+    {
+        "name":  "module-sql",
+        "command":  "dotnet run --project tests/ModuleSqlTests -- --isolated",
+        "exitCode":  -532462766,
+        "seconds":  9.93,
+        "log":  "output\\communication-validation\\suite-20261208-094746\\module-sql.log"
+    },
+    {
+        "name":  "module-licensing",
+        "command":  "dotnet run --project tests/ModuleLicensing",
+        "exitCode":  -532462766,
+        "seconds":  11.34,
+        "log":  "output\\communication-validation\\suite-20261208-094746\\module-licensing.log"
+    },
+    {
+        "name":  "configuration-sql",
+        "command":  "dotnet run --project tests/ConfigurationSqlTests -- --isolated",
+        "exitCode":  0,
+        "seconds":  6.97,
+        "log":  "output\\communication-validation\\suite-20261208-094746\\configuration-sql.log"
+    },
+    {
+        "name":  "configuration-rules",
+        "command":  "dotnet run --project tests/ConfigurationRules",
+        "exitCode":  0,
+        "seconds":  5.43,
+        "log":  "output\\communication-validation\\suite-20261208-094746\\configuration-rules.log"
+    },
+    {
+        "name":  "module-ui",
+        "command":  "node web/tests/module_web.test.cjs",
+        "exitCode":  0,
+        "seconds":  0.46,
+        "log":  "output\\communication-validation\\suite-20261208-094746\\module-ui.log"
+    },
+    {
+        "name":  "module-identity-ui",
+        "command":  "node web/tests/module_identity.test.cjs",
+        "exitCode":  0,
+        "seconds":  0.14,
+        "log":  "output\\communication-validation\\suite-20261208-094746\\module-identity-ui.log"
+    },
+    {
+        "name":  "module-calendar-ui",
+        "command":  "node web/tests/module_calendar_web.test.cjs",
+        "exitCode":  0,
+        "seconds":  0.24,
+        "log":  "output\\communication-validation\\suite-20261208-094746\\module-calendar-ui.log"
+    },
+    {
+        "name":  "module-monitor-ui",
+        "command":  "node web/tests/module_monitor_web.test.cjs",
+        "exitCode":  0,
+        "seconds":  0.12,
+        "log":  "output\\communication-validation\\suite-20261208-094746\\module-monitor-ui.log"
+    },
+    {
+        "name":  "license-notice",
+        "command":  "node web/tests/module_license_notice.test.cjs",
+        "exitCode":  0,
+        "seconds":  0.13,
+        "log":  "output\\communication-validation\\suite-20261208-094746\\license-notice.log"
+    },
+    {
+        "name":  "configuration-ui",
+        "command":  "node web/tests/configuration_web.test.cjs",
+        "exitCode":  0,
+        "seconds":  0.43,
+        "log":  "output\\communication-validation\\suite-20261208-094746\\configuration-ui.log"
+    },
+    {
+        "name":  "legacy-coverage",
+        "command":  "node web/tests/configuration_legacy_coverage.test.cjs",
+        "exitCode":  0,
+        "seconds":  0.15,
+        "log":  "output\\communication-validation\\suite-20261208-094746\\legacy-coverage.log"
+    },
+    {
+        "name":  "license-http",
+        "command":  "node web/tests/system_license_http.test.cjs",
+        "exitCode":  0,
+        "seconds":  3.97,
+        "log":  "output\\communication-validation\\suite-20261208-094746\\license-http.log"
+    }
+]

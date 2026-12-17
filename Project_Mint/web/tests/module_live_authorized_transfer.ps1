@@ -1,68 +1,43 @@
-﻿param([switch]$Authorized)
-if(-not $Authorized){throw 'Execucao fisica exige autorizacao explicita do operador e -Authorized.'}
+param(
+    [switch]$Authorized,[Management.Automation.PSCredential]$Credential,
+    [int]$PlanningId,[int]$LubricatorId,[int[]]$PointIds,[string]$Serial,
+    [ValidateSet('USB','Wi-Fi')][string]$Transport='USB',[string]$Target='USB COM6',
+    [string]$Confirmation,[string]$Base='http://127.0.0.1:5080'
+)
+# Never run as part of the automatic suite. Replaces device routes after explicit consent.
 $ErrorActionPreference='Stop'
-$workspace=Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
-$base='http://127.0.0.1:5080';$session=New-Object Microsoft.PowerShell.Commands.WebRequestSession
-$headers=@{Origin=$base;'X-Mint-Request'='1';'X-Mint-Source'='sqlserver'}
-$events=[System.Collections.Generic.List[object]]::new();$cn=$null;$sent=$false
+if(-not $Authorized){throw 'Physical transfer requires explicit operator consent and -Authorized.'}
+if(-not $Credential){throw 'Supply -Credential (Get-Credential). No SQL passwords are read by this test.'}
+if($PlanningId -le 0 -or $LubricatorId -le 0 -or @($PointIds).Count -lt 1 -or @($PointIds).Count -gt 256 -or @($PointIds|Where-Object {$_ -le 0}).Count -or @($PointIds|Select-Object -Unique).Count -ne $PointIds.Count){throw 'Supply valid planning, lubricator and 1-256 distinct point IDs.'}
+if($Serial -notmatch '^[0-9]+$' -or [long]$Serial -le 0){throw 'Supply the selected registration serial.'}
+$phrase='SUBSTITUIR ROTAS '+$Target+' SERIE '+$Serial+' PONTOS '+($PointIds -join ',')
+if($Confirmation -cne $phrase){throw ('Explicit confirmation required: -Confirmation "'+$phrase+'"')}
+$session=New-Object Microsoft.PowerShell.Commands.WebRequestSession
+$headers=@{Origin=$Base;'X-Mint-Request'='1';'X-Mint-Source'='sqlserver'}
 function Call($method,$path,$body=$null){
-    $options=@{Uri=$base+$path;Method=$method;WebSession=$session;UseBasicParsing=$true;Headers=$headers;TimeoutSec=300}
+    $options=@{Uri=$Base+$path;Method=$method;WebSession=$session;UseBasicParsing=$true;Headers=$headers;TimeoutSec=300}
     if($null -ne $body){$options.Body=[Text.Encoding]::UTF8.GetBytes(($body|ConvertTo-Json -Depth 20 -Compress));$options.ContentType='application/json;charset=utf-8'}
-    try{$r=Invoke-WebRequest @options;return @{code=[int]$r.StatusCode;data=($r.Content|ConvertFrom-Json)}}catch{
-        if(-not $_.Exception.Response){throw 'Falha de transporte. Nao repetir automaticamente: confira equipamento e auditoria.'}
-        $reader=[IO.StreamReader]::new($_.Exception.Response.GetResponseStream());try{$content=$reader.ReadToEnd()}finally{$reader.Dispose()}
-        try{$data=$content|ConvertFrom-Json}catch{$data=@{error='Erro HTTP sem JSON'}}
-        return @{code=[int]$_.Exception.Response.StatusCode;data=$data}
-    }
+    try{$r=Invoke-WebRequest @options;return ($r.Content|ConvertFrom-Json)}
+    catch{throw ('Request failed at '+$path+'. No automatic retry. Verify the device and SLI audit before another transfer.')}
 }
-function RequireOk($result,$operation){
-    $event=[ordered]@{operation=$operation;http=$result.code};if($result.data.error){$event.error=$result.data.error};$events.Add($event);Write-Output ($event|ConvertTo-Json -Compress)
-    if($result.code -ne 200){throw ($operation+': '+$result.data.error)}
-}
+$sent=$false;$loggedIn=$false
 try{
-    . (Join-Path $PSScriptRoot 'Read-TestSqlConfiguration.ps1')
-    $connection=Read-TestSqlConfiguration $workspace
-    $cn=[Data.SqlClient.SqlConnection]::new($connection);$cn.Open();$cmd=$cn.CreateCommand();$cmd.CommandText="SELECT TOP(1) u.Login,u.Password FROM dbo.USERS u JOIN dbo.USER_RIGHT r ON r.GroupesID=u.GroupesID WHERE RTRIM(u.Status)='ACTIVATED' AND r.ConfigSite=1 AND r.ModTranfert=1 AND (SELECT COUNT(*) FROM dbo.USERS v WHERE v.Login=u.Login)=1"
-    $reader=$cmd.ExecuteReader();if(-not $reader.Read()){throw 'Conta autorizada nao disponivel.'};$credentials=@{username=[string]$reader[0];password=[string]$reader[1]};$reader.Close()
-    RequireOk (Call POST '/api/session/login' $credentials) 'login-existing-authorized-account';$credentials=$null
-    $settings=Call GET '/api/module/settings';RequireOk $settings 'read-saved-connection'
-    if($settings.data.transport -ne 'USB' -or $settings.data.port -ne 'COM6' -or $settings.data.baudRate -ne 115200){throw 'Destino diferente da USB COM6 autorizada. Operacao interrompida.'}
-    RequireOk (Call POST '/api/module/read' @{action='probe'}) 'probe-authorized-target'
-    $snapshot=Call GET '/api/configuration';RequireOk $snapshot 'configuration-before-deduplication'
-    $main=@($snapshot.data.tables.MODULE|Where-Object {$_.IdModule -eq 1 -and $_.NumSerie -eq '2606282' -and $_.Statut -eq 'ACTIVATED'})
-    if($main.Count -ne 1){throw 'Cadastro SLI ID 1 nao corresponde ao modulo autorizado.'}
-    foreach($id in @(1003,1004)){
-        $snapshot=Call GET '/api/configuration';RequireOk $snapshot ('reload-before-module-'+$id)
-        $record=@($snapshot.data.tables.MODULE|Where-Object {$_.IdModule -eq $id})
-        if($record.Count -ne 1 -or $record[0].NumSerie -ne '2606282'){throw 'Cadastro duplicado mudou; nenhuma nova alteracao sera feita.'}
-        if($record[0].Statut -eq 'ACTIVATED'){
-            $headers['If-Match']=$snapshot.data.version
-            RequireOk (Call POST '/api/configuration/action' @{tab='tabPage6';action='delete';id=$id;confirmed=$true}) ('deactivate-duplicate-module-'+$id)
-            $headers.Remove('If-Match')|Out-Null
-        }
-    }
-    $choices=Call GET '/api/module/choices';RequireOk $choices 'choices-after-deduplication'
-    if(@($choices.data.modules|Where-Object {$_.serial -eq '2606282'}).Count -ne 1){throw 'A serie ainda nao e unica.'}
-    if(-not @($choices.data.planning|Where-Object {$_.id -eq 1 -and $_.name -eq 'TESTE'}).Count){throw 'Planejamento TESTE mudou.'}
-    if(-not @($choices.data.lubricators|Where-Object {$_.id -eq 1 -and $_.name -eq 'Hiago Henrique'}).Count){throw 'Lubrificador autorizado mudou.'}
-    $points=@(5,6,7,8)
-    $preview=Call POST '/api/module/transfer/preview' @{pointIds=$points;planningId=1;lubricatorId=1;serial='2606282';serialConfirmation='ASSOCIAR CARGA AO MODULO 2606282'};RequireOk $preview 'review-authorized-load'
-    if($preview.data.summary.points -ne 4 -or $preview.data.target -ne 'USB COM6'){throw 'Previa diferente da carga autorizada.'}
-    $events.Add(@{operation='physical-transfer-starting';pointIds=$points;planning='TESTE';lubricator='Hiago Henrique';target='USB COM6';associatedSerial='2606282'})
-    Write-Output 'TRANSFERINDO UMA UNICA VEZ: substituicao das rotas atuais pelos quatro pontos autorizados.'
+    $login=@{username=$Credential.UserName;password=$Credential.GetNetworkCredential().Password}
+    $null=Call POST '/api/session/login' $login;$login=$null;$loggedIn=$true
+    $settings=Call GET '/api/module/settings'
+    if($settings.transport -cne $Transport -or $settings.target -cne $Target){throw 'Saved transport/target differs from the explicitly authorized destination.'}
+    $choices=Call GET '/api/module/choices'
+    if(@($choices.modules|Where-Object {$_.serial -ceq $Serial}).Count -ne 1){throw 'Choose exactly one active module registration with the selected serial.'}
+    $null=Call POST '/api/module/read' @{action='probe'}
+    $preview=Call POST '/api/module/transfer/preview' @{pointIds=$PointIds;planningId=$PlanningId;lubricatorId=$LubricatorId;serial=$Serial}
+    if($preview.target -cne $Target -or $preview.summary.points -ne $PointIds.Count -or -not $preview.version -or -not $preview.confirmation){throw 'Preview differs from the authorized destination or points.'}
+    Write-Output ('SENDING ONCE: '+$phrase+'. Existing device routes will be replaced; execution records are not erased.')
     $sent=$true
-    $result=Call POST '/api/module/transfer' @{pointIds=$points;version=$preview.data.version;confirmation=$preview.data.confirmation}
-    RequireOk $result 'physical-transfer-result'
-    $events.Add(@{operation='physical-transfer-confirmation';confirmed=$result.data.confirmed;routes=$result.data.routes;serialSource=$result.data.serialSource;associatedSerial=$result.data.associatedSerial;metadataWarning=$result.data.metadataWarning})
-    Write-Output (@{confirmed=$result.data.confirmed;routes=$result.data.routes;associatedSerial=$result.data.associatedSerial;metadataWarning=$result.data.metadataWarning}|ConvertTo-Json -Compress)
-    $routes=Call POST '/api/module/read' @{action='routes'};RequireOk $routes 'read-back-physical-routes'
-    $routeNames=@($routes.data.data.result.Route);Write-Output ('Rotas conferidas: '+($routeNames -join '; '));$events.Add(@{operation='route-readback';routes=$routeNames})
-    $cmd=$cn.CreateCommand();$cmd.CommandText="SELECT COUNT(*) FROM dbo.HISTORY_SEND_DATA WHERE NumSerieModule=2606282 AND IdPlanning=1 AND IdTagSend IN (5,6,7,8)";$count=[int]$cmd.ExecuteScalar();Write-Output ('Vinculos de envio gravados: '+$count);$events.Add(@{operation='sql-transfer-tracking';rows=$count})
-}catch{
-    $events.Add(@{operation='stopped';physicalTransferInvoked=$sent;error=$_.Exception.Message});Write-Output ('INTERROMPIDO: '+$_.Exception.Message);if($sent){Write-Output 'Nao repetir a carga automaticamente. Pode ter havido alteracao parcial no modulo.'};throw
-}finally{
-    if($cn){$cn.Dispose()};try{Call POST '/api/session/logout' @{}|Out-Null}catch{}
-    $directory=Join-Path $workspace 'web/App_Data/Validation';[IO.Directory]::CreateDirectory($directory)|Out-Null
-    $file=Join-Path $directory ('module-authorized-transfer-'+[DateTime]::Now.ToString('yyyyMMdd-HHmmss')+'.json')
-    [IO.File]::WriteAllText($file,($events|ConvertTo-Json -Depth 10),[Text.UTF8Encoding]::new($false));Write-Output ('Evidencia sem credenciais: '+$file)
-}
+    $result=Call POST '/api/module/transfer' @{pointIds=$PointIds;version=$preview.version;confirmation=$preview.confirmation}
+    $result|Select-Object confirmed,routes,serialSource,associatedSerial,metadataWarning|ConvertTo-Json -Depth 5
+    if(-not $result.confirmed){throw 'Device did not confirm the complete transfer.'}
+    $readback=Call POST '/api/module/read' @{action='routes'}
+    if(@($readback.data.result.Route).Count -ne $PointIds.Count){throw 'Read-back route count differs. Do not repeat the transfer automatically.'}
+    Write-Output 'Confirmed route read-back.'
+}catch{if($sent){Write-Output 'Transfer was invoked. Inspect device state before any retry.'};throw}
+finally{if($loggedIn){try{$null=Call POST '/api/session/logout' @{}}catch{}}}

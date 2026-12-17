@@ -1,0 +1,86 @@
+[
+  {
+    "fileOffset": "0x10b304",
+    "path": "/rpc.api"
+  },
+  {
+    "fileOffset": "0x10b310",
+    "path": "/files.api"
+  },
+  {
+    "fileOffset": "0x10b324",
+    "path": "/ota.api"
+  },
+  {
+    "fileOffset": "0x10b330",
+    "path": "/subupdate.api"
+  },
+  {
+    "fileOffset": "0x1169a4",
+    "path": "/getdatas.api"
+  },
+  {
+    "fileOffset": "0x1169b4",
+    "path": "/users.api"
+  },
+  {
+    "fileOffset": "0x1169c0",
+    "path": "/user.api"
+  },
+  {
+    "fileOffset": "0x1169cc",
+    "path": "/deleteuser.api"
+  },
+  {
+    "fileOffset": "0x1169dc",
+    "path": "/plant.api"
+  },
+  {
+    "fileOffset": "0x1169e8",
+    "path": "/lubrificant.api"
+  },
+  {
+    "fileOffset": "0x1169fc",
+    "path": "/machine.api"
+  },
+  {
+    "fileOffset": "0x116a0c",
+    "path": "/component.api"
+  },
+  {
+    "fileOffset": "0x116a1c",
+    "path": "/point.api"
+  },
+  {
+    "fileOffset": "0x116a28",
+    "path": "/clearroute.api"
+  },
+  {
+    "fileOffset": "0x116a38",
+    "path": "/clearplant.api"
+  },
+  {
+    "fileOffset": "0x116a48",
+    "path": "/route.api"
+  },
+  {
+    "fileOffset": "0x116a54",
+    "path": "/writetag.api"
+  },
+  {
+    "fileOffset": "0x116a64",
+    "path": "/erasetag.api"
+  },
+  {
+    "fileOffset": "0x116a74",
+    "path": "/writetagstatus.api"
+  },
+  {
+    "fileOffset": "0x116a88",
+    "path": "/tag.api"
+  },
+  {
+    "fileOffset": "0x116a94",
+    "path": "/readtag.api"
+  }
+]

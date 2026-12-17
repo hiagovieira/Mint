@@ -1,0 +1,60 @@
+{
+  "readOnly": true,
+  "firmwareModified": false,
+  "hardwareAccessed": false,
+  "firmware": "C:\\Users\\Theo\\Downloads\\08388001_FW_v_1_34.ota",
+  "version": "V.1.34",
+  "sha256": "32f528f7f7675da5475c06405a4cc743c0ad2dd0466bdfb23bd6d86a52315333",
+  "proposedSourceCorrections": [
+    {
+      "imageAddress": "0xa0023a6c",
+      "fileOffset": "0x24c6c",
+      "actualInstruction": "addi s4,s4,-0xD0",
+      "expectedImmediate": -192,
+      "expectedLookupField": "component UUID, route +16"
+    },
+    {
+      "imageAddress": "0xa0023ad0",
+      "fileOffset": "0x24cd0",
+      "actualInstruction": "addi s4,s4,-0xD0",
+      "expectedImmediate": -176,
+      "expectedLookupField": "machine UUID, route +32"
+    }
+  ],
+  "checks": {
+    "original_keeps_point_and_component": true,
+    "original_fails_machine_and_plant_links": true,
+    "corrected_resolves_all_distinct_uuid_links": true,
+    "corrected_preserves_distinct_points_and_components": true,
+    "original_and_corrected_have_same_route_count": true
+  },
+  "originalModel": [
+    [
+      "50000000-0000-4000-8000-000000000005",
+      "30000000-0000-4000-8000-000000000005",
+      "FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF",
+      "FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF"
+    ],
+    [
+      "50000000-0000-4000-8000-000000000006",
+      "30000000-0000-4000-8000-000000000006",
+      "FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF",
+      "FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF"
+    ]
+  ],
+  "correctedModel": [
+    [
+      "50000000-0000-4000-8000-000000000005",
+      "30000000-0000-4000-8000-000000000005",
+      "20000000-0000-4000-8000-000000000001",
+      "10000000-0000-4000-8000-000000000001"
+    ],
+    [
+      "50000000-0000-4000-8000-000000000006",
+      "30000000-0000-4000-8000-000000000006",
+      "20000000-0000-4000-8000-000000000001",
+      "10000000-0000-4000-8000-000000000001"
+    ]
+  ],
+  "limitations": "Static instruction verification and UUID lookup model, not full firmware emulation or a tested OTA update."
+}

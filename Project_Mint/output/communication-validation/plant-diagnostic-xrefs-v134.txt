@@ -1,0 +1,324 @@
+
+fGetDataBaseApi
+a00124d2 lui a2, 0xa0114
+a00124d6 addi a2, a2, -0x5f4
+a00124da addi a1, zero, 0x60
+a00124de c.mv a0, sp
+a00124e0 jal 0x333ea
+a00124e4 c.j -0x86
+a00124e6 c.addi16sp sp, -0x40
+a00124e8 c.swsp s0, 0x38(sp)
+a00124ea c.swsp s3, 0x2c(sp)
+a00124ec c.mv s0, a1
+a00124ee c.mv s3, a2
+a00124f0 lui a1, 0xa0111
+a00124f4 lui a2, 0xa0116
+a00124f8 c.swsp s2, 0x30(sp)
+a00124fa addi a2, a2, -0xd0
+a00124fe c.mv s2, a0
+a0012500 addi a1, a1, 0x4bc
+a0012504 c.li a0, 1
+a0012506 c.swsp ra, 0x3c(sp)
+a0012508 c.swsp s1, 0x34(sp)
+a001250a c.swsp s4, 0x28(sp)
+a001250c jal -0x4bd0
+a0012510 c.bnez s0, 0x48
+a0012512 lui a1, 0xa0109
+a0012516 addi a1, a1, 0x618
+a001251a c.mv a0, s2
+a001251c jal -0xd76e
+a0012520 lui a1, 0xa010a
+a0012524 addi a1, a1, -0x34
+a0012528 c.addi4spn a0, sp, 0x1c
+a001252a c.swsp zero, 0x1c(sp)
+a001252c jal 0xed90e
+a0012530 c.lwsp a1, 0x1c(sp)
+a0012532 c.mv a0, a1
+a0012534 c.swsp a1, 0xc(sp)
+a0012536 jal 0xef84a
+a001253a c.lwsp a1, 0xc(sp)
+a001253c .byte 0x0b, 0x36
+a001253e c.jal -0x5d0
+a0012540 c.mv a0, s2
+a0012542 jal -0xd356
+a0012546 c.lwsp ra, 0x3c(sp)
+a0012548 c.mv a0, s0
+a001254a c.lwsp s0, 0x38(sp)
+a001254c c.lwsp s1, 0x34(sp)
+a001254e c.lwsp s2, 0x30(sp)
+a0012550 c.lwsp s3, 0x2c(sp)
+a0012552 c.lwsp s4, 0x28(sp)
+a0012554 c.addi16sp sp, 0x40
+a0012556 c.jr ra
+a0012558 c.mv a0, s2
+a001255a jal -0xd7e6
+a001255e lui a2, 0xa0112
+a0012562 lui a1, 0xa0112
+a0012566 addi a2, a2, 0x3b8
+a001256a addi a1, a1, 0x3c0
+a001256e c.mv a0, s2
+a0012570 jal -0xd738
+a0012574 lui a1, 0xa0112
+a0012578 addi a1, a1, 0x3d4
+a001257c c.mv a0, s2
+a001257e jal -0xd796
+a0012582 lui a2, 0xa0109
+a0012586 lui a1, 0xa0109
+a001258a addi a2, a2, 0x3d4
+a001258e addi a1, a1, 0x3d8
+a0012592 c.mv a0, s2
+a0012594 jal -0xd75c
+a0012598 lui a1, 0xa0012
+a001259c c.mv a2, s0
+a001259e addi a1, a1, -0x570
+a00125a2 c.mv a0, s2
+a00125a4 jal -0xd176
+a00125a8 c.mv a0, s2
+a00125aa jal -0xd292
+a00125ae addi a0, zero, 0x400
+a00125b2 jal 0xee504
+a00125b6 c.mv s1, a0
+a00125b8 beqz s3, 0x14
+
+fgetdatasFunction
+a00126e4 sw zero, 0x729(a5)
+a00126e8 c.mv a0, s1
+a00126ea jal 0x331fc
+a00126ee lw a5, 0x4a0(s0)
+a00126f2 c.mv s3, a0
+a00126f4 addi a5, a5, 0x7ff
+a00126f8 lw a5, 0x725(a5)
+a00126fc c.j -0x58
+a00126fe addi sp, sp, -0x380
+a0012702 sw s1, 0x374(sp)
+a0012706 lui a2, 0xa0116
+a001270a c.mv s1, a1
+a001270c lui a1, 0xa0111
+a0012710 sw s0, 0x378(sp)
+a0012714 addi a2, a2, -0xac
+a0012718 addi a1, a1, 0x4bc
+a001271c c.mv s0, a0
+a001271e c.li a0, 2
+a0012720 sw ra, 0x37c(sp)
+a0012724 sw s2, 0x370(sp)
+a0012728 sw s3, 0x36c(sp)
+a001272c sw s4, 0x368(sp)
+a0012730 sw s5, 0x364(sp)
+a0012734 sw s6, 0x360(sp)
+a0012738 sw s7, 0x35c(sp)
+a001273c sw s8, 0x358(sp)
+a0012740 sw s9, 0x354(sp)
+a0012744 sw s10, 0x350(sp)
+a0012748 sw s11, 0x34c(sp)
+a001274c jal -0x4e10
+a0012750 addi a2, zero, 0x1fc
+a0012754 c.li a1, 0
+a0012756 c.addi4spn a0, sp, 0x144
+a0012758 sw zero, 0x140(sp)
+a001275c jal 0x34ad2
+a0012760 beqz s1, 0x40e
+a0012764 lui a1, 0xa0114
+a0012768 addi a1, a1, 0x20
+a001276c c.mv a0, s1
+a001276e jal 0x34ad0
+a0012772 beqz a0, 0x3fc
+a0012776 lui a1, 0xa0114
+a001277a addi a1, a1, -0xd4
+a001277e c.mv a0, s1
+a0012780 jal 0x34abe
+a0012784 beqz a0, 0xf2
+a0012788 lui a1, 0xa0114
+a001278c addi a1, a1, -0xcc
+a0012790 c.mv a0, s1
+a0012792 jal 0x34aac
+a0012796 beqz a0, 0x25a
+a001279a lui a1, 0xa0114
+a001279e addi a1, a1, -0xc0
+a00127a2 c.mv a0, s1
+a00127a4 jal 0x34a9a
+a00127a8 beqz a0, 0x248
+a00127ac lui a1, 0xa0114
+a00127b0 addi a1, a1, -0xb4
+a00127b4 c.mv a0, s1
+a00127b6 jal 0x34a88
+a00127ba bnez a0, 0x3b4
+a00127be lui a1, 0xa0114
+a00127c2 addi a1, a1, -0xa8
+a00127c6 c.addi4spn a0, sp, 0x140
+a00127c8 jal 0x3311e
+a00127cc c.mv a4, a0
+a00127ce lw a0, 0x3c8(s0)
+a00127d2 c.li a6, 0
+a00127d4 c.li a5, 0
+a00127d6 lw a7, 0x10(a0)
+a00127da .byte 0x0b, 0x37
+a00127dc fld fs8, 0x29(s0)
+a00127e0 c.li a2, 0
+a00127e2 c.li a1, 0
+a00127e4 c.jalr a7
+a00127e6 c.li s1, 0
+a00127e8 addi s2, zero, 0x28
+a00127ec lui s3, 0x3c
+a00127f0 lui s4, 0xa0114
+
+fplantFunction
+a0015800 addi sp, sp, 0x280
+a0015804 c.jr ra
+a0015806 lui a1, 0xa0114
+a001580a c.mv a2, a0
+a001580c addi a1, a1, 0x6e0
+a0015810 c.addi4spn a0, sp, 0x70
+a0015812 jal 0x300d4
+a0015816 c.j -0x3c
+a0015818 addi sp, sp, -0x260
+a001581c sw s1, 0x254(sp)
+a0015820 lui a2, 0xa0116
+a0015824 c.mv s1, a1
+a0015826 lui a1, 0xa0111
+a001582a sw s0, 0x258(sp)
+a001582e addi a2, a2, -0x64
+a0015832 c.mv s0, a0
+a0015834 addi a1, a1, 0x4bc
+a0015838 c.li a0, 2
+a001583a sw ra, 0x25c(sp)
+a001583e jal -0x7f02
+a0015842 addi a2, zero, 0x1fc
+a0015846 c.li a1, 0
+a0015848 c.addi4spn a0, sp, 0x54
+a001584a c.swsp zero, 0x50(sp)
+a001584c jal 0x319e2
+a0015850 c.li a2, 0x1c
+a0015852 c.li a1, 0
+a0015854 c.addi4spn a0, sp, 0xc
+a0015856 c.swsp zero, 8(sp)
+a0015858 jal 0x319d6
+a001585c addi a2, zero, 0x24
+a0015860 c.li a1, 0
+a0015862 c.addi4spn a0, sp, 0x2c
+a0015864 c.swsp zero, 0x28(sp)
+a0015866 jal 0x319c8
+a001586a lui a1, 0xa0154
+a001586e addi a3, zero, 0x20
+a0015872 c.addi4spn a2, sp, 8
+a0015874 addi a1, a1, -0x72c
+a0015878 c.mv a0, s1
+a001587a jal -0xb10
+a001587e lui a1, 0xa0114
+a0015882 addi a1, a1, 0x344
+a0015886 c.mv a0, s1
+a0015888 addi a3, zero, 0x28
+a001588c c.addi4spn a2, sp, 0x28
+a001588e jal -0xb24
+a0015892 lw a5, 0x4a0(s0)
+a0015896 lui a4, 0x3c
+a001589a c.addi4spn a1, sp, 0x28
+a001589c c.add a5, a4
+a001589e lw a5, 0x780(a5)
+a00158a2 c.addi4spn a0, sp, 8
+a00158a4 c.jalr a5
+a00158a6 c.bnez a0, 0x3c
+a00158a8 lui a1, 0xa0114
+a00158ac addi a1, a1, 0x71c
+a00158b0 c.addi4spn a0, sp, 0x50
+a00158b2 jal 0x30034
+a00158b6 lw a7, 0x3c8(s0)
+a00158ba .byte 0x0b, 0x37
+a00158bc c.jal -0x5d0
+a00158be c.addi4spn a3, sp, 0x50
+a00158c0 lw t1, 0x10(a7)
+a00158c4 c.li a6, 0
+a00158c6 c.li a5, 0
+a00158c8 c.li a2, 0
+a00158ca c.li a1, 0
+a00158cc c.mv a0, a7
+a00158ce c.jalr t1
+a00158d0 lw ra, 0x25c(sp)
+a00158d4 lw s0, 0x258(sp)
+a00158d8 lw s1, 0x254(sp)
+a00158dc addi sp, sp, 0x260
+a00158e0 c.jr ra
+a00158e2 lui a1, 0xa0114
+a00158e6 c.mv a2, a0
+a00158e8 addi a1, a1, 0x74c
+a00158ec c.addi4spn a0, sp, 0x50
+
+fClearPlant
+a00220e2 c.lw a5, 0(s0)
+a00220e4 addi a5, a5, 0x7ff
+a00220e8 sw zero, 0x725(a5)
+a00220ec sw zero, 0x729(a5)
+a00220f0 c.lwsp ra, 0xc(sp)
+a00220f2 c.lwsp s0, 8(sp)
+a00220f4 c.mv a0, s1
+a00220f6 c.lwsp s1, 4(sp)
+a00220f8 c.addi sp, 0x10
+a00220fa c.jr ra
+a00220fc c.addi sp, -0x20
+a00220fe lui a2, 0xa0116
+a0022102 lui a1, 0xa0111
+a0022106 c.swsp s1, 0x14(sp)
+a0022108 addi a2, a2, 0x55c
+a002210c addi a1, a1, 0x4bc
+a0022110 c.li a0, 2
+a0022112 lui s1, 0x62fd2
+a0022116 c.swsp s0, 0x18(sp)
+a0022118 c.swsp ra, 0x1c(sp)
+a002211a c.swsp s2, 0x10(sp)
+a002211c c.swsp s3, 0xc(sp)
+a002211e c.swsp s4, 8(sp)
+a0022120 addi s1, s1, 0x388
+a0022124 jal -0x147e8
+a0022128 c.lw a5, 0(s1)
+a002212a c.li s0, -1
+a002212c beqz a5, 0xfe
+a0022130 lui a0, 0xa0116
+a0022134 addi a1, zero, 0x80
+a0022138 addi a0, a0, -0x28
+a002213c jal -0xf0
+a0022140 c.mv s0, a0
+a0022142 bnez a0, 0xe8
+a0022146 lui a0, 0xa0116
+a002214a addi a1, zero, 0x80
+a002214e addi a0, a0, 0x28
+a0022152 jal -0x106
+a0022156 c.mv s0, a0
+a0022158 c.bnez a0, 0xd2
+a002215a lui a0, 0xa0116
+a002215e addi a1, zero, 0x80
+a0022162 addi a0, a0, 0x18
+a0022166 jal -0x11a
+a002216a c.mv s0, a0
+a002216c c.bnez a0, 0xbe
+a002216e lui a0, 0xa0116
+a0022172 addi a1, zero, 0x80
+a0022176 addi a0, a0, -0x1c
+a002217a jal -0x12e
+a002217e c.mv s0, a0
+a0022180 c.bnez a0, 0xaa
+a0022182 lui a0, 0xa0116
+a0022186 addi a1, zero, 0x80
+a002218a addi a0, a0, -8
+a002218e jal -0x142
+a0022192 c.mv s0, a0
+a0022194 c.bnez a0, 0x96
+a0022196 c.lw a0, 0(s1)
+a0022198 c.lui a5, 1
+a002219a addi a5, a5, -0x5dc
+a002219e addi a2, zero, 0x500
+a00221a2 c.li a1, 0
+a00221a4 c.add a0, a5
+a00221a6 jal 0x25088
+a00221aa c.lw a0, 0(s1)
+a00221ac c.lui s3, 5
+a00221ae addi a5, s3, 0x73c
+a00221b2 c.lui a2, 5
+a00221b4 c.li a1, 0
+a00221b6 c.add a0, a5
+a00221b8 jal 0x25076
+a00221bc c.lw a0, 0(s1)
+a00221be c.lui s2, 0xa
+a00221c0 addi a5, s2, 0x748
+a00221c4 c.add a0, a5
+a00221c6 c.lui a2, 0xa
+a00221c8 c.li a1, 0
+a00221ca jal 0x25064

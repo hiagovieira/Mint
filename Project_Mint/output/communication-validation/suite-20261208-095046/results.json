@@ -1,0 +1,67 @@
+[
+    {
+        "name":  "module-operations",
+        "exitCode":  0,
+        "log":  "output\\communication-validation\\suite-20261208-095046\\module-operations.log"
+    },
+    {
+        "name":  "module-sql",
+        "exitCode":  0,
+        "log":  "output\\communication-validation\\suite-20261208-095046\\module-sql.log"
+    },
+    {
+        "name":  "module-licensing",
+        "exitCode":  0,
+        "log":  "output\\communication-validation\\suite-20261208-095046\\module-licensing.log"
+    },
+    {
+        "name":  "configuration-sql",
+        "exitCode":  0,
+        "log":  "output\\communication-validation\\suite-20261208-095046\\configuration-sql.log"
+    },
+    {
+        "name":  "configuration-rules",
+        "exitCode":  0,
+        "log":  "output\\communication-validation\\suite-20261208-095046\\configuration-rules.log"
+    },
+    {
+        "name":  "module-ui",
+        "exitCode":  0,
+        "log":  "output\\communication-validation\\suite-20261208-095046\\module-ui.log"
+    },
+    {
+        "name":  "module-identity-ui",
+        "exitCode":  0,
+        "log":  "output\\communication-validation\\suite-20261208-095046\\module-identity-ui.log"
+    },
+    {
+        "name":  "module-calendar-ui",
+        "exitCode":  0,
+        "log":  "output\\communication-validation\\suite-20261208-095046\\module-calendar-ui.log"
+    },
+    {
+        "name":  "module-monitor-ui",
+        "exitCode":  0,
+        "log":  "output\\communication-validation\\suite-20261208-095046\\module-monitor-ui.log"
+    },
+    {
+        "name":  "license-notice",
+        "exitCode":  0,
+        "log":  "output\\communication-validation\\suite-20261208-095046\\license-notice.log"
+    },
+    {
+        "name":  "configuration-ui",
+        "exitCode":  0,
+        "log":  "output\\communication-validation\\suite-20261208-095046\\configuration-ui.log"
+    },
+    {
+        "name":  "legacy-coverage",
+        "exitCode":  0,
+        "log":  "output\\communication-validation\\suite-20261208-095046\\legacy-coverage.log"
+    },
+    {
+        "name":  "license-http",
+        "exitCode":  0,
+        "log":  "output\\communication-validation\\suite-20261208-095046\\license-http.log"
+    }
+]

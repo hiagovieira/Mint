@@ -1,0 +1,80 @@
+[
+    {
+        "name":  "module-operations",
+        "exitCode":  0,
+        "seconds":  4.27,
+        "log":  "C:\\Users\\Theo\\Pictures\\Mint\\Project_Mint\\output\\communication-validation\\suite-20261208-103330\\module-operations.log"
+    },
+    {
+        "name":  "module-licensing",
+        "exitCode":  0,
+        "seconds":  7.56,
+        "log":  "C:\\Users\\Theo\\Pictures\\Mint\\Project_Mint\\output\\communication-validation\\suite-20261208-103330\\module-licensing.log"
+    },
+    {
+        "name":  "configuration-rules",
+        "exitCode":  0,
+        "seconds":  5.38,
+        "log":  "C:\\Users\\Theo\\Pictures\\Mint\\Project_Mint\\output\\communication-validation\\suite-20261208-103330\\configuration-rules.log"
+    },
+    {
+        "name":  "module-sql",
+        "exitCode":  0,
+        "seconds":  5.09,
+        "log":  "C:\\Users\\Theo\\Pictures\\Mint\\Project_Mint\\output\\communication-validation\\suite-20261208-103330\\module-sql.log"
+    },
+    {
+        "name":  "configuration-sql",
+        "exitCode":  0,
+        "seconds":  8.15,
+        "log":  "C:\\Users\\Theo\\Pictures\\Mint\\Project_Mint\\output\\communication-validation\\suite-20261208-103330\\configuration-sql.log"
+    },
+    {
+        "name":  "module_web",
+        "exitCode":  0,
+        "seconds":  0.42,
+        "log":  "C:\\Users\\Theo\\Pictures\\Mint\\Project_Mint\\output\\communication-validation\\suite-20261208-103330\\module_web.log"
+    },
+    {
+        "name":  "module_identity",
+        "exitCode":  0,
+        "seconds":  0.1,
+        "log":  "C:\\Users\\Theo\\Pictures\\Mint\\Project_Mint\\output\\communication-validation\\suite-20261208-103330\\module_identity.log"
+    },
+    {
+        "name":  "module_calendar_web",
+        "exitCode":  0,
+        "seconds":  0.2,
+        "log":  "C:\\Users\\Theo\\Pictures\\Mint\\Project_Mint\\output\\communication-validation\\suite-20261208-103330\\module_calendar_web.log"
+    },
+    {
+        "name":  "module_monitor_web",
+        "exitCode":  0,
+        "seconds":  0.1,
+        "log":  "C:\\Users\\Theo\\Pictures\\Mint\\Project_Mint\\output\\communication-validation\\suite-20261208-103330\\module_monitor_web.log"
+    },
+    {
+        "name":  "module_license_notice",
+        "exitCode":  0,
+        "seconds":  0.1,
+        "log":  "C:\\Users\\Theo\\Pictures\\Mint\\Project_Mint\\output\\communication-validation\\suite-20261208-103330\\module_license_notice.log"
+    },
+    {
+        "name":  "configuration_web",
+        "exitCode":  0,
+        "seconds":  0.42,
+        "log":  "C:\\Users\\Theo\\Pictures\\Mint\\Project_Mint\\output\\communication-validation\\suite-20261208-103330\\configuration_web.log"
+    },
+    {
+        "name":  "configuration_legacy_coverage",
+        "exitCode":  0,
+        "seconds":  0.11,
+        "log":  "C:\\Users\\Theo\\Pictures\\Mint\\Project_Mint\\output\\communication-validation\\suite-20261208-103330\\configuration_legacy_coverage.log"
+    },
+    {
+        "name":  "system_license_http",
+        "exitCode":  0,
+        "seconds":  4.66,
+        "log":  "C:\\Users\\Theo\\Pictures\\Mint\\Project_Mint\\output\\communication-validation\\suite-20261208-103330\\system_license_http.log"
+    }
+]

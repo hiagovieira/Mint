@@ -1,0 +1,315 @@
+{
+  "input": "C:\\Users\\Theo\\Downloads\\08388001_FW_v_1_34.ota",
+  "fileBytes": 1462912,
+  "sha256": "32f528f7f7675da5475c06405a4cc743c0ad2dd0466bdfb23bd6d86a52315333",
+  "container": "BL60X_OTA_Ver1.0",
+  "encoding": "RAW",
+  "containerDeclaredPayloadBytes": 1462400,
+  "containerPayloadBytes": 1462400,
+  "containerSizeMatches": true,
+  "containerStoredPayloadSha256": "cceefd04f4a305c3f88e807946605754896f9417e3c286c3d5c8ef962bdf4b0b",
+  "containerComputedPayloadSha256": "cceefd04f4a305c3f88e807946605754896f9417e3c286c3d5c8ef962bdf4b0b",
+  "payloadHashMatches": true,
+  "application": "08388001_FW",
+  "version": "V.1.34",
+  "compiledTimeLiteral": "22:22:05",
+  "compiledDateLiteral": "Oct 21 2026",
+  "imageDeclaredBytes": 1458304,
+  "imageBytesFrom0x1200": 1458304,
+  "imageSizeMatches": true,
+  "crc32Checks": [
+    {
+      "name": "boot-header",
+      "range": [
+        "0x200",
+        "0x2fc"
+      ],
+      "computed": "8bff2f09",
+      "stored": "8bff2f09",
+      "matches": true
+    },
+    {
+      "name": "flash-config",
+      "range": [
+        "0x20c",
+        "0x260"
+      ],
+      "computed": "18c5feb5",
+      "stored": "18c5feb5",
+      "matches": true
+    },
+    {
+      "name": "clock-config",
+      "range": [
+        "0x268",
+        "0x274"
+      ],
+      "computed": "90f4054a",
+      "stored": "90f4054a",
+      "matches": true
+    }
+  ],
+  "hardwareAccessed": false,
+  "firmwareModified": false,
+  "notes": [
+    "Hash/CRC matches check consistency, not manufacturer authenticity.",
+    "String endpoints indicate compiled interfaces, not live availability.",
+    "Linear disassembly includes data and is not recovered C source."
+  ],
+  "httpEndpointStrings": [
+    {
+      "fileOffset": "0x10b304",
+      "path": "/rpc.api"
+    },
+    {
+      "fileOffset": "0x10b310",
+      "path": "/files.api"
+    },
+    {
+      "fileOffset": "0x10b324",
+      "path": "/ota.api"
+    },
+    {
+      "fileOffset": "0x10b330",
+      "path": "/subupdate.api"
+    },
+    {
+      "fileOffset": "0x1169a4",
+      "path": "/getdatas.api"
+    },
+    {
+      "fileOffset": "0x1169b4",
+      "path": "/users.api"
+    },
+    {
+      "fileOffset": "0x1169c0",
+      "path": "/user.api"
+    },
+    {
+      "fileOffset": "0x1169cc",
+      "path": "/deleteuser.api"
+    },
+    {
+      "fileOffset": "0x1169dc",
+      "path": "/plant.api"
+    },
+    {
+      "fileOffset": "0x1169e8",
+      "path": "/lubrificant.api"
+    },
+    {
+      "fileOffset": "0x1169fc",
+      "path": "/machine.api"
+    },
+    {
+      "fileOffset": "0x116a0c",
+      "path": "/component.api"
+    },
+    {
+      "fileOffset": "0x116a1c",
+      "path": "/point.api"
+    },
+    {
+      "fileOffset": "0x116a28",
+      "path": "/clearroute.api"
+    },
+    {
+      "fileOffset": "0x116a38",
+      "path": "/clearplant.api"
+    },
+    {
+      "fileOffset": "0x116a48",
+      "path": "/route.api"
+    },
+    {
+      "fileOffset": "0x116a54",
+      "path": "/writetag.api"
+    },
+    {
+      "fileOffset": "0x116a64",
+      "path": "/erasetag.api"
+    },
+    {
+      "fileOffset": "0x116a74",
+      "path": "/writetagstatus.api"
+    },
+    {
+      "fileOffset": "0x116a88",
+      "path": "/tag.api"
+    },
+    {
+      "fileOffset": "0x116a94",
+      "path": "/readtag.api"
+    }
+  ],
+  "httpEndpointCount": 21,
+  "functionNameStrings": [
+    {
+      "fileOffset": "0x6cc4a",
+      "name": "fGAF"
+    },
+    {
+      "fileOffset": "0x7424a",
+      "name": "fEvF"
+    },
+    {
+      "fileOffset": "0x1145a8",
+      "name": "fGetCommandApi"
+    },
+    {
+      "fileOffset": "0x1145b8",
+      "name": "fGetLogApi"
+    },
+    {
+      "fileOffset": "0x1145c4",
+      "name": "fSendLog"
+    },
+    {
+      "fileOffset": "0x117130",
+      "name": "fGetDataBaseApi"
+    },
+    {
+      "fileOffset": "0x117140",
+      "name": "fSendDataBaseApi"
+    },
+    {
+      "fileOffset": "0x117630",
+      "name": "fInsertUser"
+    },
+    {
+      "fileOffset": "0x11763c",
+      "name": "fInsertLubrificant"
+    },
+    {
+      "fileOffset": "0x117650",
+      "name": "fGetPlant"
+    },
+    {
+      "fileOffset": "0x11765c",
+      "name": "fGetPlantVector"
+    },
+    {
+      "fileOffset": "0x11766c",
+      "name": "fGetMachine"
+    },
+    {
+      "fileOffset": "0x117678",
+      "name": "fGetMachineVector"
+    },
+    {
+      "fileOffset": "0x11768c",
+      "name": "fGetComponent"
+    },
+    {
+      "fileOffset": "0x11769c",
+      "name": "fGetComponentVector"
+    },
+    {
+      "fileOffset": "0x1176b0",
+      "name": "fGetLubrificationPoint"
+    },
+    {
+      "fileOffset": "0x1176c8",
+      "name": "fGetLubrificationPointVector"
+    },
+    {
+      "fileOffset": "0x1176e8",
+      "name": "fGetRouteToDoQtd"
+    },
+    {
+      "fileOffset": "0x1176fc",
+      "name": "fGetRouteDoneQtd"
+    },
+    {
+      "fileOffset": "0x117710",
+      "name": "fInsertRoute"
+    },
+    {
+      "fileOffset": "0x117720",
+      "name": "fGetDataByIndex"
+    },
+    {
+      "fileOffset": "0x117730",
+      "name": "fGetData"
+    },
+    {
+      "fileOffset": "0x11773c",
+      "name": "fClearRegisters"
+    },
+    {
+      "fileOffset": "0x11774c",
+      "name": "fClearRoutes"
+    },
+    {
+      "fileOffset": "0x11775c",
+      "name": "fClearPlant"
+    },
+    {
+      "fileOffset": "0x117768",
+      "name": "fClearUsers"
+    },
+    {
+      "fileOffset": "0x117784",
+      "name": "fInsertPlant"
+    },
+    {
+      "fileOffset": "0x117794",
+      "name": "fInsertMachine"
+    },
+    {
+      "fileOffset": "0x1177a4",
+      "name": "fInsertComponent"
+    },
+    {
+      "fileOffset": "0x1177b8",
+      "name": "fInsertLubrificationPoint"
+    },
+    {
+      "fileOffset": "0x1177d4",
+      "name": "fDeleteUser"
+    },
+    {
+      "fileOffset": "0x1177e0",
+      "name": "fGetLubrificant"
+    },
+    {
+      "fileOffset": "0x1177f0",
+      "name": "fGetLubrificantVector"
+    },
+    {
+      "fileOffset": "0x117bc4",
+      "name": "fScreenDeleteListContainer"
+    },
+    {
+      "fileOffset": "0x117be0",
+      "name": "fScreenCreateListContainer"
+    },
+    {
+      "fileOffset": "0x117bfc",
+      "name": "fInternalScreenAddItemToList"
+    },
+    {
+      "fileOffset": "0x117c1c",
+      "name": "fScreenDeleteDataListContainer"
+    },
+    {
+      "fileOffset": "0x117c3c",
+      "name": "fScreenCreateDataListContainer"
+    },
+    {
+      "fileOffset": "0x117c5c",
+      "name": "fScreenAddItemToDataList"
+    },
+    {
+      "fileOffset": "0x117c78",
+      "name": "fScreenDeleteAnomalyListContainer"
+    },
+    {
+      "fileOffset": "0x117c9c",
+      "name": "fScreenCreateAnomalyListContainer"
+    }
+  ],
+  "linearDisassemblyRecords": 525953,
+  "inputUnchangedAfterAnalysis": true,
+  "integrityChecksPassed": true
+}

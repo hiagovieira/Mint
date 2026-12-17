@@ -42,7 +42,11 @@ async function api(path, method = 'GET', body, headers = {}) {
   // Aceita o identificador da API ainda em execução durante a atualização.
   if (path === '/session' && result.mode === 'legado') result.mode = 'sqlserver';
   if (!response.ok) {
-    if(typeof result.error==='string'&&result.error.startsWith('Esse módulo não tem licença válida.'))showModuleLicenseNotice(result.error);
+    const moduleRegistration=method==='POST'&&(
+      path==='/MODULE'||path==='/files/MODULE/csv'||
+      path==='/configuration'&&body?.tab==='tabPage6'&&['create','save'].includes(body?.action)
+    )||method==='PUT'&&/^\/MODULE\/\d+$/.test(path);
+    if(moduleRegistration&&typeof result.error==='string'&&result.error.startsWith('Esse módulo não tem licença válida.'))showModuleLicenseNotice(result.error);
     if(dataRead&&requestedSource==='sqlserver'&&state.source===requestedSource&&response.status===503){state.databaseStatus={...state.databaseStatus,connected:false};window.mintShell?.sync();}
     if (response.status === 401 && !path.includes('/session/login')) showLogin();
     throw new Error(result.error || (response.status === 429 ? 'Muitas tentativas. Aguarde um minuto.' : `Falha na solicitação (${response.status}).`));

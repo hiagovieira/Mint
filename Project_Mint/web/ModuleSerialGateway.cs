@@ -49,7 +49,11 @@ sealed class ModuleSerialGateway
     public async Task<object> Probe(string portName,int baud)
     {
         if(!await ModuleGateway.OperationGate.WaitAsync(0))throw new ApiError(409,"Outra operação do módulo está em andamento.");
-        try{return new{connected=true,transport="USB",port=portName,baudRate=baud,data=await Request(portName,baud,"getdatas.api?route",5000)};}
+        try{
+            var data=await Request(portName,baud,"getdatas.api?route",5000);
+            if(data is not JsonObject root||root["error"]!=null||root["result"] is not JsonObject result||result["Route"] is not JsonArray)throw new ApiError(502,"O dispositivo USB não retornou a lista de rotas esperada do módulo.");
+            return new{connected=true,transport="USB",port=portName,baudRate=baud,data};
+        }
         finally{ModuleGateway.OperationGate.Release();}
     }
 }

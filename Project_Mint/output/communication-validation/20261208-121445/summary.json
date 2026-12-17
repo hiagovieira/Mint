@@ -1,0 +1,92 @@
+{
+    "observedAt":  "2026-12-08T12:14:50.9268603-03:00",
+    "readOnly":  true,
+    "port":  "COM6",
+    "baudRate":  115200,
+    "ip":  "192.168.25.71",
+    "checks":  [
+                   {
+                       "transport":  "USB",
+                       "command":  "getdatas.api",
+                       "milliseconds":  85,
+                       "status":  "pass",
+                       "error":  null,
+                       "serial":  null,
+                       "serialStatus":  "not-reported-or-invalid"
+                   },
+                   {
+                       "transport":  "USB",
+                       "command":  "getdatas.api?route",
+                       "milliseconds":  119,
+                       "status":  "pass",
+                       "error":  null
+                   },
+                   {
+                       "transport":  "USB",
+                       "command":  "getdatas.api?registers",
+                       "milliseconds":  60,
+                       "status":  "pass",
+                       "error":  null
+                   },
+                   {
+                       "transport":  "USB",
+                       "command":  "getdatas.api?lubrificant",
+                       "milliseconds":  129,
+                       "status":  "pass",
+                       "error":  null
+                   },
+                   {
+                       "transport":  "USB",
+                       "command":  "users.api",
+                       "milliseconds":  59,
+                       "status":  "pass",
+                       "error":  null
+                   },
+                   {
+                       "transport":  "USB",
+                       "command":  "tag.api",
+                       "milliseconds":  136,
+                       "status":  "pass",
+                       "error":  null,
+                       "tagState":  "NotDetected"
+                   },
+                   {
+                       "transport":  "Wi-Fi",
+                       "command":  "getdatas.api",
+                       "milliseconds":  5074,
+                       "status":  "fail",
+                       "error":  "Exception calling \"GetResponse\" with \"0\" argument(s): \"The operation has timed out\""
+                   },
+                   {
+                       "transport":  "Wi-Fi",
+                       "command":  "getdatas.api?route",
+                       "status":  "not-tested",
+                       "error":  "Configured IP unavailable; no network scan or transport switch performed."
+                   },
+                   {
+                       "transport":  "Wi-Fi",
+                       "command":  "getdatas.api?registers",
+                       "status":  "not-tested",
+                       "error":  "Configured IP unavailable; no network scan or transport switch performed."
+                   },
+                   {
+                       "transport":  "Wi-Fi",
+                       "command":  "getdatas.api?lubrificant",
+                       "status":  "not-tested",
+                       "error":  "Configured IP unavailable; no network scan or transport switch performed."
+                   },
+                   {
+                       "transport":  "Wi-Fi",
+                       "command":  "users.api",
+                       "status":  "not-tested",
+                       "error":  "Configured IP unavailable; no network scan or transport switch performed."
+                   },
+                   {
+                       "transport":  "Wi-Fi",
+                       "command":  "tag.api",
+                       "status":  "not-tested",
+                       "error":  "Configured IP unavailable; no network scan or transport switch performed."
+                   }
+               ],
+    "physicalWritesPerformed":  false
+}

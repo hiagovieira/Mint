@@ -54,7 +54,7 @@ Check(!expiryClient.Access().Active,"Offline expiry blocks entire system, not on
 now=DateTimeOffset.UtcNow;Denied(()=>expiryClient.Demand("12345"),"Rollback after denied expired operation cannot revive license");
 now=DateTimeOffset.UtcNow;client.Demand("12345");now=now.AddDays(-1);Denied(()=>client.Demand("12345"),"Server clock rollback denied");now=DateTimeOffset.UtcNow;
 // Physical mutation test: fake firmware handlers only, no COM/network/module access.
-var mutations=0;var physicalSerial="99999";Task<JsonNode> Get(string path,int timeout){if(path=="clearplant.api"){mutations++;return Task.FromResult<JsonNode>(new JsonObject{["result"]=new JsonObject{["ClearPlant"]="Done"}});}throw new Exception("Unexpected physical path "+path);}
+var mutations=0;var physicalSerial="99999";Task<JsonNode> Get(string path,int timeout){if(path=="clearplant.api"){mutations++;return Task.FromResult<JsonNode>(new JsonObject{["result"]=new JsonObject{["ClearPlant"]="Done"}});}var key=path switch{"getdatas.api"=>"LubrificationPoint","getdatas.api?route"=>"Route","getdatas.api?lubrificant"=>"Lubrificant",_=>throw new Exception("Unexpected physical path "+path)};return Task.FromResult<JsonNode>(new JsonObject{["result"]=new JsonObject{[key]=new JsonArray()}});}
 Task<JsonNode> Rpc(string method,JsonNode parameters,int id,int timeout)=>Task.FromResult<JsonNode>(new JsonObject{["result"]=new JsonObject{["NS_IOT"]=physicalSerial}});
 var opsRoot=Path.Combine(root,"operations");var gateway=new ModuleGateway(Path.Combine(root,"audit"),settingsPath:Path.Combine(root,"ip.txt"));
 var ops=new ModuleOperations(opsRoot,gateway,get:Get,rpc:Rpc,licenseGuard:client.Demand);
@@ -62,8 +62,8 @@ await ops.SaveConnection(new JsonObject{["transport"]="Wi-Fi",["ip"]="192.168.25
 var version=JsonSerializer.SerializeToNode(ops.Settings())!["connectionVersion"]!.ToString();
 await DeniedAsync(()=>ops.Execute("clearPlant","LIMPAR PLANTA EM 192.168.25.35","test",new JsonObject{["_connectionVersion"]=version}),"Unlicensed physical serial blocked at execution gate");Check(mutations==0,"No physical mutation when licensing fails");
 await ops.Read("serial");Check(true,"Read-only diagnostics remain available without module license");
-await DeniedAsync(()=>ops.Identify("Wi-Fi","192.168.25.35","",115200),"Adding a physically identified but unlicensed module is rejected");
-Check(mutations==0,"Rejected module identification and reads never mutate hardware");
+await ops.Identify("Wi-Fi","192.168.25.35","",115200);Check(true,"Read-only identity remains available without registration license");
+Check(mutations==0,"Module identification and reads never mutate hardware");
 physicalSerial="12345";await ops.Execute("clearPlant","LIMPAR PLANTA EM 192.168.25.35","test",new JsonObject{["_connectionVersion"]=version});Check(mutations==1,"Licensed physical serial permits confirmed operation through fake transport");
 await ops.Read("serial");await ops.Identify("Wi-Fi","192.168.25.35","",115200);Check(true,"Licensed module can be identified and read");
 await DeniedAsync(()=>gateway.Reboot("192.168.25.35","REINICIAR MODULO 192.168.25.35","test",licenseGuard:()=>throw new ApiError(403,"No license")),"Maintenance license gate runs before network");

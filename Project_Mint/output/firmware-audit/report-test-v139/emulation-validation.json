@@ -1,0 +1,131 @@
+{
+  "status": "OFFLINE_EMULATION_PASSED",
+  "cases": [
+    {
+      "name": "success",
+      "status": "created",
+      "created": 2,
+      "nativeAppendCalls": 2
+    },
+    {
+      "name": "native_rpc_callback_dispatch",
+      "status": "created",
+      "created": 2,
+      "nativeAppendCalls": 2
+    },
+    {
+      "name": "repeat",
+      "status": "created",
+      "created": 2,
+      "nativeAppendCalls": 2
+    },
+    {
+      "name": "wrong_token",
+      "status": "invalid_request",
+      "created": 0,
+      "nativeAppendCalls": 0
+    },
+    {
+      "name": "extra_token",
+      "status": "invalid_request",
+      "created": 0,
+      "nativeAppendCalls": 0
+    },
+    {
+      "name": "array",
+      "status": "invalid_request",
+      "created": 0,
+      "nativeAppendCalls": 0
+    },
+    {
+      "name": "read",
+      "status": "invalid_request",
+      "created": 0,
+      "nativeAppendCalls": 0
+    },
+    {
+      "name": "no_node",
+      "status": "invalid_request",
+      "created": 0,
+      "nativeAppendCalls": 0
+    },
+    {
+      "name": "no_app",
+      "status": "invalid_request",
+      "created": 0,
+      "nativeAppendCalls": 0
+    },
+    {
+      "name": "no_db",
+      "status": "invalid_request",
+      "created": 0,
+      "nativeAppendCalls": 0
+    },
+    {
+      "name": "wrong_db",
+      "status": "invalid_request",
+      "created": 0,
+      "nativeAppendCalls": 0
+    },
+    {
+      "name": "existing",
+      "status": "register_buffer_not_empty",
+      "created": 0,
+      "nativeAppendCalls": 0
+    },
+    {
+      "name": "ring_offset",
+      "status": "register_buffer_not_empty",
+      "created": 0,
+      "nativeAppendCalls": 0
+    },
+    {
+      "name": "points_missing",
+      "status": "catalogue_missing",
+      "created": 0,
+      "nativeAppendCalls": 0
+    },
+    {
+      "name": "lubricant_missing",
+      "status": "catalogue_missing",
+      "created": 0,
+      "nativeAppendCalls": 0
+    },
+    {
+      "name": "armed",
+      "status": "application_active_check_registers_no_retry",
+      "created": 0,
+      "nativeAppendCalls": 0
+    },
+    {
+      "name": "flow",
+      "status": "application_active_check_registers_no_retry",
+      "created": 0,
+      "nativeAppendCalls": 0
+    },
+    {
+      "name": "nan",
+      "status": "application_active_check_registers_no_retry",
+      "created": 0,
+      "nativeAppendCalls": 0
+    },
+    {
+      "name": "fail_first",
+      "status": "write_failed_check_registers_no_retry",
+      "created": 0,
+      "nativeAppendCalls": 1
+    },
+    {
+      "name": "fail_second",
+      "status": "write_failed_check_registers_no_retry",
+      "created": 1,
+      "nativeAppendCalls": 2
+    }
+  ],
+  "hardwareAccessed": false,
+  "installed": false,
+  "limitations": [
+    "Native filesystem, RTOS and boot not emulated.",
+    "Full HTTP/USB insert dispatch and nonempty download need bench validation."
+  ]
+}

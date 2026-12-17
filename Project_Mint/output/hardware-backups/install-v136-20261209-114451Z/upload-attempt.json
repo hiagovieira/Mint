@@ -1,0 +1,11 @@
+﻿{
+    "actor":  "operator-authorized-maintenance",
+    "action":  "firmware",
+    "ip":  "192.168.25.71",
+    "serial":  "2606284",
+    "name":  "08388001_FW_V1_36_ROTA_TELEMETRIA_EXPERIMENTAL.ota",
+    "hash":  "FC72429041314E48CFD1E1FE7DF47B6111F01D7EA4F3C98B713731ED79B6B558",
+    "outcome":  "attempt",
+    "at":  "2026-12-09T11:45:20.0340881+00:00",
+    "noCleanupCommands":  true
+}

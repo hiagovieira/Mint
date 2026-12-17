@@ -1,0 +1,16 @@
+{
+  "file": "output\\firmware-audit\\telemetry-v134\\08388001_FW_V1_34_ROTA_TELEMETRIA_EXPERIMENTAL.ota",
+  "sha256": "db5df219c87d8294427a19e78760a6ffbdd570e41f7612d3b94a9435a899ed04",
+  "offlineValidationPassed": {
+    "emulation-tests.json": true,
+    "route-emulation.json": true,
+    "independent-validation/report.json": true
+  },
+  "emulatedTelemetryCases": 168,
+  "emulatedRouteCases": 12,
+  "isolatedHttpTrackingChecks": 140,
+  "originalUnchanged": true,
+  "hardwareUpdated": false,
+  "physicalValidationPending": true,
+  "transport": "Wi-Fi HTTP only"
+}

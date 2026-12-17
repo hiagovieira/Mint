@@ -1,7 +1,7 @@
 'use strict';
 window.mintTrackingGeo=(()=>{
   const isPhone=()=>navigator.userAgentData?.mobile===true||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'')||/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1;
-  const operatorLabel=r=>(r.lubricator||'Nome não informado')+' — '+(r.performingLubrication===true?'Lubrificando':'Não está lubrificando');
+  const operatorLabel=r=>{const sample=Date.parse(r.moduleStatus?.collectedAt||''),fresh=r.moduleStatus?.fresh===true&&Number.isFinite(sample)&&Date.now()-sample<=15000&&sample-Date.now()<=5000;return !fresh?'Sem feedback atual do lubrificador':(r.lubricator||'Usuário não informado')+' — '+(r.performingLubrication===true?'Lubrificando':r.performingLubrication===false?'Sem aplicação':'Aplicação não confirmada');};
   function validPosition(p){return p&&Number.isFinite(p.latitude)&&Math.abs(p.latitude)<=90&&Number.isFinite(p.longitude)&&Math.abs(p.longitude)<=180&&Number.isFinite(p.accuracy)&&p.accuracy>=0&&p.accuracy<=100000&&Number.isFinite(Date.parse(p.capturedAt))&&Date.now()-Date.parse(p.capturedAt)<90000&&Date.parse(p.capturedAt)<=Date.now()+10000;}
   function nearestPoint(points,position,live){
     if(!live||!validPosition(position))return null;

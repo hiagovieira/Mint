@@ -282,3 +282,7 @@ body.tracking-mobile #workspace main{margin-left:0!important;padding:12px;max-wi
 .tracking-execution .execution-map-identity-text{display:flex;flex-direction:column;gap:3px;min-width:0;overflow-wrap:anywhere}
 .tracking-execution .execution-map-operator{font-size:11px;line-height:1.3;font-weight:500;color:#526477}
 .tracking-execution .execution-map-operator.is-active{color:#087443}
+.tracking-execution .tracking-live-point.is-identified{border-left:4px solid #078552}
+.tracking-execution .tracking-live-point.is-lubricating{background:#dcfce7;border-color:#16a34a;box-shadow:inset 0 0 0 1px #16a34a}
+.tracking-execution .tracking-live-point.is-lubricating .tracking-live-dot{color:#078552}
+.tracking-execution .tracking-live-point.is-lubricating .tracking-live-point-status{color:#07613c;font-weight:700}

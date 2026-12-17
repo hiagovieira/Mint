@@ -1,0 +1,258 @@
+{
+  "emulator": "Unicorn RV32",
+  "instructionRange": [
+    "0xa0023a50",
+    "0xa0023b18"
+  ],
+  "casesPassed": 12,
+  "binaryExecutions": 24,
+  "candidateSha256": "5628873ed64c8982f0922b030380d3f6fd3a2d9c9f31e903db462ddad91bc3bc",
+  "hardwareAccessed": false,
+  "fullFirmwareEmulation": false,
+  "limitations": [
+    "UUID comparison and memcpy are modeled external hooks.",
+    "Does not emulate storage, bootloader, route counters or display."
+  ],
+  "cases": [
+    {
+      "routeIndex": 0,
+      "componentIndex": 0,
+      "outcomes": {
+        "original": {
+          "allParentsCorrect": false,
+          "hooks": {
+            "compare": 48,
+            "memcpy": 0
+          }
+        },
+        "candidate": {
+          "allParentsCorrect": true,
+          "hooks": {
+            "compare": 2,
+            "memcpy": 2
+          }
+        }
+      }
+    },
+    {
+      "routeIndex": 0,
+      "componentIndex": 1,
+      "outcomes": {
+        "original": {
+          "allParentsCorrect": false,
+          "hooks": {
+            "compare": 48,
+            "memcpy": 0
+          }
+        },
+        "candidate": {
+          "allParentsCorrect": true,
+          "hooks": {
+            "compare": 3,
+            "memcpy": 2
+          }
+        }
+      }
+    },
+    {
+      "routeIndex": 0,
+      "componentIndex": 11,
+      "outcomes": {
+        "original": {
+          "allParentsCorrect": false,
+          "hooks": {
+            "compare": 48,
+            "memcpy": 0
+          }
+        },
+        "candidate": {
+          "allParentsCorrect": true,
+          "hooks": {
+            "compare": 16,
+            "memcpy": 2
+          }
+        }
+      }
+    },
+    {
+      "routeIndex": 0,
+      "componentIndex": 35,
+      "outcomes": {
+        "original": {
+          "allParentsCorrect": false,
+          "hooks": {
+            "compare": 48,
+            "memcpy": 0
+          }
+        },
+        "candidate": {
+          "allParentsCorrect": true,
+          "hooks": {
+            "compare": 48,
+            "memcpy": 2
+          }
+        }
+      }
+    },
+    {
+      "routeIndex": 1,
+      "componentIndex": 0,
+      "outcomes": {
+        "original": {
+          "allParentsCorrect": false,
+          "hooks": {
+            "compare": 48,
+            "memcpy": 0
+          }
+        },
+        "candidate": {
+          "allParentsCorrect": true,
+          "hooks": {
+            "compare": 2,
+            "memcpy": 2
+          }
+        }
+      }
+    },
+    {
+      "routeIndex": 1,
+      "componentIndex": 1,
+      "outcomes": {
+        "original": {
+          "allParentsCorrect": false,
+          "hooks": {
+            "compare": 48,
+            "memcpy": 0
+          }
+        },
+        "candidate": {
+          "allParentsCorrect": true,
+          "hooks": {
+            "compare": 3,
+            "memcpy": 2
+          }
+        }
+      }
+    },
+    {
+      "routeIndex": 1,
+      "componentIndex": 11,
+      "outcomes": {
+        "original": {
+          "allParentsCorrect": false,
+          "hooks": {
+            "compare": 48,
+            "memcpy": 0
+          }
+        },
+        "candidate": {
+          "allParentsCorrect": true,
+          "hooks": {
+            "compare": 16,
+            "memcpy": 2
+          }
+        }
+      }
+    },
+    {
+      "routeIndex": 1,
+      "componentIndex": 35,
+      "outcomes": {
+        "original": {
+          "allParentsCorrect": false,
+          "hooks": {
+            "compare": 48,
+            "memcpy": 0
+          }
+        },
+        "candidate": {
+          "allParentsCorrect": true,
+          "hooks": {
+            "compare": 48,
+            "memcpy": 2
+          }
+        }
+      }
+    },
+    {
+      "routeIndex": 7,
+      "componentIndex": 0,
+      "outcomes": {
+        "original": {
+          "allParentsCorrect": false,
+          "hooks": {
+            "compare": 48,
+            "memcpy": 0
+          }
+        },
+        "candidate": {
+          "allParentsCorrect": true,
+          "hooks": {
+            "compare": 2,
+            "memcpy": 2
+          }
+        }
+      }
+    },
+    {
+      "routeIndex": 7,
+      "componentIndex": 1,
+      "outcomes": {
+        "original": {
+          "allParentsCorrect": false,
+          "hooks": {
+            "compare": 48,
+            "memcpy": 0
+          }
+        },
+        "candidate": {
+          "allParentsCorrect": true,
+          "hooks": {
+            "compare": 3,
+            "memcpy": 2
+          }
+        }
+      }
+    },
+    {
+      "routeIndex": 7,
+      "componentIndex": 11,
+      "outcomes": {
+        "original": {
+          "allParentsCorrect": false,
+          "hooks": {
+            "compare": 48,
+            "memcpy": 0
+          }
+        },
+        "candidate": {
+          "allParentsCorrect": true,
+          "hooks": {
+            "compare": 16,
+            "memcpy": 2
+          }
+        }
+      }
+    },
+    {
+      "routeIndex": 7,
+      "componentIndex": 35,
+      "outcomes": {
+        "original": {
+          "allParentsCorrect": false,
+          "hooks": {
+            "compare": 48,
+            "memcpy": 0
+          }
+        },
+        "candidate": {
+          "allParentsCorrect": true,
+          "hooks": {
+            "compare": 48,
+            "memcpy": 2
+          }
+        }
+      }
+    }
+  ]
+}

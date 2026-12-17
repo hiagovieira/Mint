@@ -1,0 +1,26 @@
+[
+  {
+    "Registro": 1,
+    "Epoch": 1796817600,
+    "Usuario": "60000000-0000-4000-8000-FFFFFFFFFFFE",
+    "Tag": "50000000-0000-4000-8000-000000000005",
+    "Lubrificante": "40000000-0000-4000-8000-000000000003",
+    "Quantidade": 60.0,
+    "Pressao Maxima": 30.0,
+    "Pressao Media": 25.0,
+    "Tempo": 20,
+    "Flags": 2147483649
+  },
+  {
+    "Registro": 2,
+    "Epoch": 1796817660,
+    "Usuario": "60000000-0000-4000-8000-FFFFFFFFFFFE",
+    "Tag": "50000000-0000-4000-8000-000000000006",
+    "Lubrificante": "40000000-0000-4000-8000-000000000003",
+    "Quantidade": 20.0,
+    "Pressao Maxima": 30.0,
+    "Pressao Media": 25.0,
+    "Tempo": 10,
+    "Flags": 2147483649
+  }
+]

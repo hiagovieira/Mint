@@ -46,29 +46,40 @@ sealed partial class SqlReadStore
         if(pointIds.Length is <1 or >256||pointIds.Any(x=>x<=0)||pointIds.Distinct().Count()!=pointIds.Length)throw new ApiError(400,"Selecione de 1 a 256 pontos distintos para a rota.");
         var items=new JsonArray();var routes=new JsonArray();var users=new JsonArray();var sent=new HashSet<string>();
         void Add(string kind,string uuid,int rpcId,params object[] values){if(rpcId<=0)throw new ApiError(409,"Identificador fora do limite do protocolo RPC.");if(sent.Add(kind+uuid))items.Add(new JsonObject{["kind"]=kind,["id"]=rpcId,["values"]=JsonSerializer.SerializeToNode(values)});}
-        JsonObject Find(string table,string key,int id)=>data[table].SingleOrDefault(r=>ModuleInt(r,key)==id)??throw new ApiError(409,"Referência ausente: "+table+"/"+id);
+        var lookups=new Dictionary<(string,string),Dictionary<int,JsonObject>>();
+        JsonObject Find(string table,string key,int id){if(!lookups.TryGetValue((table,key),out var index)){index=data[table].ToDictionary(r=>ModuleInt(r,key));lookups[(table,key)]=index;}return index.GetValueOrDefault(id)??throw new ApiError(409,"Referência ausente: "+table+"/"+id);}
+        bool Active(JsonObject row,string key)=>string.IsNullOrWhiteSpace(ModuleString(row,key))||ModuleString(row,key).Trim().Equals("ACTIVATED",StringComparison.OrdinalIgnoreCase);
+        int nextPlantId=10;
         foreach(var row in data["LUBRICATOR"].Where(r=>string.IsNullOrWhiteSpace(ModuleString(r,"Status"))||ModuleString(r,"Status").Trim().Equals("ACTIVATED",StringComparison.OrdinalIgnoreCase)))
             users.Add(new JsonObject{["uuid"]=ModuleUserId(row),["name"]=ModuleText(ModuleString(row,"LubricatorName"))});
         if(users.Select(x=>x!["uuid"]!.ToString()).Distinct().Count()!=users.Count)throw new ApiError(409,"Lubrificadores ativos possuem RFID duplicado.");
         if(users.Count==0)throw new ApiError(409,"Cadastre ou ative pelo menos um lubrificador antes de carregar o módulo.");
-        foreach(var id in pointIds)
+        // Plant mode is the complete active catalogue, independent of planning.
+        // Route mode is only the ordered selection from the chosen planning.
+        foreach(var id in pointIds){var selected=Find("TRANSPONDERS","TransponderID",id);if(!ModuleString(selected,"Status").Trim().Equals("ACTIVATED",StringComparison.OrdinalIgnoreCase))throw new ApiError(409,"A rota contém ponto inativo: "+id);}
+        foreach(var p in data["TRANSPONDERS"].Where(p=>ModuleString(p,"Status").Trim().Equals("ACTIVATED",StringComparison.OrdinalIgnoreCase)).OrderBy(p=>ModuleInt(p,"TransponderID")))
         {
-            var p=Find("TRANSPONDERS","TransponderID",id);
-            if(!ModuleString(p,"Status").Trim().Equals("ACTIVATED",StringComparison.OrdinalIgnoreCase))throw new ApiError(409,"A rota contém ponto inativo: "+id);
+            var id=ModuleInt(p,"TransponderID");
             var c=Find("COMPONENTS","ComponentID",ModuleInt(p,"ComponentID"));var m=Find("MACHINERY","MachineID",ModuleInt(c,"MachineryID"));var l=Find("LUBRICANTS","LubricantID",ModuleInt(p,"LubricantsID"));
-            var plant=ModuleUuid("Plant",ModuleInt(m,"MachineID"),ModuleString(m,"MachineName"));var machine=ModuleUuid("Machine",ModuleInt(c,"ComponentID"),plant);var component=ModuleUuid("Component",id,machine);var point=ModuleUuid("Point",id,ModuleString(p,"RFID"));var lubricant=ModuleUuid("Lubrificant",ModuleInt(l,"LubricantID"));
-            // Preserva inclusive preferred GUID para os pais, como TransfertData.NewModuleUuid atual.
+            // Parent UUIDs belong to their own entity. A parent's UUID is a reference,
+            // not a preferred identity: reusing it collapses distinct machines/components.
+            var plant=ModuleUuid("Plant",ModuleInt(m,"MachineID"));var machine=ModuleUuid("Machine",ModuleInt(c,"ComponentID"));var component=ModuleUuid("Component",id);var point=ModuleUuid("Point",id,ModuleString(p,"RFID"));var lubricant=ModuleUuid("Lubrificant",ModuleInt(l,"LubricantID"));
             var name=ModuleText(ModuleString(p,"TransponderName"));
             if(id>int.MaxValue-3000||ModuleInt(c,"ComponentID")>int.MaxValue-1000||ModuleInt(l,"LubricantID")>int.MaxValue-20)throw new ApiError(409,"Identificador excede o limite do protocolo RPC.");
-            Add("Plant",plant,10+sent.Count(x=>x.StartsWith("Plant",StringComparison.Ordinal)),ModuleText(ModuleString(m,"MachineName")),plant);
+            if(!sent.Contains("Plant"+plant))Add("Plant",plant,nextPlantId++,ModuleText(ModuleString(m,"MachineName")),plant);
             Add("Lubrificant",lubricant,20+ModuleInt(l,"LubricantID"),ModuleText(ModuleString(l,"LubricantName")),lubricant,ModuleNumber(l,"LubricantDensity"),0);
             Add("Machine",machine,1000+ModuleInt(c,"ComponentID"),ModuleText(ModuleString(c,"ComponentName")),machine,plant);
             Add("Component",component,2000+id,name,component,machine);
             Add("LubrificationPoint",point,3000+id,name,point,lubricant,component,ModuleNumber(p,"GreaseQuantity"),ModuleNumber(p,"RefPressure"));
-            routes.Add(new JsonObject{["uuid"]=point,["name"]=name,["pointId"]=id});
         }
-        if(routes.Select(x=>x!["uuid"]!.ToString()).Distinct().Count()!=routes.Count)throw new ApiError(409,"RFID/UUID duplicado nos pontos selecionados.");
-        return new JsonObject{["version"]=ConfigurationVersion(data),["users"]=users,["items"]=items,["routes"]=routes,["pointIds"]=JsonSerializer.SerializeToNode(pointIds)};
+        // Include active empty branches and unused lubricants as well; no planning filter.
+        foreach(var m in data["MACHINERY"].Where(m=>Active(m,"MachineStatut")).OrderBy(m=>ModuleInt(m,"MachineID"))){var uuid=ModuleUuid("Plant",ModuleInt(m,"MachineID"));if(!sent.Contains("Plant"+uuid))Add("Plant",uuid,nextPlantId++,ModuleText(ModuleString(m,"MachineName")),uuid);}
+        foreach(var l in data["LUBRICANTS"].Where(l=>Active(l,"LubricantStatus")).OrderBy(l=>ModuleInt(l,"LubricantID"))){var id=ModuleInt(l,"LubricantID");if(id>int.MaxValue-20)throw new ApiError(409,"Identificador de lubrificante excede o protocolo RPC.");var uuid=ModuleUuid("Lubrificant",id);Add("Lubrificant",uuid,20+id,ModuleText(ModuleString(l,"LubricantName")),uuid,ModuleNumber(l,"LubricantDensity"),0);}
+        foreach(var c in data["COMPONENTS"].Where(c=>Active(c,"ComponentStatus")).OrderBy(c=>ModuleInt(c,"ComponentID"))){var id=ModuleInt(c,"ComponentID");if(id>int.MaxValue-1000)throw new ApiError(409,"Identificador de equipamento excede o protocolo RPC.");var parent=ModuleUuid("Plant",ModuleInt(c,"MachineryID"));if(!sent.Contains("Plant"+parent))continue;var uuid=ModuleUuid("Machine",id);Add("Machine",uuid,1000+id,ModuleText(ModuleString(c,"ComponentName")),uuid,parent);}
+        var plantPoints=data["TRANSPONDERS"].Where(p=>ModuleString(p,"Status").Trim().Equals("ACTIVATED",StringComparison.OrdinalIgnoreCase)).ToArray();
+        if(plantPoints.Select(p=>ModuleUuid("Point",ModuleInt(p,"TransponderID"),ModuleString(p,"RFID"))).Distinct(StringComparer.OrdinalIgnoreCase).Count()!=plantPoints.Length)throw new ApiError(409,"RFID/UUID duplicado nos pontos ativos da planta.");
+        foreach(var id in pointIds){var p=Find("TRANSPONDERS","TransponderID",id);routes.Add(new JsonObject{["uuid"]=ModuleUuid("Point",id,ModuleString(p,"RFID")),["name"]=ModuleText(ModuleString(p,"TransponderName")),["pointId"]=id});}
+        return new JsonObject{["version"]=ConfigurationVersion(data),["users"]=users,["items"]=items,["routes"]=routes,["plantPointCount"]=plantPoints.Length,["pointIds"]=JsonSerializer.SerializeToNode(pointIds)};
     }
     static JsonObject ModuleTransferContext(Dictionary<string,List<JsonObject>> data,int[] pointIds,int? planningId,int? lubricatorId)
     {
@@ -97,10 +108,16 @@ sealed partial class SqlReadStore
             var user=ModuleString(source,"Usuario");if(user.Length>255)throw new ApiError(400,"Identificação de lubrificador excede 255 caracteres.");var u=ModuleNormalize(user);
             var candidates=data["LUBRICATOR"].Where(p=>{var r=ModuleNormalize(ModuleString(p,"RFID"));return u.Length>0&&((r.Length>0&&(u==r||u.EndsWith(r,StringComparison.Ordinal)))||ModuleNormalize(ModuleUuid("User",ModuleInt(p,"IdLubricator"),ModuleString(p,"RFID")))==u||ModuleUserId(p)==u);}).ToArray();
             if(candidates.Length==1)user=ModuleString(candidates[0],"LubricatorName");if(string.IsNullOrWhiteSpace(user))user="INCONNU";
+            var simulated=ModuleTestRecords.IsTest(source);if(simulated)user="TESTE — sem lubrificação real";
             var qty=ModuleNumber(source,"Quantidade");var pressure=ModuleNumber(source,"Pressao Maxima");if(pressure<=0)pressure=ModuleNumber(source,"Pressao Media");
             var duration=decimal.ToInt32(decimal.Round(ModuleNumber(source,"Tempo","Duração","Duracao","Duration","Time","Duree","DureeGraissage","Tempo Lubrificacao","Tempo Lubrificação"),0,MidpointRounding.ToEven));
             var nominal=point==null?0:ModuleNumber(point,"GreaseQuantity");var tolerance=point==null?0:ModuleNumber(point,"GreaseTolerance");var effective=tolerance>0&&tolerance<nominal?tolerance:0;var anomaly=qty<nominal-effective||qty>nominal+effective;
             rows.Add(new JsonObject{["index"]=index++,["tag"]=tag,["pointId"]=point==null?null:ModuleInt(point,"TransponderID"),["name"]=point==null?"Não cadastrado":ModuleString(point,"TransponderName"),["user"]=user,["quantity"]=qty,["pressure"]=pressure,["duration"]=duration,["type"]=point==null?2:anomaly?1:0,["remark"]=point==null?"Associe a tag a um ponto antes de validar.":anomaly?(qty<nominal?"PEU GRAISSE ":"TROP GRAISSE "):""});
+        }
+        for(var i=0;i<rows.Count;i++)if(ModuleTestRecords.IsTest(records[i]!.AsObject()))
+        {
+            var row=rows[i]!.AsObject();row["simulated"]=true;row["testMarkerVerified"]=ModuleTestRecords.HasFlag(records[i]!.AsObject());
+            row["remark"]="TESTE — sem lubrificação real. "+row["remark"]?.ToString();
         }
         return rows;
     }
@@ -113,7 +130,8 @@ sealed partial class SqlReadStore
         foreach(var pair in modulePreviews.Where(x=>x.Value.Expires<DateTimeOffset.UtcNow))modulePreviews.TryRemove(pair.Key,out _);
         if(modulePreviews.Count>=100)throw new ApiError(429,"Muitas descargas aguardando validação. Aguarde expirar ou conclua as existentes.");
         modulePreviews[token]=new((JsonArray)records.DeepClone(),serial,version,actor,expires);
-        return new JsonObject{["token"]=token,["version"]=version,["rows"]=rows,["unresolved"]=rows.Count(r=>r!["pointId"]==null),["expires"]=expires.ToString("O")};
+        var synthetic=ModuleTestRecords.ContainsTest(records);
+        return new JsonObject{["token"]=token,["version"]=version,["rows"]=rows,["unresolved"]=rows.Count(r=>r!["pointId"]==null),["expires"]=expires.ToString("O"),["containsTestRecords"]=synthetic,["testReportHtml"]=synthetic?ModuleTestRecords.ReportHtml(rows,serial):null};
     }
     async Task ValidateDownloadModule(SqlConnection cn,SqlTransaction tx,string serial)
     {
@@ -155,6 +173,7 @@ sealed partial class SqlReadStore
         if(!TreeWritesEnabled)throw new ApiError(403,"Escrita SQL desabilitada.");
         if(!modulePreviews.TryGetValue(token,out var preview)||preview.Expires<DateTimeOffset.UtcNow)throw new ApiError(410,"Prévia expirada. Leia os registros novamente.");
         if(preview.Actor!=""&&preview.Actor!=actor)throw new ApiError(403,"A prévia pertence a outro usuário.");if(comment.Length>255)throw new ApiError(400,"Comentário limitado a 255 caracteres.");
+        ModuleTestRecords.DemandProduction(preview.Records);
         await moduleSqlGate.WaitAsync();try
         {
             licenseGuard?.Invoke(preview.Serial);

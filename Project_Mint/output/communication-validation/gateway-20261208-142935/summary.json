@@ -1,0 +1,49 @@
+{
+  "readOnly": true,
+  "physicalWritesPerformed": false,
+  "results": [
+    {
+      "transport": "USB",
+      "action": "probe",
+      "status": "pass",
+      "milliseconds": 53
+    },
+    {
+      "transport": "USB",
+      "action": "data",
+      "status": "pass",
+      "milliseconds": 160
+    },
+    {
+      "transport": "USB",
+      "action": "route",
+      "status": "pass",
+      "milliseconds": 35
+    },
+    {
+      "transport": "USB",
+      "action": "users",
+      "status": "pass",
+      "milliseconds": 94
+    },
+    {
+      "transport": "USB",
+      "action": "registers",
+      "status": "pass",
+      "milliseconds": 105
+    },
+    {
+      "transport": "USB",
+      "action": "identify",
+      "status": "pass",
+      "milliseconds": 169
+    },
+    {
+      "transport": "Wi-Fi",
+      "action": "probe",
+      "status": "fail",
+      "httpStatus": 504,
+      "message": "A consulta de leitura ao m\u00F3dulo em 192.168.25.71 expirou. Confira se o equipamento est\u00E1 ligado, o IP e a conex\u00E3o do servidor \u00E0 mesma rede. N\u00E3o houve repeti\u00E7\u00E3o autom\u00E1tica."
+    }
+  ]
+}

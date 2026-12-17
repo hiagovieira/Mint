@@ -1,0 +1,29 @@
+{
+  "status": "PHYSICAL_OPERATOR_NAME_VERIFIED_THROUGH_SLI_READER",
+  "reportedVersion": "V.1.36",
+  "serial": "2606284",
+  "checks": {
+    "plantPreserved": true,
+    "routePreserved": true,
+    "usersPreserved": true,
+    "lubricantsPreserved": true,
+    "registersPreserved": true,
+    "moduleStatusPresent": true
+  },
+  "moduleStatus": {
+    "version": 2,
+    "source": "direct-snapshot-v134",
+    "userName": "Lucas",
+    "userIdentified": true,
+    "applicationActive": false,
+    "flowDetected": false,
+    "lubricating": false,
+    "mode": "unknown"
+  },
+  "operatorLoginValidationPending": false,
+  "cleanupCommandsExecuted": false,
+  "operatorVerifiedAt": "2026-12-09T11:50:35.9352752+00:00",
+  "operatorEvidence": "output/communication-validation/wifi-bridge-20261209-115035Z/reading.json",
+  "phoneCollectionValidationPending": true,
+  "operatorSwitchAndLogoutValidationPending": true
+}

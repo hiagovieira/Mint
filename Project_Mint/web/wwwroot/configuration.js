@@ -121,15 +121,13 @@
       const remove=button('Excluir módulo',async()=>{
         if(busy||!current())return;
         if(moduleConnection?.busy){error.textContent='Aguarde a comunicação com o módulo antes de excluir.';return;}
-        if(!confirm.checked){error.textContent='Marque a confirmação antes de continuar.';return;}
-        if(String(row.Statut).trim()!=='DISABLED'){error.textContent='Desative e salve o módulo antes de excluir definitivamente o cadastro.';return;}
-        if(!window.confirm('Excluir definitivamente o módulo “'+(row.ModuleName||row[tab.key])+'” (série '+(row.NumSerie||'não informada')+') do banco? Esta ação não pode ser desfeita. O equipamento físico não será apagado.'))return;
+        if(!window.confirm('Tem certeza de que deseja excluir definitivamente o módulo “'+(row.ModuleName||row[tab.key])+'” (série '+(row.NumSerie||'não informada')+') do banco? Esta ação não pode ser desfeita. O histórico, as rotas enviadas e os dados do equipamento físico serão preservados.'))return;
         busy=true;save.disabled=true;remove.disabled=true;error.textContent='';
         try{await perform(tab,'remove',row,{},true,undefined,version);if(current()){await open('app/config-'+tab.id);$('status').textContent='Módulo excluído.';}}
         catch(e){if(current()){error.textContent=e.message;error.scrollIntoView?.({block:'nearest',behavior:'smooth'});save.disabled=false;remove.disabled=false;}}finally{busy=false;}
       },'config-danger');
       actions.append(remove);
-      form.append(message('Excluir módulo remove apenas o cadastro, sem apagar o equipamento ou a rota. Desative-o primeiro. Duplicados podem ser removidos; o último cadastro de uma série com histórico ou rota enviada é preservado.'));
+      form.append(message('Excluir módulo pede confirmação e remove apenas o cadastro, mesmo se estiver ativo ou possuir histórico. O histórico, as rotas enviadas e os dados do equipamento são preservados.'));
     }
     if(!create&&editable&&tab.table==='LUBRICANTS')actions.append(button('Substituir por novo…',()=>operationDialog(tab,row,'replace')));
     if(editable&&tab.table==='CONFIG')actions.append(button('Converter quantidades…',()=>operationDialog(tab,row,'convert')));

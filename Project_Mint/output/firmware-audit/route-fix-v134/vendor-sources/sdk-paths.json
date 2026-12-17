@@ -1,0 +1,20 @@
+[
+  "tools/bflb_tools/bflb_fw_post_proc/bflb_fw_post_proc-macos",
+  "tools/bflb_tools/bflb_fw_post_proc/bflb_fw_post_proc-ubuntu",
+  "tools/bflb_tools/bflb_fw_post_proc/bflb_fw_post_proc.exe",
+  "tools/bflb_tools/bflb_fw_post_proc/usage.txt",
+  "tools/bflb_tools/bflb_fw_post_proc/version_info.txt",
+  "tools/bflb_tools/bouffalo_flash_cube/chips/bl602/efuse_bootheader/efuse_bootheader_cfg.conf",
+  "tools/bflb_tools/bouffalo_flash_cube/chips/bl602/efuse_bootheader/flash_para.bin",
+  "tools/bflb_tools/bouffalo_flash_cube/chips/bl602p/efuse_bootheader/efuse_bootheader_cfg.conf",
+  "tools/bflb_tools/bouffalo_flash_cube/chips/bl616/efuse_bootheader/efuse_bootheader_cfg.conf",
+  "tools/bflb_tools/bouffalo_flash_cube/chips/bl616/efuse_bootheader/flash_para.bin",
+  "tools/bflb_tools/bouffalo_flash_cube/chips/bl616cl/efuse_bootheader/efuse_bootheader_cfg.conf",
+  "tools/bflb_tools/bouffalo_flash_cube/chips/bl616cl/efuse_bootheader/flash_para.bin",
+  "tools/bflb_tools/bouffalo_flash_cube/chips/bl618dg/efuse_bootheader/efuse_bootheader_cfg.conf",
+  "tools/bflb_tools/bouffalo_flash_cube/chips/bl618dg/efuse_bootheader/flash_para.bin",
+  "tools/bflb_tools/bouffalo_flash_cube/chips/bl702/efuse_bootheader/efuse_bootheader_cfg.conf",
+  "tools/bflb_tools/bouffalo_flash_cube/chips/bl702/efuse_bootheader/flash_para.bin",
+  "tools/bflb_tools/bouffalo_flash_cube/chips/bl702l/efuse_bootheader/efuse_bootheader_cfg.conf",
+  "tools/bflb_tools/bouffalo_flash_cube/chips/bl702l/efuse_bootheader/flash_para.bin"
+]

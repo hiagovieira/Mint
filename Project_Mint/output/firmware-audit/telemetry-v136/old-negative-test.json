@@ -1,0 +1,5 @@
+{
+  "oldV135RejectedByIntegrationTest": true,
+  "reason": "Missing ModuleStatus in the registered HTTP response",
+  "hardwareAccessed": false
+}

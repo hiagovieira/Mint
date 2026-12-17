@@ -1,0 +1,13 @@
+{
+  "serial": "2606284",
+  "physicalRouteCount": 2,
+  "planningCount": 4,
+  "displayedPointIds": [
+    5,
+    6
+  ],
+  "frozenPlanningPreserved": true,
+  "historyPreserved": true,
+  "seenRegistersPreserved": true,
+  "moduleWrites": false
+}

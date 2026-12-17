@@ -31,10 +31,7 @@ try:
     p2=create('TRANSPONDERS',dict(base,TransponderName='Point B',RFID='102'))
     g=create('GROUP_TRANSPONDERS',dict(Nom='Group',ListeNumMachine=str(m['MachineID']),NumLubrifiant=l['LubricantID'],EtatMachine='Stopped',Status='ACTIVATED'))
     plan=create('SCHEDULES',dict(SchedulesName='Test route',PlannedDate='2026-12-04',GroupTransponderID=str(g['NumGroupTransponder']),Status='ACTIVATED'))
-    module=create('MODULE',dict(ModuleName='Test module',NumSerie='777',Statut='ACTIVATED'))
-    disabled=create('MODULE',dict(ModuleName='Disabled',NumSerie='778',Statut='DISABLED'))
-    bootstrap=t.expect(t.request('GET','/api/tracking/bootstrap'),200,'choices')
-    assert len(bootstrap['planning'])==1 and len(bootstrap['modules'])==1
+    bootstrap=t.expect(t.request('GET','/api/tracking/bootstrap'),200,'installation identity before module registration')
     system_id=bootstrap['system']['id'];assert len(system_id)==36
     # Seed only this temporary server, with a synthetic trusted issuer; never bypass production validation.
     t.stop()
@@ -42,9 +39,14 @@ try:
     test_dll=Path(__file__).resolve().parents[2]/'tests/ModuleLicensing/bin/Debug/net10.0/MintLicensingTests.dll'
     if not test_dll.exists():
         raise RuntimeError('Build tests/ModuleLicensing/MintLicensingTests.csproj before tracking HTTP tests.')
-    subprocess.run(['dotnet',str(test_dll),'--seed-client',str(t.directory/'store'/'Licensing'),system_id,str(public_key),'777','888'],check=True)
+    subprocess.run(['dotnet',str(test_dll),'--seed-client',str(t.directory/'store'/'Licensing'),system_id,str(public_key),'777','778','888'],check=True)
     os.environ['MINT_VIJA_PUBLIC_KEY_FILE']=str(public_key)
     t.start();t.login()
+    module=create('MODULE',dict(ModuleName='Test module',NumSerie='777',Statut='ACTIVATED'))
+    disabled=create('MODULE',dict(ModuleName='Disabled',NumSerie='778',Statut='DISABLED'))
+    bootstrap=t.expect(t.request('GET','/api/tracking/bootstrap'),200,'choices')
+    assert len(bootstrap['planning'])==1 and len(bootstrap['modules'])==1
+    system_id=bootstrap['system']['id'];assert len(system_id)==36
     body=dict(planningId=plan['PlanningID'],moduleId=module['IdModule'])
     t.expect(t.request('POST','/api/tracking/start',dict(body,planningId='bad')),400,'typed planning id')
     t.expect(t.request('POST','/api/tracking/start',dict(body,moduleId=disabled['IdModule'])),409,'disabled module denied')
@@ -61,6 +63,18 @@ try:
     ingest(rid,[],409)
     bound=t.expect(t.request('POST',f'/api/tracking/run/{rid}/bind',dict(deviceId=device,deviceName='Phone A')),200,'bind phone to module and route')
     assert bound['collector']['name']=='Phone A' and bound['collector']['online'] and 'deviceId' not in bound['collector']
+    module_read_url=f'/api/tracking/run/{rid}/module-read'
+    t.expect(t.request('POST',module_read_url,dict(deviceId=other_device)),409,'route Wi-Fi bridge rejects unbound device before hardware access')
+    t.expect(t.request('POST',module_read_url,dict(deviceId=device,ip='192.168.25.71')),400,'bridge target cannot be supplied by client')
+    t.expect(t.request('POST',module_read_url,dict(deviceId=device,probe='yes')),400,'bridge probe must be boolean')
+    t.expect(t.request('POST',module_read_url,dict(deviceId=device)),409,'browser-only route cannot implicitly switch to server bridge')
+    diagnostic_url=f'/api/tracking/run/{rid}/collector-failure'
+    t.expect(t.request('POST',diagnostic_url,dict(deviceId=other_device,message='Unbound')),409,'unbound collector cannot report transport state')
+    t.expect(t.request('POST',diagnostic_url,dict(deviceId=device,message='')),400,'empty collector diagnosis rejected')
+    t.expect(t.request('POST',diagnostic_url,dict(deviceId=device,message='Phone could not reach module Wi-Fi')),200,'phone transport failure visible to desktop')
+    failed=get(rid)
+    assert failed['collectorDiagnostic']['message']=='Phone could not reach module Wi-Fi' and failed.get('lastCollectedAt') is None and failed['baseline'] is None
+    assert failed['lubricator'] is None and failed['performingLubrication'] is None,'Diagnostic never fabricates module/operator activity'
     t.expect(t.request('POST',f'/api/tracking/run/{rid}/bind',dict(deviceId=other_device,deviceName='Phone B')),409,'concurrent phone denied')
     t.expect(t.request('POST',f'/api/tracking/run/{rid}/bind',dict(deviceId='bad',deviceName='Phone B')),400,'invalid device denied')
     t.expect(t.request('POST',f'/api/tracking/run/{rid}/records',dict(records=[],deviceId=other_device)),409,'unbound sender denied')
@@ -68,6 +82,22 @@ try:
     t.expect(t.request('POST',f'/api/tracking/run/{duplicate["id"]}/bind',dict(deviceId=other_device,deviceName='Phone B')),409,'same module cannot collect in two routes')
     old=dict(Tag='101',Quantidade=10,Usuario='OP')
     baseline=ingest(rid,[old]);assert baseline['baseline'] and not baseline['events']
+    assert baseline['collectorDiagnostic'] is None,'Actual validated reading clears the previous transport failure'
+    assert baseline['lubricator'] is None and baseline['performingLubrication'] is None
+    assert baseline['lastRecordLubricator']=='OP' and baseline['moduleStatus']['state']=='unsupported'
+    live=dict(version=1,serial='777',bootId='boot0001',sequence=1,uptimeMs=1000,userId='6000000001',userName='Carlos',lubricating=True,mode='route')
+    sample=datetime.datetime.now(datetime.timezone.utc).isoformat()
+    observed=ingest(rid,[old],serial='777',moduleStatus=live,moduleStatusCollectedAt=sample)
+    assert observed['lubricator']=='Carlos' and observed['performingLubrication'] is True
+    assert observed['lastRecordLubricator']=='OP'
+    before_live=get(rid)
+    ingest(rid,[old],409,serial='777',moduleStatus=dict(live,serial='888'),moduleStatusCollectedAt=sample)
+    assert get(rid)==before_live,'Wrong status serial must not mutate the observation'
+    binary_reply=json.loads((Path(__file__).resolve().parents[2]/'tests/fixtures/module-status-v2-emulated.json').read_text(encoding='utf-8'))
+    binary_status=binary_reply['result']['ModuleStatus']
+    observed=ingest(rid,[old],serial='777',moduleStatus=binary_status,moduleStatusCollectedAt=datetime.datetime.now(datetime.timezone.utc).isoformat())
+    assert observed['lubricator']=='Carlos' and observed['performingLubrication'] is True
+    assert observed['moduleStatus']['source']=='direct-snapshot-v134' and observed['moduleStatus']['mode']=='unknown'
     # Canonical key order does not turn the initial register into a new event.
     assert not ingest(rid,[dict(Usuario='OP',Quantidade=10,Tag='101')])['events']
     b=dict(Tag='102',Quantidade=10,Usuario='OP')

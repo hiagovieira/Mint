@@ -1,0 +1,33 @@
+{
+  "originalSha256": "32f528f7f7675da5475c06405a4cc743c0ad2dd0466bdfb23bd6d86a52315333",
+  "experimentalSha256": "a8f7ff8b69ad0256856d469c76450ac6d9f9ca7ce7ed0362e480c36400bc36cd",
+  "originalUnchanged": true,
+  "changes": [
+    {
+      "offset": "0x24c6c",
+      "before": "130a0af3",
+      "after": "130a0af4",
+      "lookup": "component"
+    },
+    {
+      "offset": "0x24cd0",
+      "before": "130a0af3",
+      "after": "130a0af5",
+      "lookup": "machine"
+    }
+  ],
+  "differentByteOffsets": [
+    "0x24c6f",
+    "0x24cd3"
+  ],
+  "topologyPointsTested": 144,
+  "hardwareAccessed": false,
+  "installable": false,
+  "checksumsUpdated": false,
+  "limitations": [
+    "Static ADDI execution and hierarchy model only, not full firmware emulation.",
+    "Boot integrity and OTA acceptance have not been validated.",
+    "No physical UI or power-cycle persistence test."
+  ],
+  "output": "output\\firmware-audit\\route-fix-v134\\route-fix-code-only.bin.analysis"
+}

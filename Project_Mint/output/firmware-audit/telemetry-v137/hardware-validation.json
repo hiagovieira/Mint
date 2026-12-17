@@ -1,0 +1,34 @@
+{
+  "status": "POINT_IDENTITY_REJECTED_PHYSICAL_LUBRICANT_UUID_NOT_POINT",
+  "serial": "2606284",
+  "reportedVersion": "V.1.37",
+  "checks": {
+    "plantPreserved": true,
+    "routePreserved": true,
+    "usersPreserved": true,
+    "lubrificantPreserved": true,
+    "registersPreserved": true,
+    "moduleStatusV3Present": true
+  },
+  "moduleStatus": {
+    "version": 3,
+    "source": "direct-snapshot-v134",
+    "userName": null,
+    "userIdentified": false,
+    "applicationActive": false,
+    "flowDetected": false,
+    "lubricating": false,
+    "mode": "unknown",
+    "activePointUuid": null
+  },
+  "uploadCount": 1,
+  "rebootCount": 1,
+  "cleanupCommandsExecuted": false,
+  "plantCountBefore": 0,
+  "routeCountBefore": 0,
+  "physicalPointApplicationValidationPending": true,
+  "pointIdentityValid": false,
+  "unexpectedActivePointUuid": "40000000-0000-4000-8000-000000000003",
+  "expectedSelectedPointUuid": "50000000-0000-4000-8000-000000000005",
+  "rejectedEvidence": "output/communication-validation/point-tag-v137-20261209-122322Z/registers.json"
+}

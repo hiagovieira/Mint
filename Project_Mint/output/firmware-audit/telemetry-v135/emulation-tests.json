@@ -1,0 +1,1201 @@
+{
+  "status": "OFFLINE_HOOK_TESTS_PASSED",
+  "candidateSha256": "aee4ea1eae95c37c29425ad696425efe45ca93233929bece178d84e1928832a9",
+  "casesPassed": 168,
+  "maximumObservedHeaderBytes": 425,
+  "checks": [
+    "HTTP trampoline and continuation",
+    "Callee-save registers and stack",
+    "MSTATUS preserved",
+    "No writes to application state",
+    "No private-buffer reads",
+    "JSON escaping and UTF8",
+    "Logged out name suppression",
+    "Armed without flow is NOT lubricating",
+    "Negative/NaN/infinite flow rejected",
+    "512-byte destination bound"
+  ],
+  "modeledExternalFunctions": [
+    "sprintf"
+  ],
+  "fullFirmwareEmulation": false,
+  "hardwareAccessed": false,
+  "cases": [
+    {
+      "nameCase": 0,
+      "identified": false,
+      "armed": false,
+      "flow": "0.0",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 0,
+      "identified": false,
+      "armed": false,
+      "flow": "0.5",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 0,
+      "identified": false,
+      "armed": false,
+      "flow": "1.0",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 0,
+      "identified": false,
+      "armed": false,
+      "flow": "1.5",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 0,
+      "identified": false,
+      "armed": false,
+      "flow": "-1.0",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 0,
+      "identified": false,
+      "armed": false,
+      "flow": "nan",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 0,
+      "identified": false,
+      "armed": false,
+      "flow": "inf",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 0,
+      "identified": false,
+      "armed": true,
+      "flow": "0.0",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 0,
+      "identified": false,
+      "armed": true,
+      "flow": "0.5",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 0,
+      "identified": false,
+      "armed": true,
+      "flow": "1.0",
+      "headerBytes": 239
+    },
+    {
+      "nameCase": 0,
+      "identified": false,
+      "armed": true,
+      "flow": "1.5",
+      "headerBytes": 239
+    },
+    {
+      "nameCase": 0,
+      "identified": false,
+      "armed": true,
+      "flow": "-1.0",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 0,
+      "identified": false,
+      "armed": true,
+      "flow": "nan",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 0,
+      "identified": false,
+      "armed": true,
+      "flow": "inf",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 0,
+      "identified": true,
+      "armed": false,
+      "flow": "0.0",
+      "headerBytes": 245
+    },
+    {
+      "nameCase": 0,
+      "identified": true,
+      "armed": false,
+      "flow": "0.5",
+      "headerBytes": 245
+    },
+    {
+      "nameCase": 0,
+      "identified": true,
+      "armed": false,
+      "flow": "1.0",
+      "headerBytes": 244
+    },
+    {
+      "nameCase": 0,
+      "identified": true,
+      "armed": false,
+      "flow": "1.5",
+      "headerBytes": 244
+    },
+    {
+      "nameCase": 0,
+      "identified": true,
+      "armed": false,
+      "flow": "-1.0",
+      "headerBytes": 245
+    },
+    {
+      "nameCase": 0,
+      "identified": true,
+      "armed": false,
+      "flow": "nan",
+      "headerBytes": 245
+    },
+    {
+      "nameCase": 0,
+      "identified": true,
+      "armed": false,
+      "flow": "inf",
+      "headerBytes": 245
+    },
+    {
+      "nameCase": 0,
+      "identified": true,
+      "armed": true,
+      "flow": "0.0",
+      "headerBytes": 244
+    },
+    {
+      "nameCase": 0,
+      "identified": true,
+      "armed": true,
+      "flow": "0.5",
+      "headerBytes": 244
+    },
+    {
+      "nameCase": 0,
+      "identified": true,
+      "armed": true,
+      "flow": "1.0",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 0,
+      "identified": true,
+      "armed": true,
+      "flow": "1.5",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 0,
+      "identified": true,
+      "armed": true,
+      "flow": "-1.0",
+      "headerBytes": 244
+    },
+    {
+      "nameCase": 0,
+      "identified": true,
+      "armed": true,
+      "flow": "nan",
+      "headerBytes": 244
+    },
+    {
+      "nameCase": 0,
+      "identified": true,
+      "armed": true,
+      "flow": "inf",
+      "headerBytes": 244
+    },
+    {
+      "nameCase": 1,
+      "identified": false,
+      "armed": false,
+      "flow": "0.0",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 1,
+      "identified": false,
+      "armed": false,
+      "flow": "0.5",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 1,
+      "identified": false,
+      "armed": false,
+      "flow": "1.0",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 1,
+      "identified": false,
+      "armed": false,
+      "flow": "1.5",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 1,
+      "identified": false,
+      "armed": false,
+      "flow": "-1.0",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 1,
+      "identified": false,
+      "armed": false,
+      "flow": "nan",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 1,
+      "identified": false,
+      "armed": false,
+      "flow": "inf",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 1,
+      "identified": false,
+      "armed": true,
+      "flow": "0.0",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 1,
+      "identified": false,
+      "armed": true,
+      "flow": "0.5",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 1,
+      "identified": false,
+      "armed": true,
+      "flow": "1.0",
+      "headerBytes": 239
+    },
+    {
+      "nameCase": 1,
+      "identified": false,
+      "armed": true,
+      "flow": "1.5",
+      "headerBytes": 239
+    },
+    {
+      "nameCase": 1,
+      "identified": false,
+      "armed": true,
+      "flow": "-1.0",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 1,
+      "identified": false,
+      "armed": true,
+      "flow": "nan",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 1,
+      "identified": false,
+      "armed": true,
+      "flow": "inf",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 1,
+      "identified": true,
+      "armed": false,
+      "flow": "0.0",
+      "headerBytes": 250
+    },
+    {
+      "nameCase": 1,
+      "identified": true,
+      "armed": false,
+      "flow": "0.5",
+      "headerBytes": 250
+    },
+    {
+      "nameCase": 1,
+      "identified": true,
+      "armed": false,
+      "flow": "1.0",
+      "headerBytes": 249
+    },
+    {
+      "nameCase": 1,
+      "identified": true,
+      "armed": false,
+      "flow": "1.5",
+      "headerBytes": 249
+    },
+    {
+      "nameCase": 1,
+      "identified": true,
+      "armed": false,
+      "flow": "-1.0",
+      "headerBytes": 250
+    },
+    {
+      "nameCase": 1,
+      "identified": true,
+      "armed": false,
+      "flow": "nan",
+      "headerBytes": 250
+    },
+    {
+      "nameCase": 1,
+      "identified": true,
+      "armed": false,
+      "flow": "inf",
+      "headerBytes": 250
+    },
+    {
+      "nameCase": 1,
+      "identified": true,
+      "armed": true,
+      "flow": "0.0",
+      "headerBytes": 249
+    },
+    {
+      "nameCase": 1,
+      "identified": true,
+      "armed": true,
+      "flow": "0.5",
+      "headerBytes": 249
+    },
+    {
+      "nameCase": 1,
+      "identified": true,
+      "armed": true,
+      "flow": "1.0",
+      "headerBytes": 247
+    },
+    {
+      "nameCase": 1,
+      "identified": true,
+      "armed": true,
+      "flow": "1.5",
+      "headerBytes": 247
+    },
+    {
+      "nameCase": 1,
+      "identified": true,
+      "armed": true,
+      "flow": "-1.0",
+      "headerBytes": 249
+    },
+    {
+      "nameCase": 1,
+      "identified": true,
+      "armed": true,
+      "flow": "nan",
+      "headerBytes": 249
+    },
+    {
+      "nameCase": 1,
+      "identified": true,
+      "armed": true,
+      "flow": "inf",
+      "headerBytes": 249
+    },
+    {
+      "nameCase": 2,
+      "identified": false,
+      "armed": false,
+      "flow": "0.0",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 2,
+      "identified": false,
+      "armed": false,
+      "flow": "0.5",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 2,
+      "identified": false,
+      "armed": false,
+      "flow": "1.0",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 2,
+      "identified": false,
+      "armed": false,
+      "flow": "1.5",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 2,
+      "identified": false,
+      "armed": false,
+      "flow": "-1.0",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 2,
+      "identified": false,
+      "armed": false,
+      "flow": "nan",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 2,
+      "identified": false,
+      "armed": false,
+      "flow": "inf",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 2,
+      "identified": false,
+      "armed": true,
+      "flow": "0.0",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 2,
+      "identified": false,
+      "armed": true,
+      "flow": "0.5",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 2,
+      "identified": false,
+      "armed": true,
+      "flow": "1.0",
+      "headerBytes": 239
+    },
+    {
+      "nameCase": 2,
+      "identified": false,
+      "armed": true,
+      "flow": "1.5",
+      "headerBytes": 239
+    },
+    {
+      "nameCase": 2,
+      "identified": false,
+      "armed": true,
+      "flow": "-1.0",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 2,
+      "identified": false,
+      "armed": true,
+      "flow": "nan",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 2,
+      "identified": false,
+      "armed": true,
+      "flow": "inf",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 2,
+      "identified": true,
+      "armed": false,
+      "flow": "0.0",
+      "headerBytes": 258
+    },
+    {
+      "nameCase": 2,
+      "identified": true,
+      "armed": false,
+      "flow": "0.5",
+      "headerBytes": 258
+    },
+    {
+      "nameCase": 2,
+      "identified": true,
+      "armed": false,
+      "flow": "1.0",
+      "headerBytes": 257
+    },
+    {
+      "nameCase": 2,
+      "identified": true,
+      "armed": false,
+      "flow": "1.5",
+      "headerBytes": 257
+    },
+    {
+      "nameCase": 2,
+      "identified": true,
+      "armed": false,
+      "flow": "-1.0",
+      "headerBytes": 258
+    },
+    {
+      "nameCase": 2,
+      "identified": true,
+      "armed": false,
+      "flow": "nan",
+      "headerBytes": 258
+    },
+    {
+      "nameCase": 2,
+      "identified": true,
+      "armed": false,
+      "flow": "inf",
+      "headerBytes": 258
+    },
+    {
+      "nameCase": 2,
+      "identified": true,
+      "armed": true,
+      "flow": "0.0",
+      "headerBytes": 257
+    },
+    {
+      "nameCase": 2,
+      "identified": true,
+      "armed": true,
+      "flow": "0.5",
+      "headerBytes": 257
+    },
+    {
+      "nameCase": 2,
+      "identified": true,
+      "armed": true,
+      "flow": "1.0",
+      "headerBytes": 255
+    },
+    {
+      "nameCase": 2,
+      "identified": true,
+      "armed": true,
+      "flow": "1.5",
+      "headerBytes": 255
+    },
+    {
+      "nameCase": 2,
+      "identified": true,
+      "armed": true,
+      "flow": "-1.0",
+      "headerBytes": 257
+    },
+    {
+      "nameCase": 2,
+      "identified": true,
+      "armed": true,
+      "flow": "nan",
+      "headerBytes": 257
+    },
+    {
+      "nameCase": 2,
+      "identified": true,
+      "armed": true,
+      "flow": "inf",
+      "headerBytes": 257
+    },
+    {
+      "nameCase": 3,
+      "identified": false,
+      "armed": false,
+      "flow": "0.0",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 3,
+      "identified": false,
+      "armed": false,
+      "flow": "0.5",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 3,
+      "identified": false,
+      "armed": false,
+      "flow": "1.0",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 3,
+      "identified": false,
+      "armed": false,
+      "flow": "1.5",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 3,
+      "identified": false,
+      "armed": false,
+      "flow": "-1.0",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 3,
+      "identified": false,
+      "armed": false,
+      "flow": "nan",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 3,
+      "identified": false,
+      "armed": false,
+      "flow": "inf",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 3,
+      "identified": false,
+      "armed": true,
+      "flow": "0.0",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 3,
+      "identified": false,
+      "armed": true,
+      "flow": "0.5",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 3,
+      "identified": false,
+      "armed": true,
+      "flow": "1.0",
+      "headerBytes": 239
+    },
+    {
+      "nameCase": 3,
+      "identified": false,
+      "armed": true,
+      "flow": "1.5",
+      "headerBytes": 239
+    },
+    {
+      "nameCase": 3,
+      "identified": false,
+      "armed": true,
+      "flow": "-1.0",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 3,
+      "identified": false,
+      "armed": true,
+      "flow": "nan",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 3,
+      "identified": false,
+      "armed": true,
+      "flow": "inf",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 3,
+      "identified": true,
+      "armed": false,
+      "flow": "0.0",
+      "headerBytes": 425
+    },
+    {
+      "nameCase": 3,
+      "identified": true,
+      "armed": false,
+      "flow": "0.5",
+      "headerBytes": 425
+    },
+    {
+      "nameCase": 3,
+      "identified": true,
+      "armed": false,
+      "flow": "1.0",
+      "headerBytes": 424
+    },
+    {
+      "nameCase": 3,
+      "identified": true,
+      "armed": false,
+      "flow": "1.5",
+      "headerBytes": 424
+    },
+    {
+      "nameCase": 3,
+      "identified": true,
+      "armed": false,
+      "flow": "-1.0",
+      "headerBytes": 425
+    },
+    {
+      "nameCase": 3,
+      "identified": true,
+      "armed": false,
+      "flow": "nan",
+      "headerBytes": 425
+    },
+    {
+      "nameCase": 3,
+      "identified": true,
+      "armed": false,
+      "flow": "inf",
+      "headerBytes": 425
+    },
+    {
+      "nameCase": 3,
+      "identified": true,
+      "armed": true,
+      "flow": "0.0",
+      "headerBytes": 424
+    },
+    {
+      "nameCase": 3,
+      "identified": true,
+      "armed": true,
+      "flow": "0.5",
+      "headerBytes": 424
+    },
+    {
+      "nameCase": 3,
+      "identified": true,
+      "armed": true,
+      "flow": "1.0",
+      "headerBytes": 422
+    },
+    {
+      "nameCase": 3,
+      "identified": true,
+      "armed": true,
+      "flow": "1.5",
+      "headerBytes": 422
+    },
+    {
+      "nameCase": 3,
+      "identified": true,
+      "armed": true,
+      "flow": "-1.0",
+      "headerBytes": 424
+    },
+    {
+      "nameCase": 3,
+      "identified": true,
+      "armed": true,
+      "flow": "nan",
+      "headerBytes": 424
+    },
+    {
+      "nameCase": 3,
+      "identified": true,
+      "armed": true,
+      "flow": "inf",
+      "headerBytes": 424
+    },
+    {
+      "nameCase": 4,
+      "identified": false,
+      "armed": false,
+      "flow": "0.0",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 4,
+      "identified": false,
+      "armed": false,
+      "flow": "0.5",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 4,
+      "identified": false,
+      "armed": false,
+      "flow": "1.0",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 4,
+      "identified": false,
+      "armed": false,
+      "flow": "1.5",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 4,
+      "identified": false,
+      "armed": false,
+      "flow": "-1.0",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 4,
+      "identified": false,
+      "armed": false,
+      "flow": "nan",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 4,
+      "identified": false,
+      "armed": false,
+      "flow": "inf",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 4,
+      "identified": false,
+      "armed": true,
+      "flow": "0.0",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 4,
+      "identified": false,
+      "armed": true,
+      "flow": "0.5",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 4,
+      "identified": false,
+      "armed": true,
+      "flow": "1.0",
+      "headerBytes": 239
+    },
+    {
+      "nameCase": 4,
+      "identified": false,
+      "armed": true,
+      "flow": "1.5",
+      "headerBytes": 239
+    },
+    {
+      "nameCase": 4,
+      "identified": false,
+      "armed": true,
+      "flow": "-1.0",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 4,
+      "identified": false,
+      "armed": true,
+      "flow": "nan",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 4,
+      "identified": false,
+      "armed": true,
+      "flow": "inf",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 4,
+      "identified": true,
+      "armed": false,
+      "flow": "0.0",
+      "headerBytes": 270
+    },
+    {
+      "nameCase": 4,
+      "identified": true,
+      "armed": false,
+      "flow": "0.5",
+      "headerBytes": 270
+    },
+    {
+      "nameCase": 4,
+      "identified": true,
+      "armed": false,
+      "flow": "1.0",
+      "headerBytes": 269
+    },
+    {
+      "nameCase": 4,
+      "identified": true,
+      "armed": false,
+      "flow": "1.5",
+      "headerBytes": 269
+    },
+    {
+      "nameCase": 4,
+      "identified": true,
+      "armed": false,
+      "flow": "-1.0",
+      "headerBytes": 270
+    },
+    {
+      "nameCase": 4,
+      "identified": true,
+      "armed": false,
+      "flow": "nan",
+      "headerBytes": 270
+    },
+    {
+      "nameCase": 4,
+      "identified": true,
+      "armed": false,
+      "flow": "inf",
+      "headerBytes": 270
+    },
+    {
+      "nameCase": 4,
+      "identified": true,
+      "armed": true,
+      "flow": "0.0",
+      "headerBytes": 269
+    },
+    {
+      "nameCase": 4,
+      "identified": true,
+      "armed": true,
+      "flow": "0.5",
+      "headerBytes": 269
+    },
+    {
+      "nameCase": 4,
+      "identified": true,
+      "armed": true,
+      "flow": "1.0",
+      "headerBytes": 267
+    },
+    {
+      "nameCase": 4,
+      "identified": true,
+      "armed": true,
+      "flow": "1.5",
+      "headerBytes": 267
+    },
+    {
+      "nameCase": 4,
+      "identified": true,
+      "armed": true,
+      "flow": "-1.0",
+      "headerBytes": 269
+    },
+    {
+      "nameCase": 4,
+      "identified": true,
+      "armed": true,
+      "flow": "nan",
+      "headerBytes": 269
+    },
+    {
+      "nameCase": 4,
+      "identified": true,
+      "armed": true,
+      "flow": "inf",
+      "headerBytes": 269
+    },
+    {
+      "nameCase": 5,
+      "identified": false,
+      "armed": false,
+      "flow": "0.0",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 5,
+      "identified": false,
+      "armed": false,
+      "flow": "0.5",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 5,
+      "identified": false,
+      "armed": false,
+      "flow": "1.0",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 5,
+      "identified": false,
+      "armed": false,
+      "flow": "1.5",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 5,
+      "identified": false,
+      "armed": false,
+      "flow": "-1.0",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 5,
+      "identified": false,
+      "armed": false,
+      "flow": "nan",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 5,
+      "identified": false,
+      "armed": false,
+      "flow": "inf",
+      "headerBytes": 242
+    },
+    {
+      "nameCase": 5,
+      "identified": false,
+      "armed": true,
+      "flow": "0.0",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 5,
+      "identified": false,
+      "armed": true,
+      "flow": "0.5",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 5,
+      "identified": false,
+      "armed": true,
+      "flow": "1.0",
+      "headerBytes": 239
+    },
+    {
+      "nameCase": 5,
+      "identified": false,
+      "armed": true,
+      "flow": "1.5",
+      "headerBytes": 239
+    },
+    {
+      "nameCase": 5,
+      "identified": false,
+      "armed": true,
+      "flow": "-1.0",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 5,
+      "identified": false,
+      "armed": true,
+      "flow": "nan",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 5,
+      "identified": false,
+      "armed": true,
+      "flow": "inf",
+      "headerBytes": 241
+    },
+    {
+      "nameCase": 5,
+      "identified": true,
+      "armed": false,
+      "flow": "0.0",
+      "headerBytes": 239
+    },
+    {
+      "nameCase": 5,
+      "identified": true,
+      "armed": false,
+      "flow": "0.5",
+      "headerBytes": 239
+    },
+    {
+      "nameCase": 5,
+      "identified": true,
+      "armed": false,
+      "flow": "1.0",
+      "headerBytes": 238
+    },
+    {
+      "nameCase": 5,
+      "identified": true,
+      "armed": false,
+      "flow": "1.5",
+      "headerBytes": 238
+    },
+    {
+      "nameCase": 5,
+      "identified": true,
+      "armed": false,
+      "flow": "-1.0",
+      "headerBytes": 239
+    },
+    {
+      "nameCase": 5,
+      "identified": true,
+      "armed": false,
+      "flow": "nan",
+      "headerBytes": 239
+    },
+    {
+      "nameCase": 5,
+      "identified": true,
+      "armed": false,
+      "flow": "inf",
+      "headerBytes": 239
+    },
+    {
+      "nameCase": 5,
+      "identified": true,
+      "armed": true,
+      "flow": "0.0",
+      "headerBytes": 238
+    },
+    {
+      "nameCase": 5,
+      "identified": true,
+      "armed": true,
+      "flow": "0.5",
+      "headerBytes": 238
+    },
+    {
+      "nameCase": 5,
+      "identified": true,
+      "armed": true,
+      "flow": "1.0",
+      "headerBytes": 236
+    },
+    {
+      "nameCase": 5,
+      "identified": true,
+      "armed": true,
+      "flow": "1.5",
+      "headerBytes": 236
+    },
+    {
+      "nameCase": 5,
+      "identified": true,
+      "armed": true,
+      "flow": "-1.0",
+      "headerBytes": 238
+    },
+    {
+      "nameCase": 5,
+      "identified": true,
+      "armed": true,
+      "flow": "nan",
+      "headerBytes": 238
+    },
+    {
+      "nameCase": 5,
+      "identified": true,
+      "armed": true,
+      "flow": "inf",
+      "headerBytes": 238
+    }
+  ]
+}
